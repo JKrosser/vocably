@@ -120,3 +120,23 @@ test('Brazilian Portuguese resources and modules stay isolated in its workspace'
     else delete globalThis.localStorage
   }
 })
+
+test('German resources and modules stay isolated in its workspace', () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const data = createDefaultWorkspaces()
+  data[2].modules.push({ id: 'de-module', title: 'Nominativ', createdAt: '2026-11-16T00:00:00.000Z', languageId: 'de' })
+  data[2].resources.push({ id: 'de-resource', title: 'Deutsch Notizen', url: 'https://example.test/de', createdAt: '2026-11-16T00:00:00.000Z', languageId: 'de' })
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: memoryStorage() })
+  try {
+    saveAppData({ activeLanguageId: 'de', workspaces: data })
+    const loaded = loadAppData()
+    assert.equal(loaded.activeLanguageId, 'de')
+    assert.equal(loaded.workspaces[2].variantId, 'de-DE')
+    assert.deepEqual(loaded.workspaces[2].modules, [data[2].modules[0]])
+    assert.deepEqual(loaded.workspaces[2].resources, [data[2].resources[0]])
+    assert.ok(loaded.workspaces.filter((_, index) => index !== 2).every(({ modules, resources }) => modules.length === 0 && resources.length === 0))
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})

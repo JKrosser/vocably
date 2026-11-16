@@ -1,5 +1,5 @@
 import type { RegionalVariantId } from '../../../../types.ts'
-/** Regional extension point. No regional linguistic data has been configured. */
+/** Locale boundary for standard German (Germany); shared bounded data lives in the de engine core. */
 export const variantId: RegionalVariantId = 'de-DE'
 export const lexicon: readonly never[] = Object.freeze([])
 export const morphology: readonly never[] = Object.freeze([])
