@@ -1,0 +1,32 @@
+# Motor pt-BR: primera versión acotada
+
+## Arquitectura
+
+La identidad `pt-BR` conserva su propio motor. `core/` contiene un inventario cerrado, morfología nominal y verbal, estructuras locales, validadores y explicaciones. El espacio `regional/pt-BR/` identifica el locale; no comparte reglas con español, italiano o inglés. El adaptador implementa el contrato común de Vocably. Análisis, validación y explicación están habilitados; corrección automática, aprendizaje y traducción siguen deshabilitados.
+
+## Capacidades implementadas
+
+- **Sustantivos:** género y número de once lemas registrados. Los plurales productivos admitidos para estos lemas son vocal + `s`, `r` + `es`, `z` + `es` y `m` → `ns`. `pão/pães`, `mão/mãos` y `cão/cães` están declarados uno por uno como excepciones; no existe una regla general para `-ão`. Una palabra no registrada no genera plural ni análisis.
+- **Artículos:** `o/a/os/as` y `um/uma/uns/umas`; se comprueba su género y número junto a un sustantivo registrado.
+- **Contracciones y combinaciones:** grupo explícito `do/da/dos/das`, `no/na/nos/nas`, `pelo/pela/pelos/pelas`, `num/numa`; también `ao/aos` (combinación) y `à/às` (contracción con crase). El motor solo comprueba concordancia con el nombre siguiente; no infiere la regencia ni si la preposición corresponde al contexto. No contiene reglas para excepciones sintácticas a la contracción.
+- **Pronombres:** formas personales básicas de sujeto, objeto y reflexivas. `você/vocês` tienen persona de concordancia gramatical 3 y persona discursiva 2. `a gente` se trata como pronombre de sujeto singular para la concordancia, aunque se refiere a un grupo. La forma `tu` también conserva la concordancia explícita de segunda persona del singular.
+- **Presente indicativo:** seis verbos regulares registrados (`falar`, `estudar`, `comer`, `vender`, `partir`, `abrir`) en las tres conjugaciones y paradigmas completos explícitos de `ser`, `estar`, `ter`, `ir`, `fazer`. Para el paradigma de uso común brasileño se almacenan las celdas `eu`, `tu`, tercera persona singular, `nós` y tercera persona plural; `você/a gente` usan tercera singular y `vocês` tercera plural. No se conjugan otros infinitivos.
+- **Concordancia:** marcos adyacentes con determinante + adjetivo opcional + sustantivo, sustantivo + adjetivo y sujeto + verbo registrado. No es un analizador sintáctico de oraciones.
+- **Variación:** `tu` seguido por una forma registrada de tercera singular, documentado en estudios de variedades brasileñas, genera una nota de estilo/variación, no un error panbrasileño. No se prescribe una geografía dialectal ni se presenta la variación como igualmente distribuida.
+- **Ambigüedad y cobertura:** `a/o/as/os` pueden tener lectura de artículo y de pronombre objeto; el análisis conserva ambas. Formas desconocidas quedan sin anotación. Un resultado vacío en el corrector informa que no encontró problemas dentro de las reglas implantadas y advierte que no confirma la corrección total.
+
+No se emiten juicios de naturalidad todavía: no se ha definido una regla de baja naturalidad de alcance nacional que pueda aplicarse a este pequeño inventario sin confundir diferencias regionales o de registro.
+
+## Fuentes y decisiones
+
+- Academia Brasileira de Letras, [VOLP](https://www2.academia.org.br/nossa-lingua/vocabulario-ortografico) y [buscador VOLP](https://academia.org.br/nossa-lingua/busca-no-vocabulario): autoridad ortográfica brasileña para revisar grafía, categoría, género y plurales de los lemas declarados. El inventario del proyecto es una muestra, no reproduce el VOLP.
+- Academia Brasileira de Letras, Evanildo Bechara, [plural de palavras em -ão](https://www.academia.org.br/artigos/plural-das-palavras-em-ao): explica las salidas `-ães`, `-ãos` y `-ões`, base para guardar individualmente los tres plurales `pães`, `mãos` y `cães` en vez de inferir una terminación única.
+- CAPES, [Plural dos substantivos simples](https://educapes.capes.gov.br/handle/capes/597812): referencia educativa sobre patrones nominales, incluidas vocal + `s`, `-m` → `-ns`, `-r/-z` + `-es`, y la variación léxica de `-ão`.
+- Universidade Federal de Campina Grande, Revista Leia Escola, [estudio de materiales de portugués para extranjeros](https://revistas.editora.ufcg.edu.br/index.php/leia/article/download/4566/3046), sección 3.1.1: cuadros del presente regular `-ar/-er/-ir` y de `ser/estar/ter` con `você`, `a gente`, `vocês`, `nós` y `tu`. Se usa para sustentar el paradigma diferenciado de pt-BR.
+- Ministério da Saúde, [Diga trinta e três em português!](https://bvsms.saude.gov.br/bvs/publicacoes/diga_trinta_tres.pdf), cuadro “Conjugação do verbo FAZER”: formas brasileñas del presente de `fazer`, incluidas las variantes de `tu` documentadas allí.
+- Instituto Federal Sul-rio-grandense, [Português como língua adicional, módulo 1, caderno 3](https://idiomas.ifsul.edu.br/conteudo/portugues/modulo_01/pdf/cadernos/caderno_3/POR_M1_C3_imp_estudante.pdf), sección 3.4: irregularidad y presente de `fazer`.
+- MEC, Portal do Professor, [material sobre preposições](https://portaldoprofessor.mec.gov.br/storage/materiais/0000012765.pdf), y Secretaria da Educação da Bahia, [módulo de língua portuguesa](https://www.ba.gov.br/educacao/sites/site-sec/files/2025-04/MODULO%20I%20COMPLETO.pdf): `ao`, `do`, `no`, `pelo`, `à`, y `em + um = num`; se distinguen combinación y contracción.
+- Ciberdúvidas, [artículos, clases y concordancia](https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/pronomes-artigos-preposicoes-e-adverbios/25711): artículos definidos e indefinidos y acuerdo en género/número.
+- UFRGS, Flávia Zanatta, [estudio sobre el léxico del portugués brasileño](https://lume.ufrgs.br/bitstream/10183/25429/1/000751097.pdf), sección 5.2.3.1, y [tesis sobre `você`](https://lume.ufrgs.br/bitstream/10183/116483/1/000964955.pdf): reorganización del paradigma brasileño con `você/vocês` y `a gente`, además de variación entre `tu` y concordancia verbal en diferentes regiones y registros.
+
+Las fuentes fundamentan los tipos de regla y los paradigmas documentados; los datos concretos siguen siendo limitados y cada forma necesita prueba. Antes de ampliar el inventario, incorporar entradas confirmadas en el VOLP y gramáticas/referencias brasileñas, con casos positivos, negativos, ambiguos y fuera de cobertura. Nuevas variantes regionales requerirían sus propios datos y evidencia; no deben reemplazarse por un supuesto único de todo Brasil.
