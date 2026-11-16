@@ -1,5 +1,5 @@
 export { esArLexicon as commonLexicon } from './lexicon.ts'
-export { findKnownForm } from './morphology.ts'
+export { analyzeRegularVerbForm, conjugateRegularVerb, findKnownForm, findKnownNominalForm } from './morphology.ts'
 export { documentedVoseoConstructions } from './syntax.ts'
 export { findDocumentedVoseoConstructions } from './grammar.ts'
 export { validateSpanishText } from './validators.ts'

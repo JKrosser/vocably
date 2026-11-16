@@ -10,6 +10,7 @@
 
 - **Lexicón regional:** tabla explícita y acotada de formas documentadas (`vos`, `sos`, `podés`, `llegás`, `cantás`, `comés`, `vivís`, algunas formas de subjuntivo e imperativo). Cada entrada incluye lema y rasgos; la tabla no implica cobertura del léxico español general.
 - **Morfología:** reconoce solo formas enumeradas. No deriva terminaciones ni conjuga verbos no registrados.
+- La siguiente fase de morfología nominal y verbal se describe por separado en [docs/es-ar-morphology.md](es-ar-morphology.md).
 - **Sintaxis y gramática:** anota construcciones acotadas del DPD con ejemplos rioplatenses y formas de subjuntivo explícitamente admitidas para Argentina. No constituye un analizador general.
 - **Validación ortográfica:** informa ausencia o discordancia de signos dobles. Conserva combinaciones, repeticiones enfáticas y `(?)`/`(!)` documentados; no es un analizador completo de puntuación.
 - **Validación regional:** diferencia una grafía marcada como error (`sós`), formas documentadas pero desaconsejadas en este uso (`cantastes`, `comistes`, `vivistes`) y una nota de registro/variedad (`comís` frente a la forma rioplatense culta documentada `comés`). Las dos últimas categorías no se etiquetan como errores gramaticales.

@@ -22,10 +22,10 @@ Los IDs de idioma y los espacios de trabajo existentes no cambian. La variante s
 - `src/features/languages/engines/registry.ts` registra cinco motores por identidad y resuelve variantes hacia su motor. `en-US` y `en-GB` apuntan a la misma instancia inglesa.
 - `src/features/languages/engines/contract.ts` define contratos comunes con `variantId` explícito: análisis, validación, explicación gramatical, consulta de capacidades, aprendizaje, traducción y corrección.
 - `src/features/languages/engines/<motor>/core/` separa puntos de extensión para lexicón, morfología, sintaxis, gramática, excepciones y validadores. Los esquemas comunes están en `engines/core/dataContracts.ts`.
-- `src/features/languages/engines/<motor>/regional/<locale>/` reserva extensiones regionales independientes para esas mismas categorías. `es-AR` ya incluye un lexicón explícito y validadores regionales acotados; las otras cuatro identidades siguen sin reglas lingüísticas.
+- `src/features/languages/engines/<motor>/regional/<locale>/` reserva extensiones regionales independientes para esas mismas categorías. `es-AR` y `it-IT` incluyen lexicones y validadores determinísticos acotados; inglés, alemán y portugués siguen sin reglas lingüísticas.
 - `src/features/languages/services/` sirve de límite entre la interfaz y los motores; los módulos pasan la variante seleccionada.
 
-El motor `es-AR` ofrece un primer conjunto determinístico acotado de análisis, validación, explicaciones y corrección segura. Sus fuentes, alcance y límites están en [docs/es-ar-engine.md](docs/es-ar-engine.md). Aprendizaje y traducción siguen `not-configured`. Los otros cuatro motores mantienen todas sus capacidades sin configurar. No se generan reglas ni conjugaciones automáticamente.
+El motor `es-AR` ofrece análisis y validación determinísticos de alcance acotado, además de explicaciones y corrección segura. La fase nominal/verbal admite solo los lexemas, paradigmas y celdas declarados; su alcance está en [docs/es-ar-morphology.md](docs/es-ar-morphology.md). El motor `it-IT` analiza y valida un inventario acotado de sustantivos, artículos, adjetivos y presente indicativo, y explica hallazgos documentados; su alcance y fuentes están en [docs/it-it-engine.md](docs/it-it-engine.md). Aprendizaje generado y traducción siguen `not-configured` en ambos. Los motores de inglés, alemán y portugués mantienen todas sus capacidades sin configurar. No se generan reglas para lexemas no registrados.
 
 ## Incorporar una variante regional
 

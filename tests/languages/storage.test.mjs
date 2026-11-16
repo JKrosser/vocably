@@ -58,3 +58,46 @@ test('v2 keeps selected regional variants and existing aliases', () => {
     else delete globalThis.localStorage
   }
 })
+
+test('local storage round-trips each language variant, modules and personal library resources', () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const data = createDefaultWorkspaces()
+  data[1].variantId = 'en-GB'
+  data[0].modules.push({ id: 'local-module', title: 'Vocabulario de viaje', createdAt: '2026-02-03T00:00:00.000Z', languageId: 'es-AR' })
+  data[1].resources.push({ id: 'local-resource', title: 'English notes', url: 'https://example.test/english', createdAt: '2026-02-04T00:00:00.000Z', languageId: 'en' })
+  const appData = { activeLanguageId: 'en', workspaces: data }
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: memoryStorage() })
+  try {
+    saveAppData(appData)
+    const loaded = loadAppData()
+    assert.equal(loaded.activeLanguageId, 'en')
+    assert.equal(loaded.workspaces[1].variantId, 'en-GB')
+    assert.deepEqual(loaded.workspaces[0].modules, [appData.workspaces[0].modules[0]])
+    assert.deepEqual(loaded.workspaces[1].resources, [appData.workspaces[1].resources[0]])
+    assert.deepEqual(loaded.workspaces.slice(2).map(({ modules, resources }) => [modules, resources]), [[[], []], [[], []], [[], []]])
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})
+
+test('Italian selection, learning module and personal library stay in the Italian workspace', () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const data = createDefaultWorkspaces()
+  data[3].modules.push({ id: 'it-module', title: 'Presente indicativo', createdAt: '2026-04-01T00:00:00.000Z', languageId: 'it' })
+  data[3].resources.push({ id: 'it-resource', title: 'Appunti italiani', url: 'https://example.test/it', createdAt: '2026-04-02T00:00:00.000Z', languageId: 'it' })
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: memoryStorage() })
+  try {
+    saveAppData({ activeLanguageId: 'it', workspaces: data })
+    const loaded = loadAppData()
+    assert.equal(loaded.activeLanguageId, 'it')
+    assert.equal(loaded.workspaces[3].variantId, 'it-IT')
+    assert.deepEqual(loaded.workspaces[3].modules, [data[3].modules[0]])
+    assert.deepEqual(loaded.workspaces[3].resources, [data[3].resources[0]])
+    assert.equal(loaded.workspaces[0].modules.length, 0)
+    assert.equal(loaded.workspaces[0].resources.length, 0)
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})

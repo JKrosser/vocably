@@ -1,7 +1,7 @@
 import type { AnalysisOutput, CorrectionOutput, CorrectionRequest, EngineCapabilities, EngineResult, ExplanationOutput, ExplanationRequest, LanguageEngine, TextRequest, ValidationOutput } from '../contract.ts'
 import type { LanguageId, RegionalVariantId } from '../../types.ts'
 import { createUnconfiguredEngine } from '../shared/unconfiguredEngine.ts'
-import { explainKnownIssue, findDocumentedVoseoConstructions, findKnownForm, validateSpanishText } from './core/index.ts'
+import { analyzeRegularVerbForm, explainKnownIssue, findDocumentedVoseoConstructions, findKnownForm, findKnownNominalForm, validateSpanishText } from './core/index.ts'
 
 const engineId: LanguageId = 'es-AR'
 const variantId: RegionalVariantId = 'es-AR'
@@ -20,6 +20,10 @@ function analyze(request: TextRequest): Promise<EngineResult<AnalysisOutput>> {
     const start = match.index ?? 0
     const entry = findKnownForm(token)
     if (entry) annotations.push({ start, end: start + token.length, category: entry.partOfSpeech, value: token, lemma: entry.lemma, features: entry.features })
+    const regularVerb = analyzeRegularVerbForm(token)
+    if (!entry && regularVerb) annotations.push({ start, end: start + token.length, category: regularVerb.partOfSpeech, value: token, lemma: regularVerb.lemma, features: { person: String(regularVerb.person), number: regularVerb.number, mood: regularVerb.mood, tense: regularVerb.tense, treatment: regularVerb.treatment, formation: regularVerb.formation } })
+    const noun = findKnownNominalForm(token)
+    if (noun) annotations.push({ start, end: start + token.length, category: 'noun', value: token, lemma: noun.lemma, features: { gender: noun.gender, number: noun.number, formation: noun.formation } })
   }
   for (const match of findDocumentedVoseoConstructions(request.text)) {
     annotations.push({ start: match.start, end: match.end, category: 'construction', value: match.text, features: { pattern: match.pattern, status: 'documented-valid' } })
