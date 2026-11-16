@@ -4,7 +4,7 @@ export const navigation: { id: ViewId; label: string; icon: string }[] = [
 ]
 export const viewCopy: Record<ViewId, { title: string; subtitle: string }> = {
   dashboard: { title: 'Tu espacio de idiomas', subtitle: 'Cinco espacios independientes, organizados a tu manera.' },
-  learning: { title: 'Aprendizaje', subtitle: 'Crea módulos separados para cada idioma.' },
+  learning: { title: 'Aprendizaje', subtitle: 'Elige idioma, variante y nivel para continuar tu curso.' },
   translator: { title: 'Traductor', subtitle: 'Prepara el espacio para conectar un motor de traducción.' },
   corrector: { title: 'Corrector', subtitle: 'Prepara el espacio para conectar un motor de corrección.' },
   library: { title: 'Biblioteca', subtitle: 'Guarda referencias dentro del espacio de cada idioma.' },

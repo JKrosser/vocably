@@ -140,3 +140,40 @@ test('German resources and modules stay isolated in its workspace', () => {
     else delete globalThis.localStorage
   }
 })
+
+test('study level and learning sessions round-trip without leaking to another workspace', () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const data = createDefaultWorkspaces()
+  data[0].studyLevel = 'A1'
+  data[0].learningSessions.push({
+    id: 'session-es', courseId: 'es-ar-a1', lessonId: 'es-ar-a1-presentaciones-vos-sos-01', languageId: 'es-AR', variantId: 'es-AR', level: 'A1', mode: 'full',
+    exerciseIds: ['recognize-vos', 'fill-sos'], currentExerciseIndex: 1, status: 'in-progress', draftResponse: 'sos',
+    answers: [{ id: 'answer-1', exerciseId: 'recognize-vos', response: 'vos', status: 'correct', score: 1, feedback: 'Bien.', answeredAt: '2026-11-16T00:00:00.000Z' }],
+    startedAt: '2026-11-16T00:00:00.000Z', updatedAt: '2026-11-16T00:01:00.000Z',
+  })
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: memoryStorage() })
+  try {
+    assert.equal(saveAppData({ activeLanguageId: 'es-AR', workspaces: data }), true)
+    const loaded = loadAppData()
+    assert.equal(loaded.workspaces[0].studyLevel, 'A1')
+    assert.equal(loaded.workspaces[0].learningSessions[0].draftResponse, 'sos')
+    assert.equal(loaded.workspaces[0].learningSessions[0].currentExerciseIndex, 1)
+    assert.deepEqual(loaded.workspaces[0].learningSessions[0].answers, data[0].learningSessions[0].answers)
+    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.learningSessions), [[], [], [], []])
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})
+
+test('storage failure returns false instead of claiming the learning data was saved', () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const failingStorage = { getItem: () => null, setItem: () => { throw new Error('quota exceeded') } }
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: failingStorage })
+  try {
+    assert.equal(saveAppData({ activeLanguageId: 'es-AR', workspaces: createDefaultWorkspaces() }), false)
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})
