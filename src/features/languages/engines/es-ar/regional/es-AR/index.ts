@@ -1,9 +1,5 @@
 import type { RegionalVariantId } from '../../../../types.ts'
-/** Regional extension point. No regional linguistic data has been configured. */
+/** Regional es-AR extension with a deliberately bounded attested-form inventory. */
 export const variantId: RegionalVariantId = 'es-AR'
-export const lexicon: readonly never[] = Object.freeze([])
-export const morphology: readonly never[] = Object.freeze([])
-export const syntax: readonly never[] = Object.freeze([])
-export const grammar: readonly never[] = Object.freeze([])
-export const exceptions: readonly never[] = Object.freeze([])
-export const validators: readonly never[] = Object.freeze([])
+export { regionalFormNotes, voseoLexicon } from './data.ts'
+export { validateRegionalForms as regionalValidators } from './validators.ts'

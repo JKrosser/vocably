@@ -8,9 +8,9 @@ export type EngineResult<T> =
 
 export type TextRequest = { text: string; variantId: RegionalVariantId }
 export type AnalysisOutput = { annotations: readonly AnalysisAnnotation[] }
-export type AnalysisAnnotation = { start: number; end: number; category: string; value: string }
+export type AnalysisAnnotation = { start: number; end: number; category: string; value: string; lemma?: string; features?: Readonly<Record<string, string>> }
 export type ValidationOutput = { issues: readonly ValidationIssue[] }
-export type ValidationIssue = { start: number; end: number; code: string; message: string }
+export type ValidationIssue = { start: number; end: number; code: string; message: string; kind: 'error' | 'naturalness' | 'style'; domain?: 'orthography' | 'morphology' | 'syntax' | 'grammar' | 'register'; suggestion?: string }
 export type ExplanationRequest = { text: string; variantId: RegionalVariantId; issueCode: string }
 export type ExplanationOutput = { explanation: string }
 export type LearningRequest = { moduleId: string; title: string; variantId: RegionalVariantId }

@@ -22,10 +22,10 @@ Los IDs de idioma y los espacios de trabajo existentes no cambian. La variante s
 - `src/features/languages/engines/registry.ts` registra cinco motores por identidad y resuelve variantes hacia su motor. `en-US` y `en-GB` apuntan a la misma instancia inglesa.
 - `src/features/languages/engines/contract.ts` define contratos comunes con `variantId` explícito: análisis, validación, explicación gramatical, consulta de capacidades, aprendizaje, traducción y corrección.
 - `src/features/languages/engines/<motor>/core/` separa puntos de extensión para lexicón, morfología, sintaxis, gramática, excepciones y validadores. Los esquemas comunes están en `engines/core/dataContracts.ts`.
-- `src/features/languages/engines/<motor>/regional/<locale>/` reserva extensiones regionales independientes para esas mismas categorías. Las carpetas regionales están vacías de datos lingüísticos por ahora.
+- `src/features/languages/engines/<motor>/regional/<locale>/` reserva extensiones regionales independientes para esas mismas categorías. `es-AR` ya incluye un lexicón explícito y validadores regionales acotados; las otras cuatro identidades siguen sin reglas lingüísticas.
 - `src/features/languages/services/` sirve de límite entre la interfaz y los motores; los módulos pasan la variante seleccionada.
 
-Las capacidades permanecen en `false` y las operaciones devuelven `not-configured`. Los esquemas y carpetas son estructuras vacías: no contienen reglas, conjugaciones, excepciones ni resultados de muestra.
+El motor `es-AR` ofrece un primer conjunto determinístico acotado de análisis, validación, explicaciones y corrección segura. Sus fuentes, alcance y límites están en [docs/es-ar-engine.md](docs/es-ar-engine.md). Aprendizaje y traducción siguen `not-configured`. Los otros cuatro motores mantienen todas sus capacidades sin configurar. No se generan reglas ni conjugaciones automáticamente.
 
 ## Incorporar una variante regional
 
