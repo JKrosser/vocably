@@ -1,7 +1,6 @@
-import type { ExceptionRecord, GrammarRecord, LexiconRecord, MorphologyRecord, SyntaxRecord, ValidatorDefinition } from '../../core/dataContracts.ts'
-export const lexicon: readonly LexiconRecord[] = Object.freeze([])
-export const morphology: readonly MorphologyRecord[] = Object.freeze([])
-export const syntax: readonly SyntaxRecord[] = Object.freeze([])
-export const grammar: readonly GrammarRecord[] = Object.freeze([])
-export const exceptions: readonly ExceptionRecord[] = Object.freeze([])
-export const validators: readonly ValidatorDefinition[] = Object.freeze([])
+export * from './lexicon.ts'
+export * from './morphology.ts'
+export * from './validators.ts'
+export * from './explanations.ts'
+export * from './grammar.ts'
+export * from './syntax.ts'
