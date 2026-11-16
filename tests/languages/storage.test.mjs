@@ -177,3 +177,29 @@ test('storage failure returns false instead of claiming the learning data was sa
     else delete globalThis.localStorage
   }
 })
+
+test('game progress persists in its language workspace and ignores copied game data in other languages', () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  const data = createDefaultWorkspaces()
+  const gameSession = {
+    id: 'game-es-ar-1', nodeId: 'portico-del-voseo', languageId: 'es-AR', variantId: 'es-AR', level: 'A1', status: 'in-progress', activityIndex: 1,
+    lives: 2, maxLives: 3, shieldUsed: true, matchedPairIds: [], draftResponse: 'vos', answers: [], firstTryCorrect: 1,
+    startedAt: '2026-11-16T10:00:00.000Z', updatedAt: '2026-11-16T10:01:00.000Z',
+  }
+  data[0].gameProgress = { ...data[0].gameProgress, sessions: [gameSession], experience: 25, coins: 5, soundEnabled: true }
+  data[1].gameProgress = { ...data[1].gameProgress, sessions: [gameSession], experience: 999, coins: 999 }
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: memoryStorage() })
+  try {
+    assert.equal(saveAppData({ activeLanguageId: 'es-AR', workspaces: data }), true)
+    const loaded = loadAppData()
+    assert.equal(loaded.workspaces[0].gameProgress.sessions[0].draftResponse, 'vos')
+    assert.equal(loaded.workspaces[0].gameProgress.sessions[0].lives, 2)
+    assert.equal(loaded.workspaces[0].gameProgress.experience, 25)
+    assert.equal(loaded.workspaces[0].gameProgress.soundEnabled, true)
+    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.gameProgress.sessions), [[], [], [], []])
+    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.gameProgress.experience), [0, 0, 0, 0])
+  } finally {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else delete globalThis.localStorage
+  }
+})

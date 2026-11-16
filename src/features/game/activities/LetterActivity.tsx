@@ -1,0 +1,7 @@
+type Props = { prompt: string; letters: readonly string[]; value: string; disabled: boolean; onChange: (value: string) => void; onSubmit: (answer: string) => void }
+export function LetterActivity({ prompt, letters, value, disabled, onChange, onSubmit }: Props) {
+  const selected = value ? value.split(',').map(Number).filter((index) => Number.isInteger(index) && index >= 0 && index < letters.length) : []
+  const answer = selected.map((index) => letters[index]).join('')
+  function toggle(index: number) { onChange(selected.includes(index) ? selected.filter((item) => item !== index).join(',') : [...selected, index].join(',')) }
+  return <div className="game-letters"><p>{prompt}</p><div className="letter-answer" aria-live="polite">{answer.split('').map((letter, index) => <span key={`${letter}-${index}`}>{letter}</span>)}</div><div className="letter-bank" aria-label="Letras disponibles">{letters.map((letter, index) => <button type="button" key={`${letter}-${index}`} className={selected.includes(index) ? 'used' : ''} disabled={disabled || selected.includes(index)} onClick={() => toggle(index)} aria-label={`Usar letra ${letter}`}>{letter}</button>)}</div><div className="game-inline-actions"><button type="button" className="button button-quiet" disabled={disabled || selected.length === 0} onClick={() => onChange('')}>Reiniciar letras</button><button className="button button-primary" disabled={disabled || selected.length !== letters.length} onClick={() => onSubmit(answer)}>Comprobar <span>→</span></button></div></div>
+}

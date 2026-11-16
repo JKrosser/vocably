@@ -1,0 +1,122 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { esArA1GameNodes } from '../../src/features/game/content/es-ar-a1.ts'
+import { applyNodeReward, advanceGameSession, canEnterNode, createGameProgress, getPlayerLevel, recordAcademicCompletion, recordGameAttempt, startOrResumeGameSession, updateGameDraft, upsertGameSession } from '../../src/features/game/progression.ts'
+
+const [first, second, boss] = esArA1GameNodes
+const start = (node = first, progress = createGameProgress(), now = '2026-11-16T10:00:00.000Z') => startOrResumeGameSession(progress, node, { id: `session-${node.id}`, languageId: 'es-AR', variantId: 'es-AR', level: 'A1', now })
+const answerCorrect = (session, node, now) => recordGameAttempt(session, node.activities[session.activityIndex], 'expected', 'correct', 'Supported explanation', `answer-${session.activityIndex}-${session.answers.length}`, now)
+function clearNode(session, node) {
+  let current = session
+  for (const activity of node.activities) {
+    current = recordGameAttempt(current, activity, 'x', 'correct', 'Supported explanation', `answer-${activity.id}`, '2026-11-16T11:00:00.000Z')
+    current = advanceGameSession(current, node, '2026-11-16T11:01:00.000Z')
+  }
+  return current
+}
+
+test('nodes unlock by completed game path or the linked academic lesson only', () => {
+  const progress = createGameProgress()
+  assert.equal(canEnterNode(first, progress), true)
+  assert.equal(canEnterNode(second, progress), false)
+  const withAcademy = recordAcademicCompletion(progress, 'es-ar-a1-presentaciones-vos-sos-01', '2026-11-16')
+  assert.equal(canEnterNode(second, withAcademy), true)
+  assert.equal(canEnterNode(boss, withAcademy), false)
+})
+
+test('an unfinished game session resumes without creating a duplicate and keeps its draft', () => {
+  const session = start()
+  const drafted = updateGameDraft(session, { draftResponse: 'vos', matchedPairIds: [], draftSelectionId: undefined }, '2026-11-16T10:02:00.000Z')
+  const resumed = startOrResumeGameSession({ ...createGameProgress(), sessions: [drafted] }, first, { id: 'should-not-be-used', languageId: 'es-AR', variantId: 'es-AR', level: 'A1', now: '2026-11-16T10:03:00.000Z' })
+  assert.equal(resumed.id, session.id)
+  assert.equal(resumed.draftResponse, 'vos')
+})
+
+test('Mara absorbs the first mistake, later mistakes consume lives, and zero lives fail the attempt', () => {
+  let session = start()
+  const activity = first.activities[0]
+  session = recordGameAttempt(session, activity, 'tú', 'incorrect', 'Review the lesson', 'wrong-1', '2026-11-16T10:01:00.000Z')
+  assert.equal(session.lives, 3)
+  assert.equal(session.shieldUsed, true)
+  session = recordGameAttempt(session, activity, 'usted', 'incorrect', 'Review the lesson', 'wrong-2', '2026-11-16T10:02:00.000Z')
+  assert.equal(session.lives, 2)
+  session = recordGameAttempt(session, activity, 'usted', 'incorrect', 'Review the lesson', 'wrong-3', '2026-11-16T10:03:00.000Z')
+  session = recordGameAttempt(session, activity, 'tú', 'incorrect', 'Review the lesson', 'wrong-4', '2026-11-16T10:04:00.000Z')
+  assert.equal(session.lives, 0)
+  assert.equal(session.status, 'failed')
+})
+
+test('advancement requires a correct answer; clear computes stars from first attempts', () => {
+  let session = start()
+  assert.equal(advanceGameSession(session, first, '2026-11-16T10:01:00.000Z'), session)
+  session = recordGameAttempt(session, first.activities[0], 'vos', 'correct', 'Review explanation', 'correct-1', '2026-11-16T10:01:00.000Z')
+  session = advanceGameSession(session, first, '2026-11-16T10:02:00.000Z')
+  assert.equal(session.activityIndex, 1)
+  session = answerCorrect(session, first, '2026-11-16T10:03:00.000Z')
+  session = advanceGameSession(session, first, '2026-11-16T10:04:00.000Z')
+  assert.equal(session.status, 'completed')
+  assert.equal(session.stars, 3)
+  assert.equal(session.accuracy, 1)
+})
+
+test('first clears award fixed XP and coins once; replay only improves the best stars', () => {
+  const completed = clearNode(start(), first)
+  let progress = upsertGameSession(createGameProgress(), completed)
+  progress = applyNodeReward(progress, completed, first, '2026-11-16')
+  assert.equal(progress.experience, 25)
+  assert.equal(progress.coins, 5)
+  assert.deepEqual(progress.completedNodeIds, [first.id])
+  const replay = { ...completed, id: 'replay', stars: 2 }
+  progress = applyNodeReward(progress, replay, first, '2026-11-17')
+  assert.equal(progress.experience, 25)
+  assert.equal(progress.coins, 5)
+  assert.equal(progress.bestStarsByNode[first.id], 3)
+  assert.equal(progress.currentStreak, 1)
+})
+
+test('practice statistics count the first conclusive attempt once and cannot be inflated by replay', () => {
+  let session = start()
+  session = recordGameAttempt(session, first.activities[0], 'tú', 'incorrect', 'Review the lesson', 'first-wrong', '2026-11-16T10:01:00.000Z')
+  let progress = upsertGameSession(createGameProgress(), session)
+  assert.equal(progress.totalIncorrect, 1)
+  session = recordGameAttempt(session, first.activities[0], 'vos', 'correct', 'Review the lesson', 'later-correct', '2026-11-16T10:02:00.000Z')
+  progress = upsertGameSession(progress, session)
+  assert.equal(progress.totalIncorrect, 1)
+  assert.equal(progress.totalCorrect, 0)
+  const replay = { ...session, id: 'replay', answers: [{ ...session.answers.at(-1), id: 'replay-answer', attempt: 1 }] }
+  progress = upsertGameSession(progress, replay)
+  assert.equal(progress.totalCorrect, 0)
+  assert.equal(progress.totalIncorrect, 1)
+})
+
+test('academic reward is unique per lesson and feeds unlocks and the activity streak', () => {
+  const progress = createGameProgress()
+  const firstDay = recordAcademicCompletion(progress, 'es-ar-a1-presentaciones-vos-sos-01', '2026-11-16')
+  const repeated = recordAcademicCompletion(firstDay, 'es-ar-a1-presentaciones-vos-sos-01', '2026-11-17')
+  assert.equal(firstDay.experience, 20)
+  assert.equal(firstDay.coins, 3)
+  assert.equal(firstDay.currentStreak, 1)
+  assert.equal(repeated.experience, 20)
+  assert.equal(repeated.coins, 3)
+  assert.equal(repeated.currentStreak, 1)
+  assert.equal(canEnterNode(second, firstDay), true)
+  assert.equal(getPlayerLevel(199), 2)
+  assert.equal(getPlayerLevel(200), 3)
+})
+
+test('first clears on consecutive local days extend the streak once per day', () => {
+  const academic = recordAcademicCompletion(createGameProgress(), 'es-ar-a1-presentaciones-vos-sos-01', '2026-11-16')
+  const firstClear = clearNode(start(first, academic), first)
+  const dayOne = applyNodeReward(academic, firstClear, first, '2026-11-16')
+  const secondClear = clearNode(start(second, dayOne, '2026-11-17T10:00:00.000Z'), second)
+  const dayTwo = applyNodeReward(dayOne, secondClear, second, '2026-11-17')
+  assert.equal(dayTwo.currentStreak, 2)
+  assert.equal(dayTwo.longestStreak, 2)
+})
+
+test('rewards refuse fabricated completed sessions without all correct answers', () => {
+  const fabricated = { ...start(), status: 'completed', completedAt: '2026-11-16T10:00:00.000Z', stars: 3 }
+  const unchanged = applyNodeReward(createGameProgress(), fabricated, first, '2026-11-16')
+  assert.equal(unchanged.experience, 0)
+  assert.equal(unchanged.coins, 0)
+})

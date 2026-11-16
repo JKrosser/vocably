@@ -1,4 +1,4 @@
-export type ViewId = 'dashboard' | 'learning' | 'translator' | 'corrector' | 'library'
+export type ViewId = 'dashboard' | 'adventure' | 'learning' | 'translator' | 'corrector' | 'library'
 export type LanguageId = 'es-AR' | 'en' | 'de' | 'it' | 'pt-BR'
 export type RegionalVariantId = 'es-AR' | 'en-US' | 'en-GB' | 'de-DE' | 'it-IT' | 'pt-BR'
 
@@ -28,5 +28,18 @@ export type LearningSession = {
   evaluableScore?: number
   unresolvedCount?: number
 }
-export type LanguageWorkspace = { id: LanguageId; variantId: RegionalVariantId; studyLevel: StudyLevel; alias?: string; previousLocale?: string; modules: LearningModule[]; resources: LibraryResource[]; learningSessions: LearningSession[] }
+export type GameAnswerStatus = 'correct' | 'incorrect' | 'ambiguous' | 'not-evaluable'
+export type GameAnswer = { id: string; activityId: string; response: string; status: GameAnswerStatus; attempt: number; feedback: string; answeredAt: string }
+export type GameSession = {
+  id: string; nodeId: string; languageId: LanguageId; variantId: RegionalVariantId; level: StudyLevel
+  status: 'in-progress' | 'completed' | 'failed'; activityIndex: number; lives: number; maxLives: number
+  shieldUsed: boolean; matchedPairIds: string[]; draftResponse?: string; draftSelectionId?: string
+  answers: GameAnswer[]; firstTryCorrect: number; startedAt: string; updatedAt: string; completedAt?: string; stars?: number; accuracy?: number
+}
+export type GameProgress = {
+  sessions: GameSession[]; completedNodeIds: string[]; bestStarsByNode: Record<string, number>; rewardClaimedNodeIds: string[]
+  academicCompletedLessonIds: string[]; academicRewardedLessonIds: string[]; experience: number; coins: number
+  lastActiveDay?: string; currentStreak: number; longestStreak: number; totalCorrect: number; totalIncorrect: number; performanceRecordedActivityIds: string[]; soundEnabled: boolean
+}
+export type LanguageWorkspace = { id: LanguageId; variantId: RegionalVariantId; studyLevel: StudyLevel; alias?: string; previousLocale?: string; modules: LearningModule[]; resources: LibraryResource[]; learningSessions: LearningSession[]; gameProgress: GameProgress }
 export type AppData = { activeLanguageId: LanguageId; workspaces: LanguageWorkspace[] }

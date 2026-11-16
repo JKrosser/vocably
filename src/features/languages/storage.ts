@@ -1,5 +1,6 @@
 import type { AppData, ExerciseAnswer, ExerciseAnswerStatus, LanguageId, LanguageWorkspace, LearningModule, LearningSession, LibraryResource, StudyLevel } from './types.ts'
 import { defaultVariantForLanguage, isVariantForLanguage, languageIdFromSlot, languageProfiles, getLanguageProfile, getLanguageVariant } from './catalog.ts'
+import { createGameProgress, normalizeGameProgress } from '../game/progression.ts'
 
 export const STORAGE_KEY = 'vocably.app.v2'
 export const LEGACY_STORAGE_KEY = 'vocably.app.v1'
@@ -7,7 +8,7 @@ type LegacyWorkspace = { id?: unknown; slot?: unknown; name?: unknown; locale?: 
 type LegacyAppData = { activeLanguageId?: unknown; workspaces?: unknown }
 
 export const studyLevels: readonly StudyLevel[] = Object.freeze(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
-export const createDefaultWorkspaces = (): LanguageWorkspace[] => languageProfiles.map(({ id }) => ({ id, variantId: defaultVariantForLanguage(id), studyLevel: 'A1', modules: [], resources: [], learningSessions: [] }))
+export const createDefaultWorkspaces = (): LanguageWorkspace[] => languageProfiles.map(({ id }) => ({ id, variantId: defaultVariantForLanguage(id), studyLevel: 'A1', modules: [], resources: [], learningSessions: [], gameProgress: createGameProgress() }))
 const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const normalizeModules = (value: unknown, languageId: LanguageId): LearningModule[] => {
   if (!Array.isArray(value)) return []
@@ -63,6 +64,7 @@ function normalizeWorkspace(value: unknown, id: LanguageId): LanguageWorkspace {
     modules: normalizeModules(saved.modules, id),
     resources: normalizeResources(saved.resources, id),
     learningSessions: normalizeSessions(saved.learningSessions, id),
+    gameProgress: normalizeGameProgress(saved.gameProgress, id),
   }
 }
 function activeIdFromLegacy(value: unknown, workspaces: readonly LegacyWorkspace[]): LanguageId {
