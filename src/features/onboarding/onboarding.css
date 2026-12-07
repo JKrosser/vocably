@@ -1,24 +1,29 @@
-.ob-screen{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow-y:auto;padding:20px 16px;background:radial-gradient(900px 500px at 50% -10%,#1d2416 0%,transparent 60%),var(--bg);animation:fade-in var(--dur-enter) var(--ease-out) both}
-.ob-card{position:relative;width:min(100%,440px);display:grid;gap:14px;text-align:center}
-.ob-card .modal-close{position:absolute;right:0;top:0}
-.ob-brand{color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.04em}
+/* Ventana sobre la app: lo de atrás queda muy difuminado hasta que se elige el idioma */
+.ob-screen{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow-y:auto;padding:20px 14px;background:rgba(9,10,12,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fade-in var(--dur-enter) var(--ease-out) both}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ob-screen{background:rgba(9,10,12,.94)}}
+.ob-card{position:relative;width:min(100%,420px);display:grid;gap:12px;padding:26px 18px 20px;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.6);text-align:center;animation:modal-in var(--dur-enter) var(--ease-out) both}
+.ob-card .modal-close{position:absolute;right:10px;top:10px}
+.ob-brand{color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.04em}
 .ob-brand i{color:var(--accent);font-style:normal}
-.ob-card h1{min-height:2.3em;display:grid;place-items:center;margin:8px 0 0;color:var(--text);font-size:clamp(28px,8vw,36px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
-/* La pregunta entra con un fundido corto cada vez que cambia de idioma */
-.ob-card h1.is-rotating{animation:ob-in 360ms var(--ease-out) both}
-@keyframes ob-in{from{opacity:0;transform:translateY(6px)}}
+.ob-card h1{min-height:2.3em;display:grid;place-items:center;margin:4px 0 0;color:var(--text);font-size:clamp(26px,7.6vw,34px);line-height:1.14;letter-spacing:-.03em}
+/* Texto que se transforma letra por letra */
+.morph-text{position:relative;display:block}
+.morph-word{display:inline-block;white-space:pre}
+.morph-word>span{display:inline-block;will-change:transform}
+.morph-ghosts{position:absolute;inset:0;pointer-events:none}
 .ob-all{display:grid;gap:4px;margin-top:8px}
 .ob-all p{margin:0;color:var(--text);font-size:18px;font-weight:750}
 .ob-hint{min-height:2.9em;margin:0;color:var(--muted);font-size:15px;line-height:1.45;text-wrap:balance}
 .ob-options{display:grid;gap:8px;text-align:left}
-.ob-option{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:12px;min-height:56px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);font-size:17px;transition:background-color var(--dur-press) ease,border-color var(--dur-press) ease}
-/* Sigla dentro de la opción (R 16, d 7): 16 − 7 = 9 */
-.ob-option span{display:grid;place-items:center;width:44px;height:44px;border-radius:9px;background:var(--panel2);color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.04em}
+/* Opción dentro de la ventana (R 24, d 19): piso 24/2 = 12 */
+.ob-option{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:12px;min-height:56px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:17px;transition:background-color var(--dur-press) ease,border-color var(--dur-press) ease}
+/* Sigla dentro de la opción (R 12, d 6): 12 − 6 = 6 */
+.ob-option span{display:grid;place-items:center;width:44px;height:44px;border-radius:6px;background:var(--panel);color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.04em}
 .ob-option b{font-weight:700;text-align:left}
 .ob-option i{color:var(--accent);font-style:normal;font-weight:800;text-align:right}
 .ob-option.is-selected{border-color:var(--accent);background:#22291e;box-shadow:inset 0 0 0 1px var(--accent)}
 .ob-option.is-selected span{background:var(--accent);color:#151912}
-.ob-confirm{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin-top:6px;padding:12px 18px;border:0;border-radius:16px;background:var(--accent);color:#151912;font-size:17px;font-weight:800;transition:transform var(--dur-press) var(--ease-out),opacity var(--dur-press) ease}
+.ob-confirm{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;margin-top:6px;padding:12px 18px;border:0;border-radius:12px;background:var(--accent);color:#151912;font-size:17px;font-weight:800;transition:transform var(--dur-press) var(--ease-out),opacity var(--dur-press) ease}
 .ob-confirm:disabled{background:var(--panel2);color:var(--muted);opacity:.7}
 .ob-confirm:not(:disabled):active{transform:scale(.97)}
 .ob-later{min-height:1.4em;margin:0;color:var(--muted);font-size:13px}

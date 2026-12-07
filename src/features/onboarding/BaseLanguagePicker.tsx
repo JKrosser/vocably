@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { LanguageId } from '../languages/types.ts'
 import { prefersReducedMotion } from '../../lib/motion'
+import { MorphText } from './MorphText'
 import { baseLanguageCopy, baseLanguageOrder } from './baseLanguage.ts'
 import './onboarding.css'
 
@@ -33,14 +34,14 @@ export function BaseLanguagePicker({ initial, canClose, onConfirm, onClose }: Pr
 
   const shown = selected ?? baseLanguageOrder[turn]!
   const copy = baseLanguageCopy[shown]
-  return <div className="ob-screen" role="dialog" aria-modal="true" aria-labelledby="ob-title">
-    <div className="ob-card">
+  return <div className="ob-screen">
+    <div className="ob-card" role="dialog" aria-modal="true" aria-labelledby="ob-title">
       {canClose && <button type="button" className="modal-close" onClick={onClose} aria-label="Cerrar">×</button>}
       <div className="ob-brand" aria-hidden="true">vocably<i>.</i></div>
       {/* Con movimiento reducido no se rota: se muestran las cinco preguntas juntas hasta que se elige. */}
       {selected === null && reduced
         ? <div className="ob-all" id="ob-title">{baseLanguageOrder.map((id) => <p key={id} lang={id}>{baseLanguageCopy[id].title}</p>)}</div>
-        : <h1 id="ob-title" key={shown} lang={shown} className={rotating ? 'is-rotating' : ''}>{copy.title}</h1>}
+        : <h1 id="ob-title" lang={shown} aria-label={copy.title}><MorphText text={copy.title} /></h1>}
       <p className="ob-hint" key={'h' + shown} lang={shown} aria-live="polite">{selected ? copy.hint : ' '}</p>
       <div className="ob-options" role="radiogroup" aria-labelledby="ob-title">
         {baseLanguageOrder.map((id) => <button type="button" key={id} role="radio" aria-checked={selected === id} lang={id} className={'ob-option' + (selected === id ? ' is-selected' : '')} onClick={() => setSelected(id)}>
