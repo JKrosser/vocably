@@ -46,7 +46,9 @@ let remotePromise: Promise<CollectionRef | null> | undefined
 function remote(): Promise<CollectionRef | null> {
   remotePromise ??= (async () => {
     const host = () => (globalThis as { claude?: ClaudeHost }).claude
-    for (let waited = 0; !host()?.use && waited < 10000; waited += 200) await new Promise((resolve) => setTimeout(resolve, 200))
+    // El visor de Claude se presenta, a lo sumo, 10 s después de cargar la página: pasado ese plazo no se espera más.
+    const patience = Math.max(0, 10000 - (globalThis.performance?.now() ?? 0))
+    for (let waited = 0; !host()?.use && waited < patience; waited += 200) await new Promise((resolve) => setTimeout(resolve, 200))
     const api = host()
     if (!api?.use) return null
     try {

@@ -3,7 +3,7 @@ import { useDelayedFlag } from '../../lib/motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
 import { defaultVariantForLanguage, getLanguageProfile } from '../languages/catalog.ts'
-import { getSampler } from '../languages/services/claudeAssist.ts'
+import { CLAUDE_CHANGED, getSampler } from '../languages/services/claudeAssist.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
 import { translateWithItalian, type TranslationResult } from '../languages/services/italianTranslation.ts'
 import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
@@ -52,8 +52,10 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
 
   useEffect(() => {
     let alive = true
-    void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
-    return () => { alive = false; abortRef.current?.abort() }
+    const check = () => void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
+    check()
+    window.addEventListener(CLAUDE_CHANGED, check)
+    return () => { alive = false; window.removeEventListener(CLAUDE_CHANGED, check); abortRef.current?.abort() }
   }, [])
 
   function reset() { setResult(null); setPartial(''); setCopied(null) }
@@ -106,7 +108,7 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
   const shownTranslation = ready?.text ?? partial
   const phonetics = shownTranslation && hasRioplatensePhonetics(targetId) && shownTranslation.split(/\s+/u).length <= 14 ? rioplatensePhonetics(targetId, shownTranslation) : undefined
   const showPhonetics = Boolean(phonetics) && phonetics!.toLocaleLowerCase() !== shownTranslation.toLocaleLowerCase()
-  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo palabras del vocabulario'
+  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo palabras del vocabulario. Tocá ✦ arriba para conectarlo.'
 
   return <div className="translator-view">
     <section className="tr-card" aria-label="Traductor">

@@ -5,7 +5,7 @@ import type { CorrectionChange } from '../languages/engines/contract.ts'
 import { getLanguageEngine } from '../languages/engines/registry.ts'
 import { correctText } from '../languages/services/correctionService.ts'
 import { displayLanguageName } from '../languages/storage.ts'
-import { getSampler } from '../languages/services/claudeAssist.ts'
+import { CLAUDE_CHANGED, getSampler } from '../languages/services/claudeAssist.ts'
 import { deepReview, type DeepReview } from '../languages/services/italianReview.ts'
 import './corrector.css'
 
@@ -71,8 +71,10 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
 
   useEffect(() => {
     let alive = true
-    void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
-    return () => { alive = false }
+    const check = () => void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
+    check()
+    window.addEventListener(CLAUDE_CHANGED, check)
+    return () => { alive = false; window.removeEventListener(CLAUDE_CHANGED, check) }
   }, [])
 
   function clearResults() { setRules(null); setDeep(null); setSelected(null); setCopied(null); setValidation(null) }

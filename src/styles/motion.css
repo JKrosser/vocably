@@ -10,8 +10,8 @@
 /* Botones con color de acción: se oscurecen */
 #root :is(.button-primary,.button-light,.button-dark,.tr-submit,.fb-primary,.v39-button.primary,.undo-toast button):not(:disabled):active{filter:brightness(.88)}
 /* Botones compactos: además se achican a 0,97 y vuelven con transición */
-:is(.button,.v39-button,.fb-primary,.fb-secondary,.fb-open,.tr-chip,.tr-actions button,.tr-input-tools button,.word-actions button,.word-listen,.word-more,.words-filters button,.tense-verb-chips button,.undo-toast button){transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-press) ease,border-color var(--dur-press) ease,color var(--dur-press) ease}
-:is(.button,.v39-button,.fb-primary,.fb-secondary,.fb-open,.tr-chip,.tr-actions button,.tr-input-tools button,.word-actions button,.word-listen,.word-more,.words-filters button,.tense-verb-chips button,.undo-toast button):not(:disabled):active{transform:scale(.97)}
+:is(.button,.v39-button,.fb-primary,.fb-secondary,.fb-open,.tr-chip,.tr-actions button,.tr-input-tools button,.word-actions button,.word-listen,.word-more,.words-filters button,.tense-verb-chips button,.undo-toast button,.cc-open){transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-press) ease,border-color var(--dur-press) ease,color var(--dur-press) ease}
+:is(.button,.v39-button,.fb-primary,.fb-secondary,.fb-open,.tr-chip,.tr-actions button,.tr-input-tools button,.word-actions button,.word-listen,.word-more,.words-filters button,.tense-verb-chips button,.undo-toast button,.cc-open):not(:disabled):active{transform:scale(.97)}
 /* Superficies anchas (opciones, tarjetas): cambian de fondo, no de tamaño */
 :is(.v39-option,.quick-start-card,.v39-level-tile,.v39-character-card):not(:disabled):active{background-color:#262d21}
 .choice-option:active{background-color:#262d21}

@@ -1,39 +1,130 @@
 /**
- * Acceso a Claude desde la página publicada como artifact (capacidad «sample»).
- * Fuera de Claude (por ejemplo, con `npm run dev`) no existe y todo devuelve null:
- * cada pantalla muestra entonces su alternativa sin conexión.
+ * Acceso a Claude. Hay dos caminos, en este orden:
+ *  1. La cuenta de Claude de quien abre la página publicada como artifact (capacidad «sample»).
+ *     El consumo va a los límites de esa persona, no a los de quien creó la app.
+ *  2. Fuera de Claude (APK, archivo HTML, `npm run dev`), una clave de API propia guardada en el dispositivo.
+ * Sin ninguno de los dos, todo devuelve null y cada pantalla muestra su alternativa sin conexión.
  */
 
 export type SampleResult = { text: string; truncated?: boolean }
 export type Sampler = (input: string, options?: { modelTier?: 'quick' | 'default' | 'complex'; cache?: boolean; signal?: AbortSignal; onText?: (update: { text: string; delta: string }) => void }) => Promise<SampleResult>
+export type ClaudeConnection = 'account' | 'key' | 'none'
+export type ApiModel = 'haiku' | 'sonnet'
 type ClaudeHost = { use?: (name: string) => Promise<unknown> }
 
+const KEY_STORE = 'vocably.claude.apiKey'
+const MODEL_STORE = 'vocably.claude.model'
+/** Aviso para que las pantallas vuelvan a consultar el estado cuando se guarda o se quita la clave. */
+export const CLAUDE_CHANGED = 'vocably:claude'
+const MODEL_IDS: Readonly<Record<ApiModel, string>> = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5' }
+
 let samplerPromise: Promise<Sampler | null> | undefined
+let connection: ClaudeConnection = 'none'
 
 function host(): ClaudeHost | undefined {
   return (globalThis as { claude?: ClaudeHost }).claude
 }
+const read = (key: string) => { try { return globalThis.localStorage?.getItem(key) ?? '' } catch { return '' } }
+
+export function getApiKey(): string { return read(KEY_STORE).trim() }
+export function getApiModel(): ApiModel { return read(MODEL_STORE) === 'sonnet' ? 'sonnet' : 'haiku' }
+
+/** Guarda (o quita, con una cadena vacía) la clave de API. Queda solo en este dispositivo. */
+export function setApiKey(key: string): void {
+  try { if (key.trim()) localStorage.setItem(KEY_STORE, key.trim()); else localStorage.removeItem(KEY_STORE) } catch { /* sin almacenamiento local */ }
+  samplerPromise = undefined
+  globalThis.dispatchEvent?.(new Event(CLAUDE_CHANGED))
+}
+export function setApiModel(model: ApiModel): void {
+  try { localStorage.setItem(MODEL_STORE, model) } catch { /* sin almacenamiento local */ }
+}
+
+/** Sampler que llama a la API de Anthropic con la clave de la persona, con la respuesta en streaming. */
+function keySampler(apiKey: string): Sampler {
+  return async (input, options = {}) => {
+    const model = options.modelTier === 'quick' ? MODEL_IDS.haiku : MODEL_IDS[getApiModel()]
+    let response: Response
+    try {
+      response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST', signal: options.signal,
+        headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model, max_tokens: 3000, stream: true, messages: [{ role: 'user', content: input }] }),
+      })
+    } catch (error) {
+      if ((error as { name?: string } | null)?.name === 'AbortError') throw error
+      throw { code: 'network', message: 'Sin conexión con la API.' }
+    }
+    if (!response.ok || !response.body) {
+      const detail = await response.text().catch(() => '')
+      const code = response.status === 401 || response.status === 403 ? 'bad_key' : response.status === 429 ? 'rate_limited' : /credit|billing|balance/iu.test(detail) ? 'no_credit' : 'api_error'
+      throw { code, message: detail.slice(0, 300) }
+    }
+    const reader = response.body.getReader(), decoder = new TextDecoder()
+    let buffer = '', text = '', truncated = false
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split('\n')
+      buffer = lines.pop() ?? ''
+      for (const line of lines) {
+        if (!line.startsWith('data:')) continue
+        let event: { type?: string; delta?: { type?: string; text?: string; stop_reason?: string }; error?: { type?: string; message?: string } }
+        try { event = JSON.parse(line.slice(5)) } catch { continue }
+        if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta' && event.delta.text) {
+          text += event.delta.text
+          options.onText?.({ text, delta: event.delta.text })
+        } else if (event.type === 'message_delta' && event.delta?.stop_reason === 'max_tokens') truncated = true
+        else if (event.type === 'error') throw { code: event.error?.type === 'rate_limit_error' ? 'rate_limited' : 'api_error', message: event.error?.message ?? '', text }
+      }
+    }
+    return { text, truncated }
+  }
+}
 
 /**
- * Espera a que el visor de Claude se presente (hasta 10 s, como indica el contrato de la página).
- * Un resultado sin Claude no se guarda: el próximo intento vuelve a probar.
+ * Devuelve cómo consultar a Claude, o null si no hay forma.
+ * Dentro de Claude espera al visor hasta 10 s, como indica el contrato de la página; si hay una clave guardada,
+ * espera mucho menos antes de usarla. Un resultado sin Claude no se guarda: el próximo intento vuelve a probar.
  */
 export function getSampler(): Promise<Sampler | null> {
   samplerPromise ??= (async () => {
-    for (let waited = 0; !host()?.use && waited < 10000; waited += 200) await new Promise((resolve) => setTimeout(resolve, 200))
+    const key = getApiKey()
+    // El visor de Claude se presenta, a lo sumo, 10 s después de cargar la página: pasado ese plazo no se espera más.
+    const sinceLoad = globalThis.performance?.now() ?? 0
+    const patience = Math.max(0, (key ? 1500 : 10000) - sinceLoad)
+    for (let waited = 0; !host()?.use && waited < patience; waited += 200) await new Promise((resolve) => setTimeout(resolve, 200))
     const api = host()
-    if (!api?.use) return null
-    try {
-      // Se llama como método para conservar «this» en el objeto que expone Claude.
-      const sampler = await api.use.call(api, 'sample')
-      return typeof sampler === 'function' ? (sampler as Sampler) : null
-    } catch {
-      return null
+    if (api?.use) {
+      try {
+        // Se llama como método para conservar «this» en el objeto que expone Claude.
+        const sampler = await api.use.call(api, 'sample')
+        if (typeof sampler === 'function') { connection = 'account'; return sampler as Sampler }
+      } catch { /* sigue con la clave, si hay */ }
     }
+    if (key) { connection = 'key'; return keySampler(key) }
+    connection = 'none'
+    return null
   })()
   const pending = samplerPromise
   void pending.then((sampler) => { if (!sampler && samplerPromise === pending) samplerPromise = undefined })
   return pending
+}
+
+/** Con qué se está consultando a Claude: la cuenta de quien abrió la app, una clave propia o nada. */
+export async function getClaudeConnection(): Promise<ClaudeConnection> {
+  await getSampler()
+  return connection
+}
+
+/** Prueba una clave con una consulta mínima. Devuelve '' si anda, o el mensaje de error. */
+export async function testApiKey(key: string): Promise<string> {
+  try {
+    const result = await keySampler(key.trim())('Respondé solo con la palabra: ok', { modelTier: 'quick' })
+    return result.text.trim() ? '' : 'La API respondió vacío. Probá de nuevo.'
+  } catch (error) {
+    return describeSampleError(error)
+  }
 }
 
 /** Extrae el primer objeto JSON de una respuesta (tolera texto o bloques de código alrededor). */
@@ -48,5 +139,8 @@ export function describeSampleError(error: unknown): string {
   const code = (error as { code?: string } | null)?.code
   if (code === 'not_granted') return 'Claude no tiene permiso en esta página. Volvé a intentarlo y aceptá el aviso de permiso.'
   if (code === 'rate_limited') return 'Se alcanzó el límite de consultas por ahora. Probá de nuevo en unos minutos.'
+  if (code === 'bad_key') return 'La clave de API no es válida o fue revocada. Revisala en «Conexión con Claude».'
+  if (code === 'no_credit') return 'Tu cuenta de la API no tiene saldo. Cargá crédito en la consola de Anthropic.'
+  if (code === 'network') return 'No hay conexión a internet o la API no respondió.'
   return 'No se pudo consultar a Claude. Probá de nuevo.'
 }

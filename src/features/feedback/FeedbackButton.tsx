@@ -50,7 +50,7 @@ export function FeedbackButton({ viewLabel, languageLabel }: Props) {
 
   useModalFocus(modalRef, open, close)
   return <>
-    <button type="button" className="fb-open" onClick={() => setOpen(true)}><span aria-hidden="true">⚑</span> Reportar error</button>
+    <button type="button" className="fb-open" onClick={() => setOpen(true)}><span aria-hidden="true">⚑</span> Reportar</button>
     {open && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) close() }}>
       <section ref={modalRef} tabIndex={-1} className="modal fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-title">
         <button type="button" className="modal-close" onClick={close} aria-label="Cerrar">×</button>

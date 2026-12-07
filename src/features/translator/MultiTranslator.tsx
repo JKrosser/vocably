@@ -1,7 +1,7 @@
 import { scrollBehavior, useDelayedFlag } from '../../lib/motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
-import { getSampler } from '../languages/services/claudeAssist.ts'
+import { CLAUDE_CHANGED, getSampler } from '../languages/services/claudeAssist.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
 import { isComplete, registerLabels, registers, translateMulti, type MultiTranslation } from '../languages/services/multiTranslation.ts'
 import { memorySize, phraseKey, recallTranslation, recentMemory, rememberTranslation, syncMemoryFromArtifact, type MemoryEntry } from '../languages/services/memory.ts'
@@ -45,10 +45,12 @@ export function MultiTranslator({ workspaces }: Props) {
 
   useEffect(() => {
     let alive = true
-    void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
+    const check = () => void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
+    check()
+    window.addEventListener(CLAUDE_CHANGED, check)
     // Al abrir en otro dispositivo, se trae lo que ya está guardado en el artifact.
     void syncMemoryFromArtifact().then((added) => { if (alive && added) { setRecent(recentMemory()); setCount(memorySize()) } })
-    return () => { alive = false; abortRef.current?.abort() }
+    return () => { window.removeEventListener(CLAUDE_CHANGED, check);  alive = false; abortRef.current?.abort() }
   }, [])
 
   function reset() { setTranslations(null); setOrigin(null); setMessage(null); setCopied(null); setElapsed(null); setSaved(null) }
@@ -113,7 +115,7 @@ export function MultiTranslator({ workspaces }: Props) {
   }
 
   const current = translations?.[activeTab]
-  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo frases de tu memoria'
+  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo frases de tu memoria. Tocá ✦ arriba para conectarlo.'
   return <div className="translator-view">
     <section className="tr-card" aria-label="Traductor a varios idiomas">
       <div className="tr-lang-row" role="group" aria-label="Idioma del texto">
