@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { prefersReducedMotion } from '../lib/motion'
 import type { LanguageId, LanguageWorkspace, ViewId } from '../features/languages/types'
 import { displayLanguageName } from '../features/languages/storage'
 import { navigation } from '../app/navigation'
@@ -32,6 +33,43 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
     window.clearTimeout(timer.current)
     if (longPressed.current) timer.current = window.setTimeout(() => setHint(null), 1100)
   }
+  // Los nombres de las secciones se muestran al llegar al inicio y al deslizar hacia arriba; al rato se van
+  // y el ícono ocupa todo el recuadro. Con movimiento reducido quedan siempre a la vista.
+  const [labels, setLabels] = useState(true)
+  const hideTimer = useRef<number | undefined>(undefined)
+  useEffect(() => {
+    if (prefersReducedMotion()) return
+    const show = () => {
+      setLabels(true)
+      window.clearTimeout(hideTimer.current)
+      hideTimer.current = window.setTimeout(() => setLabels(false), 2800)
+    }
+    const hide = () => { window.clearTimeout(hideTimer.current); setLabels(false) }
+    if (activeView === 'dashboard') show()
+    let lastY = window.scrollY, touchY: number | null = null
+    const onScroll = () => {
+      const y = window.scrollY
+      if (y < lastY - 6) show(); else if (y > lastY + 6) hide()
+      lastY = y
+    }
+    // Arriba de todo no hay más scroll: el gesto se detecta con la rueda o el dedo.
+    const onWheel = (event: WheelEvent) => { if (event.deltaY < 0 && window.scrollY <= 0) show() }
+    const onTouchStart = (event: TouchEvent) => { touchY = event.touches[0]?.clientY ?? null }
+    const onTouchMove = (event: TouchEvent) => {
+      const y = event.touches[0]?.clientY
+      if (touchY !== null && y !== undefined && y - touchY > 28 && window.scrollY <= 0) { show(); touchY = null }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    return () => {
+      window.clearTimeout(hideTimer.current)
+      window.removeEventListener('scroll', onScroll); window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchstart', onTouchStart); window.removeEventListener('touchmove', onTouchMove)
+    }
+  }, [activeView])
+
   return <header className="vb-top">
     <div className="vb-top-row">
       <button type="button" className="vb-brand" onClick={() => onNavigate('dashboard')} aria-label="Vocably, ir al inicio">vocably<span aria-hidden="true">.</span></button>
@@ -47,12 +85,12 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
         <FeedbackButton viewLabel={navigation.find((item) => item.id === activeView)?.label ?? 'Inicio'} languageLabel={displayLanguageName(workspaces.find((workspace) => workspace.id === activeLanguageId) ?? workspaces[0])} />
       </div>
     </div>
-    <nav className="vb-nav" aria-label="Navegación principal">
+    <nav className={'vb-nav' + (labels ? '' : ' is-compact')} aria-label="Navegación principal">
       {navigation.filter((item) => item.id !== 'dashboard').map((item) => <button type="button" key={item.id} className={activeView === item.id ? 'active' : ''} aria-current={activeView === item.id ? 'page' : undefined} aria-label={item.label} title={item.label}
         onPointerDown={() => startPress(item.id)} onPointerUp={endPress} onPointerLeave={endPress} onPointerCancel={endPress} onContextMenu={(event) => event.preventDefault()}
         onClick={() => { if (longPressed.current) { longPressed.current = false; return } onNavigate(item.id) }}>
-        <span aria-hidden="true">{item.id === 'tense-lab' ? clockIcon : item.icon}</span>
-        {hint === item.id && <em role="tooltip">{item.label}</em>}
+        <span className="vb-nav-in" aria-hidden="true"><span>{item.id === 'tense-lab' ? clockIcon : item.icon}</span><b>{item.id === 'tense-lab' ? 'Tiempos' : item.label}</b></span>
+        {hint === item.id && !labels && <em role="tooltip">{item.label}</em>}
       </button>)}
     </nav>
   </header>
