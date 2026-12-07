@@ -89,21 +89,76 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
   },
 })
 
-const orderTemplate: Readonly<Record<V39LanguageKey, (word: string) => readonly string[]>> = Object.freeze({
-  es: (word) => ['Aunque el término «' + word + '» parece sencillo,', 'su significado cambia según el contexto', 'en el que se utiliza', 'y la intención de quien lo emplea.'],
-  en: (word) => ['Although the term “' + word + '” may seem straightforward,', 'its meaning can shift depending on the context', 'in which it is used', 'and the speaker’s intention.'],
-  de: (word) => ['Obwohl der Begriff „' + word + '“ zunächst einfach wirkt,', 'kann sich seine Bedeutung je nach Kontext verändern,', 'in dem er verwendet wird,', 'und hängt auch von der Absicht der sprechenden Person ab.'],
-  it: (word) => ['Sebbene il termine «' + word + '» sembri semplice,', 'il suo significato può cambiare a seconda del contesto', 'in cui viene utilizzato', 'e dell’intenzione di chi lo pronuncia.'],
-  pt: (word) => ['Embora o termo “' + word + '” pareça simples,', 'seu significado pode mudar conforme o contexto', 'em que é utilizado', 'e a intenção de quem o emprega.'],
-})
+/** Parte la frase de ejemplo de la palabra en tres a cinco fragmentos para ordenar. */
+function orderFragments(example: string): readonly string[] {
+  const words = example.trim().split(/\s+/)
+  if (words.length <= 4) return words
+  const parts = Math.min(5, Math.ceil(words.length / 2)), size = Math.ceil(words.length / parts)
+  const fragments: string[] = []
+  for (let i = 0; i < words.length; i += size) fragments.push(words.slice(i, i + size).join(' '))
+  return fragments
+}
 
-const grammarTemplate: Readonly<Record<V39LanguageKey, (word: string) => readonly string[]>> = Object.freeze({
-  es: (word) => ['Aunque el término «' + word + '» admite varios matices, su sentido depende del contexto en que aparece.', 'Aunque el término «' + word + '» admiten varios matices, su sentido depende del contexto en que aparece.', 'Aunque el término «' + word + '» admite varios matices, su sentido dependen del contexto en que aparece.', 'Aunque el término «' + word + '» admite varios matices, su sentido depende del contexto que aparece.'],
-  en: (word) => ['Although the term “' + word + '” allows several nuances, its meaning depends on the context in which it appears.', 'Although the term “' + word + '” allow several nuances, its meaning depends on the context in which it appears.', 'Although the term “' + word + '” allows several nuances, its meaning depend on the context in which it appears.', 'Although the term “' + word + '” allows several nuances, its meaning depends on the context which it appears.'],
-  de: (word) => ['Obwohl der Begriff „' + word + '“ mehrere Bedeutungsnuancen zulässt, hängt seine genaue Bedeutung vom jeweiligen Zusammenhang ab.', 'Obwohl der Begriff „' + word + '“ mehrere Bedeutungsnuancen zulassen, hängt seine genaue Bedeutung vom jeweiligen Zusammenhang ab.', 'Obwohl der Begriff „' + word + '“ mehrere Bedeutungsnuancen zulässt, hängen seine genaue Bedeutung vom jeweiligen Zusammenhang ab.', 'Obwohl der Begriff „' + word + '“ mehrere Bedeutungsnuancen zulässt, hängt seine genaue Bedeutung von dem jeweiligen Zusammenhang an.'],
-  it: (word) => ['Sebbene il termine «' + word + '» ammetta diverse sfumature, il suo significato preciso dipende dal contesto in cui compare.', 'Sebbene il termine «' + word + '» ammettono diverse sfumature, il suo significato preciso dipende dal contesto in cui compare.', 'Sebbene il termine «' + word + '» ammetta diverse sfumature, il suo significato preciso dipendono dal contesto in cui compare.', 'Sebbene il termine «' + word + '» ammetta diverse sfumature, il suo significato preciso dipende dal contesto che compare.'],
-  pt: (word) => ['Embora o termo “' + word + '” admita várias nuances, seu significado preciso depende do contexto em que aparece.', 'Embora o termo “' + word + '” admitem várias nuances, seu significado preciso depende do contexto em que aparece.', 'Embora o termo “' + word + '” admita várias nuances, seu significado preciso dependem do contexto em que aparece.', 'Embora o termo “' + word + '” admita várias nuances, seu significado preciso depende do contexto que aparece.'],
+/** Frases cotidianas para «Gramática y uso»: la primera es la correcta; las otras tres tienen un error típico. */
+const grammarSets: Readonly<Record<V39LanguageKey, readonly (readonly string[])[]>> = Object.freeze({
+  es: [
+    ['Ayer fuimos al cine con mis primos.', 'Ayer vamos al cine con mis primos.', 'Ayer fuimos al cine con mis primo.', 'Ayer fuimos en el cine con mis primos.'],
+    ['A mi hermana le gustan las películas de terror.', 'A mi hermana le gusta las películas de terror.', 'Mi hermana le gustan las películas de terror.', 'A mi hermana les gustan las películas de terror.'],
+    ['Si tengo tiempo, te llamo esta noche.', 'Si tendré tiempo, te llamo esta noche.', 'Si tengo tiempo, te llamé esta noche.', 'Si tengo tiempo, llamo te esta noche.'],
+    ['Las llaves están arriba de la mesa.', 'Las llaves está arriba de la mesa.', 'Las llaves son arriba de la mesa.', 'Los llaves están arriba de la mesa.'],
+    ['Hace dos años que vivo en este barrio.', 'Hace dos años que viví en este barrio.', 'Hacen dos años que vivo en este barrio.', 'Hace dos años que vivo a este barrio.'],
+    ['Quiero que vengas a cenar el sábado.', 'Quiero que venís a cenar el sábado.', 'Quiero que vengas a cenar en el sábado.', 'Quiero vengas a cenar el sábado.'],
+    ['El tren que tomamos llegó con una hora de atraso.', 'El tren que tomamos llegaron con una hora de atraso.', 'El tren quien tomamos llegó con una hora de atraso.', 'El tren que tomamos llegó con un hora de atraso.'],
+    ['No encontré a nadie en la oficina.', 'No encontré nadie en la oficina.', 'No encontré a alguien en la oficina.', 'No encontré a nadie a la oficina.'],
+  ],
+  en: [
+    ['We went to the cinema with my cousins yesterday.', 'We go to the cinema with my cousins yesterday.', 'We went to the cinema with my cousin’s yesterday.', 'We went at the cinema with my cousins yesterday.'],
+    ['My sister doesn’t like horror films.', 'My sister don’t like horror films.', 'My sister doesn’t likes horror films.', 'My sister not like horror films.'],
+    ['If I have time, I’ll call you tonight.', 'If I will have time, I’ll call you tonight.', 'If I have time, I called you tonight.', 'If I have time, I’ll call to you tonight.'],
+    ['The keys are on the kitchen table.', 'The keys is on the kitchen table.', 'The keys are in the kitchen table.', 'The keys are on kitchen the table.'],
+    ['I have lived in this neighbourhood for two years.', 'I live in this neighbourhood since two years.', 'I have lived in this neighbourhood since two years.', 'I have living in this neighbourhood for two years.'],
+    ['She wants me to come for dinner on Saturday.', 'She wants that I come for dinner on Saturday.', 'She wants me to come for dinner in Saturday.', 'She want me to come for dinner on Saturday.'],
+    ['The train we took arrived an hour late.', 'The train we took arrive an hour late.', 'The train who we took arrived an hour late.', 'The train we took arrived a hour late.'],
+    ['There wasn’t anybody in the office.', 'There wasn’t nobody in the office.', 'There weren’t anybody in the office.', 'It wasn’t anybody in the office.'],
+  ],
+  de: [
+    ['Gestern sind wir mit meinen Cousins ins Kino gegangen.', 'Gestern haben wir mit meinen Cousins ins Kino gegangen.', 'Gestern wir sind mit meinen Cousins ins Kino gegangen.', 'Gestern sind wir mit meine Cousins ins Kino gegangen.'],
+    ['Meiner Schwester gefallen Horrorfilme nicht.', 'Meine Schwester gefallen Horrorfilme nicht.', 'Meiner Schwester gefällt Horrorfilme nicht.', 'Meiner Schwester gefallen nicht Horrorfilme.'],
+    ['Wenn ich Zeit habe, rufe ich dich heute Abend an.', 'Wenn ich habe Zeit, rufe ich dich heute Abend an.', 'Wenn ich Zeit habe, ich rufe dich heute Abend an.', 'Wenn ich Zeit habe, rufe ich dir heute Abend an.'],
+    ['Die Schlüssel liegen auf dem Küchentisch.', 'Die Schlüssel liegt auf dem Küchentisch.', 'Die Schlüssel liegen auf den Küchentisch.', 'Der Schlüssel liegen auf dem Küchentisch.'],
+    ['Ich wohne seit zwei Jahren in diesem Viertel.', 'Ich wohne seit zwei Jahre in diesem Viertel.', 'Ich wohne für zwei Jahren in diesem Viertel.', 'Ich seit zwei Jahren wohne in diesem Viertel.'],
+    ['Ich möchte, dass du am Samstag zum Essen kommst.', 'Ich möchte, dass du kommst am Samstag zum Essen.', 'Ich möchte, dass du im Samstag zum Essen kommst.', 'Ich möchte, dass du am Samstag zum Essen kommen.'],
+    ['Der Zug, den wir genommen haben, kam eine Stunde zu spät.', 'Der Zug, der wir genommen haben, kam eine Stunde zu spät.', 'Der Zug, den wir haben genommen, kam eine Stunde zu spät.', 'Der Zug, den wir genommen haben, kam einen Stunde zu spät.'],
+    ['Im Büro habe ich niemanden gesehen.', 'Im Büro ich habe niemanden gesehen.', 'Im Büro habe ich niemand nicht gesehen.', 'In Büro habe ich niemanden gesehen.'],
+  ],
+  it: [
+    ['Ieri siamo andati al cinema con i miei cugini.', 'Ieri abbiamo andato al cinema con i miei cugini.', 'Ieri siamo andati al cinema con miei cugini.', 'Ieri siamo andato al cinema con i miei cugini.'],
+    ['A mia sorella non piacciono i film dell’orrore.', 'A mia sorella non piace i film dell’orrore.', 'Mia sorella non piacciono i film dell’orrore.', 'Alla mia sorella non piacciono i film dell’orrore.'],
+    ['Se ho tempo, ti chiamo stasera.', 'Se avrei tempo, ti chiamo stasera.', 'Se ho tempo, chiamo ti stasera.', 'Se ho tempo, ti ho chiamato stasera.'],
+    ['Le chiavi sono sul tavolo della cucina.', 'Le chiavi è sul tavolo della cucina.', 'Le chiavi sono sulla tavolo della cucina.', 'Le chiavi sono sul tavolo del cucina.'],
+    ['Vivo in questo quartiere da due anni.', 'Vivo in questo quartiere per due anni fa.', 'Vivo in questo quartiere da due anno.', 'Ho vissuto in questo quartiere da due anni fa.'],
+    ['Voglio che tu venga a cena sabato.', 'Voglio che tu vieni a cena sabato.', 'Voglio che tu venga a cena in sabato.', 'Voglio tu venga a cena sabato.'],
+    ['Il treno che abbiamo preso è arrivato con un’ora di ritardo.', 'Il treno che abbiamo preso ha arrivato con un’ora di ritardo.', 'Il treno chi abbiamo preso è arrivato con un’ora di ritardo.', 'Il treno che abbiamo preso è arrivato con un ora di ritardo.'],
+    ['In ufficio non ho visto nessuno.', 'In ufficio ho visto nessuno.', 'In ufficio non ho visto qualcuno.', 'In ufficio non ho veduto nessuni.'],
+  ],
+  pt: [
+    ['Ontem a gente foi ao cinema com meus primos.', 'Ontem a gente fomos ao cinema com meus primos.', 'Ontem a gente vai ao cinema com meus primos.', 'Ontem a gente foi no cinema com meu primos.'],
+    ['Minha irmã não gosta de filmes de terror.', 'Minha irmã não gosta filmes de terror.', 'Minha irmã não gostam de filmes de terror.', 'A minha irmã não gosta de filme de terrores.'],
+    ['Se eu tiver tempo, te ligo hoje à noite.', 'Se eu ter tempo, te ligo hoje à noite.', 'Se eu tenho tempo, te liguei hoje à noite.', 'Se eu tiver tempo, te ligo hoje a noite de.'],
+    ['As chaves estão em cima da mesa da cozinha.', 'As chaves está em cima da mesa da cozinha.', 'As chaves são em cima da mesa da cozinha.', 'Os chaves estão em cima da mesa da cozinha.'],
+    ['Moro neste bairro há dois anos.', 'Moro neste bairro faz dois ano.', 'Moro neste bairro desde dois anos.', 'Morei neste bairro há dois anos atrás ainda.'],
+    ['Quero que você venha jantar no sábado.', 'Quero que você vem jantar no sábado.', 'Quero que você venha jantar em sábado.', 'Quero você venha jantar no sábado.'],
+    ['O trem que pegamos chegou com uma hora de atraso.', 'O trem que pegamos chegaram com uma hora de atraso.', 'O trem quem pegamos chegou com uma hora de atraso.', 'O trem que pegamos chegou com um hora de atraso.'],
+    ['Não encontrei ninguém no escritório.', 'Não encontrei alguém nenhum no escritório.', 'Não encontrei ninguém em o escritório.', 'Não encontramos eu ninguém no escritório.'],
+  ],
 })
+/** Elige siempre la misma frase para la misma palabra, repartiendo las ocho entre todo el vocabulario. */
+function grammarFor(key: V39LanguageKey, id: string): readonly string[] {
+  let hash = 0
+  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
+  const sets = grammarSets[key]
+  return sets[hash % sets.length]
+}
 
 function shuffled<T>(values: readonly T[], random: () => number): T[] {
   const copy = [...values]
@@ -144,8 +199,8 @@ function buildPairs(current: V39Lexeme, languageId: LanguageId, random: () => nu
 export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, languageId: LanguageId, random: () => number = Math.random): V39Question {
   const key = languageKey[languageId], entry = item[key], text = copy[key]
   const all = vocabularyV39.map((word) => word[key])
-  const grammar = grammarTemplate[key](entry.word)
-  const sentence = orderTemplate[key](entry.word)
+  const grammar = grammarFor(key, item.id)
+  const sentence = orderFragments(entry.example)
   const distractorDefinitions = all.filter((value) => value.word !== entry.word).map((value) => value.definition)
   const synonymWords = all.filter((value) => value.word !== entry.word).map((value) => value.synonym)
   const antonymWords = all.filter((value) => value.word !== entry.word).map((value) => value.antonym)
