@@ -7,6 +7,7 @@ const labels: Record<ClaudeConnection | 'checking', string> = {
   checking: 'Conectando con Claude…',
   account: 'Conectado con tu cuenta de Claude',
   key: 'Conectado con tu clave de API',
+  guest: 'Abierta con link público',
   none: 'Sin conectar',
 }
 
@@ -78,12 +79,17 @@ export function ClaudeConnectionButton() {
     {open && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) close() }}>
       <section ref={modalRef} tabIndex={-1} className="modal cc-modal" role="dialog" aria-modal="true" aria-labelledby="cc-title">
         <button type="button" className="modal-close" onClick={close} aria-label="Cerrar">×</button>
-        <h2 id="cc-title">{state === 'none' ? 'Conectar con Claude' : 'Conexión con Claude'}</h2>
+        <h2 id="cc-title">{state === 'none' || state === 'guest' ? 'Conectar con Claude' : 'Conexión con Claude'}</h2>
         <p className={'cc-state is-' + state} role="status"><i aria-hidden="true" />{labels[state]}</p>
 
         {state === 'account' && <>
           <p className="modal-copy">Ya está. El traductor y la revisión del corrector usan <strong>tu cuenta de Claude</strong>: cada consulta cuenta en tu plan, como un mensaje más.</p>
           <p className="modal-copy">La primera vez que traduzcas, Claude te pide permiso. Tocá «Permitir» y listo.</p>
+        </>}
+
+        {state === 'guest' && <>
+          <p className="modal-copy">Abriste Vocably con un link público. Así se pueden usar los cursos, las palabras, los tiempos verbales y el corrector por reglas, pero <strong>el traductor y la revisión con Claude no están habilitados</strong>.</p>
+          <p className="modal-copy">Para usarlos con tu cuenta, pedile a quien te pasó el link que te invite con el mail de tu cuenta de Claude. Después entrás con el mismo link.</p>
         </>}
 
         {state === 'none' && <>

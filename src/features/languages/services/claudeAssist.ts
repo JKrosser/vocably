@@ -8,7 +8,8 @@
 
 export type SampleResult = { text: string; truncated?: boolean }
 export type Sampler = (input: string, options?: { modelTier?: 'quick' | 'default' | 'complex'; cache?: boolean; signal?: AbortSignal; onText?: (update: { text: string; delta: string }) => void }) => Promise<SampleResult>
-export type ClaudeConnection = 'account' | 'key' | 'none'
+/** 'guest': la página está abierta dentro de Claude, pero esta persona no tiene habilitado usar Claude en ella. */
+export type ClaudeConnection = 'account' | 'key' | 'guest' | 'none'
 export type ApiModel = 'haiku' | 'sonnet'
 type ClaudeHost = { use?: (name: string) => Promise<unknown> }
 
@@ -108,7 +109,7 @@ export function getSampler(): Promise<Sampler | null> {
       } catch { /* sigue con la clave, si hay */ }
     }
     if (key) { connection = 'key'; return keySampler(key) }
-    connection = 'none'
+    connection = api?.use ? 'guest' : 'none'
     return null
   })()
   const pending = samplerPromise
