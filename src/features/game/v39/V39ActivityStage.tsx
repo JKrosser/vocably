@@ -253,7 +253,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
     {question.mode === 'memory' ? <div className="v39-memory">
       <div className="v39-memory-grid">{memoryCards.map((card) => {
         const matched = run.matchedPairs.includes(card.pairId)
-        return <button type="button" key={card.id} className={'v39-memory-card ' + (matched ? 'matched ' : '') + (memorySelection.includes(card.id) ? 'selected' : '')} disabled={locked || matched} onClick={() => selectMemoryCard(card.id, card.pairId)}><ClickableText text={card.text} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} /></button>
+        return <button type="button" key={card.id} className={'v39-memory-card ' + (matched ? 'matched ' : '') + (memorySelection.includes(card.id) ? 'selected' : '')} disabled={locked || matched} onClick={() => selectMemoryCard(card.id, card.pairId)}><ClickableText text={card.text} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords uniform /></button>
       })}</div>
       <p className="v39-memory-progress">{run.matchedPairs.length} / {question.pairs.length} {ui.completed}</p>
     </div> : null}
