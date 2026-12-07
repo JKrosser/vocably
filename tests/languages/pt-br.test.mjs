@@ -5,10 +5,11 @@ import { analyzeAdjective, analyzeNoun, analyzePronoun, analyzeVerb, conjugatePr
 
 const variantId = 'pt-BR'
 
-test('pt-BR advertises only its implemented capabilities and leaves generated features disabled', async () => {
-  assert.deepEqual(engine.getCapabilities(variantId), { analysis: true, validation: true, explanation: true, learning: false, translation: false, correction: false })
-  assert.equal((await engine.correction.correct({ text: 'livros', variantId })).status, 'not-configured')
+test('pt-BR advertises its implemented capabilities; guided learning stays with the course catalog', async () => {
+  assert.deepEqual(engine.getCapabilities(variantId), { analysis: true, validation: true, explanation: true, learning: false, translation: true, correction: true })
+  assert.equal((await engine.correction.correct({ text: 'livros', variantId })).status, 'ready')
   assert.equal((await engine.learning.prepare({ moduleId: 'pt-a', title: 'Presente', variantId })).status, 'not-configured')
+  // Sin Claude disponible (tests), la traducción responde que no está configurada.
   assert.equal((await engine.translation.translate({ sourceLanguageId: 'en', sourceVariantId: 'en-US', targetLanguageId: 'pt-BR', targetVariantId: variantId, text: 'Hello' })).status, 'not-configured')
 })
 

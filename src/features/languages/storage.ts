@@ -8,7 +8,7 @@ type LegacyWorkspace = { id?: unknown; slot?: unknown; name?: unknown; locale?: 
 type LegacyAppData = { activeLanguageId?: unknown; workspaces?: unknown }
 
 export const studyLevels: readonly StudyLevel[] = Object.freeze(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
-export const createDefaultWorkspaces = (): LanguageWorkspace[] => languageProfiles.map(({ id }) => ({ id, variantId: defaultVariantForLanguage(id), studyLevel: 'A1', modules: [], resources: [], learningSessions: [], gameProgress: createGameProgress() }))
+export const createDefaultWorkspaces = (): LanguageWorkspace[] => languageProfiles.map(({ id }) => ({ id, variantId: defaultVariantForLanguage(id), studyLevel: 'A1', modules: [], resources: [], learningSessions: [], gameProgress: createGameProgress(id) }))
 const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const normalizeModules = (value: unknown, languageId: LanguageId): LearningModule[] => {
   if (!Array.isArray(value)) return []

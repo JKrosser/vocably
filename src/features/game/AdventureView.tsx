@@ -1,3 +1,4 @@
+import { confirmLeave } from '../../app/confirm.ts'
 import { useState } from 'react'
 import type { LanguageWorkspace, ViewId } from '../languages/types.ts'
 import { displayLanguageName } from '../languages/storage.ts'
@@ -55,7 +56,7 @@ export function AdventureView({ workspace, saveStatus, onSaveSession, onUpdatePr
     if (advanced.status === 'completed') { playTone(progress.soundEnabled, true); setScreen('result') }
   }
   function closeChallenge() {
-    if (session?.status === 'in-progress' && !window.confirm('Este desafío sigue en curso. El progreso se conservará para que puedas retomarlo. ¿Querés volver al mapa?')) return
+    if (session?.status === 'in-progress' && !confirmLeave('Este desafío sigue en curso. El progreso se conservará para que puedas retomarlo. ¿Querés volver al mapa?')) return
     setScreen('map'); setSelectedSessionId(null)
   }
   function retryNode() {

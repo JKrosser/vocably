@@ -6,7 +6,7 @@ import { analyzeGerman, validateGerman } from '../../src/features/languages/engi
 const v = (text) => validateGerman(text)
 
 test('German engine enables only its implemented capabilities and keeps generation features unavailable', () => {
-  assert.deepEqual(engine.getCapabilities('de-DE'), { analysis: true, validation: true, explanation: true, learning: false, translation: false, correction: false })
+  assert.deepEqual(engine.getCapabilities('de-DE'), { analysis: true, validation: true, explanation: true, learning: false, translation: true, correction: true })
 })
 
 test('registered noun gender, number and lexical plural patterns are analyzed', () => {
@@ -84,4 +84,36 @@ test('nicht and uncovered structures are not overvalidated; explanations require
   assert.equal(explanation.status, 'ready')
   const absent = await engine.explain({ text: 'Mann geht.', variantId: 'de-DE', issueCode: found.code })
   assert.equal(absent.status, 'not-configured')
+})
+
+test('German corrector fixes typical learner mistakes', async () => {
+  const fix = async (text) => (await engine.correction.correct({ text, variantId: 'de-DE' })).value.correctedText
+  assert.equal(await fix('ich habe einen hund und eine katze.'), 'Ich habe einen Hund und eine Katze.')
+  assert.equal(await fix('Gestern habe ich nach Berlin gefahren.'), 'Gestern bin ich nach Berlin gefahren.')
+  assert.equal(await fix('Ich glaube das er morgen kommt.'), 'Ich glaube, dass er morgen kommt.')
+  assert.equal(await fix('Ich lerne Deutsch weil ich in Berlin wohne.'), 'Ich lerne Deutsch, weil ich in Berlin wohne.')
+  assert.equal(await fix('Das Frau ist nett und der Haus ist groß.'), 'Die Frau ist nett und das Haus ist groß.')
+  assert.equal(await fix('Heute gehst ich nach Hause.'), 'Heute gehe ich nach Hause.')
+  assert.equal(await fix('Wir wohnen seid zwei Jahren hier. Ihr seit nett.'), 'Wir wohnen seit zwei Jahren hier. Ihr seid nett.')
+  assert.equal(await fix('Ich bin mude. Die strasse ist gross.'), 'Ich bin müde. Die Straße ist groß.')
+})
+
+test('German corrector leaves correct texts alone', async () => {
+  for (const text of [
+    'Letztes Jahr bin ich mit meiner Familie nach Italien gefahren. Wir haben in einem kleinen Hotel am Meer gewohnt, und jeden Morgen sind wir schwimmen gegangen.',
+    'Könnten Sie mir bitte sagen, wo der Bahnhof ist? Ich suche schon seit einer halben Stunde.',
+    'Wenn ich mehr Geld hätte, würde ich ein Haus auf dem Land kaufen. Was meinst du damit?',
+  ]) assert.deepEqual((await engine.correction.correct({ text, variantId: 'de-DE' })).value.changes, [], text)
+})
+
+test('German corrector fixes word order and case after prepositions', async () => {
+  const fix = async (text) => (await engine.correction.correct({ text, variantId: 'de-DE' })).value.correctedText
+  assert.equal(await fix('Ich wohne in Berlin, weil ich arbeite dort.'), 'Ich wohne in Berlin, weil ich dort arbeite.')
+  assert.equal(await fix('Ich bin müde, weil ich stehe jeden Tag früh auf.'), 'Ich bin müde, weil ich jeden Tag früh aufstehe.')
+  assert.equal(await fix('Heute ich gehe ins Kino.'), 'Heute gehe ich ins Kino.')
+  assert.equal(await fix('Wenn ich Zeit habe, ich komme mit.'), 'Wenn ich Zeit habe, komme ich mit.')
+  assert.equal(await fix('Ich fahre mit das Auto.'), 'Ich fahre mit dem Auto.')
+  assert.equal(await fix('Das ist für der Mann.'), 'Das ist für den Mann.')
+  for (const text of ['Er sagt, dass sie das Buch gelesen hat.', 'Weil ich müde bin, gehe ich nach Hause.', 'Ich fahre mit dem Bus.'])
+    assert.equal(await fix(text), text)
 })

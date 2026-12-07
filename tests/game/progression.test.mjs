@@ -120,3 +120,12 @@ test('rewards refuse fabricated completed sessions without all correct answers',
   assert.equal(unchanged.experience, 0)
   assert.equal(unchanged.coins, 0)
 })
+
+test('the next button works after a revealed wrong answer, but not after a memory mismatch', async () => {
+  const { advanceVocabularyQuestion } = await import('../../src/features/game/v39/progression.ts')
+  const base = { id: 'r', status: 'in-progress', lives: 3, questionIndex: 0, questionIds: ['a', 'b'], answers: [], matchedPairs: [], draft: [], updatedAt: '' }
+  const wrong = { ...base, answers: [{ itemId: 'a', status: 'incorrect', response: 'cenato', answeredAt: '' }] }
+  assert.equal(advanceVocabularyQuestion(wrong, 'now').questionIndex, 1)
+  const mismatch = { ...base, answers: [{ itemId: 'a', status: 'incorrect', response: 'memory-mismatch:x:y', answeredAt: '' }] }
+  assert.equal(advanceVocabularyQuestion(mismatch, 'now').questionIndex, 0)
+})

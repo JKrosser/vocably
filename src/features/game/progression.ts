@@ -1,18 +1,21 @@
 import type { LanguageId, RegionalVariantId, StudyLevel } from '../languages/types.ts'
 import type { GameActivity, GameAnswer, GameAnswerStatus, GameNode, GameProgress, GameSession } from './types.ts'
+import { createVocabularyProgress, normalizeVocabularyProgress } from './v39/progression.ts'
 
 export const GAME_LIVES = 3
-export const createGameProgress = (): GameProgress => ({
+export const createGameProgress = (languageId: LanguageId = 'es-AR'): GameProgress => ({
   sessions: [], completedNodeIds: [], bestStarsByNode: {}, rewardClaimedNodeIds: [], academicCompletedLessonIds: [], academicRewardedLessonIds: [],
   experience: 0, coins: 0, currentStreak: 0, longestStreak: 0, totalCorrect: 0, totalIncorrect: 0, performanceRecordedActivityIds: [], soundEnabled: false,
+  vocabulary: createVocabularyProgress(languageId),
 })
 const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const answerStatuses: readonly GameAnswerStatus[] = ['correct', 'incorrect', 'ambiguous', 'not-evaluable']
 
-export function normalizeGameProgress(value: unknown, workspaceLanguageId?: LanguageId): GameProgress {
-  const empty = createGameProgress()
-  if (workspaceLanguageId && workspaceLanguageId !== 'es-AR') return empty
+export function normalizeGameProgress(value: unknown, workspaceLanguageId: LanguageId = 'es-AR'): GameProgress {
+  const empty = createGameProgress(workspaceLanguageId)
   if (!isRecord(value)) return empty
+  const vocabulary = normalizeVocabularyProgress(value.vocabulary, workspaceLanguageId)
+  if (workspaceLanguageId !== 'es-AR') return { ...empty, vocabulary }
   const sessions: GameSession[] = Array.isArray(value.sessions) ? value.sessions.flatMap((item) => {
     if (!isRecord(item) || typeof item.id !== 'string' || typeof item.nodeId !== 'string' || !['in-progress', 'completed', 'failed'].includes(String(item.status)) || !Array.isArray(item.answers)) return []
     const answers: GameAnswer[] = item.answers.flatMap((answer) => {
@@ -39,6 +42,7 @@ export function normalizeGameProgress(value: unknown, workspaceLanguageId?: Lang
     rewardClaimedNodeIds: ids('rewardClaimedNodeIds'), academicCompletedLessonIds: ids('academicCompletedLessonIds'), academicRewardedLessonIds: ids('academicRewardedLessonIds'),
     experience: positive('experience'), coins: positive('coins'), lastActiveDay: typeof value.lastActiveDay === 'string' ? value.lastActiveDay : undefined,
     currentStreak: positive('currentStreak'), longestStreak: positive('longestStreak'), totalCorrect: positive('totalCorrect'), totalIncorrect: positive('totalIncorrect'), performanceRecordedActivityIds: ids('performanceRecordedActivityIds'), soundEnabled: value.soundEnabled === true,
+    vocabulary,
   }
 }
 

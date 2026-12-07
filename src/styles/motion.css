@@ -1,0 +1,48 @@
+/*
+ * Respuesta al toque y movimiento. Usa las variables de index.css:
+ *   --dur-press (presión, color) · --dur-move (algo que se corre en su lugar) · --dur-enter (aparecer)
+ *   --ease-out (entrar y salir) · --ease-in-out (moverse en pantalla)
+ */
+
+/* ---------- Presión ---------- */
+/* Todo botón responde en el mismo cuadro: se aclara. Menú y pestañas (uso constante) no tienen transición. */
+#root button:not(:disabled):active{filter:brightness(1.22)}
+/* Botones con color de acción: se oscurecen */
+#root :is(.button-primary,.button-light,.button-dark,.tr-submit,.fb-primary,.v39-button.primary,.undo-toast button):not(:disabled):active{filter:brightness(.88)}
+/* Botones compactos: además se achican a 0,97 y vuelven con transición */
+:is(.button,.v39-button,.fb-primary,.fb-secondary,.fb-open,.tr-chip,.tr-actions button,.tr-input-tools button,.word-actions button,.word-listen,.word-more,.words-filters button,.tense-verb-chips button,.undo-toast button){transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-press) ease,border-color var(--dur-press) ease,color var(--dur-press) ease}
+:is(.button,.v39-button,.fb-primary,.fb-secondary,.fb-open,.tr-chip,.tr-actions button,.tr-input-tools button,.word-actions button,.word-listen,.word-more,.words-filters button,.tense-verb-chips button,.undo-toast button):not(:disabled):active{transform:scale(.97)}
+/* Superficies anchas (opciones, tarjetas): cambian de fondo, no de tamaño */
+:is(.v39-option,.quick-start-card,.v39-level-tile,.v39-character-card):not(:disabled):active{background-color:#262d21}
+.choice-option:active{background-color:#262d21}
+
+/* ---------- Áreas de toque de 44 px ---------- */
+.tr-input-tools button,.fb-open,.word-listen,.tr-chip,.tr-actions button,.tense-verb-chips button,.words-filters button,.word-more,.vb-lang-switch button{min-height:44px}
+#root .lesson-topline-actions .button{min-height:44px}
+#root select.tr-select{min-height:44px}
+.vb-brand{min-height:44px}
+.modal-close{min-width:44px;min-height:44px}
+/* El ícono queda chico; el área tocable crece alrededor */
+.word-example button,.cx-token{position:relative}
+.word-example button::before{content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;translate:-50% -50%}
+.cx-token::before{content:"";position:absolute;inset:-7px -2px}
+/* Casilla del corrector: toda la fila es tocable */
+.cx-auto{min-height:44px;cursor:pointer}
+
+/* ---------- Modales: entran desde 0,97; el fondo aparece a la par ---------- */
+.modal-backdrop{animation:fade-in var(--dur-enter) var(--ease-out) both}
+.modal{animation:modal-in var(--dur-enter) var(--ease-out) both}
+@keyframes fade-in{from{opacity:0}}
+@keyframes modal-in{from{opacity:0;transform:scale(.97)}}
+
+/* ---------- Resultado de un ejercicio ---------- */
+.choice-option{transition:background-color var(--dur-press) ease,border-color var(--dur-press) ease,box-shadow var(--dur-press) ease}
+/* Solo el error se exagera: sacudida corta de la opción equivocada */
+.choice-option.is-wrong{animation:wrong-shake 360ms var(--ease-out) both}
+@keyframes wrong-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-10px)}30%{transform:translateX(10px)}45%{transform:translateX(-6px)}60%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+
+/* ---------- Bucles del mapa: en pausa cuando no se ven ---------- */
+[data-offscreen] .v39-map-player,[data-offscreen] .v39-level-tile.is-current::after{animation-play-state:paused}
+
+/* ---------- Barra de progreso: se mueve con transform, no con width ---------- */
+.v39-progress-track span{width:100%;transform-origin:left center;transition:transform var(--dur-move) var(--ease-in-out)}

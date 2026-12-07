@@ -19,7 +19,7 @@ export type LearningActivity = { id: string; title: string; content: string }
 export type TranslationRequest = { sourceLanguageId: LanguageId; sourceVariantId: RegionalVariantId; targetLanguageId: LanguageId; targetVariantId: RegionalVariantId; text: string }
 export type TranslationOutput = { text: string }
 export type CorrectionRequest = TextRequest
-export type CorrectionOutput = { correctedText: string; changes: readonly CorrectionChange[] }
+export type CorrectionOutput = { correctedText: string; changes: readonly CorrectionChange[]; suggestions?: readonly CorrectionChange[] }
 export type CorrectionChange = { start: number; end: number; replacement: string; explanation: string }
 
 export interface LanguageEngine {

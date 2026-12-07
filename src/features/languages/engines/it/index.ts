@@ -3,10 +3,13 @@ import type { LanguageId, RegionalVariantId } from '../../types.ts'
 import { createUnconfiguredEngine } from '../shared/unconfiguredEngine.ts'
 import { analyzeAdjective, analyzeNoun, analyzeVerb, explainItalianIssue, validateItalianText } from './core/index.ts'
 import { variantId as itItVariant } from './regional/it-IT/index.ts'
+import { correctItalian } from './correction.ts'
+import type { CorrectionOutput, CorrectionRequest, TranslationOutput, TranslationRequest } from '../contract.ts'
+import { translateWithItalian } from '../../services/italianTranslation.ts'
 
 const languageId: LanguageId = 'it'
 const supportedVariants: readonly RegionalVariantId[] = Object.freeze([itItVariant])
-const capabilities: EngineCapabilities = Object.freeze({ analysis: true, validation: true, explanation: true, learning: false, translation: false, correction: false })
+const capabilities: EngineCapabilities = Object.freeze({ analysis: true, validation: true, explanation: true, learning: false, translation: true, correction: true })
 const unconfigured = createUnconfiguredEngine(languageId, supportedVariants)
 function assertVariant(variantId: RegionalVariantId) { if (!supportedVariants.includes(variantId)) throw new Error(`Variant ${variantId} is not supported by ${languageId}`) }
 
@@ -45,4 +48,13 @@ export const engine: LanguageEngine = Object.freeze({
   analyze,
   validate,
   explain,
+  translation: { async translate(request: TranslationRequest): Promise<EngineResult<TranslationOutput>> {
+    const result = await translateWithItalian(request)
+    if (result.status !== 'ready') return { status: 'not-configured', engineId: languageId, variantId: request.targetVariantId, capability: 'translation' }
+    return { status: 'ready', engineId: languageId, variantId: request.targetVariantId, value: { text: result.text } }
+  } },
+  correction: { correct(request: CorrectionRequest): Promise<EngineResult<CorrectionOutput>> {
+    assertVariant(request.variantId)
+    return Promise.resolve({ status: 'ready', engineId: languageId, variantId: request.variantId, value: correctItalian(request.text) })
+  } },
 })

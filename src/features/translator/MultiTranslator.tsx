@@ -1,0 +1,183 @@
+import { scrollBehavior, useDelayedFlag } from '../../lib/motion'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
+import { getSampler } from '../languages/services/claudeAssist.ts'
+import { detectLanguage } from '../languages/services/languageDetect.ts'
+import { isComplete, registerLabels, registers, translateMulti, type MultiTranslation } from '../languages/services/multiTranslation.ts'
+import { memorySize, phraseKey, recallTranslation, recentMemory, rememberTranslation, syncMemoryFromArtifact, type MemoryEntry } from '../languages/services/memory.ts'
+import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
+
+type Props = { workspaces: LanguageWorkspace[] }
+
+const order: LanguageId[] = ['it', 'en', 'de', 'pt-BR', 'es-AR']
+const code: Record<LanguageId, string> = { 'es-AR': 'ES', it: 'IT', en: 'EN', de: 'DE', 'pt-BR': 'PT' }
+const names: Record<LanguageId, string> = { 'es-AR': 'Español', it: 'Italiano', en: 'English', de: 'Deutsch', 'pt-BR': 'Português (Brasil)' }
+const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR' }
+const TAB_KEY = 'vocably.translator.tab'
+const CONTEXT_LIMIT = 3
+
+const readTab = (): LanguageId => { try { const value = localStorage.getItem(TAB_KEY) as LanguageId | null; return value && order.includes(value) ? value : 'it' } catch { return 'it' } }
+
+export function MultiTranslator({ workspaces }: Props) {
+  const available = useMemo(() => order.filter((id) => workspaces.some((item) => item.id === id)), [workspaces])
+  const [text, setText] = useState('')
+  const [sourceChoice, setSourceChoice] = useState<LanguageId | 'auto'>('auto')
+  const [tab, setTab] = useState<LanguageId>(readTab)
+  const [translations, setTranslations] = useState<MultiTranslation | null>(null)
+  const [origin, setOrigin] = useState<'claude' | 'memory' | null>(null)
+  const [message, setMessage] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const slow = useDelayedFlag(busy)
+  const [elapsed, setElapsed] = useState<number | null>(null)
+  const [copied, setCopied] = useState<string | null>(null)
+  const [thread, setThread] = useState<string[]>([])
+  const [claudeReady, setClaudeReady] = useState<boolean | null>(null)
+  const [saved, setSaved] = useState<'artifact' | 'device' | null>(null)
+  const [recent, setRecent] = useState<MemoryEntry[]>(() => recentMemory())
+  const [count, setCount] = useState(() => memorySize())
+  const abortRef = useRef<AbortController | null>(null)
+  const resultRef = useRef<HTMLDivElement>(null)
+
+  const detected = useMemo(() => detectLanguage(text, available), [text, available])
+  const sourceId: LanguageId = sourceChoice === 'auto' ? detected ?? 'es-AR' : sourceChoice
+  const targets = useMemo(() => available.filter((id) => id !== sourceId), [available, sourceId])
+  const activeTab = targets.includes(tab) ? tab : targets[0] ?? 'it'
+
+  useEffect(() => {
+    let alive = true
+    void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
+    // Al abrir en otro dispositivo, se trae lo que ya está guardado en el artifact.
+    void syncMemoryFromArtifact().then((added) => { if (alive && added) { setRecent(recentMemory()); setCount(memorySize()) } })
+    return () => { alive = false; abortRef.current?.abort() }
+  }, [])
+
+  function reset() { setTranslations(null); setOrigin(null); setMessage(null); setCopied(null); setElapsed(null); setSaved(null) }
+  function chooseTab(id: LanguageId) { setTab(id); try { localStorage.setItem(TAB_KEY, id) } catch { /* sin almacenamiento */ } }
+
+  async function submit(force = false) {
+    const source = text.trim()
+    if (!source || busy) return
+    abortRef.current?.abort()
+    const controller = new AbortController(); abortRef.current = controller
+    reset(); setBusy(true)
+    const started = Date.now()
+    try {
+      // 1. Memoria: una frase ya traducida sale al instante y sin conexión.
+      if (!force) {
+        const remembered = await recallTranslation(source, sourceId)
+        if (controller.signal.aborted) return
+        if (remembered && isComplete(remembered.translations, targets)) {
+          setTranslations(remembered.translations); setOrigin('memory'); setElapsed(Date.now() - started)
+          setThread((previous) => [...previous, source].slice(-CONTEXT_LIMIT))
+          return
+        }
+      }
+      // 2. Claude: una sola consulta para todos los idiomas, mostrada mientras llega.
+      const result = await translateMulti({ text: source, source: sourceId, targets, context: thread }, { signal: controller.signal, onPartial: (partial) => { if (!controller.signal.aborted) { setTranslations(partial); setOrigin('claude') } } })
+      if (controller.signal.aborted) return
+      setElapsed(Date.now() - started)
+      if (result.status !== 'ready') { setMessage(result.message); setTranslations(null); return }
+      setTranslations(result.translations); setOrigin('claude'); setClaudeReady(true)
+      setThread((previous) => [...previous, source].slice(-CONTEXT_LIMIT))
+      if (isComplete(result.translations, targets)) {
+        const entry: MemoryEntry = { key: phraseKey(source, sourceId), source, sourceLanguageId: sourceId, at: Date.now(), translations: result.translations }
+        const where = await rememberTranslation(entry)
+        if (!controller.signal.aborted) { setSaved(where); setRecent(recentMemory()); setCount(memorySize()) }
+      }
+    } finally {
+      if (abortRef.current === controller) setBusy(false)
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' }))
+    }
+  }
+
+  async function copy(value: string) { try { await navigator.clipboard.writeText(value); setCopied(value) } catch { setCopied(null) } }
+  async function paste() { try { const value = await navigator.clipboard.readText(); if (value) { setText(value); reset() } } catch { /* el navegador no deja leer el portapapeles */ } }
+  function speak(value: string, id: LanguageId) {
+    if (!('speechSynthesis' in window)) return
+    window.speechSynthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(value)
+    utterance.lang = voice[id]; utterance.rate = 0.9
+    window.speechSynthesis.speak(utterance)
+  }
+  function restore(entry: MemoryEntry) {
+    abortRef.current?.abort(); setBusy(false)
+    setText(entry.source); setSourceChoice(entry.sourceLanguageId); reset()
+    setTranslations(entry.translations); setOrigin('memory')
+  }
+  function phoneticFor(id: LanguageId, value: string, given?: string): string | undefined {
+    if (sourceId !== 'es-AR') return undefined
+    if (given) return given
+    if (!hasRioplatensePhonetics(id)) return undefined
+    const computed = rioplatensePhonetics(id, value)
+    return computed && computed.toLocaleLowerCase() !== value.toLocaleLowerCase() ? computed : undefined
+  }
+
+  const current = translations?.[activeTab]
+  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo frases de tu memoria'
+  return <div className="translator-view">
+    <section className="tr-card" aria-label="Traductor a varios idiomas">
+      <div className="tr-lang-row" role="group" aria-label="Idioma del texto">
+        <span className="tr-lang-label">De</span>
+        <select className="tr-select" aria-label="Idioma del texto" value={sourceChoice} onChange={(event) => { setSourceChoice(event.target.value as LanguageId | 'auto'); reset() }}>
+          <option value="auto">{sourceChoice === 'auto' && detected ? `Detectar · ${names[detected]}` : 'Detectar idioma'}</option>
+          {['es-AR' as LanguageId, ...available.filter((id) => id !== 'es-AR')].filter((id) => available.includes(id)).map((id) => <option key={id} value={id}>{names[id]}</option>)}
+        </select>
+      </div>
+      <div className="tr-input">
+        <textarea value={text} rows={3} lang={voice[sourceId]} placeholder="Escribí una frase y salen todos los idiomas…"
+          onChange={(event) => { setText(event.target.value); reset() }}
+          onKeyDown={(event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void submit() } }} />
+        <div className="tr-input-tools">
+          {text ? <button type="button" onClick={() => { setText(''); reset() }}>✕ Borrar</button> : <button type="button" onClick={() => void paste()}>⎘ Pegar</button>}
+          {thread.length > 0 && <button type="button" onClick={() => { setThread([]); setText(''); reset() }} title="Olvida las frases anteriores">↺ Nueva conversación</button>}
+          <small>{thread.length > 0 ? `Contexto: ${thread.length} ${thread.length === 1 ? 'frase' : 'frases'}` : `${text.length} caracteres`}</small>
+        </div>
+      </div>
+      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy}>{slow ? 'Traduciendo…' : 'Traducir'} <span aria-hidden="true">→</span></button>
+
+      <div ref={resultRef} className="mt-result" aria-live="polite">
+        {message && <p className="tr-placeholder">{message}</p>}
+        {translations && <>
+          <div className="mt-tabs" role="tablist" aria-label="Idioma de la traducción">
+            {targets.map((id) => {
+              const ready = registers.filter((register) => translations[id]?.[register]?.text).length
+              return <button type="button" role="tab" key={id} aria-selected={activeTab === id} className={'mt-tab' + (ready === 0 ? ' is-pending' : '')} onClick={() => chooseTab(id)}>{code[id]}{busy && ready > 0 && ready < registers.length && <i aria-hidden="true">…</i>}</button>
+            })}
+          </div>
+          <h3 className="mt-language">{names[activeTab]}</h3>
+          <div className="mt-variants">
+            {registers.map((register) => {
+              const variant = current?.[register]
+              const phonetic = variant ? phoneticFor(activeTab, variant.text, variant.phonetic) : undefined
+              return <article key={register} className={'mt-variant' + (variant ? '' : ' is-empty')}>
+                <header><span className={'mt-register is-' + register}>{registerLabels[register]}</span>
+                  {variant && <span className="mt-actions">
+                    <button type="button" onClick={() => speak(variant.text, activeTab)} aria-label={'Escuchar ' + registerLabels[register]}>♫</button>
+                    <button type="button" className="mt-copy" onClick={() => void copy(variant.text)}>{copied === variant.text ? '✓ Copiado' : '⎘ Copiar'}</button>
+                  </span>}
+                </header>
+                {variant ? <>
+                  <p className="mt-text" lang={voice[activeTab]}>{variant.text}</p>
+                  {phonetic && <button type="button" className="mt-phonetic" onClick={() => void copy(phonetic)} title="Tocá para copiar la pronunciación">{copied === phonetic ? '✓ Copiada' : phonetic}</button>}
+                </> : <p className="mt-text is-waiting">{busy ? '…' : '—'}</p>}
+              </article>
+            })}
+          </div>
+          {!busy && origin === 'memory' && <p className="mt-origin"><span>⚡ De tu memoria, sin consultar a Claude.</span><button type="button" onClick={() => void submit(true)}>Traducir de nuevo</button></p>}
+          {!busy && origin === 'claude' && <p className="mt-origin"><span>{elapsed ? `${(elapsed / 1000).toFixed(1)} s` : ''}{saved === 'artifact' ? ' · Guardada en tu memoria' : saved === 'device' ? ' · Guardada en este dispositivo' : ''}</span></p>}
+        </>}
+        {!translations && !message && <p className="tr-placeholder">{slow ? 'Traduciendo…' : 'Una frase → todos tus idiomas, con cuatro registros y pronunciación. Elegís el idioma con los botones.'}</p>}
+      </div>
+      <p className="tr-status"><i className={'status-dot' + (claudeReady ? '' : ' is-off')} /> {status}{count > 0 ? ` · ${count} ${count === 1 ? 'frase guardada' : 'frases guardadas'}` : ''}</p>
+    </section>
+
+    {recent.length > 0 && <section className="tr-history" aria-label="Tu memoria">
+      <div className="tr-history-head"><h3>Tu memoria · recientes</h3></div>
+      {recent.map((entry) => <button type="button" key={entry.key} className="tr-history-item" onClick={() => restore(entry)}>
+        <small>{code[entry.sourceLanguageId]} → {order.filter((id) => entry.translations[id]).map((id) => code[id]).join(' · ')}</small>
+        <span>{entry.source}</span>
+        <span className="tr-history-translation">{entry.translations.it?.chat?.text ?? Object.values(entry.translations)[0]?.chat?.text ?? ''}</span>
+      </button>)}
+    </section>}
+  </div>
+}

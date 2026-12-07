@@ -1,13 +1,15 @@
-import type { AnalysisOutput, EngineCapabilities, EngineResult, ExplanationOutput, ExplanationRequest, LanguageEngine, TextRequest, ValidationOutput } from '../contract.ts'
+import type { CorrectionOutput, CorrectionRequest, TranslationOutput, TranslationRequest, AnalysisOutput, EngineCapabilities, EngineResult, ExplanationOutput, ExplanationRequest, LanguageEngine, TextRequest, ValidationOutput } from '../contract.ts'
 import type { LanguageId, RegionalVariantId } from '../../types.ts'
 import { createUnconfiguredEngine } from '../shared/unconfiguredEngine.ts'
 import { analyzeAdjective, analyzeNoun, analyzePronoun, analyzeVerb, explainPortugueseIssue, validatePortugueseText } from './core/index.ts'
 import { articleForms, contractionForms } from './core/validators.ts'
 import { variantId } from './regional/pt-BR/index.ts'
+import { translateText } from '../../services/italianTranslation.ts'
+import { correctPortuguese } from './correction.ts'
 
 const languageId: LanguageId = 'pt-BR'
 const supportedVariants: readonly RegionalVariantId[] = Object.freeze([variantId])
-const capabilities: EngineCapabilities = Object.freeze({ analysis: true, validation: true, explanation: true, learning: false, translation: false, correction: false })
+const capabilities: EngineCapabilities = Object.freeze({ analysis: true, validation: true, explanation: true, learning: false, translation: true, correction: true })
 const unconfigured = createUnconfiguredEngine(languageId, supportedVariants)
 function assertVariant(requested: RegionalVariantId) {
   if (!supportedVariants.includes(requested)) throw new Error(`Variant ${requested} is not supported by ${languageId}`)
@@ -66,4 +68,13 @@ export const engine: LanguageEngine = Object.freeze({
   analyze,
   validate,
   explain,
+  translation: { async translate(request: TranslationRequest): Promise<EngineResult<TranslationOutput>> {
+    const result = await translateText(request)
+    if (result.status !== 'ready') return { status: 'not-configured', engineId: languageId, variantId: request.targetVariantId, capability: 'translation' }
+    return { status: 'ready', engineId: languageId, variantId: request.targetVariantId, value: { text: result.text } }
+  } },
+  correction: { correct(request: CorrectionRequest): Promise<EngineResult<CorrectionOutput>> {
+    assertVariant(request.variantId)
+    return Promise.resolve({ status: 'ready', engineId: languageId, variantId: request.variantId, value: correctPortuguese(request.text) })
+  } },
 })

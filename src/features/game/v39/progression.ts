@@ -1,0 +1,170 @@
+import { isVariantForLanguage } from '../../languages/catalog.ts'
+import type { CharacterCosmetics, GameCharacterId, LanguageId, RegionalVariantId, VocabularyAnswerStatus, VocabularyGameMode, VocabularyGameProgress, VocabularyRun } from '../../languages/types.ts'
+
+export const V39_LEVEL_COUNT = 48
+export const V39_LEVEL_MODES: readonly VocabularyGameMode[] = ['immersion', 'meaning', 'complete', 'synonym', 'memory', 'antonym', 'intruder', 'order', 'grammar', 'listening', 'scramble', 'meaning', 'conjugation']
+export const createVocabularyProgress = (languageId: LanguageId): VocabularyGameProgress => ({
+  languageId, highestCompletedLevel: 0, completedLevels: [], bestStarsByLevel: {}, rewardedLevels: [],
+  experience: 0, coins: 0, stars: 0, currentStreak: 0, longestStreak: 0, totalCorrect: 0, totalIncorrect: 0,
+  recordedActivityIds: [], knownWordIds: [], savedWordIds: [], selectedCharacterId: 'traveler', cosmetics: { head: 'traveler', outfit: 'traveler', accessory: 'traveler' }, skillClaimedLevels: [], translationTargetLanguageId: languageId === 'es-AR' ? 'en' : 'es-AR', soundEnabled: false, musicEnabled: false,
+})
+
+const record = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
+const nonNegative = (value: unknown, fallback = 0) => typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : fallback
+const stringIds = (value: unknown, limit = 20_000): string[] => Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === 'string').slice(0, limit))] : []
+const integerIds = (value: unknown, max: number): number[] => Array.isArray(value) ? [...new Set(value.filter((item): item is number => typeof item === 'number' && Number.isInteger(item) && item >= 1 && item <= max))] : []
+const characters: readonly GameCharacterId[] = ['traveler', 'mage', 'merchant', 'medic']
+const cosmetics = (value: unknown, fallback: GameCharacterId): CharacterCosmetics => {
+  if (!record(value)) return { head: fallback, outfit: fallback, accessory: fallback }
+  const pick = (key: keyof CharacterCosmetics) => characters.includes(value[key] as GameCharacterId) ? value[key] as GameCharacterId : fallback
+  return { head: pick('head'), outfit: pick('outfit'), accessory: pick('accessory') }
+}
+const modes: readonly VocabularyGameMode[] = ['immersion', 'meaning', 'synonym', 'antonym', 'complete', 'scramble', 'memory', 'intruder', 'order', 'grammar', 'listening', 'conjugation']
+const answerStatuses: readonly VocabularyAnswerStatus[] = ['correct', 'incorrect', 'ambiguous', 'not-evaluable']
+
+function normalizeRun(value: unknown, languageId: LanguageId): VocabularyRun | undefined {
+  if (!record(value) || value.languageId !== languageId || typeof value.id !== 'string' || !['board', 'practice'].includes(String(value.kind)) ||
+    !['in-progress', 'completed', 'failed'].includes(String(value.status)) || !modes.includes(value.mode as VocabularyGameMode) ||
+    !isVariantForLanguage(value.variantId, languageId) || !Array.isArray(value.questionIds)) return undefined
+  const questionIds = stringIds(value.questionIds, 100)
+  if (!questionIds.length) return undefined
+  const answers = Array.isArray(value.answers) ? value.answers.flatMap((answer) => {
+    if (!record(answer) || typeof answer.itemId !== 'string' || typeof answer.response !== 'string' || typeof answer.answeredAt !== 'string' ||
+      !answerStatuses.includes(answer.status as VocabularyAnswerStatus)) return []
+    return [{ itemId: answer.itemId, response: answer.response.slice(0, 500), status: answer.status as VocabularyAnswerStatus, answeredAt: answer.answeredAt }]
+  }).slice(-500) : []
+  return {
+    id: value.id, languageId, variantId: value.variantId, kind: value.kind as VocabularyRun['kind'], status: value.status as VocabularyRun['status'],
+    level: value.kind === 'board' && typeof value.level === 'number' ? Math.max(1, Math.min(V39_LEVEL_COUNT, Math.floor(value.level))) : null,
+    mode: value.mode as VocabularyGameMode, difficulty: Math.max(1, Math.min(5, nonNegative(value.difficulty, 1))),
+    questionIds, questionIndex: Math.min(questionIds.length - 1, nonNegative(value.questionIndex)),
+    answers, correct: nonNegative(value.correct), incorrect: nonNegative(value.incorrect),
+    lives: Math.max(0, Math.min(5, nonNegative(value.lives, 3))), maxLives: Math.min(5, Math.max(1, nonNegative(value.maxLives, 3))),
+    perkUsed: value.perkUsed === true, medicShield: value.medicShield === true, matchedPairs: stringIds(value.matchedPairs, 20),
+    draft: Array.isArray(value.draft) ? value.draft.filter((entry): entry is string => typeof entry === 'string').slice(0, 40) : [],
+    startedAt: typeof value.startedAt === 'string' ? value.startedAt : new Date(0).toISOString(),
+    updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : new Date(0).toISOString(),
+    ...(typeof value.completedAt === 'string' ? { completedAt: value.completedAt } : {}),
+    ...(typeof value.accuracy === 'number' && Number.isFinite(value.accuracy) ? { accuracy: Math.max(0, Math.min(1, value.accuracy)) } : {}),
+    ...(typeof value.passed === 'boolean' ? { passed: value.passed } : {}),
+    ...(typeof value.stars === 'number' ? { stars: Math.max(0, Math.min(3, Math.floor(value.stars))) } : {}),
+  }
+}
+
+export function normalizeVocabularyProgress(value: unknown, languageId: LanguageId): VocabularyGameProgress {
+  const empty = createVocabularyProgress(languageId)
+  if (!record(value) || value.languageId !== languageId) return empty
+  const character = characters.includes(value.selectedCharacterId as GameCharacterId) ? value.selectedCharacterId as GameCharacterId : empty.selectedCharacterId
+  const stars = record(value.bestStarsByLevel) ? Object.fromEntries(Object.entries(value.bestStarsByLevel)
+    .filter(([level, count]) => Number(level) >= 1 && Number(level) <= V39_LEVEL_COUNT && typeof count === 'number')
+    .map(([level, count]) => [level, Math.max(0, Math.min(3, Math.floor(count as number)))])) : {}
+  const session = normalizeRun(value.activeRun, languageId)
+  return {
+    ...empty, selectedCharacterId: character, cosmetics: cosmetics(value.cosmetics, character),
+    highestCompletedLevel: Math.min(V39_LEVEL_COUNT, nonNegative(value.highestCompletedLevel)),
+    completedLevels: integerIds(value.completedLevels, V39_LEVEL_COUNT), bestStarsByLevel: stars,
+    rewardedLevels: integerIds(value.rewardedLevels, V39_LEVEL_COUNT),
+    experience: nonNegative(value.experience), coins: nonNegative(value.coins), stars: nonNegative(value.stars),
+    currentStreak: nonNegative(value.currentStreak), longestStreak: nonNegative(value.longestStreak),
+    ...(typeof value.lastActiveDay === 'string' ? { lastActiveDay: value.lastActiveDay } : {}),
+    totalCorrect: nonNegative(value.totalCorrect), totalIncorrect: nonNegative(value.totalIncorrect),
+    recordedActivityIds: stringIds(value.recordedActivityIds), knownWordIds: stringIds(value.knownWordIds), savedWordIds: stringIds(value.savedWordIds),
+    skillClaimedLevels: integerIds(value.skillClaimedLevels, V39_LEVEL_COUNT),
+    translationTargetLanguageId: ['es-AR', 'en', 'de', 'it', 'pt-BR'].includes(String(value.translationTargetLanguageId)) && value.translationTargetLanguageId !== languageId ? value.translationTargetLanguageId as LanguageId : empty.translationTargetLanguageId,
+    ...(session ? { activeRun: session } : {}),
+    soundEnabled: value.soundEnabled === true, musicEnabled: value.musicEnabled === true,
+  }
+}
+
+export function startVocabularyRun(input: Readonly<{
+  id: string; languageId: LanguageId; variantId: RegionalVariantId; kind: 'board' | 'practice'; level: number | null
+  mode: VocabularyGameMode; difficulty: number; questionIds: readonly string[]; now: string
+}>, existing?: VocabularyRun): VocabularyRun {
+  if (existing?.status === 'in-progress' && existing.languageId === input.languageId) return existing
+  const maxLives = input.mode === 'memory' ? 5 : 3
+  return {
+    id: input.id, languageId: input.languageId, variantId: input.variantId, kind: input.kind, status: 'in-progress',
+    level: input.kind === 'board' ? input.level : null, mode: input.mode, difficulty: input.difficulty,
+    questionIds: [...input.questionIds], questionIndex: 0, answers: [], correct: 0, incorrect: 0, lives: maxLives, maxLives,
+    perkUsed: false, medicShield: false, matchedPairs: [], draft: [], startedAt: input.now, updatedAt: input.now,
+  }
+}
+
+export function answerVocabularyQuestion(run: VocabularyRun, response: string, status: VocabularyAnswerStatus, now: string): VocabularyRun {
+  if (run.status !== 'in-progress' || run.questionIndex >= run.questionIds.length) return run
+  const itemId = run.questionIds[run.questionIndex]
+  if (run.answers.some((answer) => answer.itemId === itemId && answer.status === 'correct')) return run
+  const incorrect = status === 'incorrect'
+  const shield = incorrect && run.medicShield
+  return {
+    ...run, answers: [...run.answers, { itemId, status, response, answeredAt: now }],
+    correct: run.correct + (status === 'correct' ? 1 : 0), incorrect: run.incorrect + (incorrect ? 1 : 0),
+    lives: incorrect && !shield ? Math.max(0, run.lives - 1) : run.lives,
+    medicShield: shield ? false : run.medicShield, updatedAt: now, draft: [],
+  }
+}
+
+export function advanceVocabularyQuestion(run: VocabularyRun, now: string): VocabularyRun {
+  if (run.status !== 'in-progress' || run.lives <= 0) return run
+  // Se avanza tras acertar o tras un error ya revelado; en Memoria un par equivocado no cierra la pregunta.
+  const answered = run.answers.some((answer) => answer.itemId === run.questionIds[run.questionIndex]
+    && (answer.status === 'correct' || (answer.status === 'incorrect' && !answer.response.startsWith('memory-mismatch:'))))
+  if (!answered) return run
+  if (run.questionIndex + 1 >= run.questionIds.length) return { ...run, updatedAt: now }
+  return { ...run, questionIndex: run.questionIndex + 1, matchedPairs: [], draft: [], updatedAt: now }
+}
+
+export function recordVocabularyActivity(progress: VocabularyGameProgress, mode: VocabularyGameMode, itemId: string, status: VocabularyAnswerStatus): VocabularyGameProgress {
+  if (status !== 'correct' && status !== 'incorrect') return progress
+  const key = mode + ':' + itemId
+  if (progress.recordedActivityIds.includes(key)) return progress
+  return {
+    ...progress, recordedActivityIds: [...progress.recordedActivityIds, key],
+    totalCorrect: progress.totalCorrect + (status === 'correct' ? 1 : 0),
+    totalIncorrect: progress.totalIncorrect + (status === 'incorrect' ? 1 : 0),
+    knownWordIds: status === 'correct' && !progress.knownWordIds.includes(itemId) ? [...progress.knownWordIds, itemId] : progress.knownWordIds,
+  }
+}
+
+function updateStreak(progress: VocabularyGameProgress, day: string) {
+  if (progress.lastActiveDay === day) return progress
+  const previous = Date.parse((progress.lastActiveDay ?? '') + 'T00:00:00Z'), current = Date.parse(day + 'T00:00:00Z')
+  const consecutive = Number.isFinite(previous) && Number.isFinite(current) && Math.round((current - previous) / 86_400_000) === 1
+  const currentStreak = consecutive ? progress.currentStreak + 1 : 1
+  return { ...progress, lastActiveDay: day, currentStreak, longestStreak: Math.max(progress.longestStreak, currentStreak) }
+}
+
+export function finishVocabularyRun(progress: VocabularyGameProgress, run: VocabularyRun, options: Readonly<{ now: string; day: string }>): Readonly<{ progress: VocabularyGameProgress; run: VocabularyRun }> {
+  if (run.status !== 'in-progress') return { progress, run }
+  const denominator = run.correct + run.incorrect
+  const accuracy = denominator ? run.correct / denominator : 0
+  const threshold = run.level === null ? 1 : run.level <= 18 ? 0.8 : run.level <= 30 ? 0.83 : run.level <= 40 ? 0.86 : 0.875
+  const passed = run.kind === 'board' && run.level !== null && run.lives > 0 && run.correct >= Math.ceil(run.questionIds.length * threshold)
+  const completed: VocabularyRun = { ...run, status: passed || run.kind === 'practice' ? 'completed' : 'failed', passed: run.kind === 'practice' || passed, accuracy, stars: passed ? run.level! % 6 === 0 ? 3 : 1 : 0, completedAt: options.now, updatedAt: options.now }
+  if (run.kind !== 'board' || run.level === null || !passed) return { progress: { ...progress, activeRun: completed }, run: completed }
+  const level = run.level, bestStarsByLevel = { ...progress.bestStarsByLevel, [String(level)]: Math.max(progress.bestStarsByLevel[String(level)] ?? 0, completed.stars ?? 0) }
+  const base = {
+    ...progress, bestStarsByLevel,
+    completedLevels: progress.completedLevels.includes(level) ? progress.completedLevels : [...progress.completedLevels, level].sort((a, b) => a - b),
+    highestCompletedLevel: Math.max(progress.highestCompletedLevel, level), activeRun: completed,
+  }
+  if (progress.rewardedLevels.includes(level)) return { progress: base, run: completed }
+  return {
+    progress: updateStreak({ ...base, rewardedLevels: [...progress.rewardedLevels, level], experience: progress.experience + 20, coins: progress.coins + 20, stars: progress.stars + (level % 6 === 0 ? 3 : 1) }, options.day),
+    run: completed,
+  }
+}
+
+export function useCharacterSkill(progress: VocabularyGameProgress, run: VocabularyRun): Readonly<{ progress: VocabularyGameProgress; run: VocabularyRun; effect: string; usable: boolean }> {
+  if (run.status !== 'in-progress' || run.perkUsed) return { progress, run, effect: '', usable: false }
+  const character = progress.selectedCharacterId
+  if (character === 'merchant' && (run.kind !== 'board' || run.level === null || progress.skillClaimedLevels.includes(run.level))) {
+    return { progress, run, effect: 'El bonus del comerciante ya se usó en este nivel, o está disponible solo en aventura.', usable: false }
+  }
+  if (character === 'medic') return { progress, run: { ...run, perkUsed: true, medicShield: true }, effect: 'Botiquín listo: va a protegerte del próximo error.', usable: true }
+  if (character === 'merchant' && run.level !== null) return {
+    progress: { ...progress, coins: progress.coins + 5, skillClaimedLevels: [...progress.skillClaimedLevels, run.level] },
+    run: { ...run, perkUsed: true }, effect: 'Buen negocio: sumaste 5 monedas. Este bonus se puede usar una vez por nivel.', usable: true,
+  }
+  return { progress, run: { ...run, perkUsed: true }, effect: character === 'traveler' ? 'Orientación: mirá la primera letra y la longitud de la respuesta.' : 'Clarividencia: mirá una letra del centro de la respuesta.', usable: true }
+}

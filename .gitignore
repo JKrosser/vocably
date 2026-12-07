@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+dist-single
+android/app/build
+
+# Copias de seguridad locales
+_backups

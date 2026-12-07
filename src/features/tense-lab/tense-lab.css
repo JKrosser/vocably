@@ -1,0 +1,34 @@
+.tense-lab { display: grid; gap: 14px; }
+.tense-lab-intro { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px; border: 1px solid #46513a; border-radius: 19px; color: var(--text); background: linear-gradient(135deg, #20271c, #191b20); overflow: hidden; }
+.tense-lab-intro .eyebrow { color: var(--muted); }
+.tense-lab-intro h2 { margin: 9px 0 10px; font-size: clamp(24px, 5vw, 32px); line-height: 1.08; letter-spacing: -.03em; }
+.tense-lab-intro h2 span { color: var(--accent); }
+.tense-lab-intro p { max-width: 540px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.tense-lab-mark { position: relative; width: 84px; height: 84px; flex: 0 0 84px; display: grid; place-items: center; border: 1px solid #596c45; border-radius: 22px; color: var(--accent); background: #242e20; font-size: 30px; font-weight: 750; }
+.tense-lab-mark span { position: absolute; right: -6px; bottom: -10px; color: #f4d77a; font-size: 28px; }
+.tense-lab-card { padding: clamp(16px, 4vw, 22px); border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, #1d2026, #17191e); }
+.tense-lab-card-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+.tense-lab-card-head h3 { margin: 5px 0 0; color: var(--text); font-size: 20px; }
+.coverage-pill { padding: 7px 11px; border-radius: 999px; background: var(--panel2); color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+.tense-input-row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.tense-input-row input { min-width: 0; flex: 1 1 220px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 13px; color: var(--text); background: #101216; font: inherit; font-size: 17px; }
+.tense-table-wrap { margin-top: 20px; overflow-x: auto; }
+.tense-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; }
+.tense-table th, .tense-table td { padding: 11px 8px; border-bottom: 1px solid var(--line); }
+.tense-table thead th { color: var(--muted); font-size: 13px; font-weight: 700; }
+.tense-table tbody th { width: 46%; color: var(--muted); font-weight: 600; }
+.tense-table td { color: var(--text); font-weight: 750; }
+.tense-unavailable { color: var(--muted); font-size: 14px; font-weight: 500; }
+.tense-empty { margin-top: 18px; padding: 16px; border-radius: 14px; background: var(--panel2); color: var(--text); font-size: 15px; }
+.tense-empty p { margin: 7px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.tense-lab-note { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+@media (max-width: 560px) { .tense-lab-intro { padding: 16px; } .tense-lab-mark { display: none; } }
+.tense-verb-list{margin-top:16px}
+.tense-verb-list summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);font-weight:750;font-size:15px}
+.tense-verb-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.tense-verb-chips button{min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font-size:14px}
+.tense-verb-chips button[aria-pressed=true]{border-color:var(--accent);background:#22291e}
+.tense-chooser{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.tense-chooser button{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);font-size:14px;font-weight:700}
+.tense-chooser button[aria-pressed=true]{border-color:var(--accent);background:#22291e;color:var(--text)}
+.tense-note{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5}

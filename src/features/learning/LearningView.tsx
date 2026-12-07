@@ -1,3 +1,6 @@
+import { useUndoToast } from '../../components/UndoToast'
+import { SortableWords } from '../../components/SortableWords'
+import { confirmLeave } from '../../app/confirm.ts'
 import { useState } from 'react'
 import type { LanguageWorkspace, LearningSession, LearningModule, LanguageId, RegionalVariantId, StudyLevel } from '../languages/types.ts'
 import { getLanguageProfile } from '../languages/catalog.ts'
@@ -19,30 +22,33 @@ type Props = {
   onSelectVariant: (languageId: LanguageId, variantId: RegionalVariantId) => void
   onSelectLevel: (languageId: LanguageId, level: StudyLevel) => void
   onSaveSession: (session: LearningSession) => void
+  onDeleteSession: (languageId: LanguageId, sessionId: string) => void
   onNavigate: (view: 'dashboard' | 'learning' | 'translator' | 'corrector' | 'library') => void
 }
 
 const nextSessionId = () => crypto.randomUUID()
 const now = () => new Date().toISOString()
 
-export function LearningView({ workspace, workspaces, saveStatus, onAddModule, onSelectLanguage, onSelectVariant, onSelectLevel, onSaveSession, onNavigate }: Props) {
+export function LearningView({ workspace, workspaces, saveStatus, onAddModule, onSelectLanguage, onSelectVariant, onSelectLevel, onSaveSession, onDeleteSession, onNavigate }: Props) {
+  const undo = useUndoToast()
   const course = getLearningCourse(workspace.id, workspace.variantId, workspace.studyLevel)
   const [previewLessonId, setPreviewLessonId] = useState<string | null>(null)
-  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null)
+  // Al entrar se retoma la última lección a medias; después manda lo que elija la persona (incluido «Salir»).
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(() => [...workspace.learningSessions].reverse().find((item) => item.status === 'in-progress')?.id ?? null)
   const [busy, setBusy] = useState(false)
   const [assessmentError, setAssessmentError] = useState('')
   const [moduleTitle, setModuleTitle] = useState('')
   const profile = getLanguageProfile(workspace.id)
   const session = workspace.learningSessions.find((item) => item.id === selectedSessionId)
-    ?? [...workspace.learningSessions].reverse().find((item) => item.status === 'in-progress')
   const lesson = course?.lessons.find((item) => item.id === session?.lessonId)
   const previewLesson = course?.lessons.find((item) => item.id === previewLessonId)
   const selectedExerciseId = session?.exerciseIds[session.currentExerciseIndex]
   const exercise = lesson?.exercises.find((item) => item.id === selectedExerciseId)
   const savedAnswer = session && exercise ? latestAnswer(session, exercise.id) : undefined
   const orderedItems = (() => {
-    if (!exercise || exercise.type !== 'order' || !session?.draftResponse) return exercise?.type === 'order' ? [...exercise.items] : []
-    return session.draftResponse.split('\u001f')
+    const shown = savedAnswer?.response || session?.draftResponse
+    if (!exercise || exercise.type !== 'order' || !shown) return exercise?.type === 'order' ? [...exercise.items] : []
+    return shown.split('\u001f')
   })()
 
   function updateDraft(value: string) {
@@ -112,26 +118,28 @@ export function LearningView({ workspace, workspaces, saveStatus, onAddModule, o
         })}</div>
         <div className="learning-actions"><button className="button button-quiet" onClick={() => { setSelectedSessionId(null); setPreviewLessonId(null) }}>Volver al curso</button>{session.mode === 'full' && errors.length > 0 && <button className="button button-quiet" onClick={beginReview}>Repetir respuestas incorrectas ({errors.length})</button>}<button className="button button-primary" onClick={() => onNavigate('dashboard')}>Ver mi progreso <span>→</span></button></div>
       </section>
+    {undo.toast}
     </div>
   }
 
   if (session?.status === 'in-progress' && lesson && exercise) {
     const exercisePosition = session.currentExerciseIndex + 1
     return <div className="content-view learning-flow">
-      <div className="lesson-topline"><div><span className="eyebrow">{session.mode === 'review' ? 'REPASO DE ERRORES' : lesson.unitTitle.toUpperCase()}</span><h2>{lesson.title}</h2></div><button className="button button-quiet" onClick={() => { if (window.confirm('La lección está incompleta. El progreso guardado se conservará para retomarla. ¿Querés volver al curso?')) { setSelectedSessionId(null); setPreviewLessonId(null) } }}>Salir de la lección</button></div>
+      <div className="lesson-topline"><div><span className="eyebrow">{session.mode === 'review' ? 'REPASO DE ERRORES' : lesson.unitTitle.toUpperCase()}</span><h2>{lesson.title}</h2></div><div className="lesson-topline-actions"><button className="button button-quiet" onClick={() => { const removed = session; onDeleteSession(workspace.id, removed.id); setSelectedSessionId(null); setPreviewLessonId(lesson.id); undo.offer('Lección reiniciada', () => { onSaveSession(removed); setPreviewLessonId(null); setSelectedSessionId(removed.id) }) }}>↺ Reiniciar lección</button><button className="button button-quiet" onClick={() => { if (confirmLeave('La lección está incompleta. El progreso guardado se conservará para retomarla. ¿Querés volver al curso?')) { setSelectedSessionId(null); setPreviewLessonId(null) } }}>Salir de la lección</button></div></div>
       <div className="lesson-progress" aria-label={`Actividad ${exercisePosition} de ${session.exerciseIds.length}`}><div><span>Actividad {exercisePosition} de {session.exerciseIds.length}</span><span>{Math.round((exercisePosition - (savedAnswer ? 0 : 1)) / session.exerciseIds.length * 100)}% recorrido</span></div><progress value={exercisePosition - (savedAnswer ? 0 : 1)} max={session.exerciseIds.length} /></div>
       <section className="exercise-card" aria-labelledby="exercise-prompt">
         <div className="exercise-kicker">{exercise.type === 'choice' ? 'RECONOCER' : exercise.type === 'fill' ? 'COMPLETAR' : exercise.type === 'order' ? 'ORDENAR' : 'PRODUCIR'}</div>
         <h3 id="exercise-prompt">{exercise.prompt}</h3>
-        {exercise.type === 'choice' && <fieldset className="choice-options" disabled={Boolean(savedAnswer)}><legend className="sr-only">Elegí una respuesta</legend>{exercise.options.map((option) => <label className="choice-option" key={option.id}><input type="radio" name={exercise.id} value={option.id} checked={session.draftResponse === option.id} onChange={() => updateDraft(option.id)} /><span>{option.label}</span></label>)}</fieldset>}
-        {exercise.type === 'fill' && <label className="exercise-input-label"><span>Tu respuesta</span><input className="exercise-text-input" value={session.draftResponse ?? ''} onChange={(event) => updateDraft(event.target.value)} disabled={Boolean(savedAnswer)} autoComplete="off" /></label>}
-        {exercise.type === 'written' && <label className="exercise-input-label"><span>Tu respuesta</span><input className="exercise-text-input" value={session.draftResponse ?? ''} onChange={(event) => updateDraft(event.target.value)} disabled={Boolean(savedAnswer)} autoComplete="off" /><small>La evaluación es limitada a formas registradas por el motor es-AR.</small></label>}
-        {exercise.type === 'order' && <ol className="order-list">{orderedItems.map((item, index) => <li key={`${index}-${item}`}><span>{item}</span><div><button type="button" aria-label={`Mover ${item} arriba`} disabled={index === 0 || Boolean(savedAnswer)} onClick={() => { const changed = [...orderedItems]; [changed[index - 1], changed[index]] = [changed[index]!, changed[index - 1]!]; updateDraft(serializeOrderResponse(changed)) }}>↑</button><button type="button" aria-label={`Mover ${item} abajo`} disabled={index === orderedItems.length - 1 || Boolean(savedAnswer)} onClick={() => { const changed = [...orderedItems]; [changed[index + 1], changed[index]] = [changed[index]!, changed[index + 1]!]; updateDraft(serializeOrderResponse(changed)) }}>↓</button></div></li>)}</ol>}
+        {exercise.type === 'choice' && <fieldset className="choice-options" disabled={Boolean(savedAnswer)}><legend className="sr-only">Elegí una respuesta</legend>{exercise.options.map((option) => <label className={'choice-option' + (savedAnswer ? (option.id === exercise.correctOptionId ? ' is-correct' : savedAnswer.response === option.id ? ' is-wrong' : '') : '')} key={option.id}><input type="radio" name={exercise.id} value={option.id} checked={(savedAnswer?.response ?? session.draftResponse) === option.id} onChange={() => updateDraft(option.id)} /><span>{option.label}</span>{savedAnswer && (option.id === exercise.correctOptionId ? <em>✓ Correcta</em> : savedAnswer.response === option.id ? <em>✕ Tu respuesta</em> : null)}</label>)}</fieldset>}
+        {exercise.type === 'fill' && <label className="exercise-input-label"><span>Tu respuesta</span><input className="exercise-text-input" value={savedAnswer?.response ?? session.draftResponse ?? ''} onChange={(event) => updateDraft(event.target.value)} disabled={Boolean(savedAnswer)} autoComplete="off" /></label>}
+        {exercise.type === 'written' && <label className="exercise-input-label"><span>Tu respuesta</span><input className="exercise-text-input" value={savedAnswer?.response ?? session.draftResponse ?? ''} onChange={(event) => updateDraft(event.target.value)} disabled={Boolean(savedAnswer)} autoComplete="off" /><small>La evaluación es limitada a formas registradas por el motor es-AR.</small></label>}
+        {exercise.type === 'order' && <>{!savedAnswer && <p className="sortable-hint">Mantené apretada una palabra y arrastrala a su lugar.</p>}<SortableWords label="Palabras para ordenar" items={orderedItems} disabled={Boolean(savedAnswer)} onChange={(changed) => updateDraft(serializeOrderResponse(changed))} /></>}
         {savedAnswer && <div className={`exercise-feedback feedback-${savedAnswer.status}`} role="status"><strong>{savedAnswer.status === 'correct' ? '¡Correcto!' : savedAnswer.status === 'incorrect' ? 'Todavía no' : savedAnswer.status === 'ambiguous' ? 'Respuesta ambigua' : 'No se puede evaluar con seguridad'}</strong><p>{savedAnswer.feedback}</p></div>}
         {assessmentError && <p className="form-error" role="alert">{assessmentError}</p>}
         <div className="learning-actions">{!savedAnswer ? <button className="button button-primary" disabled={!session.draftResponse?.trim() || busy || saveStatus === 'error'} onClick={() => void submitAnswer(exercise)}>{busy ? 'Evaluando…' : 'Comprobar respuesta'} <span>→</span></button> : <button className="button button-primary" onClick={nextExercise}>{exercisePosition === session.exerciseIds.length ? 'Ver resultado' : 'Siguiente'} <span>→</span></button>}</div>
       </section>
       {saveStatus === 'error' && <p className="form-error" role="alert">No se pudo guardar el progreso en este dispositivo. La respuesta no se considera guardada; libera espacio o comprueba los permisos e inténtalo de nuevo.</p>}
+    {undo.toast}
     </div>
   }
 
@@ -143,12 +151,13 @@ export function LearningView({ workspace, workspaces, saveStatus, onAddModule, o
       {!course ? <div className="course-unavailable" role="status"><span className="status-pill pending">Contenido en preparación</span><h3>{profile.name} · {workspace.variantId} · {workspace.studyLevel}</h3><p>Este idioma y nivel todavía no tienen un curso publicado. No hay lecciones ni ejercicios de muestra para completar.</p></div> : <div className="course-available"><div className="course-header"><div><span className="status-pill ready">Curso disponible</span><h3>{course.title}</h3><p>{course.description}</p></div>{latestCompleted && <div className="course-progress-chip"><strong>{completionRate ?? 0}%</strong><span>última lección completada</span></div>}</div>{course.unitIds.map((unitId) => <section className="unit-card" key={unitId}><div className="eyebrow">UNIDAD 01</div><h4>{course.lessons.find((item) => item.unitId === unitId)?.unitTitle}</h4>{course.lessons.filter((item) => item.unitId === unitId).map((item) => {
         const unfinished = workspace.learningSessions.find((saved) => saved.lessonId === item.id && saved.status === 'in-progress')
         const done = [...workspace.learningSessions].reverse().find((saved) => saved.lessonId === item.id && saved.status === 'completed' && saved.mode === 'full')
-        return <article className="lesson-list-item" key={item.id}><div><span className="lesson-number">{done ? '✓' : '01'}</span><div><strong>{item.title}</strong><p>{item.objectives.length} objetivos · {item.exercises.length} actividades</p>{unfinished && <small>En curso · actividad {unfinished.currentExerciseIndex + 1} de {unfinished.exerciseIds.length}</small>}{done && <small>Completada · {done.earnedScore ?? 0}/{done.evaluableScore ?? 0} puntos evaluables</small>}</div></div><button className="button button-quiet" onClick={() => { setSelectedSessionId(unfinished?.id ?? null); setPreviewLessonId(item.id) }}>{unfinished ? 'Retomar' : done ? 'Ver de nuevo' : 'Ver lección'} <span>→</span></button></article>
+        return <article className="lesson-list-item" key={item.id}><div><span className="lesson-number">{done ? '✓' : String(course.lessons.indexOf(item) + 1).padStart(2, '0')}</span><div><strong>{item.title}</strong><p>{item.objectives.length} objetivos · {item.exercises.length} actividades</p>{unfinished && <small>En curso · actividad {unfinished.currentExerciseIndex + 1} de {unfinished.exerciseIds.length}</small>}{done && <small>Completada · {done.earnedScore ?? 0}/{done.evaluableScore ?? 0} puntos evaluables</small>}</div></div><button className="button button-quiet" onClick={() => { setSelectedSessionId(unfinished?.id ?? null); setPreviewLessonId(item.id) }}>{unfinished ? 'Retomar' : done ? 'Ver de nuevo' : 'Ver lección'} <span>→</span></button></article>
       })}</section>)}</div>}
     </section>
     {previewLesson && course && <section className="lesson-preview" aria-labelledby="lesson-preview-title"><div className="lesson-preview-head"><div><span className="eyebrow">{previewLesson.unitTitle} · {previewLesson.level}</span><h2 id="lesson-preview-title">{previewLesson.title}</h2></div><button className="icon-button" aria-label="Cerrar vista previa" onClick={() => setPreviewLessonId(null)}>×</button></div><p>{previewLesson.introduction}</p><h3>Vas a practicar</h3><ul>{previewLesson.objectives.map((objective) => <li key={objective}>{objective}</li>)}</ul><h3>Explicación</h3><p>{previewLesson.explanation}</p><div className="lesson-examples">{previewLesson.examples.map((example) => <blockquote key={example.text}><strong>{example.text}</strong><span>{example.note}</span></blockquote>)}</div><h3>Referencias</h3><ul className="lesson-references">{previewLesson.references.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a></li>)}</ul><button className="button button-primary" onClick={() => startLesson(previewLesson)}>{workspace.learningSessions.some((item) => item.lessonId === previewLesson.id && item.status === 'in-progress') ? 'Retomar lección' : 'Empezar lección'} <span>→</span></button></section>}
     {saveStatus === 'error' && <p className="form-error" role="alert">Los cambios locales no se están guardando en este dispositivo.</p>}
     <section className="section-block personal-modules"><div className="section-heading"><div><div className="eyebrow">ORGANIZACIÓN PERSONAL</div><h2>Tus módulos</h2><p>Conservá tus categorías de estudio en este espacio, además del curso guiado.</p></div></div><form className="inline-create" onSubmit={(event) => { event.preventDefault(); const title = moduleTitle.trim(); if (!title) return; onAddModule({ id: crypto.randomUUID(), title, languageId: workspace.id, createdAt: now() }); setModuleTitle('') }}><label htmlFor="learning-module-title">Nuevo módulo</label><input id="learning-module-title" value={moduleTitle} onChange={(event) => setModuleTitle(event.target.value)} placeholder="Por ejemplo: palabras nuevas" maxLength={80} /><button className="button button-primary" disabled={!moduleTitle.trim()}>Crear módulo <span>→</span></button></form>{workspace.modules.length ? <ul className="personal-module-list">{workspace.modules.map((module) => <li key={module.id}>{module.title}</li>)}</ul> : <p className="empty-module-note">Todavía no creaste módulos personales.</p>}</section>
     {saveStatus === 'saved' && workspace.learningSessions.length > 0 && <p className="honesty-note" role="status"><span>ⓘ</span> Tu nivel y el progreso de las lecciones se guardan en este dispositivo, dentro del espacio de cada idioma.</p>}
+    {undo.toast}
   </div>
 }

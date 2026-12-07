@@ -1,0 +1,33 @@
+/*
+ * Radios anidados. Un elemento redondeado dentro de otro no copia el radio del padre: se calcula.
+ *   R = radio del contenedor · d = borde + padding hasta el hijo · propio = radio del hijo suelto
+ *   d ≤ R/2      → r = R − d            (concéntrico)
+ *   R/2 < d ≤ R  → r = R/2              (piso)
+ *   R < d < 2R   → r = R/2 + (propio − R/2) · (d − R)/R
+ *   d ≥ 2R       → r = propio
+ * Cada regla anota su cuenta. Si cambia el padding o el radio de un contenedor, hay que rehacerla.
+ */
+
+/* Pestañas (R 16, d 6): 16 − 6 = 10 */
+.words-tabs button{border-radius:10px}
+
+/* Tarjeta de palabra (R 24, d 21): piso 24/2 = 12 */
+.word-card .word-actions button{border-radius:12px}
+
+/* Tarjetas con --r = 19 y d entre 14 y 19: piso 19/2 = 9,5 */
+.welcome-card .button,.lesson-preview .button,.exercise-card .button,.v39-practice-panel .v39-button,.v39-character-section .v39-character-card{border-radius:calc(var(--r) / 2)}
+
+/* Corrector (R 22, d 19) y pregunta de la Aventura (R 22, d 17): piso 22/2 = 11 */
+.cx-card .tr-submit,.v39-question .v39-skill-button{border-radius:11px}
+
+/* Lección dentro de la unidad (R 10, d 18, propio 19): 5 + (19 − 5) · 8/10 = 16 */
+.unit-card .lesson-list-item{border-radius:16px}
+/* Botón dentro de esa lección (R 16, d 14): piso 16/2 = 8 */
+.unit-card .lesson-list-item .button{border-radius:8px}
+
+/* Formulario en línea (R 10, d 15, propio 14): 5 + (14 − 5) · 5/10 = 9,5 */
+.inline-create .button{border-radius:9.5px}
+
+/* Tarjetas de inicio (R 15, d 18): 7,5 + (propio − 7,5) · 3/15 */
+.quick-start-card .quick-icon{border-radius:8.5px}    /* propio 12 */
+.language-card .language-token{border-radius:8px}     /* propio 11 */

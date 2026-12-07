@@ -1,0 +1,4 @@
+.undo-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 28px);padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:16px;background:#23262d;color:var(--text);font-size:14px;font-weight:650;box-shadow:0 12px 34px rgba(0,0,0,.55);translate:-50% 0;animation:undo-in var(--dur-enter) var(--ease-out) both}
+/* Botón dentro del aviso (R 16, d 9): 16 − 9 = 7 */
+.undo-toast button{min-height:44px;padding:8px 14px;border:0;border-radius:7px;background:var(--accent);color:#151912;font-weight:800;font-size:14px;white-space:nowrap}
+@keyframes undo-in{from{opacity:0;transform:translateY(12px)}}

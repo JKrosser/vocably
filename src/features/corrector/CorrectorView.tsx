@@ -1,57 +1,211 @@
-import { useState } from 'react'
-import type { LanguageWorkspace } from '../languages/types.ts'
+import { scrollBehavior, useDelayedFlag } from '../../lib/motion'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
+import type { CorrectionChange } from '../languages/engines/contract.ts'
 import { getLanguageEngine } from '../languages/engines/registry.ts'
 import { correctText } from '../languages/services/correctionService.ts'
 import { displayLanguageName } from '../languages/storage.ts'
+import { getSampler } from '../languages/services/claudeAssist.ts'
+import { deepReview, type DeepReview } from '../languages/services/italianReview.ts'
+import './corrector.css'
 
-type Props = { workspace: LanguageWorkspace }
+type Props = { workspace: LanguageWorkspace; workspaces?: LanguageWorkspace[] }
+type Item = CorrectionChange & { id: number; kind: 'change' | 'suggestion'; original: string; applicable: boolean }
+type RuleReview = { text: string; items: Item[] }
 
-export function CorrectorView({ workspace }: Props) {
+const AUTO_KEY = 'vocably.corrector.autoClaude'
+const placeholders: Partial<Record<LanguageId, string>> = {
+  it: 'Per esempio: io parla italiano perche vivo in calabria da un anno e mi piace molto le persone…',
+  de: 'Zum Beispiel: ich wohne seid zwei jahren in Berlin weil ich arbeite dort. Gestern habe ich nach Hamburg gefahren…',
+}
+const readAuto = () => { try { return localStorage.getItem(AUTO_KEY) !== 'off' } catch { return true } }
+
+/** Arma el texto final aplicando solo los cambios aceptados. */
+function compose(text: string, items: readonly Item[], accepted: ReadonlySet<number>): string {
+  let output = '', cursor = 0
+  for (const item of [...items].sort((a, b) => a.start - b.start)) {
+    if (!accepted.has(item.id)) continue
+    output += text.slice(cursor, item.start) + item.replacement
+    cursor = item.end
+  }
+  return output + text.slice(cursor)
+}
+
+/** Marca en el texto de Claude los fragmentos que cambió. */
+function markReplacements(text: string, replacements: readonly string[]) {
+  const ranges: [number, number][] = []
+  for (const replacement of replacements) {
+    if (!replacement.trim()) continue
+    const index = text.indexOf(replacement)
+    if (index >= 0 && !ranges.some(([start, end]) => index < end && start < index + replacement.length)) ranges.push([index, index + replacement.length])
+  }
+  ranges.sort((a, b) => a[0] - b[0])
+  const parts: React.ReactNode[] = []
+  let cursor = 0
+  ranges.forEach(([start, end], key) => { parts.push(text.slice(cursor, start)); parts.push(<mark key={key} className="cx-mark">{text.slice(start, end)}</mark>); cursor = end })
+  parts.push(text.slice(cursor))
+  return parts
+}
+
+export function CorrectorView({ workspace, workspaces = [] }: Props) {
+  const choices = workspaces.filter((item) => getLanguageEngine(item.id).getCapabilities(item.variantId).correction)
+  const [languageId, setLanguageId] = useState<LanguageId>(workspace.id)
+  const current = workspaces.find((item) => item.id === languageId) ?? workspace
+  const engine = getLanguageEngine(current.id)
+  const capabilities = engine.getCapabilities(current.variantId)
+  const deepSupported = current.id === 'it' || current.id === 'de' || current.id === 'pt-BR'
+
   const [text, setText] = useState('')
-  const [notice, setNotice] = useState('')
-  const [detail, setDetail] = useState('')
+  const [rules, setRules] = useState<RuleReview | null>(null)
+  const [accepted, setAccepted] = useState<ReadonlySet<number>>(new Set())
+  const [selected, setSelected] = useState<number | null>(null)
   const [busy, setBusy] = useState(false)
-  const engine = getLanguageEngine(workspace.id)
-  const capabilities = engine.getCapabilities(workspace.variantId)
-  const canReview = capabilities.correction || capabilities.validation
+  const slow = useDelayedFlag(busy)
+  const [deep, setDeep] = useState<DeepReview | null>(null)
+  const [deepBusy, setDeepBusy] = useState(false)
+  const [claudeReady, setClaudeReady] = useState<boolean | null>(null)
+  const [autoClaude, setAutoClaude] = useState(readAuto)
+  const [copied, setCopied] = useState<string | null>(null)
+  const [validation, setValidation] = useState<string | null>(null)
+  const resultRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let alive = true
+    void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
+    return () => { alive = false }
+  }, [])
+
+  function clearResults() { setRules(null); setDeep(null); setSelected(null); setCopied(null); setValidation(null) }
+  function toggleAuto() { const next = !autoClaude; setAutoClaude(next); try { localStorage.setItem(AUTO_KEY, next ? 'on' : 'off') } catch { /* sin almacenamiento */ } }
+
+  async function runDeep(source: string) {
+    if (!deepSupported) return
+    setDeepBusy(true)
+    try { setDeep(await deepReview(source, current.id as 'it' | 'de' | 'pt-BR')) } finally { setDeepBusy(false) }
+  }
 
   async function submit() {
-    setBusy(true)
+    const source = text
+    if (!source.trim() || busy) return
+    setBusy(true); clearResults()
     try {
       if (capabilities.correction) {
-        const result = await correctText(workspace.id, workspace.variantId, { text })
-        if (result.status === 'not-configured') {
-          setNotice(`El motor de ${displayLanguageName(workspace)} aún no está configurado.`)
-          setDetail('')
-          return
+        const result = await correctText(current.id, current.variantId, { text: source })
+        if (result.status === 'ready') {
+          let id = 0
+          const items: Item[] = [
+            ...result.value.changes.map((change) => ({ ...change, id: id++, kind: 'change' as const, original: source.slice(change.start, change.end), applicable: true })),
+            ...(result.value.suggestions ?? []).map((change) => ({ ...change, id: id++, kind: 'suggestion' as const, original: source.slice(change.start, change.end), applicable: change.replacement !== source.slice(change.start, change.end) })),
+          ]
+          setRules({ text: source, items })
+          setAccepted(new Set(items.filter((item) => item.kind === 'change').map((item) => item.id)))
         }
-        const { correctedText, changes } = result.value
-        setNotice(correctedText)
-        setDetail(changes.length ? `${changes.length} corrección automática${changes.length === 1 ? '' : 'es'} aplicada${changes.length === 1 ? '' : 's'}.` : 'No se aplicaron cambios automáticos.')
-        return
+      } else {
+        const result = await engine.validate({ text: source, variantId: current.variantId })
+        setValidation(result.status === 'ready'
+          ? result.value.issues.length ? result.value.issues.map((issue) => issue.message + (issue.suggestion ? ` Sugerencia: ${issue.suggestion}.` : '')).join(' ') : 'No encontré problemas con las reglas disponibles para este idioma.'
+          : 'El corrector de este idioma todavía no está disponible.')
       }
-
-      const result = await engine.validate({ text, variantId: workspace.variantId })
-      if (result.status === 'not-configured') {
-        setNotice(`El motor de ${displayLanguageName(workspace)} aún no está configurado.`)
-        setDetail('')
-        return
-      }
-      if (result.value.issues.length === 0) {
-        setNotice('No se encontraron problemas dentro de las reglas implementadas.')
-        setDetail('La validación de este idioma tiene cobertura acotada; no confirma la corrección total del texto.')
-        return
-      }
-      const explanations = await Promise.all(result.value.issues.map(async (issue) => {
-        const explanation = await engine.explain({ text, variantId: workspace.variantId, issueCode: issue.code })
-        return explanation.status === 'ready' ? explanation.value.explanation : ''
-      }))
-      setNotice(`${result.value.issues.length} hallazgo${result.value.issues.length === 1 ? '' : 's'} en el texto.`)
-      setDetail(result.value.issues.map((issue, index) => `${issue.message}${issue.suggestion ? ` Sugerencia: ${issue.suggestion}.` : ''}${explanations[index] ? ` ${explanations[index]}` : ''}`).join(' '))
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }))
     } finally {
       setBusy(false)
     }
+    if (deepSupported && claudeReady && autoClaude) void runDeep(source)
   }
 
-  return <div className="content-view"><div className="tool-intro"><div className="tool-symbol peach">✎</div><div><div className="eyebrow">HERRAMIENTA DE TEXTO</div><h2>Corrector</h2><p>Revisa textos en el espacio de {displayLanguageName(workspace)}.</p></div></div><section className="corrector-card"><div className="corrector-toolbar"><div><span className="field-caption">IDIOMA ACTIVO</span><strong>{displayLanguageName(workspace)}</strong></div><span className="mode-badge"><i /> {capabilities.correction ? 'Corrección segura limitada' : capabilities.validation ? 'Validación determinística limitada' : 'Motor pendiente'}</span></div><label className="corrector-input"><span>Tu texto</span><textarea value={text} onChange={(event) => { setText(event.target.value); setNotice(''); setDetail('') }} placeholder="Pega aquí el texto que quieras revisar…" /><small>{text.length} caracteres</small></label><div className="corrector-result"><span className="result-icon">✳</span><div><strong>{notice || (capabilities.correction ? 'Corrección pendiente' : 'Validación pendiente')}</strong><p>{detail || (capabilities.correction ? 'Corrige solo los casos inequívocos cubiertos por las reglas documentadas.' : capabilities.validation ? 'Comprueba las reglas cubiertas; no confirma la corrección total del texto.' : 'No hay criterios configurados para este idioma.')}</p></div><button className="button button-primary" onClick={() => void submit()} disabled={!text.trim() || busy || !canReview}>{busy ? 'Consultando…' : capabilities.correction ? 'Revisar texto' : 'Validar texto'} <span>→</span></button></div></section><p className="honesty-note"><span>ⓘ</span> {capabilities.correction ? 'La revisión de es-AR tiene alcance acotado; no evalúa sintaxis general ni reescribe preferencias de estilo.' : capabilities.validation ? 'Este motor muestra hallazgos cubiertos y sus explicaciones; no modifica el texto.' : 'Los criterios se definirán cuando se conecte un motor y se decidan las reglas de cada idioma.'}</p></div>
+  async function copy(value: string) { try { await navigator.clipboard.writeText(value); setCopied(value) } catch { setCopied(null) } }
+  function toggleItem(item: Item) {
+    if (!item.applicable) return
+    setAccepted((previous) => { const next = new Set(previous); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next })
+  }
+  function replaceText(value: string) { setText(value); clearResults() }
+
+  const corrected = rules ? compose(rules.text, rules.items, accepted) : ''
+  const changes = rules?.items.filter((item) => item.kind === 'change') ?? []
+  const suggestions = rules?.items.filter((item) => item.kind === 'suggestion') ?? []
+  const selectedItem = rules?.items.find((item) => item.id === selected)
+
+  // Texto con cada cambio resaltado: tocar un resaltado muestra la explicación.
+  const segments = useMemo(() => {
+    if (!rules) return []
+    const parts: ({ text: string } | { item: Item })[] = []
+    let cursor = 0
+    for (const item of [...rules.items].sort((a, b) => a.start - b.start)) {
+      if (item.start < cursor) continue
+      parts.push({ text: rules.text.slice(cursor, item.start) })
+      parts.push({ item })
+      cursor = item.end
+    }
+    parts.push({ text: rules.text.slice(cursor) })
+    return parts
+  }, [rules])
+
+  const claudeLine = !deepSupported ? null
+    : claudeReady === null ? 'Conectando con Claude…'
+      : claudeReady ? (autoClaude ? 'Claude revisa además casos, orden, tiempos y naturalidad.' : 'Revisión con Claude desactivada.')
+        : 'Fuera de Claude solo se usan las reglas automáticas.'
+
+  return <div className="content-view corrector-view">
+    <section className="cx-card">
+      {choices.length > 1 && <div className="cx-langs" role="group" aria-label="Idioma del texto">
+        {choices.map((item) => <button type="button" key={item.id} className="tr-chip" aria-pressed={item.id === current.id} onClick={() => { setLanguageId(item.id); clearResults() }}>{displayLanguageName(item)}</button>)}
+      </div>}
+      <div className="cx-input">
+        <textarea value={text} lang={current.variantId} spellCheck={false} rows={6} placeholder={placeholders[current.id] ?? `Escribí o pegá un texto en ${displayLanguageName(current)}…`}
+          onChange={(event) => { setText(event.target.value); clearResults() }}
+          onKeyDown={(event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void submit() } }} />
+        <div className="tr-input-tools">
+          {text ? <button type="button" onClick={() => replaceText('')}>✕ Borrar</button>
+            : <button type="button" onClick={() => void navigator.clipboard.readText().then((value) => value && replaceText(value)).catch(() => undefined)}>⎘ Pegar</button>}
+          <small>{text.trim() ? text.trim().split(/\s+/u).length : 0} palabras</small>
+        </div>
+      </div>
+      {deepSupported && <label className="cx-auto"><input type="checkbox" checked={autoClaude} onChange={toggleAuto} disabled={claudeReady === false} /><span>{claudeLine}</span></label>}
+      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy}>{slow ? 'Revisando…' : 'Corregir'} <span aria-hidden="true">→</span></button>
+    </section>
+
+    <div ref={resultRef} aria-live="polite" className="cx-results">
+      {validation && <section className="cx-card"><p className="cx-ok">{validation}</p></section>}
+
+      {rules && <section className="cx-card">
+        <header className="cx-head">
+          <h3>{changes.length === 0 ? 'Sin errores automáticos' : `${changes.length} ${changes.length === 1 ? 'corrección' : 'correcciones'}`}{suggestions.length > 0 && <span> · {suggestions.length} para revisar</span>}</h3>
+          <small>Tocá lo resaltado para ver por qué</small>
+        </header>
+        <p className="cx-text" lang={current.variantId}>{segments.map((part, key) => 'text' in part ? <span key={key}>{part.text}</span>
+          : <button type="button" key={key} className={'cx-token ' + (part.item.kind === 'change' ? (accepted.has(part.item.id) ? 'is-fixed' : 'is-reverted') : accepted.has(part.item.id) ? 'is-fixed' : 'is-hint') + (selected === part.item.id ? ' is-selected' : '')}
+            onClick={() => setSelected(selected === part.item.id ? null : part.item.id)}>
+            {accepted.has(part.item.id) ? <>{part.item.original.trim() && part.item.original !== part.item.replacement && <del>{part.item.original}</del>}<ins>{part.item.replacement || '∅'}</ins></> : part.item.original}
+          </button>)}</p>
+        {selectedItem && <div className="cx-explain" role="dialog" aria-label="Explicación">
+          <p className="cx-pair"><del>{selectedItem.original.trim() || '∅'}</del><span aria-hidden="true">→</span><ins>{selectedItem.applicable ? selectedItem.replacement || '∅' : '?'}</ins></p>
+          <p>{selectedItem.explanation}</p>
+          {selectedItem.applicable && <button type="button" onClick={() => toggleItem(selectedItem)}>{accepted.has(selectedItem.id) ? '↺ Deshacer este cambio' : '✓ Aplicar'}</button>}
+        </div>}
+        <div className="tr-actions">
+          <button type="button" onClick={() => void copy(corrected)}>{copied === corrected ? '✓ Copiado' : '⎘ Copiar corregido'}</button>
+          {corrected !== text && <button type="button" onClick={() => replaceText(corrected)}>✎ Seguir editando</button>}
+        </div>
+        {changes.length === 0 && suggestions.length === 0 && <p className="cx-ok">El texto pasa todas las reglas automáticas.</p>}
+      </section>}
+
+      {(deepBusy || deep) && <section className="cx-card cx-claude">
+        <header className="cx-head"><h3>Revisión de Claude</h3>{deepBusy && <small>Revisando…</small>}</header>
+        {deep?.status === 'unavailable' && <p className="deep-review-error">{deep.message}</p>}
+        {deep?.status === 'ready' && <>
+          {deep.comment && <p className="cx-comment">{deep.comment}</p>}
+          {deep.changes.length > 0 ? <>
+            <p className="cx-text" lang={current.variantId}>{markReplacements(deep.corrected, deep.changes.map((change) => change.replacement))}</p>
+            <div className="tr-actions">
+              <button type="button" onClick={() => void copy(deep.corrected)}>{copied === deep.corrected ? '✓ Copiado' : '⎘ Copiar esta versión'}</button>
+              <button type="button" onClick={() => replaceText(deep.corrected)}>✎ Seguir editando</button>
+            </div>
+            <ol className="cx-list">{deep.changes.map((change, index) => <li key={index}><p className="cx-pair"><del>{change.original || '∅'}</del><span aria-hidden="true">→</span><ins>{change.replacement || '∅'}</ins></p>{change.explanation && <p>{change.explanation}</p>}</li>)}</ol>
+          </> : <p className="cx-ok">Claude no encontró nada más para corregir.</p>}
+        </>}
+      </section>}
+
+      {rules && deepSupported && claudeReady && !autoClaude && !deep && !deepBusy && <button type="button" className="cx-deep-button" onClick={() => void runDeep(rules.text)}>Revisar también con Claude</button>}
+    </div>
+  </div>
 }

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Vocably</string>
+    <string name="title_activity_main">Vocably</string>
+    <string name="package_name">com.nacho.vocably</string>
+    <string name="custom_url_scheme">com.nacho.vocably</string>
+</resources>

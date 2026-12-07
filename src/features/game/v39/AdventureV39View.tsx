@@ -1,0 +1,344 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { LanguageId, LanguageWorkspace, RegionalVariantId, VocabularyGameMode, VocabularyGameProgress, VocabularyRun, ViewId } from '../../languages/types.ts'
+import { languageProfiles } from '../../languages/catalog.ts'
+import { displayLanguageName } from '../../languages/storage.ts'
+import { getLanguageEngine } from '../../languages/engines/registry.ts'
+import { vocabularyV39, languageKey, wordById, wordsForLevel, modeForLevel, questionCountForLevel, difficultyForLevel, isBossLevel } from './content.ts'
+import { advanceVocabularyQuestion, answerVocabularyQuestion, finishVocabularyRun, recordVocabularyActivity, startVocabularyRun, useCharacterSkill, V39_LEVEL_COUNT } from './progression.ts'
+import { evaluateV39MemoryPair, evaluateV39Response } from './evaluation.ts'
+import { V39ActivityStage } from './V39ActivityStage.tsx'
+import { V39Board } from './V39Board.tsx'
+import { characterDetails, characterIds, cosmeticLabels, GameCharacter } from './characters.tsx'
+import { buildV39Question, questionModeLabel } from './questions.ts'
+import { gameUi } from './ui.ts'
+import './v39.css'
+
+type Props = {
+  workspace: LanguageWorkspace
+  workspaces: LanguageWorkspace[]
+  saveStatus: 'saving' | 'saved' | 'error'
+  onSelectLanguage: (id: LanguageId) => void
+  onSelectVariant: (languageId: LanguageId, variantId: RegionalVariantId) => void
+  onUpdateVocabulary: (languageId: LanguageId, progress: VocabularyGameProgress) => void
+  onNavigate: (view: ViewId) => void
+}
+
+type Screen = 'map' | 'play' | 'result'
+const randomId = () => crypto.randomUUID()
+const now = () => new Date().toISOString()
+const currentDay = () => {
+  const date = new Date()
+  return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0')
+}
+function randomize<T>(items: readonly T[]): T[] {
+  const result = [...items]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+function seededRandom(seedText: string) {
+  let seed = 2166136261
+  for (const char of seedText) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619)
+  return () => {
+    seed += 0x6D2B79F5
+    let t = seed
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+function eligibleForMode(mode: VocabularyGameMode, itemId: string, languageId: LanguageId) {
+  const item = wordById(itemId)
+  if (!item) return false
+  const entry = item[languageKey[languageId]]
+  if (!entry.word || !entry.definition) return false
+  if (mode === 'synonym' || mode === 'memory') return Boolean(entry.synonym && entry.synonym !== entry.word)
+  if (mode === 'antonym' || mode === 'intruder') return Boolean(entry.antonym && entry.antonym !== entry.word && entry.antonym !== entry.synonym)
+  return true
+}
+
+export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLanguage, onSelectVariant, onUpdateVocabulary, onNavigate }: Props) {
+  const progress = workspace.gameProgress.vocabulary
+  const ui = gameUi(workspace.id)
+  const [screen, setScreen] = useState<Screen>(progress.activeRun?.status === 'in-progress' ? 'play' : 'map')
+  const [selectedMode, setSelectedMode] = useState<VocabularyGameMode>('immersion')
+  const [skillMessage, setSkillMessage] = useState('')
+  const [message, setMessage] = useState('')
+  const [showCharacters, setShowCharacters] = useState(true)
+  const musicRef = useRef<{ context: AudioContext; nodes: OscillatorNode[]; gain: GainNode } | null>(null)
+  const activeRun = progress.activeRun
+  const equippedPerk = progress.selectedCharacterId
+  const playerLevel = Math.floor(progress.experience / 100) + 1
+  const practiceTotal = progress.totalCorrect + progress.totalIncorrect
+  const currentWord = activeRun ? wordById(activeRun.questionIds[activeRun.questionIndex] ?? '') : undefined
+  const currentQuestion = useMemo(() => currentWord && activeRun
+    ? buildV39Question(currentWord, activeRun.mode, workspace.id, seededRandom(activeRun.id + ':' + currentWord.id + ':' + activeRun.mode))
+    : undefined, [currentWord?.id, activeRun?.id, activeRun?.mode, workspace.id])
+  const engine = getLanguageEngine(workspace.id)
+  const engineCapabilities = engine.getCapabilities(workspace.variantId)
+
+  useEffect(() => {
+    setScreen(progress.activeRun?.status === 'in-progress' ? 'play' : 'map')
+    setSkillMessage('')
+    setMessage('')
+  }, [workspace.id])
+
+  useEffect(() => () => stopMusic(), [])
+
+  function stopMusic() {
+    const active = musicRef.current
+    if (!active) return
+    active.nodes.forEach((node) => { try { node.stop(); node.disconnect() } catch {} })
+    active.gain.disconnect()
+    void active.context.close()
+    musicRef.current = null
+  }
+  function playTone(correct: boolean) {
+    if (!progress.soundEnabled || typeof window === 'undefined' || !window.AudioContext) return
+    try {
+      const context = new AudioContext(), oscillator = context.createOscillator(), gain = context.createGain()
+      oscillator.type = 'sine'; oscillator.frequency.value = correct ? 620 : 250
+      gain.gain.setValueAtTime(0.03, context.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.16)
+      oscillator.connect(gain); gain.connect(context.destination); oscillator.start(); oscillator.stop(context.currentTime + 0.16)
+      oscillator.onended = () => { void context.close() }
+    } catch {}
+  }
+  function toggleSound() { onUpdateVocabulary(workspace.id, { ...progress, soundEnabled: !progress.soundEnabled }) }
+  function toggleMusic() {
+    const turnOn = !progress.musicEnabled
+    if (!turnOn) stopMusic()
+    else if (typeof window !== 'undefined' && window.AudioContext) {
+      try {
+        const context = new AudioContext(), gain = context.createGain(), nodes: OscillatorNode[] = []
+        gain.gain.value = 0.012; gain.connect(context.destination)
+        ;[130.81, 164.81, 196].forEach((frequency) => {
+          const oscillator = context.createOscillator()
+          oscillator.type = 'sine'; oscillator.frequency.value = frequency; oscillator.connect(gain); oscillator.start(); nodes.push(oscillator)
+        })
+        musicRef.current = { context, nodes, gain }
+      } catch {}
+    }
+    onUpdateVocabulary(workspace.id, { ...progress, musicEnabled: turnOn })
+  }
+  function selectPerk(id: typeof equippedPerk) {
+    if (activeRun?.status === 'in-progress') return
+    onUpdateVocabulary(workspace.id, { ...progress, selectedCharacterId: id })
+  }
+  function selectCosmetic(slot: keyof typeof progress.cosmetics, value: typeof equippedPerk) {
+    if (activeRun?.status === 'in-progress') return
+    onUpdateVocabulary(workspace.id, { ...progress, cosmetics: { ...progress.cosmetics, [slot]: value } })
+  }
+  function setTranslationTarget(languageId: LanguageId) {
+    if (languageId === workspace.id) return
+    onUpdateVocabulary(workspace.id, { ...progress, translationTargetLanguageId: languageId })
+  }
+  function persistRun(nextProgress: VocabularyGameProgress, run: VocabularyRun) {
+    onUpdateVocabulary(workspace.id, { ...nextProgress, activeRun: run })
+  }
+  function startRun(kind: 'board' | 'practice', level: number | null, mode: VocabularyGameMode) {
+    if (activeRun?.status === 'in-progress') {
+      if (activeRun.level === level && activeRun.kind === kind) setScreen('play')
+      else setMessage('Retomá primero la partida que ya está en curso para conservar su posición.')
+      return
+    }
+    const difficulty = level ? difficultyForLevel(level) : 5
+    const count = kind === 'board' ? questionCountForLevel(level ?? 1) : 10
+    const available = (level ? wordsForLevel(level) : vocabularyV39).filter((item) => eligibleForMode(mode, item.id, workspace.id))
+    if (available.length < count) {
+      setMessage('Esta modalidad no tiene suficientes entradas revisadas para armar una ronda completa en este idioma.')
+      return
+    }
+    const selected = randomize(available).slice(0, count)
+    const run = startVocabularyRun({
+      id: randomId(), languageId: workspace.id, variantId: workspace.variantId, kind, level, mode, difficulty,
+      questionIds: selected.map((item) => item.id), now: now(),
+    }, activeRun)
+    persistRun(progress, run)
+    setMessage('')
+    setSkillMessage('')
+    setScreen('play')
+  }
+  function startLevel(level: number) {
+    if (level > progress.highestCompletedLevel + 1) return
+    startRun('board', level, modeForLevel(level))
+  }
+  function abandonRun() {
+    if (!activeRun) return
+    onUpdateVocabulary(workspace.id, { ...progress, activeRun: undefined })
+    setMessage(''); setSkillMessage('')
+  }
+  function startPractice() { startRun('practice', null, selectedMode) }
+  function saveDraft(draft: string[]) {
+    if (!activeRun || activeRun.status !== 'in-progress') return
+    persistRun(progress, { ...activeRun, draft, updatedAt: now() })
+  }
+  function finishRun(run: VocabularyRun, nextProgress: VocabularyGameProgress) {
+    const result = finishVocabularyRun(nextProgress, run, { now: now(), day: currentDay() })
+    onUpdateVocabulary(workspace.id, result.progress)
+    playTone(result.run.passed === true)
+    setScreen('result')
+  }
+  function submitAnswer(response: string) {
+    if (!activeRun || !currentQuestion || activeRun.status !== 'in-progress' || saveStatus === 'error') return
+    const evaluated = evaluateV39Response(currentQuestion, response, workspace.id)
+    const run = answerVocabularyQuestion(activeRun, response, evaluated.status, now())
+    const nextProgress = recordVocabularyActivity(progress, activeRun.mode, currentQuestion.itemId, evaluated.status)
+    setSkillMessage('')
+    if (evaluated.status === 'correct' || evaluated.status === 'incorrect') playTone(evaluated.status === 'correct')
+    if (run.lives === 0) { finishRun(run, nextProgress); return }
+    persistRun(nextProgress, run)
+  }
+  function memoryPair(firstPairId: string, secondPairId: string) {
+    if (!activeRun || !currentQuestion || activeRun.status !== 'in-progress') return
+    const evaluation = evaluateV39MemoryPair(currentQuestion, firstPairId, secondPairId)
+    if (evaluation.status === 'incorrect') { submitMemoryMistake(firstPairId, secondPairId); return }
+    const matched = [...new Set([...activeRun.matchedPairs, firstPairId])]
+    if (matched.length === currentQuestion.pairs.length) {
+      const run = answerVocabularyQuestion({ ...activeRun, matchedPairs: matched }, 'memory-complete', 'correct', now())
+      const nextProgress = recordVocabularyActivity(progress, activeRun.mode, currentQuestion.itemId, 'correct')
+      playTone(true)
+      persistRun(nextProgress, run)
+    } else {
+      playTone(true)
+      persistRun(progress, { ...activeRun, matchedPairs: matched, draft: [], updatedAt: now() })
+    }
+  }
+  function submitMemoryMistake(firstPairId: string, secondPairId: string) {
+    if (!activeRun || !currentQuestion) return
+    const response = 'memory-mismatch:' + firstPairId + ':' + secondPairId
+    const run = answerVocabularyQuestion(activeRun, response, 'incorrect', now())
+    const nextProgress = recordVocabularyActivity(progress, activeRun.mode, currentQuestion.itemId, 'incorrect')
+    setSkillMessage('')
+    playTone(false)
+    if (run.lives === 0) finishRun(run, nextProgress)
+    else persistRun(nextProgress, run)
+  }
+  function nextQuestion() {
+    if (!activeRun) return
+    if (activeRun.questionIndex + 1 >= activeRun.questionIds.length) { finishRun(activeRun, progress); return }
+    const next = advanceVocabularyQuestion(activeRun, now())
+    if (next === activeRun) return
+    persistRun(progress, next)
+    setSkillMessage('')
+  }
+  function useSkill() {
+    if (!activeRun || !currentQuestion) return
+    const result = useCharacterSkill(progress, activeRun)
+    if (!result.usable) { setMessage(result.effect); return }
+    let detail = result.effect
+    if (equippedPerk === 'traveler') detail += ' ' + currentQuestion.expected.slice(0, 1) + ' · ' + [...currentQuestion.expected].length + ' letras.'
+    if (equippedPerk === 'mage') {
+      const letters = [...currentQuestion.expected], middle = letters[Math.floor(letters.length / 2)] ?? ''
+      detail += ' «' + middle + '»'
+    }
+    setSkillMessage(detail)
+    setMessage('')
+    persistRun(result.progress, result.run)
+    playTone(true)
+  }
+  function leaveRun() {
+    // La partida queda guardada y se retoma desde el mapa: no hace falta confirmar.
+    setScreen('map')
+  }
+  function retryFailed() {
+    if (!activeRun || activeRun.status !== 'failed' || activeRun.level === null) return
+    const prior = { ...progress, activeRun: undefined }
+    const allowed = startVocabularyRun({
+      id: randomId(), languageId: workspace.id, variantId: workspace.variantId, kind: 'board',
+      level: activeRun.level, mode: activeRun.mode, difficulty: activeRun.difficulty,
+      questionIds: activeRun.questionIds, now: now(),
+    }, undefined)
+    onUpdateVocabulary(workspace.id, { ...prior, activeRun: allowed })
+    setScreen('play')
+  }
+  function resetScreenToMap() { setScreen('map') }
+  const completedRun = activeRun?.status === 'completed' || activeRun?.status === 'failed' ? activeRun : undefined
+  const latestLevel = progress.highestCompletedLevel
+
+  return <div className="content-view v39-game" lang={workspace.variantId}>
+    <header className="v39-game-header">
+      <div className="v39-brand-line"><span className="v39-game-mark">✦</span><div><span className="v39-eyebrow">VOCABLY · AVENTURA</span><h2>{ui.adventure}</h2></div></div>
+      <div className="v39-audio-controls">
+        <button type="button" aria-pressed={progress.soundEnabled} onClick={toggleSound}>{progress.soundEnabled ? '♫' : '♪'} {ui.sound}</button>
+        <button type="button" aria-pressed={progress.musicEnabled} onClick={toggleMusic}>{progress.musicEnabled ? '♫' : '♪'} {ui.music}</button>
+      </div>
+    </header>
+    <section className="v39-language-picker" aria-label={ui.selectLanguage}>
+      <div className="v39-picker-top"><span className="v39-eyebrow">{ui.selectLanguage}</span><span>{displayLanguageName(workspace)}</span></div>
+      <div className="v39-language-buttons">{languageProfiles.map((profile) => {
+        const item = workspaces.find((candidate) => candidate.id === profile.id)!
+        const active = profile.id === workspace.id
+        const level = item.gameProgress.vocabulary.highestCompletedLevel
+        return <button key={profile.id} type="button" className={active ? 'active' : ''} aria-pressed={active} onClick={() => onSelectLanguage(profile.id)}>
+          <strong>{profile.id === 'es-AR' ? 'ES' : profile.id === 'en' ? 'EN' : profile.id === 'de' ? 'DE' : profile.id === 'it' ? 'IT' : 'PT'}</strong><small>{level ? 'Lv. ' + (level + 1) : ui.available}</small>
+        </button>
+      })}</div>
+      {workspace.id === 'en' && <label className="v39-variant-picker">{ui.selectVariant}<select value={workspace.variantId} onChange={(event) => onSelectVariant('en', event.target.value as RegionalVariantId)}><option value="en-US">English (United States) · en-US</option><option value="en-GB">English (United Kingdom) · en-GB</option></select></label>}
+      <p className="v39-engine-note">Motor {workspace.variantId}: análisis {engineCapabilities.analysis ? 'disponible' : 'pendiente'} · validación {engineCapabilities.validation ? 'disponible' : 'pendiente'} · {ui.source}</p>
+    </section>
+
+    {screen === 'map' && <>
+      <section className="v39-hero-panel">
+        <div><span className="v39-eyebrow">{workspace.variantId.toUpperCase()} · {ui.level} {workspace.studyLevel}</span><h1>{ui.board}</h1><p>{ui.mapHint}</p></div>
+        <div className="v39-hero-character"><GameCharacter cosmetics={progress.cosmetics}/><span>Tu protagonista</span></div>
+      </section>
+      <section className="v39-stats-strip" aria-label={ui.practiceStats}>
+        <div><small>{ui.level}</small><strong>{playerLevel}</strong><span>{progress.experience} XP</span></div>
+        <div><small>{ui.coins}</small><strong>◈ {progress.coins}</strong><span>{ui.firstWinOnly}</span></div>
+        <div><small>{ui.stars}</small><strong>★ {progress.stars}</strong><span>{latestLevel}/{V39_LEVEL_COUNT}</span></div>
+        <div><small>{ui.streak}</small><strong>✦ {progress.currentStreak}</strong><span>{ui.accuracy}: {practiceTotal ? Math.round(progress.totalCorrect / practiceTotal * 100) : '—'}%</span></div>
+      </section>
+      {activeRun?.status === 'in-progress' && <div className="v39-resume-banner"><GameCharacter cosmetics={progress.cosmetics}/><div><strong>{ui.resume} · {questionModeLabel(activeRun.mode, workspace.id)}</strong><span>{activeRun.kind === 'board' ? ui.level + ' ' + activeRun.level : ui.freePractice} · {activeRun.lives}/{activeRun.maxLives} {ui.lives}</span></div><div className="v39-resume-actions"><button type="button" className="v39-button secondary" onClick={abandonRun}>{ui.abandon}</button><button type="button" className="v39-button primary" onClick={() => setScreen('play')}>{ui.resume} →</button></div></div>}
+      {message && <p className="v39-inline-message" role="status">{message}</p>}
+      <V39Board languageId={workspace.id} progress={progress} cosmetics={progress.cosmetics} onStart={startLevel}/>
+      <section className="v39-character-section">
+        <header><div><span className="v39-eyebrow">TU PROTAGONISTA</span><h2>Personalizá tu apariencia</h2></div><button type="button" className="v39-text-button" aria-expanded={showCharacters} onClick={() => setShowCharacters(!showCharacters)}>{showCharacters ? '−' : '+'}</button></header>
+        {showCharacters && <div className="v39-customizer"><div className="v39-character-preview"><GameCharacter cosmetics={progress.cosmetics}/><strong>Tu protagonista</strong></div><div className="v39-cosmetic-controls">{(['head', 'outfit', 'accessory'] as const).map((slot) => <label key={slot}><span>{slot === 'head' ? 'Sombrero' : slot === 'outfit' ? 'Ropa' : 'Accesorio'}</span><select value={progress.cosmetics[slot]} disabled={activeRun?.status === 'in-progress'} onChange={(event) => selectCosmetic(slot, event.target.value as typeof equippedPerk)}>{characterIds.map((id) => <option key={id} value={id}>{cosmeticLabels[id]}</option>)}</select></label>)}</div></div>}
+        <div className="v39-perk-section"><span className="v39-eyebrow">HABILIDAD EQUIPADA</span><p>La habilidad se guarda por separado de la apariencia.</p><div className="v39-character-grid">{characterIds.map((id) => {
+          const detail = characterDetails[id][workspace.id], selected = equippedPerk === id
+          return <button type="button" key={id} className={'v39-character-card ' + (selected ? 'selected' : '')} aria-pressed={selected} disabled={activeRun?.status === 'in-progress'} onClick={() => selectPerk(id)}>
+            <strong>{detail.ability}</strong><small>{detail.description}</small>{selected && <em>{ui.selected}</em>}
+          </button>
+        })}</div></div>
+      </section>
+      <section className="v39-practice-panel">
+        <div><span className="v39-eyebrow">{ui.freePractice}</span><h2>{ui.chooseMode}</h2><p>10 actividades · sin recompensas de nivel · datos del espacio {workspace.id}</p></div>
+        <label className="v39-mode-select">{ui.chooseMode}<select value={selectedMode} onChange={(event) => setSelectedMode(event.target.value as VocabularyGameMode)} disabled={activeRun?.status === 'in-progress'}>
+          {(['immersion','meaning','synonym','antonym','complete','scramble','memory','intruder','order','grammar','listening','conjugation'] as VocabularyGameMode[]).map((mode) => <option key={mode} value={mode}>{questionModeLabel(mode, workspace.id)}</option>)}
+        </select></label>
+        {activeRun?.status === 'in-progress' && <p className="v39-locked-note">{ui.lockedByRun}</p>}
+        <button type="button" className="v39-button primary" onClick={startPractice} disabled={activeRun?.status === 'in-progress'}>{ui.startPractice} →</button>
+      </section>
+      {workspace.id === 'es-AR' && workspace.variantId === 'es-AR' && workspace.studyLevel === 'A1' && <section className="v39-academy-link">
+        <div><span>▤</span><div><strong>{ui.academic}</strong><small>{ui.academicText}</small></div></div>
+        <button type="button" className="v39-button secondary" onClick={() => onNavigate('learning')}>Ir a la lección →</button>
+      </section>}
+    </>}
+
+    {screen === 'play' && activeRun?.status === 'in-progress' && currentQuestion && <section className="v39-play-screen">
+      <div className="v39-play-heading"><button className="v39-text-button" type="button" onClick={leaveRun}>← {ui.returnMap}</button><div><span className="v39-eyebrow">{activeRun.kind === 'board' ? (isBossLevel(activeRun.level ?? 0) ? ui.boss : ui.level + ' ' + activeRun.level) : ui.freePractice}</span><strong>{questionModeLabel(activeRun.mode, workspace.id)}</strong></div><div className="v39-lives" aria-label={activeRun.lives + ' ' + ui.lives}>{'♥'.repeat(activeRun.lives)}<i>{'♡'.repeat(activeRun.maxLives - activeRun.lives)}</i></div></div>
+      <div className="v39-progress-track"><span style={{ transform: `translateX(${Math.round((activeRun.questionIndex / activeRun.questionIds.length) * 100) - 100}%)` }}/></div>
+      <div className="v39-progress-label"><span>{activeRun.questionIndex + 1} / {activeRun.questionIds.length}</span><span>{activeRun.kind === 'board' ? ui.level + ' ' + activeRun.level + (isBossLevel(activeRun.level ?? 0) ? ' · ' + ui.bossIntro : '') : ui.freePractice}</span></div>
+      <V39ActivityStage key={activeRun.id + '-' + currentQuestion.id} question={currentQuestion} run={activeRun} languageId={workspace.id} variantId={activeRun.variantId} translateTo={progress.translationTargetLanguageId} skillHint={skillMessage} onDraft={saveDraft} onSubmit={submitAnswer} onMemoryPair={memoryPair} onNext={nextQuestion} onUseSkill={useSkill}/>
+      {saveStatus === 'error' && <p className="v39-save-error" role="alert">{ui.saveError}</p>}
+      <div className="v39-translation-target"><label>{ui.translateTo}<select value={progress.translationTargetLanguageId} onChange={(event) => setTranslationTarget(event.target.value as LanguageId)}>{languageProfiles.filter((profile) => profile.id !== workspace.id).map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}</select></label></div>
+    </section>}
+
+    {screen === 'result' && completedRun && <section className={'v39-result-panel ' + (completedRun.passed ? 'passed' : 'failed')}>
+      <GameCharacter cosmetics={progress.cosmetics}/>
+      <span className="v39-eyebrow">{completedRun.kind === 'practice' ? ui.freePractice : isBossLevel(completedRun.level ?? 0) ? ui.boss : ui.level + ' ' + completedRun.level}</span>
+      <h1>{completedRun.kind === 'practice' ? ui.practiceStats : completedRun.passed ? ui.pass : ui.fail}</h1>
+      <p>{ui.accuracy}: {Math.round((completedRun.accuracy ?? 0) * 100)}% · ✓ {completedRun.correct} · ✗ {completedRun.incorrect}</p>
+      {completedRun.kind === 'board' && completedRun.passed && <div className="v39-result-rewards">
+        <div><strong>+20 XP</strong><span>{ui.experience}</span></div><div><strong>+20 ◈</strong><span>{ui.coins}</span></div><div><strong>+{(completedRun.level ?? 0) % 6 === 0 ? 3 : 1} ★</strong><span>{ui.stars}</span></div>
+      </div>}
+      {completedRun.kind === 'board' && !completedRun.passed && <p>{ui.required}</p>}
+      {completedRun.kind === 'practice' && <p>{ui.firstWinOnly}</p>}
+      <div className="v39-result-actions"><button type="button" className="v39-button secondary" onClick={resetScreenToMap}>{ui.returnMap}</button>
+        {completedRun.status === 'failed' && <button type="button" className="v39-button primary" onClick={retryFailed}>{ui.retry} →</button>}
+      </div>
+    </section>}
+  </div>
+}

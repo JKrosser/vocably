@@ -1,4 +1,5 @@
 export type { GameAnswer, GameAnswerStatus, GameProgress, GameSession } from '../languages/types.ts'
+export type { CharacterCosmetics, GameCharacterId, VocabularyAnswerStatus, VocabularyGameMode, VocabularyGameProgress, VocabularyRun } from '../languages/types.ts'
 export type GameActivity =
   | Readonly<{ id: string; kind: 'definition'; prompt: string; expectedAnswer: string; knownIncorrectAnswers: readonly string[]; feedback: string; conceptId: string }>
   | Readonly<{ id: string; kind: 'scramble'; prompt: string; letters: readonly string[]; expectedAnswer: string; feedback: string; conceptId: string }>

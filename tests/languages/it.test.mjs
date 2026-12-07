@@ -6,7 +6,7 @@ import { analyzeNoun, analyzeVerb, conjugatePresent, expectedArticleForLemma, pl
 const variantId = 'it-IT'
 
 test('Italian engine exposes only implemented deterministic capabilities', async () => {
-  assert.deepEqual(engine.getCapabilities(variantId), { analysis: true, validation: true, explanation: true, learning: false, translation: false, correction: false })
+  assert.deepEqual(engine.getCapabilities(variantId), { analysis: true, validation: true, explanation: true, learning: false, translation: true, correction: true })
   assert.deepEqual(await engine.learning.prepare({ moduleId: 'it-a', title: 'Presente', variantId }), { status: 'not-configured', engineId: 'it', variantId, capability: 'learning' })
   assert.deepEqual(await engine.translation.translate({ sourceLanguageId: 'es-AR', sourceVariantId: 'es-AR', targetLanguageId: 'it', targetVariantId: variantId, text: 'Hola' }), { status: 'not-configured', engineId: 'it', variantId, capability: 'translation' })
 })
@@ -109,4 +109,45 @@ test('explanations are tied to a detected documented issue; unrelated or unsuppo
   assert.equal(explained.status, 'ready')
   assert.match(explained.value.explanation, /genere e il numero/u)
   assert.deepEqual(await engine.explain({ text: 'La casa', issueCode: 'IT-NOMINAL-ARTICLE-FORM', variantId }), { status: 'not-configured', engineId: 'it', variantId, capability: 'explanation' })
+})
+
+test('Italian correction fixes common learner errors and explains each change', async () => {
+  const result = await engine.correction.correct({ text: 'io parla italiano perche vivo a la periferia con il amico y un studente.', variantId })
+  assert.equal(result.status, 'ready')
+  assert.equal(result.value.correctedText, "Io parlo italiano perché vivo alla periferia con l'amico e uno studente.")
+  assert.ok(result.value.changes.every((change) => change.explanation.length > 10))
+})
+
+test('Italian correction handles avere, essere, contractions and doubled consonants', async () => {
+  const fix = async (text) => (await engine.correction.correct({ text, variantId })).value.correctedText
+  assert.equal(await fix('Lui a fame e loro anno detto che la citta e molto bella.'), 'Lui ha fame e loro hanno detto che la città è molto bella.')
+  assert.equal(await fix("Non e vero, qual'è il problema? Vorrei un pò di caffe nel il bar."), "Non è vero, qual è il problema? Vorrei un po' di caffè nel bar.")
+  assert.equal(await fix('Mi piace aprezzare le cose semplici.'), 'Mi piace apprezzare le cose semplici.')
+})
+
+test('Italian correction leaves correct text untouched', async () => {
+  for (const text of [
+    'Il sistema funziona bene, ma il problema è che non abbiamo abbastanza tempo.',
+    'Lo zaino di Marco è sul tavolo. Gli studenti hanno già fatto i compiti.',
+    'Lei parla tre lingue. Io e lei ci conosciamo da dieci anni. Questo e quello.',
+    "Purtroppo l'aereo era in ritardo e siamo arrivati a Roma solo verso mezzanotte.",
+  ]) {
+    const result = await engine.correction.correct({ text, variantId })
+    assert.deepEqual(result.value.changes, [], text)
+  }
+})
+
+test('Italian corrector restores «ho» after a conjunction or a time adverb', async () => {
+  const fix = async (text) => (await engine.correction.correct({ text, variantId })).value.correctedText
+  assert.equal(await fix('Sono uscito e o mangiato una pizza.'), 'Sono uscito e ho mangiato una pizza.')
+  assert.equal(await fix('Ieri o visto Marco.'), 'Ieri ho visto Marco.')
+  assert.equal(await fix('Vuoi tè o caffè?'), 'Vuoi tè o caffè?')
+})
+
+test('Italian corrector agrees piacere and c\'è / ci sono with what follows', async () => {
+  const fix = async (text) => (await engine.correction.correct({ text, variantId })).value.correctedText
+  assert.equal(await fix('Mi piace molto le persone.'), 'Mi piacciono molto le persone.')
+  assert.equal(await fix('Mi piacciono il mare.'), 'Mi piace il mare.')
+  assert.equal(await fix("C'è molti turisti."), 'Ci sono molti turisti.')
+  assert.equal(await fix('Mi piace leggere e mi piacciono i libri.'), 'Mi piace leggere e mi piacciono i libri.')
 })

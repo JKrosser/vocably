@@ -1,0 +1,8 @@
+.sortable-words{display:grid;gap:8px;width:min(100%,440px);margin:0;padding:0;list-style:none}
+.sortable-words li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:9px 14px;border:1px solid var(--line,#2a2c33);border-radius:12px;background:var(--panel2,#1b1c20);color:var(--text,#e8eadf);font-size:17px;font-weight:650;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-align:left}
+.sortable-words li i{color:var(--muted,#8b919c);font-style:normal;font-size:18px;line-height:1}
+.sortable-words li:focus-visible{outline:2px solid var(--accent,#b8f36b);outline-offset:2px}
+.sortable-words li.is-dragging{position:relative;z-index:5;border-color:var(--accent,#b8f36b);background:#22291e;box-shadow:0 10px 26px rgba(0,0,0,.5);cursor:grabbing}
+.sortable-words.is-disabled li{cursor:default;touch-action:auto;opacity:.75}
+.sortable-words.is-disabled li i{visibility:hidden}
+.sortable-hint{margin:0 0 8px;color:var(--muted,#8b919c);font-size:13px}

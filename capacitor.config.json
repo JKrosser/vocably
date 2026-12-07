@@ -1,0 +1,7 @@
+{
+  "appId": "com.nacho.vocably",
+  "appName": "Vocably",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#101214" },
+  "plugins": { "SystemBars": { "insetsHandling": "css", "style": "DARK" } }
+}
