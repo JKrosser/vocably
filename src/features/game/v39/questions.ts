@@ -171,6 +171,14 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
 const options = (correct: string, values: readonly string[], random: () => number, maximum = 4): QuestionOption[] =>
   shuffled([correct, ...shuffled(uniqueDistractors(correct, values), random).slice(0, maximum - 1)], random).map((text, index) => ({ id: 'option-' + index, text }))
 
+/** «Encontrá el intruso»: el contrario (correcta), el sinónimo como trampa y dos palabras más. Nunca la de la consigna. */
+function intruderOptions(entry: Readonly<{ word: string; synonym: string; antonym: string }>, words: readonly string[], random: () => number): QuestionOption[] {
+  const key = (value: string) => value.trim().normalize('NFC').toLocaleLowerCase()
+  const taken = new Set([key(entry.word), key(entry.antonym), key(entry.synonym)])
+  const fillers = shuffled(words.filter((word) => !taken.has(key(word))), random).slice(0, 2)
+  return options(entry.antonym, [...(key(entry.synonym) === key(entry.word) ? [] : [entry.synonym]), ...fillers, ...shuffled(words.filter((word) => !taken.has(key(word))), random)], random, 4)
+}
+
 /** Distractores sin repetidos (sin distinguir mayúsculas) y distintos de la respuesta correcta. */
 function uniqueDistractors(correct: string, values: readonly string[]): string[] {
   const key = (value: string) => value.trim().normalize('NFC').toLocaleLowerCase()
@@ -225,7 +233,7 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
     case 'memory':
       return { ...base, prompt: text.memoryPrompt, hint: text.memory, expected: 'memory-complete', pairs: buildPairs(item, languageId, random) }
     case 'intruder':
-      return { ...base, prompt: entry.word, hint: text.intruder, expected: entry.antonym, options: options(entry.antonym, [entry.synonym, entry.word], random, 3) }
+      return { ...base, prompt: entry.word, hint: text.intruder, expected: entry.antonym, options: intruderOptions(entry, all.map((value) => value.word), random) }
     case 'order':
       return { ...base, prompt: shuffled(sentence, random).join('  /  '), hint: text.order, expected: sentence.join(' '), fragments: sentence }
     case 'grammar':

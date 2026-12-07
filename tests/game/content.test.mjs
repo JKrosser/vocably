@@ -29,3 +29,24 @@ test('una palabra escrita en otro idioma se explica en vez de decir solo «no ev
   assert.equal(explainUnknownAnswer('it', 'enfermo', 'es-AR'), '«enfermo» è spagnolo. Qui serve la parola in italiano.')
   assert.match(explainUnknownAnswer('es-AR', 'zzzz'), /«zzzz» no está entre las palabras de este juego en español/u)
 })
+
+test('el intruso siempre tiene 4 opciones distintas y nunca la palabra de la consigna', async () => {
+  const { buildV39Question } = await import('../../src/features/game/v39/questions.ts')
+  const { vocabularyV39 } = await import('../../src/features/game/v39/content.ts')
+  for (const languageId of ['es-AR', 'en', 'de', 'it', 'pt-BR']) for (const item of vocabularyV39) {
+    const question = buildV39Question(item, 'intruder', languageId)
+    const texts = question.options.map((option) => option.text.trim().toLocaleLowerCase())
+    assert.equal(new Set(texts).size, 4, item.id + ' ' + languageId)
+    assert.ok(!texts.includes(question.prompt.trim().toLocaleLowerCase()), item.id + ' ' + languageId)
+    assert.ok(question.options.some((option) => option.text === question.expected))
+  }
+})
+test('ordenar la frase usa el ejemplo de la palabra y la gramática varía entre palabras', async () => {
+  const { buildV39Question } = await import('../../src/features/game/v39/questions.ts')
+  const { vocabularyV39 } = await import('../../src/features/game/v39/content.ts')
+  const order = buildV39Question(vocabularyV39[0], 'order', 'it')
+  assert.equal(order.expected, vocabularyV39[0].it.example)
+  assert.ok(order.fragments.length >= 3)
+  const grammar = new Set(vocabularyV39.slice(0, 60).map((item) => buildV39Question(item, 'grammar', 'it').expected))
+  assert.ok(grammar.size >= 6)
+})
