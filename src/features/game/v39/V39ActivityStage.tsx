@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LanguageId, RegionalVariantId, VocabularyRun } from '../../languages/types.ts'
 import { wordByText, wordById, languageKey } from './content.ts'
 import type { V39Question } from './questions.ts'
-import { explainUnknownAnswer, gameUi } from './ui.ts'
+import { dontKnowLabel, explainUnknownAnswer, gameUi } from './ui.ts'
 import { languageOfAnswer, localizeTranslation, questionModeLabel } from './questions.ts'
 import { toleranceNote } from './evaluation.ts'
 import { translateSnippet } from '../../languages/services/snippetTranslation.ts'
@@ -20,6 +20,8 @@ type Props = {
   onSubmit: (response: string) => void
   onMemoryPair: (firstPairId: string, secondPairId: string) => void
   onNext: () => void
+  /** «No la sé»: se rinde en esta pregunta. */
+  onGiveUp: () => void
   onUseSkill: () => void
 }
 
@@ -36,7 +38,7 @@ function ClickableText({ text, languageId, onLookup, allWords = false, uniform =
   })}</>
 }
 
-export function V39ActivityStage({ question, run, languageId, variantId, translateTo, skillHint, onDraft, onSubmit, onMemoryPair, onNext, onUseSkill }: Props) {
+export function V39ActivityStage({ question, run, languageId, variantId, translateTo, skillHint, onDraft, onSubmit, onMemoryPair, onNext, onGiveUp, onUseSkill }: Props) {
   const ui = gameUi(languageId)
   const lastAnswer = [...run.answers].reverse().find((answer) => answer.itemId === question.itemId)
   const locked = lastAnswer?.status === 'correct' || (lastAnswer?.status === 'incorrect' && question.mode !== 'memory')
@@ -241,6 +243,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
     {question.mode === 'immersion' || question.mode === 'complete' || question.mode === 'listening' || question.mode === 'conjugation' ? <div className="v39-answer-tools">
       {question.mode === 'listening' && <button type="button" className="v39-button secondary" onClick={() => speak(question.expected)}>♫ {ui.listen}</button>}
       {renderInput()}
+      {!locked && <button type="button" className="v39-give-up" onClick={onGiveUp}>{dontKnowLabel(languageId)}</button>}
     </div> : null}
     {question.mode === 'scramble' ? <div className="v39-letter-game">
       <div className="v39-built-word" aria-live="polite">{run.draft.map((id) => keyLetters[Number(id)]?.text).join('')}</div>

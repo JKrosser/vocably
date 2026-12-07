@@ -180,9 +180,10 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     playTone(result.run.passed === true)
     setScreen('result')
   }
-  function submitAnswer(response: string) {
+  /** `giveUp`: la persona no sabe la respuesta. Cuenta como incorrecta, muestra la solución y deja avanzar. */
+  function submitAnswer(response: string, giveUp = false) {
     if (!activeRun || !currentQuestion || activeRun.status !== 'in-progress' || saveStatus === 'error') return
-    const evaluated = evaluateV39Response(currentQuestion, response, workspace.id)
+    const evaluated = giveUp ? { status: 'incorrect' as const } : evaluateV39Response(currentQuestion, response, workspace.id)
     const run = answerVocabularyQuestion(activeRun, response, evaluated.status, now())
     const nextProgress = recordVocabularyActivity(progress, activeRun.mode, currentQuestion.itemId, evaluated.status)
     setSkillMessage('')
@@ -321,7 +322,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
       <div className="v39-play-heading"><button className="v39-text-button" type="button" onClick={leaveRun}>← {ui.returnMap}</button><div><span className="v39-eyebrow">{activeRun.kind === 'board' ? (isBossLevel(activeRun.level ?? 0) ? ui.boss : ui.level + ' ' + activeRun.level) : ui.freePractice}</span><strong>{questionModeLabel(activeRun.mode, workspace.id)}</strong></div><div className="v39-lives" aria-label={activeRun.lives + ' ' + ui.lives}>{'♥'.repeat(activeRun.lives)}<i>{'♡'.repeat(activeRun.maxLives - activeRun.lives)}</i></div></div>
       <div className="v39-progress-track"><span style={{ transform: `translateX(${Math.round((activeRun.questionIndex / activeRun.questionIds.length) * 100) - 100}%)` }}/></div>
       <div className="v39-progress-label"><span>{activeRun.questionIndex + 1} / {activeRun.questionIds.length}</span><span>{activeRun.kind === 'board' ? ui.level + ' ' + activeRun.level + (isBossLevel(activeRun.level ?? 0) ? ' · ' + ui.bossIntro : '') : ui.freePractice}</span></div>
-      <V39ActivityStage key={activeRun.id + '-' + currentQuestion.id} question={currentQuestion} run={activeRun} languageId={workspace.id} variantId={activeRun.variantId} translateTo={progress.translationTargetLanguageId} skillHint={skillMessage} onDraft={saveDraft} onSubmit={submitAnswer} onMemoryPair={memoryPair} onNext={nextQuestion} onUseSkill={useSkill}/>
+      <V39ActivityStage key={activeRun.id + '-' + currentQuestion.id} question={currentQuestion} run={activeRun} languageId={workspace.id} variantId={activeRun.variantId} translateTo={progress.translationTargetLanguageId} skillHint={skillMessage} onDraft={saveDraft} onSubmit={submitAnswer} onMemoryPair={memoryPair} onNext={nextQuestion} onGiveUp={() => submitAnswer('', true)} onUseSkill={useSkill}/>
       {saveStatus === 'error' && <p className="v39-save-error" role="alert">{ui.saveError}</p>}
       <div className="v39-translation-target"><label>{ui.translateTo}<select value={progress.translationTargetLanguageId} onChange={(event) => setTranslationTarget(event.target.value as LanguageId)}>{languageProfiles.filter((profile) => profile.id !== workspace.id).map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}</select></label></div>
     </section>}

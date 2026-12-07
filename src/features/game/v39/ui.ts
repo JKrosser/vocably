@@ -128,3 +128,7 @@ export function explainUnknownAnswer(languageId: LanguageId, word: string, other
   const template = other ? wrongLanguage[key] : unknownWord[key]
   return template.replace('{word}', word.trim()).replace('{other}', other ? names[languageKey[other]] : '').replace('{target}', names[key])
 }
+
+const dontKnow: Readonly<Record<keyof typeof labels, string>> = { es: 'No la sé · ver la respuesta', en: 'I don’t know · show the answer', de: 'Weiß ich nicht · Lösung zeigen', it: 'Non lo so · mostra la risposta', pt: 'Não sei · ver a resposta' }
+/** Texto del botón para rendirse en una pregunta de escribir. */
+export function dontKnowLabel(languageId: LanguageId): string { return dontKnow[languageKey[languageId]] }
