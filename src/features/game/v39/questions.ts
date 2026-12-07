@@ -222,6 +222,11 @@ export function answerIsKnownWord(languageId: LanguageId, answer: string): boole
   return vocabularyV39.some((item) => item[key].word.normalize('NFC').toLocaleLowerCase() === normalized)
 }
 
+/** Si la respuesta es una palabra del vocabulario en otro idioma, devuelve cuál. */
+export function languageOfAnswer(answer: string, except: LanguageId): LanguageId | undefined {
+  return (Object.keys(languageKey) as LanguageId[]).find((id) => id !== except && answerIsKnownWord(id, answer))
+}
+
 export function localizeTranslation(item: V39Lexeme, targetLanguageId: LanguageId): string {
   return item[languageKey[targetLanguageId]].word
 }

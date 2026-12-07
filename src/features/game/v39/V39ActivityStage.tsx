@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LanguageId, RegionalVariantId, VocabularyRun } from '../../languages/types.ts'
 import { wordByText, wordById, languageKey } from './content.ts'
 import type { V39Question } from './questions.ts'
-import { gameUi } from './ui.ts'
-import { localizeTranslation, questionModeLabel } from './questions.ts'
+import { explainUnknownAnswer, gameUi } from './ui.ts'
+import { languageOfAnswer, localizeTranslation, questionModeLabel } from './questions.ts'
 import { toleranceNote } from './evaluation.ts'
 import { translateSnippet } from '../../languages/services/snippetTranslation.ts'
 
@@ -40,7 +40,10 @@ export function V39ActivityStage({ question, run, languageId, variantId, transla
   const ui = gameUi(languageId)
   const lastAnswer = [...run.answers].reverse().find((answer) => answer.itemId === question.itemId)
   const locked = lastAnswer?.status === 'correct' || (lastAnswer?.status === 'incorrect' && question.mode !== 'memory')
-  const statusCopy = lastAnswer?.status === 'correct' ? ui.correct : lastAnswer?.status === 'incorrect' ? ui.incorrect : lastAnswer?.status === 'not-evaluable' ? ui.notEvaluable : ''
+  // Una palabra escrita que no se pudo evaluar: se dice por qué (otro idioma, o fuera del vocabulario del juego).
+  const typedWord = lastAnswer?.status === 'not-evaluable' && !question.options.length && question.mode !== 'scramble' && question.mode !== 'order' && question.mode !== 'memory' ? lastAnswer.response.trim() : ''
+  const unknownCopy = typedWord && !typedWord.includes(' ') ? explainUnknownAnswer(languageId, typedWord, languageOfAnswer(typedWord, languageId)) : ''
+  const statusCopy = lastAnswer?.status === 'correct' ? ui.correct : lastAnswer?.status === 'incorrect' ? ui.incorrect : lastAnswer?.status === 'not-evaluable' ? (unknownCopy || ui.notEvaluable) : ''
   const [consultation, setConsultation] = useState<{ title: string; source: string; text?: string; message?: string } | null>(null)
   const [usedSkill, setUsedSkill] = useState(false)
   const [orderedIds, setOrderedIds] = useState<string[]>(run.draft)
@@ -59,7 +62,28 @@ export function V39ActivityStage({ question, run, languageId, variantId, transla
   })
   const keyLetters = useMemo(() => question.fragments.map((letter, index) => ({ id: String(index), text: letter })), [question])
   const lookupRequest = useRef(0)
-  async function lookup(word: string, context: string) {
+const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === 'incorrect' && question.mode !== 'memory')
+  // Con la respuesta ya enviada, Enter también avanza. No cuenta la tecla mantenida (la misma pulsación que envió)
+  // ni un Enter dado sobre otro botón, enlace o campo, que conserva su función.
+  const advance = useRef(onNext)
+  useEffect(() => { advance.current = onNext })
+  useEffect(() => {
+    if (!canAdvance) return
+    // El Enter que envió la respuesta todavía está en curso cuando aparece el botón: se ignora ese y se escucha el siguiente.
+    let armed = false
+    const arm = window.setTimeout(() => { armed = true }, 200)
+    const onKey = (event: KeyboardEvent) => {
+      if (!armed || event.key !== 'Enter' || event.repeat || event.isComposing) return
+      const target = event.target as HTMLElement | null
+      if (target?.closest('button, a, select, textarea, [contenteditable], .modal')) return
+      event.preventDefault()
+      advance.current()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => { window.clearTimeout(arm); window.removeEventListener('keydown', onKey) }
+  }, [canAdvance])
+
+    async function lookup(word: string, context: string) {
     const request = ++lookupRequest.current
     const item = wordByText(languageId, word)
     if (item) {
@@ -247,7 +271,7 @@ export function V39ActivityStage({ question, run, languageId, variantId, transla
     <div className="v39-question-footer">
       <div className="v39-lookup-note">Tocá cualquier palabra de la consigna para traducirla.</div>
       {consultation && <div className="v39-context-card" role="dialog" aria-label={consultation.title}><div><span>{consultation.title}</span><strong>{consultation.source}</strong><p>{consultation.message ?? consultation.text ?? ui.translationPending}</p></div><div className="v39-context-actions"><button type="button" className="v39-context-button" onClick={() => speak(consultation.source)}>♫ {ui.listen}</button><button type="button" className="v39-translation-clear" aria-label="Cerrar consulta" onClick={() => setConsultation(null)}>×</button></div></div>}
-      {(lastAnswer?.status === 'correct' || (lastAnswer?.status === 'incorrect' && question.mode !== 'memory')) && <button type="button" className="v39-button primary" onClick={onNext}>{ui.next} →</button>}
+      {canAdvance && <button type="button" className="v39-button primary" onClick={onNext}>{ui.next} →</button>}
     </div>
   </article>
 }

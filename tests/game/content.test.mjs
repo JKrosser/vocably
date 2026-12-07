@@ -20,3 +20,12 @@ test('game formats use only reviewed forms, definitions, pairs and sentences', (
   assert.deepEqual(activities.find((item) => item.kind === 'sentence').expectedOrder, esArA1Lesson.exercises.find((item) => item.id === 'order-vos-sos').expectedOrder)
   assert.deepEqual(activities.find((item) => item.kind === 'memory').pairs.map((pair) => pair.term), ['vos', 'sos'])
 })
+
+test('una palabra escrita en otro idioma se explica en vez de decir solo «no evaluable»', async () => {
+  const { languageOfAnswer } = await import('../../src/features/game/v39/questions.ts')
+  const { explainUnknownAnswer } = await import('../../src/features/game/v39/ui.ts')
+  assert.equal(languageOfAnswer('enfermo', 'it'), 'es-AR')
+  assert.equal(languageOfAnswer('zzzz', 'it'), undefined)
+  assert.equal(explainUnknownAnswer('it', 'enfermo', 'es-AR'), '«enfermo» è spagnolo. Qui serve la parola in italiano.')
+  assert.match(explainUnknownAnswer('es-AR', 'zzzz'), /«zzzz» no está entre las palabras de este juego en español/u)
+})

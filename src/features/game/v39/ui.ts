@@ -96,3 +96,35 @@ const labels = {
 
 export type GameUiKey = keyof typeof labels.es
 export function gameUi(languageId: LanguageId): Readonly<Record<GameUiKey, string>> { return labels[languageKey[languageId]] }
+
+const languageNames: Readonly<Record<keyof typeof labels, Readonly<Record<keyof typeof labels, string>>>> = {
+  es: { es: 'español', en: 'inglés', de: 'alemán', it: 'italiano', pt: 'portugués' },
+  en: { es: 'Spanish', en: 'English', de: 'German', it: 'Italian', pt: 'Portuguese' },
+  de: { es: 'Spanisch', en: 'Englisch', de: 'Deutsch', it: 'Italienisch', pt: 'Portugiesisch' },
+  it: { es: 'spagnolo', en: 'inglese', de: 'tedesco', it: 'italiano', pt: 'portoghese' },
+  pt: { es: 'espanhol', en: 'inglês', de: 'alemão', it: 'italiano', pt: 'português' },
+}
+const wrongLanguage: Readonly<Record<keyof typeof labels, string>> = {
+  es: '«{word}» es {other}. Acá se pide la palabra en {target}.',
+  en: '“{word}” is {other}. The answer has to be in {target}.',
+  de: '„{word}“ ist {other}. Gesucht ist das Wort auf {target}.',
+  it: '«{word}» è {other}. Qui serve la parola in {target}.',
+  pt: '«{word}» é {other}. Aqui a resposta é em {target}.',
+}
+const unknownWord: Readonly<Record<keyof typeof labels, string>> = {
+  es: '«{word}» no está entre las palabras de este juego en {target}. Revisá cómo está escrita o probá con otra.',
+  en: '“{word}” is not among this game’s words in {target}. Check the spelling or try another one.',
+  de: '„{word}“ gehört nicht zu den Wörtern dieses Spiels auf {target}. Prüfe die Schreibweise oder versuch ein anderes.',
+  it: '«{word}» non è tra le parole di questo gioco in {target}. Controlla come è scritta o provane un’altra.',
+  pt: '«{word}» não está entre as palavras deste jogo em {target}. Confira a grafia ou tente outra.',
+}
+
+/**
+ * Por qué no se pudo evaluar una palabra escrita: está en otro idioma, o no figura en el vocabulario del juego.
+ * `other` es el idioma al que pertenece la palabra, si se reconoció.
+ */
+export function explainUnknownAnswer(languageId: LanguageId, word: string, other?: LanguageId): string {
+  const key = languageKey[languageId], names = languageNames[key]
+  const template = other ? wrongLanguage[key] : unknownWord[key]
+  return template.replace('{word}', word.trim()).replace('{other}', other ? names[languageKey[other]] : '').replace('{target}', names[key])
+}
