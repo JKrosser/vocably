@@ -25,4 +25,8 @@ Sin nombre || No name || Ohne Namen || Senza nome || Sem nome
 Opción avanzada || Advanced option || Für Fortgeschrittene || Opzione avanzata || Opção avançada
 Ver los || See the || Die || Vedi i || Ver os
 verbos disponibles || available verbs || verfügbaren Verben ansehen || verbi disponibili || verbos disponíveis
+Cursos || Courses || Kurse || Corsi || Cursos
+Traducir || Translate || Übersetzen || Traduci || Traduzir
+Corregir || Correct || Prüfen || Correggi || Corrigir
+Recursos || Links || Links || Risorse || Links
 `

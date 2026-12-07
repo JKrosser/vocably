@@ -27,6 +27,7 @@ export function MultiTranslator({ workspaces }: Props) {
   const [origin, setOrigin] = useState<'claude' | 'memory' | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const lastSource = useRef<string | null>(null)
   const slow = useDelayedFlag(busy)
   const [elapsed, setElapsed] = useState<number | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
@@ -54,42 +55,49 @@ export function MultiTranslator({ workspaces }: Props) {
   }, [])
 
   function reset() { setTranslations(null); setOrigin(null); setMessage(null); setCopied(null); setElapsed(null); setSaved(null) }
-  function chooseTab(id: LanguageId) { setTab(id); try { localStorage.setItem(TAB_KEY, id) } catch { /* sin almacenamiento */ } }
+  function chooseTab(id: LanguageId) {
+    setTab(id); try { localStorage.setItem(TAB_KEY, id) } catch { /* sin almacenamiento */ }
+    // Los otros idiomas se piden recién cuando se tocan: cada consulta traduce uno solo.
+    if (translations && lastSource.current && !busy && !isComplete(translations, [id])) void translateInto(id, lastSource.current, false)
+  }
 
-  async function submit(force = false) {
-    const source = text.trim()
-    if (!source || busy) return
+  /** Traduce la frase al idioma de la pestaña. Lo ya traducido a otros idiomas se conserva. */
+  async function translateInto(id: LanguageId, source: string, force: boolean) {
     abortRef.current?.abort()
     const controller = new AbortController(); abortRef.current = controller
-    reset(); setBusy(true)
+    setBusy(true); setMessage(null)
     const started = Date.now()
     try {
       // 1. Memoria: una frase ya traducida sale al instante y sin conexión.
-      if (!force) {
-        const remembered = await recallTranslation(source, sourceId)
-        if (controller.signal.aborted) return
-        if (remembered && isComplete(remembered.translations, targets)) {
-          setTranslations(remembered.translations); setOrigin('memory'); setElapsed(Date.now() - started)
-          setThread((previous) => [...previous, source].slice(-CONTEXT_LIMIT))
-          return
-        }
-      }
-      // 2. Claude: una sola consulta para todos los idiomas, mostrada mientras llega.
-      const result = await translateMulti({ text: source, source: sourceId, targets, context: thread }, { signal: controller.signal, onPartial: (partial) => { if (!controller.signal.aborted) { setTranslations(partial); setOrigin('claude') } } })
+      const remembered = await recallTranslation(source, sourceId)
+      if (controller.signal.aborted) return
+      const known: MultiTranslation = { ...(remembered?.translations ?? {}) }
+      if (force) delete known[id]
+      if (isComplete(known, [id])) { setTranslations(known); setOrigin('memory'); setElapsed(Date.now() - started); return true }
+      // 2. Claude: una consulta corta, solo para este idioma, mostrada mientras llega.
+      const result = await translateMulti({ text: source, source: sourceId, targets: [id], context: thread }, { signal: controller.signal, onPartial: (partial) => { if (!controller.signal.aborted) { setTranslations({ ...known, ...partial }); setOrigin('claude') } } })
       if (controller.signal.aborted) return
       setElapsed(Date.now() - started)
-      if (result.status !== 'ready') { setMessage(result.message); setTranslations(null); return }
-      setTranslations(result.translations); setOrigin('claude'); setClaudeReady(true)
-      setThread((previous) => [...previous, source].slice(-CONTEXT_LIMIT))
-      if (isComplete(result.translations, targets)) {
-        const entry: MemoryEntry = { key: phraseKey(source, sourceId), source, sourceLanguageId: sourceId, at: Date.now(), translations: result.translations }
+      if (result.status !== 'ready') { setMessage(result.message); setTranslations(Object.keys(known).length ? known : null); return }
+      const merged: MultiTranslation = { ...known, ...result.translations }
+      setTranslations(merged); setOrigin('claude'); setClaudeReady(true)
+      if (isComplete(merged, [id])) {
+        const entry: MemoryEntry = { key: phraseKey(source, sourceId), source, sourceLanguageId: sourceId, at: Date.now(), translations: merged }
         const where = await rememberTranslation(entry)
         if (!controller.signal.aborted) { setSaved(where); setRecent(recentMemory()); setCount(memorySize()) }
       }
+      return true
     } finally {
       if (abortRef.current === controller) setBusy(false)
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' }))
     }
+  }
+
+  async function submit(force = false) {
+    const source = text.trim()
+    if (!source || busy) return
+    reset(); lastSource.current = source
+    if (await translateInto(activeTab, source, force)) setThread((previous) => [...previous, source].slice(-CONTEXT_LIMIT))
   }
 
   async function copy(value: string) { try { await navigator.clipboard.writeText(value); setCopied(value) } catch { setCopied(null) } }
@@ -104,7 +112,7 @@ export function MultiTranslator({ workspaces }: Props) {
   function restore(entry: MemoryEntry) {
     abortRef.current?.abort(); setBusy(false)
     setText(entry.source); setSourceChoice(entry.sourceLanguageId); reset()
-    setTranslations(entry.translations); setOrigin('memory')
+    setTranslations(entry.translations); setOrigin('memory'); lastSource.current = entry.source
   }
   function phoneticFor(id: LanguageId, value: string, given?: string): string | undefined {
     if (sourceId !== 'es-AR') return undefined

@@ -22,12 +22,12 @@
 .vb-save i{width:8px;height:8px;border-radius:50%;background:var(--good)}
 .vb-save.is-error{color:#ffb3b3}.vb-save.is-error i{background:var(--bad)}
 /* Menú: recuadros con ícono y nombre. En modo compacto el nombre sale del recuadro y el ícono lo ocupa. */
-.vb-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0 0 8px}
-.vb-nav button{position:relative;min-width:0;height:58px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.vb-nav-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;border-radius:inherit}
+.vb-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 0;padding:0 0 8px}
+.vb-nav button{position:relative;min-width:0;height:54px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.vb-nav-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden;border-radius:inherit}
 .vb-nav-in span{display:flex;color:var(--accent);font-size:20px;line-height:1;transition:transform var(--dur-move) var(--ease-in-out)}
-.vb-nav-in b{max-width:calc(100% - 6px);overflow:hidden;font-size:11.5px;font-weight:650;line-height:1.1;letter-spacing:-.2px;text-overflow:ellipsis;white-space:nowrap;transition:transform var(--dur-move) var(--ease-in-out),opacity var(--dur-move) var(--ease-in-out)}
-.vb-nav.is-compact .vb-nav-in span{transform:translateY(8px) scale(1.55)}
+.vb-nav-in b{max-width:100%;overflow:hidden;font-size:var(--nav-label,9px);font-weight:650;line-height:1.1;letter-spacing:-.25px;white-space:nowrap;transition:transform var(--dur-move) var(--ease-in-out),opacity var(--dur-move) var(--ease-in-out)}
+.vb-nav.is-compact .vb-nav-in span{transform:translateY(7px) scale(1.4)}
 .vb-nav.is-compact .vb-nav-in b{opacity:0;transform:translateY(22px)}
 .vb-nav button em{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:30;padding:6px 10px;border-radius:9px;background:var(--text);color:var(--bg,#12140f);font-size:12.5px;font-style:normal;font-weight:700;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .vb-nav button:first-child em{left:0;transform:none}.vb-nav button:last-child em{left:auto;right:0;transform:none}
@@ -103,7 +103,7 @@
 .page-content:has(.v39-play-screen) .page-heading,.page-content:has(.v39-result-panel) .page-heading,
 .v39-game:has(.v39-play-screen) .v39-language-picker,.v39-game:has(.v39-result-panel) .v39-language-picker{display:none}
 .v39-game:has(.v39-play-screen) .v39-game-header{margin-top:14px}
-@media(min-width:700px){.vb-nav{grid-template-columns:repeat(7,minmax(0,1fr));max-width:680px}}
+@media(min-width:700px){.vb-nav{max-width:680px}}
 .status-pill{font-size:13px;padding:6px 11px}
 .app-shell select,.app-shell input:not([type=checkbox]):not([type=radio]),.app-shell textarea{background-color:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
 .app-shell select{min-height:46px;height:auto;padding:10px 12px;border-radius:13px;font-size:16px}

@@ -15,6 +15,9 @@ type Props = {
   onSelectLanguage: (id: LanguageId) => void
 }
 
+/** Nombres cortos para la fila del menú: siete recuadros angostos en un celular. */
+const shortLabel: Partial<Record<ViewId, string>> = { learning: 'Cursos', 'tense-lab': 'Tiempos', translator: 'Traducir', corrector: 'Corregir', library: 'Recursos' }
+
 const languageCode = (id: LanguageId) => id.slice(0, 2).toUpperCase()
 
 /** Cabecera al estilo Vocabulary Personal v3.9: marca, selector de idioma y navegación en una sola columna. */
@@ -70,6 +73,26 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
     }
   }, [activeView])
 
+  // Los siete nombres comparten un tamaño de letra: el más grande con el que el más largo entra en su recuadro.
+  const navRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+    const fit = () => {
+      const labels = [...nav.querySelectorAll<HTMLElement>('.vb-nav-in b')]
+      if (!labels.length) return
+      nav.style.setProperty('--nav-label', '11.5px')
+      const ratio = Math.min(...labels.map((label) => (label.parentElement!.clientWidth - 1) / Math.max(1, label.scrollWidth)))
+      nav.style.setProperty('--nav-label', Math.max(7, Math.floor(Math.min(1, ratio) * 115) / 10) + 'px')
+    }
+    fit()
+    const resize = new ResizeObserver(fit); resize.observe(nav)
+    // Si la interfaz cambia de idioma, los nombres cambian de largo.
+    const texts = new MutationObserver(fit); texts.observe(nav, { subtree: true, characterData: true, childList: true })
+    void document.fonts?.ready.then(fit)
+    return () => { resize.disconnect(); texts.disconnect() }
+  }, [])
+
   return <header className="vb-top">
     <div className="vb-top-row">
       <button type="button" className="vb-brand" onClick={() => onNavigate('dashboard')} aria-label="Vocably, ir al inicio">vocably<span aria-hidden="true">.</span></button>
@@ -85,11 +108,11 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
         <FeedbackButton viewLabel={navigation.find((item) => item.id === activeView)?.label ?? 'Inicio'} languageLabel={displayLanguageName(workspaces.find((workspace) => workspace.id === activeLanguageId) ?? workspaces[0])} />
       </div>
     </div>
-    <nav className={'vb-nav' + (labels ? '' : ' is-compact')} aria-label="Navegación principal">
+    <nav ref={navRef} className={'vb-nav' + (labels ? '' : ' is-compact')} aria-label="Navegación principal">
       {navigation.filter((item) => item.id !== 'dashboard').map((item) => <button type="button" key={item.id} className={activeView === item.id ? 'active' : ''} aria-current={activeView === item.id ? 'page' : undefined} aria-label={item.label} title={item.label}
         onPointerDown={() => startPress(item.id)} onPointerUp={endPress} onPointerLeave={endPress} onPointerCancel={endPress} onContextMenu={(event) => event.preventDefault()}
         onClick={() => { if (longPressed.current) { longPressed.current = false; return } onNavigate(item.id) }}>
-        <span className="vb-nav-in" aria-hidden="true"><span>{item.id === 'tense-lab' ? clockIcon : item.icon}</span><b>{item.id === 'tense-lab' ? 'Tiempos' : item.label}</b></span>
+        <span className="vb-nav-in" aria-hidden="true"><span>{item.id === 'tense-lab' ? clockIcon : item.icon}</span><b>{shortLabel[item.id] ?? item.label}</b></span>
         {hint === item.id && !labels && <em role="tooltip">{item.label}</em>}
       </button>)}
     </nav>

@@ -33,8 +33,10 @@ test('a partial stream yields what has arrived so far, without breaking', () => 
   assert.deepEqual(parseMultiOutput('@@ de\nslang:'), { de: {} })
 })
 
-test('the prompt lists every target and asks for phonetics only from Spanish', () => {
-  const prompt = buildMultiPrompt({ text: 'No hay drama', source: 'es-AR', targets: ['it', 'en', 'de', 'pt-BR'], context: ['¿Tenés el documento?'] })
+test('the prompt lists every target and asks for phonetics only from Spanish and on request', () => {
+  const prompt = buildMultiPrompt({ text: 'No hay drama', source: 'es-AR', targets: ['it', 'en', 'de', 'pt-BR'], context: ['¿Tenés el documento?'], phonetics: true })
+  const short = buildMultiPrompt({ text: 'No hay drama', source: 'es-AR', targets: ['it'] })
+  assert.ok(!short.includes('_fon') && !short.includes('@@ en') && short.length < prompt.length / 2)
   for (const tag of ['@@ it', '@@ en', '@@ de', '@@ pt', 'slang_fon', '¿Tenés el documento?']) assert.ok(prompt.includes(tag), tag)
   assert.ok(!buildMultiPrompt({ text: 'Ciao', source: 'it', targets: ['es-AR', 'en'] }).includes('_fon'))
 })

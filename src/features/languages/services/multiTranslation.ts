@@ -26,9 +26,10 @@ const languageBrief: Record<LanguageId, string> = {
 const tag: Record<LanguageId, string> = { 'es-AR': 'es', it: 'it', en: 'en', de: 'de', 'pt-BR': 'pt' }
 const fromTag = Object.fromEntries(Object.entries(tag).map(([id, value]) => [value, id])) as Record<string, LanguageId>
 
-export function buildMultiPrompt(input: Readonly<{ text: string; source: LanguageId; targets: readonly LanguageId[]; context?: readonly string[] }>): string {
-  // La pronunciación se escribe para quien lee en español rioplatense: solo se pide cuando el original es español.
-  const withPhonetics = input.source === 'es-AR'
+export function buildMultiPrompt(input: Readonly<{ text: string; source: LanguageId; targets: readonly LanguageId[]; context?: readonly string[]; phonetics?: boolean }>): string {
+  // La pronunciación la arman las reglas de phonetics.ts sin costo. A Claude solo se le pide si se indica
+  // expresamente, porque duplica el largo de la respuesta.
+  const withPhonetics = input.phonetics === true && input.source === 'es-AR'
   return [
     'Sos un traductor multilingüe especializado en comunicación cotidiana. No traducís literal: cada versión tiene que sonar escrita por un hablante nativo.',
     `Idioma original: ${languageBrief[input.source]}.`,
@@ -92,7 +93,7 @@ export function isComplete(translations: MultiTranslation, targets: readonly Lan
 }
 
 export async function translateMulti(
-  input: Readonly<{ text: string; source: LanguageId; targets: readonly LanguageId[]; context?: readonly string[] }>,
+  input: Readonly<{ text: string; source: LanguageId; targets: readonly LanguageId[]; context?: readonly string[]; phonetics?: boolean }>,
   options: { onPartial?: (translations: MultiTranslation) => void; signal?: AbortSignal } = {},
 ): Promise<MultiResult> {
   const sampler = await getSampler()
