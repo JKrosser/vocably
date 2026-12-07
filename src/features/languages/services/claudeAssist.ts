@@ -16,6 +16,11 @@ const KEY_STORE = 'vocably.claude.apiKey'
 const MODEL_STORE = 'vocably.claude.model'
 /** Aviso para que las pantallas vuelvan a consultar el estado cuando se guarda o se quita la clave. */
 export const CLAUDE_CHANGED = 'vocably:claude'
+/** Pide abrir la ventana «Conectar con Claude» desde cualquier pantalla. */
+export const CLAUDE_OPEN = 'vocably:claude-open'
+export const openClaudeConnection = () => { globalThis.dispatchEvent?.(new Event(CLAUDE_OPEN)) }
+/** Dirección de Vocably dentro de Claude: ahí se usa con la cuenta de cada persona. */
+export const VOCABLY_IN_CLAUDE = 'https://claude.ai/artifact/8ruw9Aj1FG1DEzFLQpnCzN'
 const MODEL_IDS: Readonly<Record<ApiModel, string>> = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5' }
 
 let samplerPromise: Promise<Sampler | null> | undefined

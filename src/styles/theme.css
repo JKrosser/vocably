@@ -184,3 +184,5 @@
 .choice-option.is-wrong{border-color:var(--bad)!important;background:#2e1b1b!important;color:var(--text)!important;box-shadow:inset 0 0 0 1px var(--bad)}
 .choice-option.is-wrong em{color:#ffb3b3}
 .choice-options:disabled .choice-option{cursor:default}
+
+@media(max-width:480px){.vb-save:not(.is-error){gap:0;font-size:0}.vb-top-tools{gap:8px}}

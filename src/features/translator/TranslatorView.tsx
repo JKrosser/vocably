@@ -3,7 +3,7 @@ import { useDelayedFlag } from '../../lib/motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
 import { defaultVariantForLanguage, getLanguageProfile } from '../languages/catalog.ts'
-import { CLAUDE_CHANGED, getSampler } from '../languages/services/claudeAssist.ts'
+import { CLAUDE_CHANGED, getSampler, openClaudeConnection } from '../languages/services/claudeAssist.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
 import { translateWithItalian, type TranslationResult } from '../languages/services/italianTranslation.ts'
 import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
@@ -108,7 +108,7 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
   const shownTranslation = ready?.text ?? partial
   const phonetics = shownTranslation && hasRioplatensePhonetics(targetId) && shownTranslation.split(/\s+/u).length <= 14 ? rioplatensePhonetics(targetId, shownTranslation) : undefined
   const showPhonetics = Boolean(phonetics) && phonetics!.toLocaleLowerCase() !== shownTranslation.toLocaleLowerCase()
-  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo palabras del vocabulario. Tocá ✦ arriba para conectarlo.'
+  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo palabras del vocabulario.'
 
   return <div className="translator-view">
     <section className="tr-card" aria-label="Traductor">
@@ -164,6 +164,7 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
         </> : <p className="tr-placeholder">{result?.status === 'unavailable' ? result.message : slow ? 'Traduciendo…' : 'La traducción aparece acá. Atajo: Ctrl + Enter.'}</p>}
       </div>
       <p className="tr-status"><i className={'status-dot' + (claudeReady ? '' : ' is-off')} /> {status}</p>
+      {claudeReady === false && <button type="button" className="claude-connect" onClick={openClaudeConnection}>Conectar con Claude</button>}
     </section>
 
     {history.length > 0 && <section className="tr-history" aria-label="Historial">

@@ -1,7 +1,7 @@
 import { scrollBehavior, useDelayedFlag } from '../../lib/motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
-import { CLAUDE_CHANGED, getSampler } from '../languages/services/claudeAssist.ts'
+import { CLAUDE_CHANGED, getSampler, openClaudeConnection } from '../languages/services/claudeAssist.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
 import { isComplete, registerLabels, registers, translateMulti, type MultiTranslation } from '../languages/services/multiTranslation.ts'
 import { memorySize, phraseKey, recallTranslation, recentMemory, rememberTranslation, syncMemoryFromArtifact, type MemoryEntry } from '../languages/services/memory.ts'
@@ -115,7 +115,7 @@ export function MultiTranslator({ workspaces }: Props) {
   }
 
   const current = translations?.[activeTab]
-  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo frases de tu memoria. Tocá ✦ arriba para conectarlo.'
+  const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo frases de tu memoria.'
   return <div className="translator-view">
     <section className="tr-card" aria-label="Traductor a varios idiomas">
       <div className="tr-lang-row" role="group" aria-label="Idioma del texto">
@@ -171,6 +171,7 @@ export function MultiTranslator({ workspaces }: Props) {
         {!translations && !message && <p className="tr-placeholder">{slow ? 'Traduciendo…' : 'Una frase → todos tus idiomas, con cuatro registros y pronunciación. Elegís el idioma con los botones.'}</p>}
       </div>
       <p className="tr-status"><i className={'status-dot' + (claudeReady ? '' : ' is-off')} /> {status}{count > 0 ? ` · ${count} ${count === 1 ? 'frase guardada' : 'frases guardadas'}` : ''}</p>
+      {claudeReady === false && <button type="button" className="claude-connect" onClick={openClaudeConnection}>Conectar con Claude</button>}
     </section>
 
     {recent.length > 0 && <section className="tr-history" aria-label="Tu memoria">
