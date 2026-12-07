@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { BaseLanguagePicker } from './features/onboarding/BaseLanguagePicker'
+import { BASE_LANGUAGE_OPEN, getBaseLanguage, setBaseLanguage, studyLanguageFor, translationTargetFor } from './features/onboarding/baseLanguage.ts'
+import { useEffect, useState } from 'react'
 import { navigation, viewCopy } from './app/navigation'
 import { TopBar } from './components/TopBar'
 import { confirmLeave } from './app/confirm.ts'
@@ -24,6 +26,21 @@ function App() {
   const [saveStatus, setSaveStatus] = useState<'saving' | 'saved' | 'error'>('saved')
   const [activeView, setActiveView] = useState<ViewId>('dashboard')
   const [settingsLanguageId, setSettingsLanguageId] = useState<LanguageId | null>(null)
+  const [baseLanguage, setBase] = useState<LanguageId | null>(() => getBaseLanguage())
+  const [pickingBase, setPickingBase] = useState(() => getBaseLanguage() === null)
+  useEffect(() => {
+    const open = () => setPickingBase(true)
+    window.addEventListener(BASE_LANGUAGE_OPEN, open)
+    return () => window.removeEventListener(BASE_LANGUAGE_OPEN, open)
+  }, [])
+  /** Guarda el idioma base y lo aplica: traducciones de cada espacio en ese idioma y, si hacía falta, otro idioma para estudiar. */
+  function confirmBaseLanguage(id: LanguageId) {
+    setBaseLanguage(id); setBase(id); setPickingBase(false)
+    updateData((current) => ({
+      ...current, activeLanguageId: studyLanguageFor(current.activeLanguageId, id),
+      workspaces: current.workspaces.map((workspace) => ({ ...workspace, gameProgress: { ...workspace.gameProgress, vocabulary: { ...workspace.gameProgress.vocabulary, translationTargetLanguageId: translationTargetFor(workspace.id, id) } } })),
+    }))
+  }
   const activeWorkspace = data.workspaces.find((item) => item.id === data.activeLanguageId) ?? data.workspaces[0]
   const settingsWorkspace = data.workspaces.find((item) => item.id === settingsLanguageId) ?? null
   function updateData(updater: (current: AppData) => AppData) { const next = updater(data); setData(next); setSaveStatus(saveAppData(next) ? 'saved' : 'error') }
@@ -63,7 +80,7 @@ function App() {
   function addModule(module: LearningModule) { updateWorkspace(module.languageId, (workspace) => ({ ...workspace, modules: [...workspace.modules, module] })) }
   function addResource(resource: LibraryResource) { updateWorkspace(resource.languageId, (workspace) => ({ ...workspace, resources: [...workspace.resources, resource] })) }
   const copy = viewCopy[activeView]; const currentNav = navigation.find((item) => item.id === activeView)
-  return <div className="app-shell"><a className="vb-skip" href="#contenido">Saltar al contenido</a><div className="vb-app"><TopBar activeView={activeView} activeLanguageId={data.activeLanguageId} workspaces={data.workspaces} saveStatus={saveStatus} onNavigate={navigate} onSelectLanguage={(id) => selectLanguage(id, false)} /><main className="main-area" id="contenido" tabIndex={-1}><div className="page-content"><div className="page-heading"><div><div className="eyebrow">{activeView === 'dashboard' ? 'TU ESPACIO DE APRENDIZAJE' : `${currentNav?.label.toUpperCase()} · ${displayLanguageName(activeWorkspace).toUpperCase()}`}</div><h1>{copy.title}</h1><p>{copy.subtitle}</p></div>{activeView !== 'dashboard' && <button className="language-switch" onClick={() => setSettingsLanguageId(activeWorkspace.id)} aria-label={`Configurar ${displayLanguageName(activeWorkspace)} y su variante`}><span aria-hidden="true">⚙</span> Configurar idioma</button>}</div>{activeView === 'dashboard' && <Dashboard workspaces={data.workspaces} activeLanguageId={data.activeLanguageId} onSelectLanguage={selectLanguage} onConfigureLanguage={setSettingsLanguageId} onNavigate={navigate} onResumeLearning={(languageId) => { updateData((current) => ({ ...current, activeLanguageId: languageId })); setActiveView('learning') }} />}{activeView === 'adventure' && <AdventureV39View workspace={activeWorkspace} workspaces={data.workspaces} saveStatus={saveStatus} onSelectLanguage={selectLanguage} onSelectVariant={selectVariant} onUpdateVocabulary={updateVocabularyProgress} onNavigate={navigate} />}{activeView === 'learning' && <LearningView workspace={activeWorkspace} workspaces={data.workspaces} saveStatus={saveStatus} onAddModule={addModule} onSelectLanguage={selectLanguage} onSelectVariant={selectVariant} onSelectLevel={selectStudyLevel} onSaveSession={saveLearningSession} onDeleteSession={deleteLearningSession} onNavigate={navigate} />}{activeView === 'words' && <WordFeedView key={activeWorkspace.id} workspace={activeWorkspace} workspaces={data.workspaces} onUpdateVocabulary={updateVocabularyProgress} />}
+  return <div className="app-shell">{pickingBase && <BaseLanguagePicker initial={baseLanguage} canClose={baseLanguage !== null} onConfirm={confirmBaseLanguage} onClose={() => setPickingBase(false)} />}<a className="vb-skip" href="#contenido">Saltar al contenido</a><div className="vb-app"><TopBar activeView={activeView} activeLanguageId={data.activeLanguageId} workspaces={data.workspaces} saveStatus={saveStatus} onNavigate={navigate} onSelectLanguage={(id) => selectLanguage(id, false)} /><main className="main-area" id="contenido" tabIndex={-1}><div className="page-content"><div className="page-heading"><div><div className="eyebrow">{activeView === 'dashboard' ? 'TU ESPACIO DE APRENDIZAJE' : `${currentNav?.label.toUpperCase()} · ${displayLanguageName(activeWorkspace).toUpperCase()}`}</div><h1>{copy.title}</h1><p>{copy.subtitle}</p></div>{activeView !== 'dashboard' && <button className="language-switch" onClick={() => setSettingsLanguageId(activeWorkspace.id)} aria-label={`Configurar ${displayLanguageName(activeWorkspace)} y su variante`}><span aria-hidden="true">⚙</span> Configurar idioma</button>}</div>{activeView === 'dashboard' && <Dashboard workspaces={data.workspaces} activeLanguageId={data.activeLanguageId} onSelectLanguage={selectLanguage} onConfigureLanguage={setSettingsLanguageId} onNavigate={navigate} onResumeLearning={(languageId) => { updateData((current) => ({ ...current, activeLanguageId: languageId })); setActiveView('learning') }} />}{activeView === 'adventure' && <AdventureV39View workspace={activeWorkspace} workspaces={data.workspaces} saveStatus={saveStatus} onSelectLanguage={selectLanguage} onSelectVariant={selectVariant} onUpdateVocabulary={updateVocabularyProgress} onNavigate={navigate} />}{activeView === 'learning' && <LearningView workspace={activeWorkspace} workspaces={data.workspaces} saveStatus={saveStatus} onAddModule={addModule} onSelectLanguage={selectLanguage} onSelectVariant={selectVariant} onSelectLevel={selectStudyLevel} onSaveSession={saveLearningSession} onDeleteSession={deleteLearningSession} onNavigate={navigate} />}{activeView === 'words' && <WordFeedView key={activeWorkspace.id} workspace={activeWorkspace} workspaces={data.workspaces} onUpdateVocabulary={updateVocabularyProgress} />}
 {activeView === 'tense-lab' && <TenseLabView workspace={activeWorkspace} />}{activeView === 'translator' && <TranslatorView key={data.activeLanguageId} workspaces={data.workspaces} activeLanguageId={data.activeLanguageId} />}{activeView === 'corrector' && <CorrectorView key={activeWorkspace.id} workspace={activeWorkspace} workspaces={data.workspaces} />}{activeView === 'library' && <LibraryView workspace={activeWorkspace} onAddResource={addResource} />}</div></main><footer className="app-footer"><span>Vocably · Sistema lingüístico en desarrollo.</span></footer></div>{settingsWorkspace && <LanguageSettings workspace={settingsWorkspace} onClose={() => setSettingsLanguageId(null)} onSelectVariant={selectVariant} />}</div>
 }
 export default App
