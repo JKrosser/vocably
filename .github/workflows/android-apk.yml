@@ -1,8 +1,8 @@
 name: APK de Android
 
+# Se compila solo a pedido: en GitHub, pestaña Actions → «APK de Android» → «Run workflow».
+# No corre en cada subida de código.
 on:
-  push:
-    branches: [main, master]
   workflow_dispatch:
 
 jobs:
