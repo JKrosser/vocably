@@ -22,6 +22,7 @@ export function ClaudeConnectionButton() {
   const [model, setModel] = useState<ApiModel>(getApiModel)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
+  const [mail, setMail] = useState('')
   const modalRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -37,6 +38,18 @@ export function ClaudeConnectionButton() {
   const close = () => { setOpen(false); setKey(''); setMessage('') }
   useModalFocus(modalRef, open, close)
 
+  const validMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(mail.trim())
+  /** Arma el pedido de invitación y lo pasa a la app de mensajes; si no se puede, lo copia. */
+  const askAccess = async () => {
+    const text = `Hola! Quiero probar el traductor de Vocably. ¿Me invitás? El mail de mi cuenta de Claude es: ${mail.trim()}`
+    try {
+      if (navigator.share) { await navigator.share({ text }); setMessage('Listo. Cuando te inviten, entrá de nuevo con este link.'); return }
+      await navigator.clipboard.writeText(text)
+      setMessage('✓ Pedido copiado. Pegalo en el chat de quien te pasó el link.')
+    } catch (error) {
+      if ((error as { name?: string } | null)?.name !== 'AbortError') setMessage('No se pudo abrir la app de mensajes. Mandá este mail a quien te pasó el link: ' + mail.trim())
+    }
+  }
   const saved = getApiKey()
   const save = async () => {
     const candidate = key.trim()
@@ -89,7 +102,13 @@ export function ClaudeConnectionButton() {
 
         {state === 'guest' && <>
           <p className="modal-copy">Abriste Vocably con un link público. Así se pueden usar los cursos, las palabras, los tiempos verbales y el corrector por reglas, pero <strong>el traductor y la revisión con Claude no están habilitados</strong>.</p>
-          <p className="modal-copy">Para usarlos con tu cuenta, pedile a quien te pasó el link que te invite con el mail de tu cuenta de Claude. Después entrás con el mismo link.</p>
+          <p className="modal-copy">Para usarlos con tu cuenta de Claude hace falta una invitación. Escribí el mail de tu cuenta y mandale el pedido a quien te pasó el link; después entrás con este mismo link.</p>
+          <label className="cc-field">El mail de tu cuenta de Claude
+            <input type="email" inputMode="email" autoComplete="email" value={mail} placeholder="nombre@ejemplo.com" onChange={(event) => { setMail(event.target.value); setMessage('') }} />
+          </label>
+          {message && <p className="cc-message" role="status">{message}</p>}
+          <button type="button" className="cc-go" disabled={!validMail} onClick={() => void askAccess()}>Pedir acceso <span aria-hidden="true">→</span></button>
+          <p className="cc-note">Se abre tu app de mensajes con el pedido ya escrito. Tu mail no se guarda en Vocably ni se envía a ningún otro lado.</p>
         </>}
 
         {state === 'none' && <>
