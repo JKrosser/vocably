@@ -16,6 +16,7 @@ export function getBaseLanguage(): LanguageId | null {
 }
 export function setBaseLanguage(id: LanguageId): void {
   try { localStorage.setItem(STORE, id) } catch { /* sin almacenamiento local */ }
+  try { globalThis.dispatchEvent?.(new Event('vocably:ui-language')) } catch { /* fuera del navegador */ }
 }
 
 /** Idioma en el que se muestran las traducciones de un espacio: el base, salvo que sea el mismo que se estudia. */

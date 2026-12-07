@@ -1,0 +1,28 @@
+/** Textos con partes variables: [expresión sobre el texto en español, [en, de, it, pt]]. $1, $2… son las partes capturadas. */
+export const PATTERNS: [RegExp, [string, string, string, string]][] = [
+  [/^(\d+) lecciones completadas$/, ['$1 lessons completed', '$1 Lektionen abgeschlossen', '$1 lezioni completate', '$1 lições concluídas']],
+  [/^Explorar aventura · (.+)$/, ['Explore adventure · $1', 'Abenteuer erkunden · $1', 'Esplora l’avventura · $1', 'Explorar aventura · $1']],
+  [/^Configurar (.+) y su variante$/, ['Set up $1 and its variant', '$1 und Variante einstellen', 'Configura $1 e la sua variante', 'Configurar $1 e sua variante']],
+  [/^Configurar (.+)$/, ['Set up $1', '$1 einstellen', 'Configura $1', 'Configurar $1']],
+  [/^Abrir (.+)$/, ['Open $1', '$1 öffnen', 'Apri $1', 'Abrir $1']],
+  [/^Ver cursos para (.+)$/, ['See courses for $1', 'Kurse für $1 ansehen', 'Vedi i corsi di $1', 'Ver cursos de $1']],
+  [/^Detectar · (.+)$/, ['Detect · $1', 'Erkennen · $1', 'Rileva · $1', 'Detectar · $1']],
+  [/^Traducir al (.+)$/, ['Translate into $1', 'Übersetzen: $1', 'Traduci in $1', 'Traduzir para $1']],
+  [/^Contexto: (\d+) frases?$/, ['Context: $1 sentence(s)', 'Kontext: $1 Satz/Sätze', 'Contesto: $1 frase/i', 'Contexto: $1 frase(s)']],
+  [/^· (\d+) frases? guardadas?$/, ['· $1 saved', '· $1 gespeichert', '· $1 salvate', '· $1 salvas']],
+  [/^(\d+) correcci(?:ón|ones)$/, ['$1 correction(s)', '$1 Korrektur(en)', '$1 correzione/i', '$1 correção(ões)']],
+  [/^Escribí o pegá un texto en (.+)…$/, ['Type or paste a text in $1…', 'Schreib oder füge einen Text ein: $1…', 'Scrivi o incolla un testo in $1…', 'Escreva ou cole um texto em $1…']],
+  [/^(\d+) de (\d+)$/, ['$1 of $2', '$1 von $2', '$1 di $2', '$1 de $2']],
+  [/^Actividad (\d+) de (\d+)$/, ['Activity $1 of $2', 'Aufgabe $1 von $2', 'Attività $1 di $2', 'Atividade $1 de $2']],
+  [/^(\d+) por ciento de respuestas evaluables correctas$/, ['$1 percent of gradable answers correct', '$1 Prozent der bewertbaren Antworten richtig', '$1 per cento di risposte valutabili corrette', '$1 por cento das respostas avaliáveis corretas']],
+  [/^(\d+) respuestas? quedó(?:aron)? sin clasificación concluyente\.$/, ['$1 answer(s) could not be graded for sure.', '$1 Antwort(en) konnte(n) nicht sicher bewertet werden.', '$1 risposta/e senza valutazione certa.', '$1 resposta(s) sem avaliação conclusiva.']],
+  [/^(.+), posición (\d+) de (\d+)$/, ['$1, position $2 of $3', '$1, Position $2 von $3', '$1, posizione $2 di $3', '$1, posição $2 de $3']],
+  [/^Guardadas · (\d+)$/, ['Saved · $1', 'Gespeichert · $1', 'Salvate · $1', 'Salvas · $1']],
+  [/^(.+): disponible$/, ['$1: available', '$1: verfügbar', '$1: disponibile', '$1: disponível']],
+  [/^(.+): pendiente$/, ['$1: pending', '$1: ausstehend', '$1: in arrivo', '$1: pendente']],
+  [/^Ver los (\d+) verbos disponibles$/, ['See the $1 available verbs', 'Die $1 verfügbaren Verben ansehen', 'Vedi i $1 verbi disponibili', 'Ver os $1 verbos disponíveis']],
+  [/^Claude: (.+)$/, ['Claude: $1', 'Claude: $1', 'Claude: $1', 'Claude: $1']],
+  [/^Nivel (A1|A2|B1|B2|C1|C2)$/, ['Level $1', 'Niveau $1', 'Livello $1', 'Nível $1']],
+  // Genérico: «Sección · Idioma». Cada parte se traduce por separado.
+  [/^([^·]+) · ([^·]+)$/, ['$1 · $2', '$1 · $2', '$1 · $2', '$1 · $2']],
+]
