@@ -16,3 +16,6 @@
 .placement-level span{color:var(--muted)}
 .placement-level b{font-size:44px;line-height:1;color:var(--accent)}
 @media (hover:hover) and (pointer:fine){.placement-option:hover{border-color:var(--accent)}}
+.placement-course{display:flex;align-items:baseline;gap:10px;margin:10px 0 0}
+.placement-course span{color:var(--muted)}
+.placement-course b{font-size:20px}

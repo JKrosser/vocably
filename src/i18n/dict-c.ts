@@ -30,12 +30,15 @@ Traducir || Translate || Übersetzen || Traduci || Traduzir
 Corregir || Correct || Prüfen || Correggi || Corrigir
 Recursos || Links || Links || Risorse || Links
 ¿No sabés tu nivel? || Not sure of your level? || Du kennst dein Niveau nicht? || Non sai il tuo livello? || Não sabe seu nível?
-Hacé el test: son hasta 12 preguntas y lleva unos 3 minutos. || Take the test: up to 12 questions, about 3 minutes. || Mach den Test: bis zu 12 Fragen, etwa 3 Minuten. || Fai il test: fino a 12 domande, circa 3 minuti. || Faça o teste: até 12 perguntas, uns 3 minutos.
+Hacé el test: son hasta 20 preguntas y lleva unos 5 minutos. || Take the test: up to 20 questions, about 5 minutes. || Mach den Test: bis zu 20 Fragen, etwa 5 Minuten. || Fai il test: fino a 20 domande, circa 5 minuti. || Faça o teste: até 20 perguntas, uns 5 minutos.
 Hacer el test de nivel || Take the level test || Einstufungstest machen || Fai il test di livello || Fazer o teste de nível
 TEST DE NIVEL || LEVEL TEST || EINSTUFUNGSTEST || TEST DI LIVELLO || TESTE DE NÍVEL
 Tu nivel || Your level || Dein Niveau || Il tuo livello || Seu nível
-Respondiste todo bien. Te conviene el curso más avanzado. || You got everything right. Go for the most advanced course. || Alles richtig. Nimm den fortgeschrittensten Kurs. || Hai risposto tutto bene. Ti conviene il corso più avanzato. || Você acertou tudo. Vá para o curso mais avançado.
-Te conviene empezar por este nivel. Los anteriores los podés usar de repaso. || Start at this level. You can use the earlier ones for review. || Fang mit diesem Niveau an. Die früheren kannst du zur Wiederholung nutzen. || Ti conviene iniziare da questo livello. I precedenti puoi usarli per ripassare. || Comece por este nível. Os anteriores servem de revisão.
+Aprobaste los cuatro niveles. El curso B2 te sirve de repaso: ya estás por encima de lo que cubre este test. || You passed all four levels. The B2 course works as review: you’re above what this test covers. || Du hast alle vier Niveaus bestanden. Der B2-Kurs dient zur Wiederholung: du liegst über dem, was dieser Test abdeckt. || Hai superato tutti e quattro i livelli. Il corso B2 ti serve da ripasso: sei oltre ciò che copre questo test. || Você passou nos quatro níveis. O curso B2 serve de revisão: você está acima do que este teste cobre.
+Aprobaste hasta este nivel. Te conviene seguir con el curso siguiente. || You passed up to this level. Continue with the next course. || Bis zu diesem Niveau hast du bestanden. Mach mit dem nächsten Kurs weiter. || Hai superato fino a questo livello. Ti conviene continuare con il corso successivo. || Você passou até este nível. Siga com o próximo curso.
+Todavía no aprobaste el primer nivel. Empezá por el curso A1. || You haven’t passed the first level yet. Start with the A1 course. || Du hast das erste Niveau noch nicht bestanden. Fang mit dem A1-Kurs an. || Non hai ancora superato il primo livello. Inizia dal corso A1. || Você ainda não passou no primeiro nível. Comece pelo curso A1.
+Curso recomendado || Recommended course || Empfohlener Kurs || Corso consigliato || Curso recomendado
+Inicial || Beginner || Anfänger || Principiante || Iniciante
 ✓ Nivel elegido || ✓ Level set || ✓ Niveau gewählt || ✓ Livello scelto || ✓ Nível escolhido
 Usar este nivel || Use this level || Dieses Niveau verwenden || Usa questo livello || Usar este nível
 Repetir el test || Retake the test || Test wiederholen || Ripeti il test || Repetir o teste

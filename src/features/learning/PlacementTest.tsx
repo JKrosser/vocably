@@ -23,7 +23,7 @@ export function PlacementTest({ languageId, languageName, currentLevel, onUseLev
   const total = PLACEMENT_LEVELS.length * PER_LEVEL
   const finished = placementFinished(answers)
   const question = questions[answers.length]
-  const level = placementResult(answers)
+  const outcome = placementResult(answers), level = outcome.course
 
   function start() { setAnswers([]); setPicked(null); setApplied(false); setRound((value) => value + 1); setOpen(true) }
   function next(option: string | null) {
@@ -32,15 +32,16 @@ export function PlacementTest({ languageId, languageName, currentLevel, onUseLev
   }
 
   if (!open) return <div className="placement-entry">
-    <div><strong>¿No sabés tu nivel?</strong><p>Hacé el test: son hasta 12 preguntas y lleva unos 3 minutos.</p></div>
+    <div><strong>¿No sabés tu nivel?</strong><p>Hacé el test: son hasta 20 preguntas y lleva unos 5 minutos.</p></div>
     <button type="button" className="button button-quiet" onClick={start}>Hacer el test de nivel</button>
   </div>
 
   return <section className="placement" aria-labelledby="placement-title">
     <div className="placement-head"><div><div className="eyebrow">TEST DE NIVEL</div><h3 id="placement-title">{languageName}</h3></div><button type="button" className="icon-button" aria-label="Cerrar" onClick={() => setOpen(false)}>✕</button></div>
     {finished || !question ? <div className="placement-result" role="status">
-      <p className="placement-level"><span>Tu nivel</span><b>{level}</b></p>
-      <p>{answers.filter(Boolean).length === total ? 'Respondiste todo bien. Te conviene el curso más avanzado.' : 'Te conviene empezar por este nivel. Los anteriores los podés usar de repaso.'}</p>
+      <p className="placement-level"><span>Tu nivel</span><b>{outcome.reached ?? 'Inicial'}</b></p>
+      <p>{outcome.passedAll ? 'Aprobaste los cuatro niveles. El curso B2 te sirve de repaso: ya estás por encima de lo que cubre este test.' : outcome.reached ? 'Aprobaste hasta este nivel. Te conviene seguir con el curso siguiente.' : 'Todavía no aprobaste el primer nivel. Empezá por el curso A1.'}</p>
+      <p className="placement-course"><span>Curso recomendado</span><b>{level}</b></p>
       <div className="placement-actions">
         {applied || currentLevel === level ? <span className="status-pill">✓ Nivel elegido</span> : <button type="button" className="button button-primary" onClick={() => { onUseLevel(level); setApplied(true) }}>Usar este nivel</button>}
         <button type="button" className="button button-quiet" onClick={start}>Repetir el test</button>
