@@ -38,10 +38,14 @@ function ClickableText({ text, languageId, onLookup, allWords = false, uniform =
   })}</>
 }
 
+const nativeName: Record<string, string> = { 'es-AR': 'Español', en: 'English', de: 'Deutsch', it: 'Italiano', 'pt-BR': 'Português' }
+
 export function V39ActivityStage({ question, run, languageId, variantId, translateTo, skillHint, onDraft, onSubmit, onMemoryPair, onNext, onGiveUp, onUseSkill }: Props) {
   const ui = gameUi(languageId)
   const lastAnswer = [...run.answers].reverse().find((answer) => answer.itemId === question.itemId)
   const locked = lastAnswer?.status === 'correct' || (lastAnswer?.status === 'incorrect' && question.mode !== 'memory')
+  // «Escuchá y escribí»: la palabra no se muestra hasta responder; se ve una casilla por letra.
+  const secret = question.mode === 'listening' && !lastAnswer
   // Una palabra escrita que no se pudo evaluar: se dice por qué (otro idioma, o fuera del vocabulario del juego).
   const typedWord = lastAnswer?.status === 'not-evaluable' && !question.options.length && question.mode !== 'scramble' && question.mode !== 'order' && question.mode !== 'memory' ? lastAnswer.response.trim() : ''
   const unknownCopy = typedWord && !typedWord.includes(' ') ? explainUnknownAnswer(languageId, typedWord, languageOfAnswer(typedWord, languageId)) : ''
@@ -230,11 +234,13 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
   const exampleSentence = question.mode === 'memory' || question.mode === 'conjugation' ? '' : wordById(question.itemId)?.[languageKey[languageId]].example ?? ''
   return <article ref={articleRef} className={'v39-question mode-' + question.mode + (typing ? ' is-typing' : '')}>
     <div className="v39-question-top"><span>{questionModeLabel(question.mode, languageId)}</span><button type="button" className="v39-skill-button" onClick={() => { onUseSkill(); setUsedSkill(true) }} disabled={run.perkUsed || usedSkill || question.mode === 'memory'}>{run.perkUsed || usedSkill ? ui.skillUsed : ui.useSkill}</button></div>
-    <h2 className="v39-prompt"><ClickableText text={question.prompt} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords /></h2>
+    {secret
+      ? <h2 className="v39-prompt v39-secret" aria-label="?">{[...question.prompt].map((char, index) => char === ' ' ? <i key={index} /> : <b key={index}>?</b>)}</h2>
+      : <h2 className="v39-prompt"><ClickableText text={question.prompt} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords /></h2>}
     <p className="v39-hint">{question.hint}</p>
     <div className="v39-translation-controls">
-      <label>{ui.translateTo}<select value={translateTo} disabled><option value={translateTo}>{translateTo}</option></select></label>
-      <button type="button" className="v39-context-button" onClick={() => void translatePrompt()}>▤ {ui.translation}</button>
+      {!secret && <label>{ui.translateTo}<select value={translateTo} disabled><option value={translateTo}>{nativeName[translateTo] ?? translateTo}</option></select></label>}
+      {!secret && <button type="button" className="v39-context-button" onClick={() => void translatePrompt()}>▤ {ui.translation}</button>}
       <button type="button" className="v39-context-button" onClick={() => speak(question.prompt)}>♫ {ui.listen}</button>
     </div>
     {question.mode === 'meaning' || question.mode === 'synonym' || question.mode === 'antonym' || question.mode === 'intruder' || question.mode === 'grammar' ? <div className="v39-options">
