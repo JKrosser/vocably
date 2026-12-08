@@ -1,5 +1,5 @@
 import type { LanguageId, RegionalVariantId, VocabularyGameMode } from '../../languages/types.ts'
-import { languageKey, vocabularyV39, type V39LanguageKey, type V39Lexeme } from './content.ts'
+import { languageKey, vocabularyV39, type V39LanguageKey, type V39Lexeme, basicLexemes, isBasicId } from './content.ts'
 import { conjugatePresent, irregularVerbs, personLabels, regularVerbs } from '../../languages/conjugation.ts'
 import { expandAlternatives } from '../../languages/italianTenses.ts'
 import { tenseSystem } from '../../languages/tenses.ts'
@@ -192,7 +192,8 @@ function uniqueDistractors(correct: string, values: readonly string[]): string[]
 
 function buildPairs(current: V39Lexeme, languageId: LanguageId, random: () => number): MemoryPair[] {
   const key = languageKey[languageId]
-  const candidates = shuffled([current, ...vocabularyV39.filter((item) => item.id !== current.id)], random)
+  const source = isBasicId(current.id) ? basicLexemes() : vocabularyV39
+  const candidates = shuffled([current, ...source.filter((item) => item.id !== current.id)], random)
   const used = new Set<string>(), pairs: MemoryPair[] = []
   for (const item of candidates) {
     const word = item[key].word, synonym = item[key].synonym
@@ -206,7 +207,9 @@ function buildPairs(current: V39Lexeme, languageId: LanguageId, random: () => nu
 
 export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, languageId: LanguageId, random: () => number = Math.random): V39Question {
   const key = languageKey[languageId], entry = item[key], text = copy[key]
-  const all = vocabularyV39.map((word) => word[key])
+  // Las opciones equivocadas salen del mismo tipo de vocabulario que la palabra: básico con básico.
+  const pool = isBasicId(item.id) ? basicLexemes() : vocabularyV39
+  const all = pool.map((word) => word[key])
   const grammar = grammarFor(key, item.id)
   const sentence = orderFragments(entry.example)
   const distractorDefinitions = all.filter((value) => value.word !== entry.word).map((value) => value.definition)

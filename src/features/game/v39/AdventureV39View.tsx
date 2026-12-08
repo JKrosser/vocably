@@ -3,7 +3,7 @@ import type { LanguageId, LanguageWorkspace, RegionalVariantId, VocabularyGameMo
 import { languageProfiles } from '../../languages/catalog.ts'
 import { displayLanguageName } from '../../languages/storage.ts'
 import { getLanguageEngine } from '../../languages/engines/registry.ts'
-import { vocabularyV39, languageKey, wordById, wordsForLevel, modeForLevel, questionCountForLevel, difficultyForLevel, isBossLevel } from './content.ts'
+import { vocabularyV39, languageKey, wordById, wordsForLevel, modeForLevel, questionCountForLevel, difficultyForLevel, isBossLevel, basicModes, isBasicId, BASIC_LEVELS } from './content.ts'
 import { advanceVocabularyQuestion, answerVocabularyQuestion, finishVocabularyRun, recordVocabularyActivity, startVocabularyRun, useCharacterSkill, V39_LEVEL_COUNT } from './progression.ts'
 import { evaluateV39MemoryPair, evaluateV39Response } from './evaluation.ts'
 import { V39ActivityStage } from './V39ActivityStage.tsx'
@@ -54,6 +54,7 @@ function eligibleForMode(mode: VocabularyGameMode, itemId: string, languageId: L
   if (!item) return false
   const entry = item[languageKey[languageId]]
   if (!entry.word || !entry.definition) return false
+  if (isBasicId(itemId)) return basicModes.includes(mode) && (mode === 'meaning' || mode === 'memory' || !/\s/.test(entry.word))
   if (mode === 'synonym' || mode === 'memory') return Boolean(entry.synonym && entry.synonym !== entry.word)
   if (mode === 'antonym' || mode === 'intruder') return Boolean(entry.antonym && entry.antonym !== entry.word && entry.antonym !== entry.synonym)
   return true
@@ -138,7 +139,9 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     onUpdateVocabulary(workspace.id, { ...nextProgress, activeRun: run })
   }
   function startRun(kind: 'board' | 'practice', level: number | null, mode: VocabularyGameMode) {
-    if (activeRun?.status === 'in-progress') {
+    // Una partida empezada antes de que los primeros niveles pasaran a vocabulario básico se descarta sola.
+    const stale = activeRun?.kind === 'board' && (activeRun.level ?? 99) <= BASIC_LEVELS && !activeRun.questionIds.every(isBasicId)
+    if (activeRun?.status === 'in-progress' && !stale) {
       if (activeRun.level === level && activeRun.kind === kind) setScreen('play')
       else setMessage('Retomá primero la partida que ya está en curso para conservar su posición.')
       return
@@ -154,7 +157,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     const run = startVocabularyRun({
       id: randomId(), languageId: workspace.id, variantId: workspace.variantId, kind, level, mode, difficulty,
       questionIds: selected.map((item) => item.id), now: now(),
-    }, activeRun)
+    }, stale ? undefined : activeRun)
     persistRun(progress, run)
     setMessage('')
     setSkillMessage('')

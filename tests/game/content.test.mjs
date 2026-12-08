@@ -50,3 +50,23 @@ test('ordenar la frase usa el ejemplo de la palabra y la gramática varía entre
   const grammar = new Set(vocabularyV39.slice(0, 60).map((item) => buildV39Question(item, 'grammar', 'it').expected))
   assert.ok(grammar.size >= 6)
 })
+
+test('los primeros 12 niveles usan vocabulario básico con la consigna en el idioma base', async () => {
+  const { wordsForLevel, modeForLevel, basicModes, isBasicId, wordById, basicLexemes } = await import('../../src/features/game/v39/content.ts')
+  const { buildV39Question } = await import('../../src/features/game/v39/questions.ts')
+  for (let level = 1; level <= 12; level++) {
+    assert.ok(basicModes.includes(modeForLevel(level)), 'nivel ' + level)
+    const words = wordsForLevel(level)
+    assert.ok(words.length >= 40 && words.every((word) => isBasicId(word.id)), 'nivel ' + level)
+  }
+  assert.ok(wordsForLevel(1).length < wordsForLevel(12).length)
+  assert.ok(wordsForLevel(13).every((word) => !isBasicId(word.id)))
+  const apple = basicLexemes('es-AR').find((word) => word.es.word === 'manzana')
+  assert.equal(apple.de.word, 'Apfel')
+  assert.equal(apple.de.definition, '🍎 la manzana')
+  assert.equal(wordById(apple.id).id, apple.id)
+  const meaning = buildV39Question(apple, 'meaning', 'de')
+  assert.equal(meaning.options.length, 4)
+  assert.ok(meaning.options.every((option) => /^\p{Extended_Pictographic}/u.test(option.text)), 'las opciones son otras palabras básicas')
+  assert.equal(buildV39Question(apple, 'memory', 'de').pairs.length, 4)
+})

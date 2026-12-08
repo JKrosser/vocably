@@ -1,3 +1,5 @@
+import { topics, withoutArticle } from '../../words/topics.ts'
+import { getBaseLanguage } from '../../onboarding/baseLanguage.ts'
 import rawVocabulary from '../content/vocabulary-v39.json' with { type: 'json' }
 import type { LanguageId, RegionalVariantId, VocabularyGameMode } from '../../languages/types.ts'
 
@@ -21,17 +23,59 @@ export const modeSequence: readonly VocabularyGameMode[] = [
   'immersion', 'meaning', 'complete', 'synonym', 'memory', 'antonym', 'intruder', 'order', 'grammar', 'listening', 'scramble', 'meaning', 'conjugation',
 ]
 
-export function modeForLevel(level: number): VocabularyGameMode { return modeSequence[(level - 1) % modeSequence.length] }
-export function difficultyForLevel(level: number): number { return level <= 8 ? 1 : level <= 18 ? 2 : level <= 30 ? 3 : level <= 40 ? 4 : 5 }
+/** Modalidades que funcionan con vocabulario básico (palabra + traducción): sin sinónimos, antónimos ni frases. */
+export const basicModes: readonly VocabularyGameMode[] = ['meaning', 'memory', 'immersion', 'complete', 'listening', 'scramble']
+/** El primer mundo (niveles 1 a 12) es de vocabulario básico; después empieza el vocabulario avanzado. */
+export const BASIC_LEVELS = 12
+
+export function modeForLevel(level: number): VocabularyGameMode {
+  return level <= BASIC_LEVELS ? basicModes[(level - 1) % basicModes.length] : modeSequence[(level - 1) % modeSequence.length]
+}
+export function difficultyForLevel(level: number): number { return level <= 18 ? 1 : level <= 24 ? 2 : level <= 32 ? 3 : level <= 40 ? 4 : 5 }
 export function questionCountForLevel(level: number): number { return level >= 41 ? 8 : level >= 31 ? 7 : level >= 19 ? 6 : 5 }
 export function passThresholdForLevel(level: number): number { return level >= 41 ? 0.875 : level >= 31 ? 0.86 : level >= 19 ? 0.83 : 0.8 }
 export function isBossLevel(level: number): boolean { return level % 6 === 0 }
+
+/**
+ * Vocabulario básico para empezar: objetos cotidianos de «Temas». La «definición» es el dibujo más la palabra
+ * en el idioma base de la persona, así la consigna se entiende sin saber todavía el idioma que se estudia.
+ */
+const BASIC_PREFIX = 'basic-'
+export const isBasicId = (id: string) => id.startsWith(BASIC_PREFIX)
+const basicCache = new Map<string, readonly V39Lexeme[]>()
+const languageIds = Object.keys(languageKey) as LanguageId[]
+export function basicLexemes(base: LanguageId = getBaseLanguage() ?? 'es-AR'): readonly V39Lexeme[] {
+  const cached = basicCache.get(base)
+  if (cached) return cached
+  const seen = new Set<string>()
+  const list: V39Lexeme[] = []
+  for (const topic of topics) for (const word of topic.words) {
+    const entries = {} as Record<V39LanguageKey, V39Lexeme[V39LanguageKey]>
+    for (const id of languageIds) {
+      // Si se estudia el propio idioma base, la pista va en otro idioma para que no sea la respuesta.
+      const hintId: LanguageId = base !== id ? base : id === 'en' ? 'es-AR' : 'en'
+      entries[languageKey[id]] = { word: withoutArticle(word.words[id]), definition: word.emoji + ' ' + word.words[hintId], example: '', synonym: withoutArticle(word.words[hintId]), antonym: '' }
+    }
+    // Una misma palabra puede estar en dos temas: se usa una sola vez.
+    const key = entries.es.word.toLocaleLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    list.push({ id: BASIC_PREFIX + word.id, difficulty: word.level as 1 | 2 | 3, ...entries } as V39Lexeme)
+  }
+  basicCache.set(base, list)
+  return list
+}
+
 export function wordsForLevel(level: number): readonly V39Lexeme[] {
+  // Niveles 1 a 6: solo lo más básico. 7 a 12: se suman las palabras intermedias y avanzadas de «Temas».
+  if (level <= BASIC_LEVELS) return basicLexemes().filter((word) => word.difficulty <= (level <= 6 ? 1 : level <= 9 ? 2 : 3))
   const difficulty = difficultyForLevel(level)
   return vocabularyV39.filter((word) => word.difficulty <= difficulty && (difficulty < 3 || word.difficulty >= 2))
 }
 
-export function wordById(id: string): V39Lexeme | undefined { return vocabularyV39.find((word) => word.id === id) }
+export function wordById(id: string): V39Lexeme | undefined {
+  return isBasicId(id) ? basicLexemes().find((word) => word.id === id) : vocabularyV39.find((word) => word.id === id)
+}
 export function voiceLocale(variantId: RegionalVariantId): string { return variantId }
 
 const normalizeWord = (value: string) => value.normalize('NFC').toLocaleLowerCase()
