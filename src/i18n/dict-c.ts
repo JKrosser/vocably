@@ -29,4 +29,16 @@ Cursos || Courses || Kurse || Corsi || Cursos
 Traducir || Translate || Übersetzen || Traduci || Traduzir
 Corregir || Correct || Prüfen || Correggi || Corrigir
 Recursos || Links || Links || Risorse || Links
+¿No sabés tu nivel? || Not sure of your level? || Du kennst dein Niveau nicht? || Non sai il tuo livello? || Não sabe seu nível?
+Hacé el test: son hasta 12 preguntas y lleva unos 3 minutos. || Take the test: up to 12 questions, about 3 minutes. || Mach den Test: bis zu 12 Fragen, etwa 3 Minuten. || Fai il test: fino a 12 domande, circa 3 minuti. || Faça o teste: até 12 perguntas, uns 3 minutos.
+Hacer el test de nivel || Take the level test || Einstufungstest machen || Fai il test di livello || Fazer o teste de nível
+TEST DE NIVEL || LEVEL TEST || EINSTUFUNGSTEST || TEST DI LIVELLO || TESTE DE NÍVEL
+Tu nivel || Your level || Dein Niveau || Il tuo livello || Seu nível
+Respondiste todo bien. Te conviene el curso más avanzado. || You got everything right. Go for the most advanced course. || Alles richtig. Nimm den fortgeschrittensten Kurs. || Hai risposto tutto bene. Ti conviene il corso più avanzato. || Você acertou tudo. Vá para o curso mais avançado.
+Te conviene empezar por este nivel. Los anteriores los podés usar de repaso. || Start at this level. You can use the earlier ones for review. || Fang mit diesem Niveau an. Die früheren kannst du zur Wiederholung nutzen. || Ti conviene iniziare da questo livello. I precedenti puoi usarli per ripassare. || Comece por este nível. Os anteriores servem de revisão.
+✓ Nivel elegido || ✓ Level set || ✓ Niveau gewählt || ✓ Livello scelto || ✓ Nível escolhido
+Usar este nivel || Use this level || Dieses Niveau verwenden || Usa questo livello || Usar este nível
+Repetir el test || Retake the test || Test wiederholen || Ripeti il test || Repetir o teste
+Elegí la opción que completa la frase. || Pick the option that completes the sentence. || Wähle die Option, die den Satz ergänzt. || Scegli l’opzione che completa la frase. || Escolha a opção que completa a frase.
+No la sé || I don’t know || Weiß ich nicht || Non la so || Não sei
 `

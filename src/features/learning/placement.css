@@ -1,0 +1,18 @@
+.placement-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px;padding:14px;border:1px dashed var(--line);border-radius:10px}
+.placement-entry p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.placement{margin:14px 0 4px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.placement-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.placement-head h3{margin:2px 0 0}
+.placement-progress{height:4px;margin:14px 0 10px;border-radius:2px;background:var(--line);overflow:hidden}
+.placement-progress span{display:block;height:100%;background:var(--accent);transform-origin:left;transition:transform var(--dur-move) var(--ease-in-out)}
+.placement-count,.placement-hint{margin:0;color:var(--muted);font-size:13px}
+.placement-prompt{margin:14px 0;font-size:20px;font-weight:650;line-height:1.35}
+.placement-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.placement-option{min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);font-size:16px;text-align:center;transition:background-color var(--dur-press) ease,border-color var(--dur-press) ease}
+.placement-option.is-picked{border-color:var(--accent);background:#22291e}
+.placement-option:active{background:#262d21}
+.placement-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.placement-level{display:flex;align-items:baseline;gap:12px;margin:16px 0 6px}
+.placement-level span{color:var(--muted)}
+.placement-level b{font-size:44px;line-height:1;color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.placement-option:hover{border-color:var(--accent)}}

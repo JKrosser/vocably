@@ -22,6 +22,7 @@ export const PATTERNS: [RegExp, [string, string, string, string]][] = [
   [/^(.+): pendiente$/, ['$1: pending', '$1: ausstehend', '$1: in arrivo', '$1: pendente']],
   [/^Ver los (\d+) verbos disponibles$/, ['See the $1 available verbs', 'Die $1 verfügbaren Verben ansehen', 'Vedi i $1 verbi disponibili', 'Ver os $1 verbos disponíveis']],
   [/^Claude: (.+)$/, ['Claude: $1', 'Claude: $1', 'Claude: $1', 'Claude: $1']],
+  [/^Pregunta (\d+) de (\d+)$/, ['Question $1 of $2', 'Frage $1 von $2', 'Domanda $1 di $2', 'Pergunta $1 de $2']],
   [/^Nivel (A1|A2|B1|B2|C1|C2)$/, ['Level $1', 'Niveau $1', 'Livello $1', 'Nível $1']],
   // Genérico: «Sección · Idioma». Cada parte se traduce por separado.
   [/^([^·]+) · ([^·]+)$/, ['$1 · $2', '$1 · $2', '$1 · $2', '$1 · $2']],
