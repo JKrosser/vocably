@@ -1,5 +1,6 @@
 import type { LanguageId } from './types.ts'
 import { conjugateItalian, italianTenses, tensesForDifficulty, type ItalianTense } from './italianTenses.ts'
+import { conjugateEnglish, englishTenses, englishTensesForDifficulty, type EnglishTense } from './englishTenses.ts'
 import { conjugatePortuguese, portugueseTenses, portugueseTensesForDifficulty, type PortugueseTense } from './portugueseTenses.ts'
 import { conjugateGerman, germanTenses, germanTensesForDifficulty, type GermanTense } from './germanTenses.ts'
 
@@ -30,6 +31,11 @@ const systems: Partial<Record<LanguageId, TenseSystem>> = {
     conjugate: (lemma, tense) => conjugatePortuguese(lemma, tense as PortugueseTense),
     forDifficulty: portugueseTensesForDifficulty,
     prefix: (tense) => tense === 'subjuntivo' ? 'que ' : '',
+  },
+  en: {
+    tenses: englishTenses,
+    conjugate: (lemma, tense) => conjugateEnglish(lemma, tense as EnglishTense),
+    forDifficulty: englishTensesForDifficulty,
   },
 }
 

@@ -8,7 +8,7 @@ test('US and UK variants share one engine and expose the same bounded core capab
   assert.deepEqual(engine.supportedVariants, ['en-US', 'en-GB'])
   assert.equal(getEngineForVariant('en-US'), engine)
   assert.equal(getEngineForVariant('en-GB'), engine)
-  for (const variantId of engine.supportedVariants) assert.deepEqual(engine.getCapabilities(variantId), { analysis: true, validation: true, explanation: true, learning: false, translation: false, correction: false })
+  for (const variantId of engine.supportedVariants) assert.deepEqual(engine.getCapabilities(variantId), { analysis: true, validation: true, explanation: true, learning: false, translation: true, correction: true })
 })
 
 test('noun forms cover registered regular patterns, lexical plurals, and countability only', () => {
@@ -87,8 +87,40 @@ test('analysis and explanations are evidence-bound; unknown material remains unc
   assert.equal((await engine.explain({ text: 'She works', variantId: 'en-US', issueCode: 'EN-PRESENT-SIMPLE-AGREEMENT' })).status, 'not-configured')
 })
 
-test('unsupported learning, translation and automatic correction remain explicitly unavailable', async () => {
-  assert.deepEqual(await engine.correction.correct({ text: 'colour', variantId: 'en-US' }), { status: 'not-configured', engineId: 'en', variantId: 'en-US', capability: 'correction' })
+test('learning stays unavailable; correction works for both variants', async () => {
+  const result = await engine.correction.correct({ text: 'she work here', variantId: 'en-GB' })
+  assert.equal(result.status, 'ready')
+  assert.equal(result.value.correctedText, 'She works here')
   assert.equal((await engine.learning.prepare({ moduleId: 'm', title: 'Tenses', variantId: 'en-US' })).status, 'not-configured')
-  assert.equal((await engine.translation.translate({ sourceLanguageId: 'en', sourceVariantId: 'en-US', targetLanguageId: 'en', targetVariantId: 'en-GB', text: 'hello' })).status, 'not-configured')
+})
+
+test('English has six tenses with irregular verbs and a staged difficulty', async () => {
+  const { conjugateEnglish, englishTenses, englishTensesForDifficulty } = await import('../../src/features/languages/englishTenses.ts')
+  const { tenseSystem } = await import('../../src/features/languages/tenses.ts')
+  const { availableVerbs } = await import('../../src/features/languages/conjugation.ts')
+  assert.equal(englishTenses.length, 6)
+  assert.deepEqual(conjugateEnglish('be', 'past'), ['was', 'were', 'was', 'were', 'were'])
+  assert.deepEqual(conjugateEnglish('go', 'perfect'), ['have gone', 'have gone', 'has gone', 'have gone', 'have gone'])
+  assert.equal(conjugateEnglish('study', 'past')[0], 'studied')
+  assert.equal(conjugateEnglish('make', 'continuous')[2], 'is making')
+  assert.equal(conjugateEnglish('buy', 'conditional')[3], 'would buy')
+  assert.equal(conjugateEnglish('inventar', 'past'), undefined)
+  for (const verb of availableVerbs('en')) for (const tense of englishTenses) assert.equal(conjugateEnglish(verb, tense.id).length, 5, verb + ' ' + tense.id)
+  assert.deepEqual(englishTensesForDifficulty(1), ['present'])
+  assert.equal(tenseSystem('en').tenses.length, 6)
+})
+test('the English checker fixes the typical mistakes of Spanish speakers and leaves correct text alone', async () => {
+  const { correctEnglish } = await import('../../src/features/languages/engines/en/correction.ts')
+  const fix = (text) => correctEnglish(text).correctedText
+  assert.equal(fix('i have 25 years and he work in a bank.'), 'I am 25 years old and he works in a bank.')
+  assert.equal(fix("She don't like the informations."), "She doesn't like the information.")
+  assert.equal(fix("I didn't went to a university in monday."), "I didn't go to a university on Monday.")
+  assert.equal(fix('It depends of you.'), 'It depends on you.')
+  assert.equal(fix("I don't know nothing."), "I don't know anything.")
+  assert.equal(fix('He can to speak english since two years.'), 'He can speak English for two years.')
+  assert.equal(fix('She is more better than a engineer.'), 'She is better than an engineer.')
+  for (const good of ['I work here and she likes an apple.', 'They have two children.', "He doesn't know what to do.", 'We went to a university in July.', 'It is an hour from here.']) assert.equal(fix(good), good)
+  const hinted = correctEnglish('Actually, I want that you come.')
+  assert.equal(hinted.correctedText, 'Actually, I want that you come.')
+  assert.equal(hinted.suggestions.length, 2)
 })

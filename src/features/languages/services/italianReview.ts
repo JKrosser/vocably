@@ -9,6 +9,7 @@ const reviewLanguages = {
   it: { name: 'italiano', focus: 'gramática, tiempos y modos verbales, preposiciones, concordancias, ortografía, léxico y expresiones poco naturales' },
   de: { name: 'alemán', focus: 'gramática, casos y declinación (artículos y adjetivos), orden de la oración (verbo en segunda posición y al final en subordinadas), tiempos verbales, preposiciones, mayúsculas, ortografía, léxico y expresiones poco naturales' },
   'pt-BR': { name: 'portugués de Brasil', focus: 'gramática, contracciones, tiempos y modos verbales (incluido el futuro do subjuntivo y el infinitivo pessoal), colocación de pronombres, preposiciones y regencia, acentuación, falsos amigos con el español, léxico y expresiones poco naturales. Aceptá el portugués coloquial de Brasil («a gente», «pra», «tô», «eu vi ele») cuando el texto es informal' },
+  en: { name: 'inglés', focus: 'gramática, tiempos verbales (present perfect frente a past simple), tercera persona, preposiciones y phrasal verbs, artículos, orden de las palabras, contables e incontables, falsos amigos con el español y expresiones poco naturales' },
 } as const
 
 /** Revisión completa de un texto en italiano con Claude: tiempos, preposiciones, léxico y naturalidad. */

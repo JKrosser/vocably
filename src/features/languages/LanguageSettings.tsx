@@ -19,7 +19,7 @@ export function LanguageSettings({ workspace, onClose, onSelectVariant }: Props)
       : workspace.id === 'pt-BR'
         ? 'Portugués de Brasil: cursos de A1 a B2, corrector por reglas con revisión de Claude, seis tiempos verbales, expresiones y traductor.'
         : workspace.id === 'en'
-          ? 'Inglés: vocabulario, temas, expresiones, presente de los verbos y traductor. Todavía no tiene cursos ni corrector.'
+          ? 'Inglés: cursos de A1 a B2, corrector por reglas con revisión de Claude, seis tiempos verbales, expresiones y traductor.'
           : workspace.id === 'es-AR'
             ? 'Español rioplatense: es el idioma de las explicaciones. Tiene una lección de A1, corrector acotado y vocabulario.'
             : 'Este espacio tiene identidad y variante regional definidas; sus capacidades lingüísticas están pendientes.'

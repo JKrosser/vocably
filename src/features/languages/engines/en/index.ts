@@ -1,9 +1,12 @@
-import type { AnalysisOutput, EngineCapabilities, EngineResult, ExplanationOutput, ExplanationRequest, LanguageEngine, TextRequest, ValidationOutput } from '../contract.ts'
+import type { CorrectionOutput, CorrectionRequest, TranslationOutput, TranslationRequest, AnalysisOutput, EngineCapabilities, EngineResult, ExplanationOutput, ExplanationRequest, LanguageEngine, TextRequest, ValidationOutput } from '../contract.ts'
 import type { LanguageId, RegionalVariantId } from '../../types.ts'
 import { createUnconfiguredEngine } from '../shared/unconfiguredEngine.ts'
 import { analyzeNoun, analyzePresentParticiple, analyzePresentSimple, analyzePronoun, explainEnglishIssue, validateEnglishText } from './core/index.ts'
 import { variantId as usVariant, regionalPairs as usPairs, presentParticipleOverrides as usOverrides } from './regional/en-US/index.ts'
 import { variantId as gbVariant, regionalPairs as gbPairs, presentParticipleOverrides as gbOverrides } from './regional/en-GB/index.ts'
+
+import { translateText } from '../../services/italianTranslation.ts'
+import { correctEnglish } from './correction.ts'
 
 const engineId: LanguageId = 'en'
 const variants: readonly RegionalVariantId[] = [usVariant, gbVariant]
@@ -11,7 +14,7 @@ const regional = {
   'en-US': { pairs: usPairs, participles: usOverrides },
   'en-GB': { pairs: gbPairs, participles: gbOverrides },
 } as const
-const capabilities: EngineCapabilities = Object.freeze({ analysis: true, validation: true, explanation: true, learning: false, translation: false, correction: false })
+const capabilities: EngineCapabilities = Object.freeze({ analysis: true, validation: true, explanation: true, learning: false, translation: true, correction: true })
 const unconfigured = createUnconfiguredEngine(engineId, variants)
 function config(variantId: RegionalVariantId) {
   if (!variants.includes(variantId)) throw new Error(`Variant ${variantId} is not supported by ${engineId}`)
@@ -50,6 +53,15 @@ function explain(request: ExplanationRequest): Promise<EngineResult<ExplanationO
 
 export const engine: LanguageEngine = Object.freeze({
   ...unconfigured,
+  translation: { async translate(request: TranslationRequest): Promise<EngineResult<TranslationOutput>> {
+    const result = await translateText(request)
+    if (result.status !== 'ready') return { status: 'not-configured', engineId, variantId: request.targetVariantId, capability: 'translation' }
+    return { status: 'ready', engineId, variantId: request.targetVariantId, value: { text: result.text } }
+  } },
+  correction: { correct(request: CorrectionRequest): Promise<EngineResult<CorrectionOutput>> {
+    config(request.variantId)
+    return Promise.resolve({ status: 'ready', engineId, variantId: request.variantId, value: correctEnglish(request.text) })
+  } },
   getCapabilities(variantId: RegionalVariantId) { config(variantId); return capabilities },
   analyze,
   validate,
