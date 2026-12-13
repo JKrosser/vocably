@@ -60,6 +60,16 @@ function eligibleForMode(mode: VocabularyGameMode, itemId: string, languageId: L
   return true
 }
 
+/** El jefe del calabozo: una sombra con cuernos y ojos encendidos. Se sacude cada vez que se responde una pregunta. */
+function BossFigure({ hurt }: { hurt: number }) {
+  return <svg key={hurt} className={'v39-boss-figure' + (hurt > 0 ? ' is-hurt' : '')} viewBox="0 0 120 96" width="120" height="96">
+    <path d="M22 30 L8 6 L36 22 Z M98 30 L112 6 L84 22 Z" fill="#4a3a56" />
+    <path d="M60 14 C92 14 106 38 104 62 C103 80 92 90 60 90 C28 90 17 80 16 62 C14 38 28 14 60 14 Z" fill="#2a2132" stroke="#5b4a68" strokeWidth="2.5" />
+    <path d="M36 44 L52 50 L38 56 Z M84 44 L68 50 L82 56 Z" fill="#ffb347" />
+    <path d="M40 70 L47 64 L54 70 L60 64 L66 70 L73 64 L80 70 L73 76 L66 71 L60 76 L54 71 L47 76 Z" fill="#12101a" stroke="#8d7a9c" strokeWidth="1.5" />
+  </svg>
+}
+
 export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLanguage, onSelectVariant, onUpdateVocabulary, onNavigate }: Props) {
   const progress = workspace.gameProgress.vocabulary
   const ui = gameUi(workspace.id)
@@ -258,6 +268,14 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     setScreen('play')
   }
   function resetScreenToMap() { setScreen('map') }
+
+  // Nivel de jefe: mientras dura, toda la app toma el marco y los colores de un calabozo.
+  const inDungeon = screen === 'play' && activeRun?.status === 'in-progress' && activeRun.kind === 'board' && isBossLevel(activeRun.level ?? 0)
+  useEffect(() => {
+    if (!inDungeon) return
+    document.body.classList.add('vb-dungeon')
+    return () => document.body.classList.remove('vb-dungeon')
+  }, [inDungeon])
   const completedRun = activeRun?.status === 'completed' || activeRun?.status === 'failed' ? activeRun : undefined
   const latestLevel = progress.highestCompletedLevel
 
@@ -321,10 +339,14 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
       </section>}
     </>}
 
-    {screen === 'play' && activeRun?.status === 'in-progress' && currentQuestion && <section className="v39-play-screen">
+    {screen === 'play' && activeRun?.status === 'in-progress' && currentQuestion && <section className={'v39-play-screen' + (inDungeon ? ' is-dungeon' : '')}>
       <div className="v39-play-heading"><button className="v39-text-button" type="button" onClick={leaveRun}>← {ui.returnMap}</button><div><span className="v39-eyebrow">{activeRun.kind === 'board' ? (isBossLevel(activeRun.level ?? 0) ? ui.boss : ui.level + ' ' + activeRun.level) : ui.freePractice}</span><strong>{questionModeLabel(activeRun.mode, workspace.id)}</strong></div><div className="v39-lives" aria-label={activeRun.lives + ' ' + ui.lives}>{'♥'.repeat(activeRun.lives)}<i>{'♡'.repeat(activeRun.maxLives - activeRun.lives)}</i></div></div>
       <div className="v39-progress-track"><span style={{ transform: `translateX(${Math.round((activeRun.questionIndex / activeRun.questionIds.length) * 100) - 100}%)` }}/></div>
       <div className="v39-progress-label"><span>{activeRun.questionIndex + 1} / {activeRun.questionIds.length}</span><span>{activeRun.kind === 'board' ? ui.level + ' ' + activeRun.level + (isBossLevel(activeRun.level ?? 0) ? ' · ' + ui.bossIntro : '') : ui.freePractice}</span></div>
+      {inDungeon && <div className="v39-boss" aria-hidden="true">
+        <i className="v39-torch" /><BossFigure hurt={activeRun.questionIndex} /><i className="v39-torch" />
+        <div className="v39-boss-hp"><span style={{ transform: `scaleX(${1 - activeRun.questionIndex / activeRun.questionIds.length})` }} /></div>
+      </div>}
       <V39ActivityStage key={activeRun.id + '-' + currentQuestion.id} question={currentQuestion} run={activeRun} languageId={workspace.id} variantId={activeRun.variantId} translateTo={progress.translationTargetLanguageId} skillHint={skillMessage} onDraft={saveDraft} onSubmit={submitAnswer} onMemoryPair={memoryPair} onNext={nextQuestion} onGiveUp={() => submitAnswer('', true)} onUseSkill={useSkill}/>
       {saveStatus === 'error' && <p className="v39-save-error" role="alert">{ui.saveError}</p>}
       <div className="v39-translation-target"><label>{ui.translateTo}<select value={progress.translationTargetLanguageId} onChange={(event) => setTranslationTarget(event.target.value as LanguageId)}>{languageProfiles.filter((profile) => profile.id !== workspace.id).map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}</select></label></div>
