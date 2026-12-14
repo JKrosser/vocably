@@ -7,6 +7,7 @@ const labels: Record<ClaudeConnection | 'checking', string> = {
   checking: 'Conectando con Claude…',
   account: 'Conectado con tu cuenta de Claude',
   key: 'Conectado con tu clave de API',
+  demo: 'Demo: Claude incluido',
   guest: 'Abierta con link público',
   none: 'Sin conectar',
 }
@@ -122,6 +123,15 @@ export function ClaudeConnectionButton() {
           <p className="cc-note">Mientras tanto, los cursos, las palabras, los tiempos verbales y el corrector por reglas funcionan acá sin conexión.</p>
           <details className="cc-advanced">
             <summary>Opción avanzada: usar una clave de API</summary>
+            <div className="cc-option">{keyForm}</div>
+          </details>
+        </>}
+
+        {state === 'demo' && <>
+          <p className="modal-copy">Esta es la demo pública de Vocably. El traductor y la revisión del corrector usan Claude <strong>sin que tengas que configurar nada</strong>: las consultas las paga quien hizo la app.</p>
+          <p className="modal-copy">Para que alcance para todos, hay un límite de consultas por minuto. Si lo pasás, esperá un rato y probá de nuevo.</p>
+          <details className="cc-advanced">
+            <summary>Opción avanzada: usar tu propia clave de API</summary>
             <div className="cc-option">{keyForm}</div>
           </details>
         </>}

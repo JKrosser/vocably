@@ -27,3 +27,7 @@ android/app/build
 
 # Copias de seguridad locales
 _backups
+
+# Cloudflare Workers (worker/)
+.wrangler
+.dev.vars

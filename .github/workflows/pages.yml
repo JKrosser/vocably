@@ -29,6 +29,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          # Dirección del mini servidor de Claude (worker/). Se carga en
+          # Settings → Secrets and variables → Actions → Variables → CLAUDE_PROXY_URL.
+          # Si está vacía, la demo funciona igual pero sin Claude.
+          VITE_CLAUDE_PROXY: ${{ vars.CLAUDE_PROXY_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

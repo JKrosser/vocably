@@ -3,13 +3,18 @@
  *  1. La cuenta de Claude de quien abre la página publicada como artifact (capacidad «sample»).
  *     El consumo va a los límites de esa persona, no a los de quien creó la app.
  *  2. Fuera de Claude (APK, archivo HTML, `npm run dev`), una clave de API propia guardada en el dispositivo.
- * Sin ninguno de los dos, todo devuelve null y cada pantalla muestra su alternativa sin conexión.
+ *  3. En la demo pública (GitHub Pages), el mini servidor de demo (worker/): usa la clave de quien hizo la app,
+ *     con límites de uso, sin que el visitante tenga que configurar nada.
+ * Sin ninguno, todo devuelve null y cada pantalla muestra su alternativa sin conexión.
  */
 
 export type SampleResult = { text: string; truncated?: boolean }
 export type Sampler = (input: string, options?: { modelTier?: 'quick' | 'default' | 'complex'; cache?: boolean; signal?: AbortSignal; onText?: (update: { text: string; delta: string }) => void }) => Promise<SampleResult>
-/** 'guest': la página está abierta dentro de Claude, pero esta persona no tiene habilitado usar Claude en ella. */
-export type ClaudeConnection = 'account' | 'key' | 'guest' | 'none'
+/**
+ * 'guest': la página está abierta dentro de Claude, pero esta persona no tiene habilitado usar Claude en ella.
+ * 'demo': la demo pública consulta a Claude a través del mini servidor de demo.
+ */
+export type ClaudeConnection = 'account' | 'key' | 'demo' | 'guest' | 'none'
 export type ApiModel = 'haiku' | 'sonnet'
 type ClaudeHost = { use?: (name: string) => Promise<unknown> }
 
@@ -23,9 +28,18 @@ export const openClaudeConnection = () => { globalThis.dispatchEvent?.(new Event
 /** Dirección de Vocably dentro de Claude: ahí se usa con la cuenta de cada persona. */
 export const VOCABLY_IN_CLAUDE = 'https://claude.ai/artifact/8ruw9Aj1FG1DEzFLQpnCzN'
 const MODEL_IDS: Readonly<Record<ApiModel, string>> = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5' }
+/** Dirección del mini servidor de demo. Se define al armar la app (variable VITE_CLAUDE_PROXY); vacía, no se usa. */
+const DEMO_PROXY = (import.meta.env?.VITE_CLAUDE_PROXY ?? '').trim()
+/** Modelo de la demo pública: el económico, para que los créditos rindan. */
+const DEMO_MODEL: ApiModel = 'haiku'
 
 let samplerPromise: Promise<Sampler | null> | undefined
 let connection: ClaudeConnection = 'none'
+
+/** false solo si se sabe que la app no corre dentro de otra página (así se muestra un artifact en Claude). */
+function insideFrame(): boolean {
+  try { return globalThis.window === undefined || window.self !== window.top } catch { return true }
+}
 
 function host(): ClaudeHost | undefined {
   return (globalThis as { claude?: ClaudeHost }).claude
@@ -47,22 +61,36 @@ export function setApiModel(model: ApiModel): void {
 
 /** Sampler que llama a la API de Anthropic con la clave de la persona, con la respuesta en streaming. */
 function keySampler(apiKey: string): Sampler {
+  return streamSampler((input, options) => fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST', signal: options.signal,
+    headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: options.modelTier === 'quick' ? MODEL_IDS.haiku : MODEL_IDS[getApiModel()], max_tokens: 3000, stream: true, messages: [{ role: 'user', content: input }] }),
+  }))
+}
+
+/** Sampler de la demo pública: le manda el texto al mini servidor, que agrega la clave y devuelve el mismo stream. */
+function demoSampler(url: string): Sampler {
+  return streamSampler((input, options) => fetch(url, {
+    method: 'POST', signal: options.signal,
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ model: DEMO_MODEL, prompt: input }),
+  }))
+}
+
+type SampleOptions = NonNullable<Parameters<Sampler>[1]>
+/** Lee la respuesta en streaming de la API de Anthropic (directa o pasada por el mini servidor). */
+function streamSampler(send: (input: string, options: SampleOptions) => Promise<Response>): Sampler {
   return async (input, options = {}) => {
-    const model = options.modelTier === 'quick' ? MODEL_IDS.haiku : MODEL_IDS[getApiModel()]
     let response: Response
     try {
-      response = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST', signal: options.signal,
-        headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-        body: JSON.stringify({ model, max_tokens: 3000, stream: true, messages: [{ role: 'user', content: input }] }),
-      })
+      response = await send(input, options)
     } catch (error) {
       if ((error as { name?: string } | null)?.name === 'AbortError') throw error
       throw { code: 'network', message: 'Sin conexión con la API.' }
     }
     if (!response.ok || !response.body) {
       const detail = await response.text().catch(() => '')
-      const code = response.status === 401 || response.status === 403 ? 'bad_key' : response.status === 429 ? 'rate_limited' : /credit|billing|balance/iu.test(detail) ? 'no_credit' : 'api_error'
+      const code = response.status === 401 ? 'bad_key' : response.status === 403 ? (/forbidden/u.test(detail) ? 'api_error' : 'bad_key') : response.status === 429 ? 'rate_limited' : /credit|billing|balance/iu.test(detail) ? 'no_credit' : 'api_error'
       throw { code, message: detail.slice(0, 300) }
     }
     const reader = response.body.getReader(), decoder = new TextDecoder()
@@ -97,8 +125,9 @@ export function getSampler(): Promise<Sampler | null> {
   samplerPromise ??= (async () => {
     const key = getApiKey()
     // El visor de Claude se presenta, a lo sumo, 10 s después de cargar la página: pasado ese plazo no se espera más.
+    // Fuera de un marco (la demo pública, el APK) no hay visor que esperar.
     const sinceLoad = globalThis.performance?.now() ?? 0
-    const patience = Math.max(0, (key ? 1500 : 10000) - sinceLoad)
+    const patience = insideFrame() ? Math.max(0, (key ? 1500 : 10000) - sinceLoad) : 0
     for (let waited = 0; !host()?.use && waited < patience; waited += 200) await new Promise((resolve) => setTimeout(resolve, 200))
     const api = host()
     if (api?.use) {
@@ -109,6 +138,7 @@ export function getSampler(): Promise<Sampler | null> {
       } catch { /* sigue con la clave, si hay */ }
     }
     if (key) { connection = 'key'; return keySampler(key) }
+    if (DEMO_PROXY && !api?.use) { connection = 'demo'; return demoSampler(DEMO_PROXY) }
     connection = api?.use ? 'guest' : 'none'
     return null
   })()
@@ -117,7 +147,7 @@ export function getSampler(): Promise<Sampler | null> {
   return pending
 }
 
-/** Con qué se está consultando a Claude: la cuenta de quien abrió la app, una clave propia o nada. */
+/** Con qué se está consultando a Claude: la cuenta de quien abrió la app, una clave propia, la demo o nada. */
 export async function getClaudeConnection(): Promise<ClaudeConnection> {
   await getSampler()
   return connection
@@ -144,7 +174,7 @@ export function parseJsonObject<T>(text: string): T | undefined {
 export function describeSampleError(error: unknown): string {
   const code = (error as { code?: string } | null)?.code
   if (code === 'not_granted') return 'Claude no tiene permiso en esta página. Volvé a intentarlo y aceptá el aviso de permiso.'
-  if (code === 'rate_limited') return 'Se alcanzó el límite de consultas por ahora. Probá de nuevo en unos minutos.'
+  if (code === 'rate_limited') return connection === 'demo' ? 'La demo tiene un límite de consultas por minuto. Probá de nuevo en un rato.' : 'Se alcanzó el límite de consultas por ahora. Probá de nuevo en unos minutos.'
   if (code === 'bad_key') return 'La clave de API no es válida o fue revocada. Revisala en «Conexión con Claude».'
   if (code === 'no_credit') return 'Tu cuenta de la API no tiene saldo. Cargá crédito en la consola de Anthropic.'
   if (code === 'network') return 'No hay conexión a internet o la API no respondió.'
