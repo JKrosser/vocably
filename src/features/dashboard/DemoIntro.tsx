@@ -12,7 +12,7 @@ const cards: { view: ViewId; icon: string; title: string; text: string }[] = [
 /** Portada de la demo pública: qué es Vocably en una frase y las tres partes para probar primero. */
 export function DemoIntro({ onNavigate }: { onNavigate: (view: ViewId) => void }) {
   return <section className="demo-intro" aria-labelledby="demo-intro-title">
-    <p className="demo-intro-kicker">Prototipo · probado con 3 testers</p>
+    <p className="demo-intro-kicker">Prototipo · probado con 5 testers</p>
     <h2 id="demo-intro-title">Practicá idiomas como se hablan de verdad.</h2>
     <p className="demo-intro-copy">Vocably es una app para hispanohablantes que estudian italiano, inglés, alemán o portugués. La construí con Claude Code.</p>
     <div className="demo-intro-grid">
