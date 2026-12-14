@@ -1,7 +1,8 @@
 import { scrollBehavior, useDelayedFlag } from '../../lib/motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
-import { CLAUDE_CHANGED, getSampler, openClaudeConnection } from '../languages/services/claudeAssist.ts'
+import { CLAUDE_CHANGED, IS_PUBLIC_DEMO, getSampler, openClaudeConnection } from '../languages/services/claudeAssist.ts'
+import { demoExamples, recordedTranslation } from './demoExamples.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
 import { isComplete, registerLabels, registers, translateMulti, type MultiTranslation } from '../languages/services/multiTranslation.ts'
 import { memorySize, phraseKey, recallTranslation, recentMemory, rememberTranslation, syncMemoryFromArtifact, type MemoryEntry } from '../languages/services/memory.ts'
@@ -24,7 +25,7 @@ export function MultiTranslator({ workspaces }: Props) {
   const [sourceChoice, setSourceChoice] = useState<LanguageId | 'auto'>('auto')
   const [tab, setTab] = useState<LanguageId>(readTab)
   const [translations, setTranslations] = useState<MultiTranslation | null>(null)
-  const [origin, setOrigin] = useState<'claude' | 'memory' | null>(null)
+  const [origin, setOrigin] = useState<'claude' | 'memory' | 'recorded' | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const lastSource = useRef<string | null>(null)
@@ -74,11 +75,17 @@ export function MultiTranslator({ workspaces }: Props) {
       const known: MultiTranslation = { ...(remembered?.translations ?? {}) }
       if (force) delete known[id]
       if (isComplete(known, [id])) { setTranslations(known); setOrigin('memory'); setElapsed(Date.now() - started); return true }
+      // En la demo pública, si no hay Claude, una frase de ejemplo muestra su respuesta grabada.
+      const recorded = IS_PUBLIC_DEMO ? recordedTranslation(source) : undefined
+      if (recorded && claudeReady === false) { setTranslations(recorded); setOrigin('recorded'); setElapsed(Date.now() - started); return true }
       // 2. Claude: una consulta corta, solo para este idioma, mostrada mientras llega.
       const result = await translateMulti({ text: source, source: sourceId, targets: [id], context: thread }, { signal: controller.signal, onPartial: (partial) => { if (!controller.signal.aborted) { setTranslations({ ...known, ...partial }); setOrigin('claude') } } })
       if (controller.signal.aborted) return
       setElapsed(Date.now() - started)
-      if (result.status !== 'ready') { setMessage(result.message); setTranslations(Object.keys(known).length ? known : null); return }
+      if (result.status !== 'ready') {
+        if (recorded) { setTranslations(recorded); setOrigin('recorded'); return true }
+        setMessage(result.message); setTranslations(Object.keys(known).length ? known : null); return
+      }
       const merged: MultiTranslation = { ...known, ...result.translations }
       setTranslations(merged); setOrigin('claude'); setClaudeReady(true)
       if (isComplete(merged, [id])) {
@@ -93,8 +100,8 @@ export function MultiTranslator({ workspaces }: Props) {
     }
   }
 
-  async function submit(force = false) {
-    const source = text.trim()
+  async function submit(force = false, given?: string) {
+    const source = (given ?? text).trim()
     if (!source || busy) return
     reset(); lastSource.current = source
     if (await translateInto(activeTab, source, force)) setThread((previous) => [...previous, source].slice(-CONTEXT_LIMIT))
@@ -137,6 +144,10 @@ export function MultiTranslator({ workspaces }: Props) {
         <textarea value={text} rows={3} lang={voice[sourceId]} placeholder="Escribí una frase y salen todos los idiomas…"
           onChange={(event) => { setText(event.target.value); reset() }}
           onKeyDown={(event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void submit() } }} />
+        {IS_PUBLIC_DEMO && !text && <div className="mt-examples" aria-label="Frases de ejemplo">
+          <span>Probá con un ejemplo:</span>
+          {demoExamples.map((example) => <button type="button" key={example.source} onClick={() => { setText(example.source); void submit(false, example.source) }}>{example.source}</button>)}
+        </div>}
         <div className="tr-input-tools">
           {text ? <button type="button" onClick={() => { setText(''); reset() }}>✕ Borrar</button> : <button type="button" onClick={() => void paste()}>⎘ Pegar</button>}
           {thread.length > 0 && <button type="button" onClick={() => { setThread([]); setText(''); reset() }} title="Olvida las frases anteriores">↺ Nueva conversación</button>}
@@ -174,6 +185,7 @@ export function MultiTranslator({ workspaces }: Props) {
             })}
           </div>
           {!busy && origin === 'memory' && <p className="mt-origin"><span>⚡ De tu memoria, sin consultar a Claude.</span><button type="button" onClick={() => void submit(true)}>Traducir de nuevo</button></p>}
+          {!busy && origin === 'recorded' && <p className="mt-origin"><span>● Respuesta real de Claude, grabada para la demo: ahora no se pudo consultar en vivo.</span></p>}
           {!busy && origin === 'claude' && <p className="mt-origin"><span>{elapsed ? `${(elapsed / 1000).toFixed(1)} s` : ''}{saved === 'artifact' ? ' · Guardada en tu memoria' : saved === 'device' ? ' · Guardada en este dispositivo' : ''}</span></p>}
         </>}
         {!translations && !message && <p className="tr-placeholder">{slow ? 'Traduciendo…' : 'Una frase → todos tus idiomas, con cuatro registros y pronunciación. Elegís el idioma con los botones.'}</p>}
