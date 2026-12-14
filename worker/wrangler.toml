@@ -1,0 +1,26 @@
+# Mini servidor de Vocably en Cloudflare Workers.
+# Guarda la clave de API de Anthropic (como secreto, nunca en el código) y deja
+# que la demo pública consulte a Claude con límites de uso.
+name = "vocably-claude"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Páginas que pueden usar este servidor, separadas por coma.
+ALLOWED_ORIGINS = "https://jkrosser.github.io,http://localhost:5173"
+
+# Límite por visitante: 8 consultas por minuto por dirección IP.
+[[ratelimits]]
+name = "PER_VISITOR"
+namespace_id = "2401"
+  [ratelimits.simple]
+  limit = 8
+  period = 60
+
+# Límite total: 60 consultas por minuto entre todos los visitantes.
+[[ratelimits]]
+name = "TOTAL"
+namespace_id = "2402"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
