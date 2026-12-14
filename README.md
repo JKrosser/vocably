@@ -4,13 +4,24 @@
 
 **Try it:** https://jkrosser.github.io/vocably/ (no sign-up; pick *English* on the first screen)
 
-> Status, stated plainly: this is a **prototype**, tested with **3 people** (me and two testers). It is not a product with users.
+> Status, stated plainly: this is a **prototype**, tested by **5 testers** besides me. It is not a product with users.
 
 ![Vocably home screen](docs/img/home.png)
 
 ## The problem
 
-Textbooks and most apps teach one neutral register. Real conversations aren't neutral: you text a friend differently from how you write to a landlord. I'm a Rioplatense Spanish speaker, and I wanted a tool that shows how one sentence changes across registers and languages, in a way that makes sense to someone who speaks like me.
+I travel a lot, and I kept running into the same situation: I'd use a translator and get something that was either unreliable or not what a native speaker would actually say. Knowing the right words isn't enough if the tone is wrong.
+
+## How it grew
+
+1. **Chats.** I set up AI chats where I'd send one sentence and get natural translations back in several languages. Then I realised I needed more than one version: a formal one, a more casual one, one I could paste straight into a chat. That became a single chat with fixed instructions that returned, for each of 4 languages, one version per register.
+2. **A simple web page.** Copying instructions into a chat was clumsy, so I turned it into a basic HTML page, with Claude helping me make it look good. That's the first thing I built.
+3. **Vocabulary.** I speak 5 languages, and in my experience vocabulary is what moves you forward fastest. So I added the Words section: new words with their definitions.
+4. **Pronunciation.** Reading a word isn't the same as hearing it, so I added a phonetic spelling for Spanish speakers and then a button to hear it read aloud in that language.
+5. **Courses.** To go deeper, I added courses with the basic rules of each language.
+6. **Mini-games and Adventure.** To practise every day, I added mini-games, which grew into an Adventure for each language that goes from A1 to B2, the highest level the app covers today.
+
+The next step is grounding more of the content in grammar references and study books.
 
 ## What to try in 60 seconds
 
@@ -31,11 +42,11 @@ Also in the menu: courses, words, verb tenses and a corrector.
 
 ## How I built it with Claude Code
 
-I started the project with OpenAI Codex and continued it with Claude Code, working in short sessions:
+I started the project with OpenAI Codex and continued it with Claude Code. The split of work:
 
-- I described the outcome and the constraints (no key in the browser, everything truthful, small budget), and Claude Code proposed the approach, wrote the code and the tests, and explained each step.
-- Recent changes go through pull requests that I review and merge myself.
-- Examples from this repo: the GitHub Pages deploy workflow, the Cloudflare Worker proxy in [`worker/`](worker/), the demo mode with recorded fallback, and the interface translation layer (Spanish, English, German, Italian, Portuguese).
+- **Me:** concrete instructions, the approach and the product decisions, a small part of the code, and testing every change.
+- **Claude:** the heavy code, everything behind the interface (data, language engines, the API proxy, the deploy), and development advice on things I didn't know.
+- Recent changes go through pull requests that I review and merge myself. Examples from this repo: the GitHub Pages deploy workflow, the Cloudflare Worker proxy in [`worker/`](worker/), the demo mode with recorded fallback, and the interface translation layer (Spanish, English, German, Italian, Portuguese).
 
 ## Tech, briefly
 
