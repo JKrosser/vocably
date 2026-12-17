@@ -191,3 +191,9 @@
 .choice-options:disabled .choice-option{cursor:default}
 
 @media(max-width:480px){.vb-save:not(.is-error){gap:0;font-size:0}.vb-top-tools{gap:8px}}
+
+/* ---------- Marca: la «v» es una boca que dice el punto ---------- */
+.vl-logo{display:inline-flex;align-items:baseline;white-space:nowrap;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vl-v{width:.64em;height:.6em;margin-right:.02em;overflow:visible;align-self:baseline;transform:translateY(.02em)}
+.vl-arm{transform-box:view-box}
+.vl-dot{display:inline-block;width:.27em;height:.27em;margin-left:.06em;border-radius:50%;background:var(--accent);will-change:transform}

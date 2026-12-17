@@ -5,6 +5,7 @@ import { displayLanguageName } from '../features/languages/storage'
 import { navigation } from '../app/navigation'
 import { FeedbackButton } from '../features/feedback/FeedbackButton'
 import { ClaudeConnectionButton } from '../features/claude/ClaudeConnectionButton'
+import { VocablyLogo } from './VocablyLogo'
 
 type Props = {
   activeView: ViewId
@@ -95,7 +96,7 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
 
   return <header className="vb-top">
     <div className="vb-top-row">
-      <button type="button" className="vb-brand" onClick={() => onNavigate('dashboard')} aria-label="Vocably, ir al inicio">vocably<span aria-hidden="true">.</span></button>
+      <button type="button" className="vb-brand" onClick={() => onNavigate('dashboard')} aria-label="Vocably, ir al inicio"><VocablyLogo /></button>
       <div className="vb-lang-switch" role="group" aria-label="Idioma para practicar">
         {workspaces.map((workspace) => {
           const active = workspace.id === activeLanguageId
