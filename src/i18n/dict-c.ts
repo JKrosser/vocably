@@ -61,4 +61,16 @@ Cada tiempo verbal, con ejemplos. || Every tense, with examples. || Jede Zeitfor
 Mis recursos || My resources || Meine Ressourcen || Le mie risorse || Meus recursos
 Links y apuntes guardados. || Saved links and notes. || Gespeicherte Links und Notizen. || Link e appunti salvati. || Links e anotações salvos.
 1 lección completada || 1 lesson completed || 1 Lektion abgeschlossen || 1 lezione completata || 1 lição concluída
+Taller de artículos || Article workshop || Artikel-Werkstatt || Laboratorio degli articoli || Oficina de artigos
+Der, die, das; il, lo, la… con práctica. || Der, die, das; il, lo, la… with practice. || Der, die, das; il, lo, la… mit Übung. || Der, die, das; il, lo, la… con pratica. || Der, die, das; il, lo, la… com prática.
+Cada sustantivo con su artículo: tablas, reglas para adivinarlo y práctica. || Every noun with its article: tables, rules to guess it, and practice. || Jedes Nomen mit seinem Artikel: Tabellen, Regeln zum Erraten und Übung. || Ogni sostantivo con il suo articolo: tabelle, regole per indovinarlo e pratica. || Cada substantivo com seu artigo: tabelas, regras para adivinhar e prática.
+Elegí el artículo || Choose the article || Wähle den Artikel || Scegli l’articolo || Escolha o artigo
+¿Qué artículo lleva? || Which article does it take? || Welchen Artikel hat es? || Che articolo vuole? || Qual artigo leva?
+Cómo adivinar el artículo || How to guess the article || Wie man den Artikel errät || Come indovinare l’articolo || Como adivinhar o artigo
+REGLAS QUE AYUDAN || RULES THAT HELP || HILFREICHE REGELN || REGOLE UTILI || REGRAS QUE AJUDAM
+PRACTICAR || PRACTICE || ÜBEN || PRATICA || PRATICAR
+BUSCAR || SEARCH || SUCHEN || CERCA || BUSCAR
+TABLA || TABLE || TABELLE || TABELLA || TABELA
+¡Bien! || Nice! || Gut! || Bene! || Boa!
+Mirá las reglas de abajo y repetí la ronda. || Check the rules below and repeat the round. || Sieh dir die Regeln unten an und wiederhole die Runde. || Guarda le regole qui sotto e ripeti il turno. || Veja as regras abaixo e repita a rodada.
 `
