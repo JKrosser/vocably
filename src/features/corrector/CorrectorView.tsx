@@ -8,7 +8,8 @@ import { displayLanguageName } from '../languages/storage.ts'
 import { CLAUDE_CHANGED, getSampler, openClaudeConnection } from '../languages/services/claudeAssist.ts'
 import { deepReview, type DeepReview } from '../languages/services/italianReview.ts'
 import { useDictation } from '../dictation/useDictation.ts'
-import { describeDictationError, dictationBlocker, joinSpeech } from '../dictation/speech.ts'
+import { joinSpeech } from '../dictation/speech.ts'
+import { DictationControls } from '../dictation/DictationControls.tsx'
 import './corrector.css'
 
 type Props = { workspace: LanguageWorkspace; workspaces?: LanguageWorkspace[] }
@@ -80,7 +81,6 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
     setText((previous) => joinSpeech(previous, heard))
     clearResults(); setDictated(heard); setFromDictation(true)
   })
-  const canDictate = dictationBlocker() !== 'unsupported'
 
   useEffect(() => {
     let alive = true
@@ -167,25 +167,8 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
       {choices.length > 1 && <div className="cx-langs" role="group" aria-label="Idioma del texto">
         {choices.map((item) => <button type="button" key={item.id} className="tr-chip" aria-pressed={item.id === current.id} disabled={dictation.listening} onClick={() => { setLanguageId(item.id); clearResults() }}>{displayLanguageName(item)}</button>)}
       </div>}
-      {canDictate && !dictation.listening && <button type="button" className="cx-mic" onClick={dictation.start}>
-        <span className="cx-mic-icon" aria-hidden="true">🎤</span> Dictar en {languageName.toLowerCase()}
-      </button>}
-      {dictation.listening && <div className="cx-listening" role="status">
-        <div className="cx-listening-head"><span className="cx-rec" aria-hidden="true" /> Escuchando en {languageName.toLowerCase()}…</div>
-        <p className="cx-live" lang={current.variantId}>{dictation.heard}{dictation.interim && <span className="cx-interim"> {dictation.interim}</span>}{!dictation.heard && !dictation.interim && <span className="cx-interim">Hablá tranquilo. Podés hacer pausas.</span>}</p>
-        <button type="button" className="cx-stop" onClick={dictation.stop}>■ Listo</button>
-      </div>}
-      {dictation.error && !dictation.listening && <div className="cx-dictation-error" role="alert">
-        <p>{describeDictationError(dictation.error, languageName.toLowerCase())}</p>
-        <div className="tr-actions">
-          {dictation.error !== 'unsupported' && dictation.error !== 'insecure' && <button type="button" onClick={dictation.start}>🎤 Probar de nuevo</button>}
-          <button type="button" onClick={dictation.clearError}>Cerrar</button>
-        </div>
-      </div>}
-      {dictated && !dictation.listening && <div className="cx-heard" role="status">
-        <p><strong>Esto es lo que entendió el micrófono.</strong> Revisalo antes de corregir: si alguna palabra no es la que dijiste, cambiala en el texto. Así la corrección marca tus errores y no los del dictado.</p>
-        <small>Le agregué mayúscula al principio y punto al final; las comas no se dictan.</small>
-      </div>}
+      <DictationControls dictation={dictation} languageName={languageName.toLowerCase()} locale={current.variantId}
+        heardNote={dictated ? 'Revisalo antes de corregir: si alguna palabra no es la que dijiste, cambiala en el texto. Así la corrección marca tus errores y no los del dictado.' : null} />
       <div className="cx-input">
         <textarea value={text} lang={current.variantId} spellCheck={false} rows={6} placeholder={placeholders[current.id] ?? `Escribí o pegá un texto en ${displayLanguageName(current)}…`}
           onChange={(event) => { setText(event.target.value); clearResults(); if (!event.target.value) setFromDictation(false) }}
