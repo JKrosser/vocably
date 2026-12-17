@@ -79,4 +79,5 @@ test('memory feedback lists the pairs on the board, not an unrelated definition'
   assert.ok(question.pairs.length > 0)
   assert.equal(question.explanation, question.pairs.map((pair) => pair.word + ' = ' + pair.synonym).join(' · '))
   for (const pair of question.pairs) assert.ok(question.explanation.includes(pair.word))
+  assert.match(question.prompt, /traduzione/)
 })

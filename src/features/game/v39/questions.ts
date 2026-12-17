@@ -33,7 +33,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     scramble: 'Tocá las letras para formar la palabra.', memory: 'Encontrá cuatro parejas: cada palabra con su sinónimo.',
     intruder: 'Elegí el antónimo de la palabra objetivo.', order: 'Reconstruí la frase prestando atención a los conectores.',
     grammar: 'Revisá concordancia, tiempos verbales y pronombres relativos.', listening: 'Escuchá la pronunciación y escribí la palabra.',
-    memoryPrompt: 'Encontrá las cuatro parejas: palabra y sinónimo.', retry: 'No coincide. Probá otra vez.',
+    memoryPrompt: 'Encontrá las cuatro parejas: palabra y sinónimo.', retry: 'No coincide. Probá otra vez.', memoryBasic: 'Encontrá cuatro parejas: cada palabra con su traducción.', memoryPromptBasic: 'Encontrá las cuatro parejas: palabra y traducción.',
     definitionType: 'INMERSIÓN', meaningType: 'SIGNIFICADO', synonymType: 'SINÓNIMO', antonymType: 'ANTÓNIMO',
     completeType: 'COMPLETÁ LA PALABRA', scrambleType: 'ORDENÁ LAS LETRAS', memoryType: 'MEMORIA DE PALABRAS',
     intruderType: 'ENCONTRÁ EL INTRUSO', orderType: 'ORDENÁ LA FRASE', grammarType: 'GRAMÁTICA Y USO', listeningType: 'ESCUCHÁ Y ESCRIBÍ',
@@ -45,7 +45,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     scramble: 'Tap the letters to build the word.', memory: 'Find four pairs: each word and its synonym.',
     intruder: 'Choose the antonym of the target word.', order: 'Rebuild the sentence, paying attention to its connectors.',
     grammar: 'Check agreement, verb forms, and relative pronouns.', listening: 'Listen to the pronunciation and type the word.',
-    memoryPrompt: 'Find the four pairs: each word and its synonym.', retry: 'That pair does not match. Try again.',
+    memoryPrompt: 'Find the four pairs: each word and its synonym.', retry: 'That pair does not match. Try again.', memoryBasic: 'Find four pairs: each word and its translation.', memoryPromptBasic: 'Find the four pairs: word and translation.',
     definitionType: 'IMMERSION', meaningType: 'MEANING', synonymType: 'SYNONYM', antonymType: 'ANTONYM',
     completeType: 'COMPLETE THE WORD', scrambleType: 'UNSCRAMBLE', memoryType: 'WORD MEMORY',
     intruderType: 'FIND THE INTRUDER', orderType: 'ORDER THE SENTENCE', grammarType: 'GRAMMAR AND USE', listeningType: 'LISTEN AND WRITE',
@@ -57,7 +57,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     scramble: 'Tippe die Buchstaben in der richtigen Reihenfolge an.', memory: 'Finde vier Paare: jedes Wort mit seinem Synonym.',
     intruder: 'Wähle das Gegenteil des Zielworts.', order: 'Setze den Satz zusammen und achte auf die Verbindungen.',
     grammar: 'Achte auf Übereinstimmung, Verbformen und Relativpronomen.', listening: 'Höre die Aussprache und schreibe das Wort.',
-    memoryPrompt: 'Finde vier Paare: Wort und Synonym.', retry: 'Das Paar passt nicht. Versuch es noch einmal.',
+    memoryPrompt: 'Finde vier Paare: Wort und Synonym.', retry: 'Das Paar passt nicht. Versuch es noch einmal.', memoryBasic: 'Finde vier Paare: jedes Wort mit seiner Übersetzung.', memoryPromptBasic: 'Finde vier Paare: Wort und Übersetzung.',
     definitionType: 'IMMERSION', meaningType: 'BEDEUTUNG', synonymType: 'SYNONYM', antonymType: 'ANTONYM',
     completeType: 'WORT ERGÄNZEN', scrambleType: 'BUCHSTABEN ORDNEN', memoryType: 'WORTPAARE',
     intruderType: 'FINDEN DEN FREMDEINTRAG', orderType: 'SATZ ORDNEN', grammarType: 'GRAMMATIK UND GEBRAUCH', listeningType: 'HÖREN UND SCHREIBEN',
@@ -69,7 +69,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     scramble: 'Tocca le lettere nell’ordine corretto.', memory: 'Trova quattro coppie: ogni parola con il suo sinonimo.',
     intruder: 'Scegli il contrario della parola indicata.', order: 'Ricostruisci la frase prestando attenzione ai connettivi.',
     grammar: 'Controlla concordanze, forme verbali e pronomi relativi.', listening: 'Ascolta la pronuncia e scrivi la parola.',
-    memoryPrompt: 'Trova quattro coppie: parola e sinonimo.', retry: 'La coppia non corrisponde. Riprova.',
+    memoryPrompt: 'Trova quattro coppie: parola e sinonimo.', retry: 'La coppia non corrisponde. Riprova.', memoryBasic: 'Trova quattro coppie: ogni parola con la sua traduzione.', memoryPromptBasic: 'Trova quattro coppie: parola e traduzione.',
     definitionType: 'IMMERSIONE', meaningType: 'SIGNIFICATO', synonymType: 'SINONIMO', antonymType: 'CONTRARIO',
     completeType: 'COMPLETA LA PAROLA', scrambleType: 'RIORDINA LE LETTERE', memoryType: 'MEMORIA DI PAROLE',
     intruderType: 'TROVA L’INTRUSO', orderType: 'ORDINA LA FRASE', grammarType: 'GRAMMATICA E USO', listeningType: 'ASCOLTA E SCRIVI',
@@ -81,7 +81,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     scramble: 'Toque nas letras para formar a palavra.', memory: 'Encontre quatro pares: cada palavra e seu sinônimo.',
     intruder: 'Escolha o antônimo da palavra indicada.', order: 'Reconstrua a frase observando os conectivos.',
     grammar: 'Observe a concordância, os verbos e os pronomes relativos.', listening: 'Ouça a pronúncia e escreva a palavra.',
-    memoryPrompt: 'Encontre os quatro pares: palavra e sinônimo.', retry: 'Esse par não corresponde. Tente de novo.',
+    memoryPrompt: 'Encontre os quatro pares: palavra e sinônimo.', retry: 'Esse par não corresponde. Tente de novo.', memoryBasic: 'Encontre quatro pares: cada palavra e sua tradução.', memoryPromptBasic: 'Encontre os quatro pares: palavra e tradução.',
     definitionType: 'IMERSÃO', meaningType: 'SIGNIFICADO', synonymType: 'SINÔNIMO', antonymType: 'ANTÔNIMO',
     completeType: 'COMPLETE A PALAVRA', scrambleType: 'ORDENE AS LETRAS', memoryType: 'MEMÓRIA DE PALAVRAS',
     intruderType: 'ENCONTRE O INTRUSO', orderType: 'ORDENE A FRASE', grammarType: 'GRAMÁTICA E USO', listeningType: 'OUÇA E ESCREVA',
@@ -236,7 +236,9 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
     case 'memory': {
       // El cartel muestra las parejas del tablero, no la definición de una palabra que no está en juego.
       const pairs = buildPairs(item, languageId, random)
-      return { ...base, prompt: text.memoryPrompt, hint: text.memory, expected: 'memory-complete', pairs, correctFeedback: '', explanation: pairs.map((pair) => pair.word + ' = ' + pair.synonym).join(' · ') }
+      // En el vocabulario básico la pareja es palabra + traducción, no sinónimo.
+      const basic = isBasicId(item.id)
+      return { ...base, prompt: basic ? text.memoryPromptBasic : text.memoryPrompt, hint: basic ? text.memoryBasic : text.memory, expected: 'memory-complete', pairs, correctFeedback: '', explanation: pairs.map((pair) => pair.word + ' = ' + pair.synonym).join(' · ') }
     }
     case 'intruder':
       return { ...base, prompt: entry.word, hint: text.intruder, expected: entry.antonym, options: intruderOptions(entry, all.map((value) => value.word), random) }
