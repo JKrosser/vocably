@@ -3,7 +3,8 @@ import type { LanguageId, RegionalVariantId, VocabularyRun } from '../../languag
 import { wordByText, wordById, languageKey } from './content.ts'
 import type { V39Question } from './questions.ts'
 import { dontKnowLabel, explainUnknownAnswer, gameUi } from './ui.ts'
-import { languageOfAnswer, localizeTranslation, questionModeLabel } from './questions.ts'
+import { languageOfAnswer, localizeTranslation, memoryRetryCopy, questionModeLabel } from './questions.ts'
+import { getBaseLanguage } from '../../onboarding/baseLanguage.ts'
 import { toleranceNote } from './evaluation.ts'
 import { translateSnippet } from '../../languages/services/snippetTranslation.ts'
 
@@ -42,6 +43,8 @@ const nativeName: Record<string, string> = { 'es-AR': 'Español', en: 'English',
 
 export function V39ActivityStage({ question, run, languageId, variantId, translateTo, skillHint, onDraft, onSubmit, onMemoryPair, onNext, onGiveUp, onUseSkill }: Props) {
   const ui = gameUi(languageId)
+  // Las ayudas (consultar y escuchar) van siempre en el idioma de la persona, no en el que estudia.
+  const helpUi = gameUi(getBaseLanguage() ?? translateTo)
   const lastAnswer = [...run.answers].reverse().find((answer) => answer.itemId === question.itemId)
   const locked = lastAnswer?.status === 'correct' || (lastAnswer?.status === 'incorrect' && question.mode !== 'memory')
   // «Escuchá y escribí»: la palabra no se muestra hasta responder; se ve una casilla por letra.
@@ -93,22 +96,22 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
     const request = ++lookupRequest.current
     const item = wordByText(languageId, word)
     if (item) {
-      setConsultation({ title: ui.translation, source: item[languageKey[languageId]].word, text: localizeTranslation(item, translateTo) || undefined })
+      setConsultation({ title: helpUi.translation, source: item[languageKey[languageId]].word, text: localizeTranslation(item, translateTo) || undefined })
       return
     }
-    setConsultation({ title: ui.translation, source: word, message: '…' })
+    setConsultation({ title: helpUi.translation, source: word, message: '…' })
     const result = await translateSnippet({ text: word, context, from: languageId, to: translateTo })
     if (request !== lookupRequest.current) return
     setConsultation(result.status === 'ready'
-      ? { title: ui.translation, source: word, text: result.note ? result.text + ' · ' + result.note : result.text }
-      : { title: ui.translation, source: word, message: result.message })
+      ? { title: helpUi.translation, source: word, text: result.note ? result.text + ' · ' + result.note : result.text }
+      : { title: helpUi.translation, source: word, message: result.message })
   }
   function checkText() {
     onSubmit(inputValue)
   }
   function speak(text: string) {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-      setConsultation({ title: ui.listen, source: text, message: ui.noVoice })
+      setConsultation({ title: helpUi.listen, source: text, message: helpUi.noVoice })
       return
     }
     window.speechSynthesis.cancel()
@@ -126,7 +129,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
       const source = item[languageKey[languageId]], target = item[languageKey[translateTo]]
       for (const field of ['definition', 'example', 'word', 'synonym', 'antonym'] as const) {
         if (source[field] && source[field].trim() === prompt && target[field]) {
-          setConsultation({ title: ui.translation, source: question.prompt, text: target[field] })
+          setConsultation({ title: helpUi.translation, source: question.prompt, text: target[field] })
           return
         }
       }
@@ -139,12 +142,12 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
       if (!match && /[\p{L}\p{M}]/u.test(chunk)) covered = false
       return match ? localizeTranslation(match, translateTo) : chunk
     }).join('')
-    if (covered) { setConsultation({ title: ui.translation, source: question.prompt, text: translated }); return }
+    if (covered) { setConsultation({ title: helpUi.translation, source: question.prompt, text: translated }); return }
     // 3. Si no, Claude.
-    setConsultation({ title: ui.translation, source: question.prompt, message: '…' })
+    setConsultation({ title: helpUi.translation, source: question.prompt, message: '…' })
     const result = await translateSnippet({ text: question.prompt, from: languageId, to: translateTo })
     if (request !== lookupRequest.current) return
-    setConsultation(result.status === 'ready' ? { title: ui.translation, source: question.prompt, text: result.text } : { title: ui.translation, source: question.prompt, message: result.message })
+    setConsultation(result.status === 'ready' ? { title: helpUi.translation, source: question.prompt, text: result.text } : { title: helpUi.translation, source: question.prompt, message: result.message })
   }
   function selectMemoryCard(cardId: string, pairId: string) {
     if (locked || run.matchedPairs.includes(pairId)) return
@@ -240,14 +243,14 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
     <p className="v39-hint">{question.hint}</p>
     <div className="v39-translation-controls">
       {!secret && <label>{ui.translateTo}<select value={translateTo} disabled><option value={translateTo}>{nativeName[translateTo] ?? translateTo}</option></select></label>}
-      {!secret && <button type="button" className="v39-context-button" onClick={() => void translatePrompt()}>▤ {ui.translation}</button>}
-      <button type="button" className="v39-context-button" onClick={() => speak(question.prompt)}>♫ {ui.listen}</button>
+      {!secret && <button type="button" className="v39-context-button" onClick={() => void translatePrompt()}>▤ {helpUi.translation}</button>}
+      <button type="button" className="v39-context-button" onClick={() => speak(question.prompt)}>♫ {helpUi.listen}</button>
     </div>
     {question.mode === 'meaning' || question.mode === 'synonym' || question.mode === 'antonym' || question.mode === 'intruder' || question.mode === 'grammar' ? <div className="v39-options">
       {question.options.map((option) => <button type="button" key={option.id} className="v39-option" disabled={locked} onClick={() => onSubmit(option.text)}><ClickableText text={option.text} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords={question.mode !== 'meaning'} uniform /></button>)}
     </div> : null}
     {question.mode === 'immersion' || question.mode === 'complete' || question.mode === 'listening' || question.mode === 'conjugation' ? <div className="v39-answer-tools">
-      {question.mode === 'listening' && <button type="button" className="v39-button secondary" onClick={() => speak(question.expected)}>♫ {ui.listen}</button>}
+      {question.mode === 'listening' && <button type="button" className="v39-button secondary" onClick={() => speak(question.expected)}>♫ {helpUi.listen}</button>}
       {renderInput()}
       {!locked && <button type="button" className="v39-give-up" onClick={onGiveUp}>{dontKnowLabel(languageId)}</button>}
     </div> : null}
@@ -274,12 +277,12 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
       <strong>{statusCopy}</strong>
       {lastAnswer?.status === 'correct' && typoNote && <p className="v39-typo-note">{typoNote}</p>}
       {lastAnswer?.status === 'incorrect' && question.mode !== 'memory' && <p>{ui.explanation}: <span>{question.expected}</span></p>}
-      {(lastAnswer?.status === 'correct' || lastAnswer?.status === 'incorrect') && <p>{question.explanation}</p>}
+      {(lastAnswer?.status === 'correct' || lastAnswer?.status === 'incorrect') && <p>{question.mode === 'memory' && lastAnswer.status === 'incorrect' ? memoryRetryCopy(languageId) : question.explanation}</p>}
       {(lastAnswer?.status === 'correct' || lastAnswer?.status === 'incorrect') && exampleSentence && <p className="v39-example"><span>{exampleLabel[languageKey[languageId]]}:</span> {exampleSentence}</p>}
     </div>}
     <div className="v39-question-footer">
       <div className="v39-lookup-note">Tocá cualquier palabra de la consigna para traducirla.</div>
-      {consultation && <div className="v39-context-card" role="dialog" aria-label={consultation.title}><div><span>{consultation.title}</span><strong>{consultation.source}</strong><p>{consultation.message ?? consultation.text ?? ui.translationPending}</p></div><div className="v39-context-actions"><button type="button" className="v39-context-button" onClick={() => speak(consultation.source)}>♫ {ui.listen}</button><button type="button" className="v39-translation-clear" aria-label="Cerrar consulta" onClick={() => setConsultation(null)}>×</button></div></div>}
+      {consultation && <div className="v39-context-card" role="dialog" aria-label={consultation.title}><div><span>{consultation.title}</span><strong>{consultation.source}</strong><p>{consultation.message ?? consultation.text ?? helpUi.translationPending}</p></div><div className="v39-context-actions"><button type="button" className="v39-context-button" onClick={() => speak(consultation.source)}>♫ {helpUi.listen}</button><button type="button" className="v39-translation-clear" aria-label="Cerrar consulta" onClick={() => setConsultation(null)}>×</button></div></div>}
       {canAdvance && <button type="button" className="v39-button primary" onClick={onNext}>{ui.next} →</button>}
     </div>
   </article>

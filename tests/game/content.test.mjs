@@ -70,3 +70,14 @@ test('los primeros 12 niveles usan vocabulario básico con la consigna en el idi
   assert.ok(meaning.options.every((option) => /^\p{Extended_Pictographic}/u.test(option.text)), 'las opciones son otras palabras básicas')
   assert.equal(buildV39Question(apple, 'memory', 'de').pairs.length, 4)
 })
+
+test('memory feedback lists the pairs on the board, not an unrelated definition', async () => {
+  const { buildV39Question } = await import('../../src/features/game/v39/questions.ts')
+  const { basicLexemes } = await import('../../src/features/game/v39/content.ts')
+  const item = basicLexemes()[0]
+  const question = buildV39Question(item, 'memory', 'it', () => 0.3)
+  assert.ok(question.pairs.length > 0)
+  assert.equal(question.explanation, question.pairs.map((pair) => pair.word + ' = ' + pair.synonym).join(' · '))
+  for (const pair of question.pairs) assert.ok(question.explanation.includes(pair.word))
+  assert.match(question.prompt, /traduzione/)
+})
