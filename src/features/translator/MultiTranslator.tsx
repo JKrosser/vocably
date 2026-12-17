@@ -137,7 +137,7 @@ export function MultiTranslator({ workspaces }: Props) {
     <section className="tr-card" aria-label="Traductor a varios idiomas">
       <div className="tr-lang-row" role="group" aria-label="Idioma del texto">
         <span className="tr-lang-label">De</span>
-        <select className="tr-select" aria-label="Idioma del texto" value={sourceChoice} disabled={dictation.listening} onChange={(event) => { setSourceChoice(event.target.value as LanguageId | 'auto'); reset() }}>
+        <select className="tr-select" aria-label="Idioma del texto" value={sourceChoice} disabled={dictation.listening || dictation.transcribing} onChange={(event) => { setSourceChoice(event.target.value as LanguageId | 'auto'); reset() }}>
           <option value="auto">{sourceChoice === 'auto' && detected ? `Detectar · ${names[detected]}` : 'Detectar idioma'}</option>
           {['es-AR' as LanguageId, ...available.filter((id) => id !== 'es-AR')].filter((id) => available.includes(id)).map((id) => <option key={id} value={id}>{names[id]}</option>)}
         </select>
@@ -153,7 +153,7 @@ export function MultiTranslator({ workspaces }: Props) {
           <small>{thread.length > 0 ? `Contexto: ${thread.length} ${thread.length === 1 ? 'frase' : 'frases'}` : `${text.length} caracteres`}</small>
         </div>
       </div>
-      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening}>{slow ? 'Traduciendo…' : 'Traducir'} <span aria-hidden="true">→</span></button>
+      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening || dictation.transcribing}>{slow ? 'Traduciendo…' : 'Traducir'} <span aria-hidden="true">→</span></button>
 
       <div ref={resultRef} className="mt-result" aria-live="polite">
         {message && <p className="tr-placeholder">{message}</p>}

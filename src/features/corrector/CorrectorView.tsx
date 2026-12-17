@@ -165,7 +165,7 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   return <div className="content-view corrector-view">
     <section className="cx-card">
       {choices.length > 1 && <div className="cx-langs" role="group" aria-label="Idioma del texto">
-        {choices.map((item) => <button type="button" key={item.id} className="tr-chip" aria-pressed={item.id === current.id} disabled={dictation.listening} onClick={() => { setLanguageId(item.id); clearResults() }}>{displayLanguageName(item)}</button>)}
+        {choices.map((item) => <button type="button" key={item.id} className="tr-chip" aria-pressed={item.id === current.id} disabled={dictation.listening || dictation.transcribing} onClick={() => { setLanguageId(item.id); clearResults() }}>{displayLanguageName(item)}</button>)}
       </div>}
       <DictationControls dictation={dictation} languageName={languageName.toLowerCase()} locale={current.variantId}
         heardNote={dictated ? 'Revisalo antes de corregir: si alguna palabra no es la que dijiste, cambiala en el texto. Así la corrección marca tus errores y no los del dictado.' : null} />
@@ -181,7 +181,7 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
       </div>
       {deepSupported && <label className="cx-auto"><input type="checkbox" checked={autoClaude} onChange={toggleAuto} disabled={claudeReady === false} /><span>{claudeLine}</span></label>}
       {deepSupported && claudeReady === false && <button type="button" className="claude-connect" onClick={openClaudeConnection}>Conectar con Claude</button>}
-      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening}>{slow ? 'Revisando…' : 'Corregir'} <span aria-hidden="true">→</span></button>
+      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening || dictation.transcribing}>{slow ? 'Revisando…' : 'Corregir'} <span aria-hidden="true">→</span></button>
     </section>
 
     <div ref={resultRef} aria-live="polite" className="cx-results">
