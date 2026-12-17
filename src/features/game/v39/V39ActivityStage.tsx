@@ -58,6 +58,8 @@ export function V39ActivityStage({ question, run, languageId, variantId, transla
   const [orderedIds, setOrderedIds] = useState<string[]>(run.draft)
   const [memorySelection, setMemorySelection] = useState<string[]>(run.draft)
   const [inputValue, setInputValue] = useState(run.draft[0] ?? '')
+  // En las tarjetas no se traducen palabras sueltas: un toque sobre el texto abría la consulta en vez de elegir la tarjeta
+  // (y la traducción es justo la respuesta del juego).
   const [memoryCards] = useState(() => {
     const cards = question.pairs.flatMap((pair) => [
       { id: pair.id + ':word', pairId: pair.id, text: pair.word },
@@ -262,7 +264,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
     {question.mode === 'memory' ? <div className="v39-memory">
       <div className="v39-memory-grid">{memoryCards.map((card) => {
         const matched = run.matchedPairs.includes(card.pairId)
-        return <button type="button" key={card.id} className={'v39-memory-card ' + (matched ? 'matched ' : '') + (memorySelection.includes(card.id) ? 'selected' : '')} disabled={locked || matched} onClick={() => selectMemoryCard(card.id, card.pairId)}><ClickableText text={card.text} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords uniform /></button>
+        return <button type="button" key={card.id} className={'v39-memory-card ' + (matched ? 'matched ' : '') + (memorySelection.includes(card.id) ? 'selected' : '')} disabled={locked || matched} onClick={() => selectMemoryCard(card.id, card.pairId)}>{card.text}</button>
       })}</div>
       <p className="v39-memory-progress">{run.matchedPairs.length} / {question.pairs.length} {ui.completed}</p>
     </div> : null}
