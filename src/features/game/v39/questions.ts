@@ -233,8 +233,11 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
       return { ...base, prompt: entry.definition, hint: text.complete, expected: entry.word }
     case 'scramble':
       return { ...base, prompt: entry.definition, hint: text.scramble, expected: entry.word, fragments: shuffled([...entry.word], random) }
-    case 'memory':
-      return { ...base, prompt: text.memoryPrompt, hint: text.memory, expected: 'memory-complete', pairs: buildPairs(item, languageId, random) }
+    case 'memory': {
+      // El cartel muestra las parejas del tablero, no la definición de una palabra que no está en juego.
+      const pairs = buildPairs(item, languageId, random)
+      return { ...base, prompt: text.memoryPrompt, hint: text.memory, expected: 'memory-complete', pairs, correctFeedback: '', explanation: pairs.map((pair) => pair.word + ' = ' + pair.synonym).join(' · ') }
+    }
     case 'intruder':
       return { ...base, prompt: entry.word, hint: text.intruder, expected: entry.antonym, options: intruderOptions(entry, all.map((value) => value.word), random) }
     case 'order':
@@ -272,6 +275,9 @@ export function questionModeLabel(mode: VocabularyGameMode, languageId: Language
         : mode === 'grammar' ? 'grammarType' : mode === 'conjugation' ? 'conjugationType' : 'listeningType'
   return copy[key][name]
 }
+
+/** Texto del cartel cuando una pareja del memotest no coincide. */
+export function memoryRetryCopy(languageId: LanguageId): string { return copy[languageKey[languageId]].retry }
 
 export function promptForMode(mode: VocabularyGameMode, languageId: LanguageId): string {
   return copy[languageKey[languageId]][mode] ?? ''
