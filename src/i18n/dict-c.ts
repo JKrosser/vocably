@@ -44,4 +44,21 @@ Usar este nivel || Use this level || Dieses Niveau verwenden || Usa questo livel
 Repetir el test || Retake the test || Test wiederholen || Ripeti il test || Repetir o teste
 Elegí la opción que completa la frase. || Pick the option that completes the sentence. || Wähle die Option, die den Satz ergänzt. || Scegli l’opzione che completa la frase. || Escolha a opção que completa a frase.
 No la sé || I don’t know || Weiß ich nicht || Non la so || Não sei
+¿Qué querés hacer? || What do you want to do? || Was möchtest du machen? || Cosa vuoi fare? || O que você quer fazer?
+Traducir una frase || Translate a phrase || Einen Satz übersetzen || Traduci una frase || Traduzir uma frase
+Escribila o dictala y te la doy en 4 idiomas. || Type or dictate it and get it in 4 languages. || Schreib oder diktiere ihn und bekomm ihn in 4 Sprachen. || Scrivila o dettala e te la do in 4 lingue. || Escreva ou dite e receba em 4 idiomas.
+Corregir mi texto || Correct my text || Meinen Text korrigieren || Correggi il mio testo || Corrigir meu texto
+Te marco qué cambiar y por qué. || See what to change and why. || Sieh, was du ändern solltest und warum. || Ti segno cosa cambiare e perché. || Veja o que mudar e por quê.
+Seguir con || Keep going with || Weiter mit || Continua con || Continuar com
+Ajustes || Settings || Einstellungen || Impostazioni || Ajustes
+Lecciones y test de nivel || Lessons and level test || Lektionen und Einstufungstest || Lezioni e test di livello || Lições e teste de nível
+Cursos de A1 a B2. || Courses from A1 to B2. || Kurse von A1 bis B2. || Corsi da A1 a B2. || Cursos de A1 a B2.
+Practicar || Practice || Üben || Esercitati || Praticar
+Repasar palabras || Review words || Wörter wiederholen || Ripassa le parole || Revisar palavras
+Deslizá, escuchá y repetí. || Swipe, listen and repeat. || Wischen, hören, nachsprechen. || Scorri, ascolta e ripeti. || Deslize, ouça e repita.
+Conjugar verbos || Conjugate verbs || Verben konjugieren || Coniuga i verbi || Conjugar verbos
+Cada tiempo verbal, con ejemplos. || Every tense, with examples. || Jede Zeitform, mit Beispielen. || Ogni tempo verbale, con esempi. || Cada tempo verbal, com exemplos.
+Mis recursos || My resources || Meine Ressourcen || Le mie risorse || Meus recursos
+Links y apuntes guardados. || Saved links and notes. || Gespeicherte Links und Notizen. || Link e appunti salvati. || Links e anotações salvos.
+1 lección completada || 1 lesson completed || 1 Lektion abgeschlossen || 1 lezione completata || 1 lição concluída
 `
