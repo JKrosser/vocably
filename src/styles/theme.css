@@ -208,3 +208,8 @@
 .vl-logo[data-state=mark] .vl-slide{transform:translateX(calc(var(--vl-shift,3.4em) * -1 - .6em));transition:transform var(--vl-collapse) var(--vl-ease)}
 .vl-logo[data-state=mark] .vl-dot{transform:translateX(calc(var(--vl-shift,3.4em) * -1 - .04em));transition:transform var(--vl-collapse) var(--vl-ease)}
 @media (prefers-reduced-motion:reduce){.vl-logo[data-state=mark],.vl-logo[data-state=mark] *{transition:none}}
+.vl-logo[data-instant],.vl-logo[data-instant] *{transition:none!important}
+/* Pantalla de apertura: el logo en grande sobre el fondo de la app. */
+.vb-splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);color:var(--text);font-size:clamp(44px,15vw,88px);font-weight:850;letter-spacing:-.04em;transition:opacity 280ms ease}
+.vb-splash.is-leaving{opacity:0;pointer-events:none}
+.vb-splash .vl-logo{pointer-events:none}
