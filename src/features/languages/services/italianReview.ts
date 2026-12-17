@@ -1,6 +1,7 @@
 import { describeSampleError, getSampler, parseJsonObject } from './claudeAssist.ts'
 
-export type DeepReviewChange = Readonly<{ original: string; replacement: string; explanation: string }>
+/** 'heard': no es un error de la persona sino, posiblemente, algo que el dictado entendió mal. */
+export type DeepReviewChange = Readonly<{ original: string; replacement: string; explanation: string; kind?: 'grammar' | 'heard' }>
 export type DeepReview =
   | Readonly<{ status: 'ready'; corrected: string; changes: readonly DeepReviewChange[]; comment: string }>
   | Readonly<{ status: 'unavailable'; message: string }>
@@ -16,7 +17,7 @@ const reviewLanguages = {
 export async function deepReviewItalian(text: string): Promise<DeepReview> { return deepReview(text, 'it') }
 
 /** Revisión completa con Claude para los idiomas con corrector completo (italiano, alemán y portugués). */
-export async function deepReview(text: string, languageId: keyof typeof reviewLanguages): Promise<DeepReview> {
+export async function deepReview(text: string, languageId: keyof typeof reviewLanguages, options: { dictated?: boolean } = {}): Promise<DeepReview> {
   const language = reviewLanguages[languageId]
   const sampler = await getSampler()
   if (!sampler) return { status: 'unavailable', message: 'La revisión a fondo usa a Claude y funciona cuando abrís Vocably dentro de Claude.' }
@@ -24,8 +25,13 @@ export async function deepReview(text: string, languageId: keyof typeof reviewLa
     `Sos un profesor de ${language.name} para hispanohablantes rioplatenses. Revisá el texto en ${language.name} de abajo.`,
     `Corregí todo lo que esté mal: ${language.focus}.`,
     'No cambies el sentido ni el registro, y no reescribas lo que ya está bien.',
+    ...(options.dictated ? [
+      'El texto fue dictado por voz y lo transcribió el reconocimiento automático del celular, así que puede tener palabras mal entendidas.',
+      'La puntuación la puso el dictado: no la corrijas salvo que cambie el sentido.',
+      'Si una palabra parece un error de transcripción (suena parecido a otra que tiene sentido acá y no es un error típico de alguien que aprende), NO la cuentes como error: marcala con "kind": "heard" y en la explicación decí qué palabra probablemente dijo. Los errores reales de la persona llevan "kind": "grammar".',
+    ] : []),
     'Respondé SOLO con un objeto JSON, sin texto alrededor:',
-    '{"corrected": "texto completo corregido", "changes": [{"original": "fragmento original", "replacement": "fragmento corregido", "explanation": "por qué, en español rioplatense, una o dos oraciones"}], "comment": "una oración de devolución general"}',
+    `{"corrected": "texto completo corregido", "changes": [{"original": "fragmento original", "replacement": "fragmento corregido", "explanation": "por qué, en español rioplatense, una o dos oraciones"${options.dictated ? ', "kind": "grammar o heard"' : ''}}], "comment": "una oración de devolución general"}`,
     'Si no hay nada que corregir, devolvé el texto igual y "changes" vacío.',
     'Texto:', '<<<', text, '>>>',
   ].join('\n')
@@ -36,7 +42,7 @@ export async function deepReview(text: string, languageId: keyof typeof reviewLa
     const changes = Array.isArray(parsed.changes) ? parsed.changes.flatMap((item) => {
       const change = item as Record<string, unknown>
       return typeof change.original === 'string' && typeof change.replacement === 'string'
-        ? [{ original: change.original, replacement: change.replacement, explanation: typeof change.explanation === 'string' ? change.explanation : '' }]
+        ? [{ original: change.original, replacement: change.replacement, explanation: typeof change.explanation === 'string' ? change.explanation : '', kind: change.kind === 'heard' ? 'heard' as const : 'grammar' as const }]
         : []
     }) : []
     return { status: 'ready', corrected: parsed.corrected, changes, comment: typeof parsed.comment === 'string' ? parsed.comment : '' }
