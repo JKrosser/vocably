@@ -63,9 +63,13 @@ function armFrames(sign: 1 | -1): Keyframe[] {
 }
 
 /** `center`: el logo está centrado en su contenedor, así que la marca corta se vuelve a centrar al achicarse. */
-type Props = { className?: string; center?: boolean }
+/** `autoplay`: corre el guion al aparecer; si no, muestra la marca corta y solo se anima al tocarla. `onDone`: avisa cuando terminó. */
+type Props = { className?: string; center?: boolean; autoplay?: boolean; onDone?: () => void }
+const COLLAPSE = 480 // igual que --vl-collapse en theme.css
 
-export function VocablyLogo({ className = '', center = false }: Props) {
+export function VocablyLogo({ className = '', center = false, autoplay = true, onDone }: Props) {
+  const done = useRef(onDone)
+  useEffect(() => { done.current = onDone })
   const root = useRef<HTMLSpanElement>(null)
   const running = useRef<Animation[]>([])
   const timers = useRef<number[]>([])
@@ -77,7 +81,7 @@ export function VocablyLogo({ className = '', center = false }: Props) {
     timers.current = []
   }, [])
 
-  const play = useCallback(() => {
+  const play = useCallback((animated = true) => {
     const el = root.current
     if (!el) return
     stop()
@@ -103,7 +107,14 @@ export function VocablyLogo({ className = '', center = false }: Props) {
     const rowAt = (y: number) => `${(sy(y) - wordBox.top) / em}em`
     el.style.setProperty('--vl-clip', `polygon(${clipAt(-40)}, 200em ${rowAt(-40)}, 200em ${rowAt(110)}, ${(sx(62) - wordBox.left) / em}em ${rowAt(110)}, ${(sx(62) - wordBox.left) / em}em ${rowAt(floor)}, ${clipAt(floor)})`)
 
-    if (prefersReducedMotion() || typeof el.animate !== 'function') { el.dataset.state = 'mark'; return }
+    if (!animated || prefersReducedMotion() || typeof el.animate !== 'function') {
+      // Directo a la marca corta, sin deslizar nada.
+      el.dataset.instant = ''
+      el.dataset.state = 'mark'
+      timers.current.push(window.setTimeout(() => { delete el.dataset.instant }, 60))
+      if (animated) done.current?.()
+      return
+    }
 
     const whole = { duration: TOTAL, fill: 'backwards' as const }
     const animations: Animation[] = [
@@ -169,12 +180,21 @@ export function VocablyLogo({ className = '', center = false }: Props) {
     el.dataset.state = 'play'
     // Con la palabra completa a la vista un momento, pasa a la marca corta (transición de CSS).
     timers.current.push(window.setTimeout(() => { el.dataset.state = 'mark' }, TOTAL + T.hold))
+    timers.current.push(window.setTimeout(() => done.current?.(), TOTAL + T.hold + COLLAPSE))
   }, [stop, center])
 
   useEffect(() => {
-    const timer = window.setTimeout(play, T.start)
-    return () => { window.clearTimeout(timer); stop() }
-  }, [play, stop])
+    // Si la app se abre en segundo plano (o detrás de la pantalla de carga del sistema), espera a estar a la vista.
+    let timer: number | undefined
+    const begin = () => {
+      if (document.hidden) return
+      document.removeEventListener('visibilitychange', begin)
+      timer = window.setTimeout(() => play(autoplay), T.start)
+    }
+    document.addEventListener('visibilitychange', begin)
+    begin()
+    return () => { document.removeEventListener('visibilitychange', begin); window.clearTimeout(timer); stop() }
+  }, [play, stop, autoplay])
 
   return <span ref={root} className={'vl-logo ' + className} data-state="pre" aria-hidden="true" onPointerDown={() => { if (root.current?.dataset.state === 'mark') play() }}>
     <svg className="vl-v" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} focusable="false">

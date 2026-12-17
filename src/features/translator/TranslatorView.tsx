@@ -125,7 +125,7 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
       <div className="tr-langs">
         <div className="tr-lang-row" role="group" aria-label="Idioma del texto">
           <span className="tr-lang-label">De</span>
-          <select className="tr-select" aria-label="Idioma del texto" value={sourceChoice} disabled={dictation.listening} onChange={(event) => { setSourceChoice(event.target.value as typeof sourceChoice); reset() }}>
+          <select className="tr-select" aria-label="Idioma del texto" value={sourceChoice} disabled={dictation.listening || dictation.transcribing} onChange={(event) => { setSourceChoice(event.target.value as typeof sourceChoice); reset() }}>
             <option value="auto">{sourceChoice === 'auto' && detected ? `Detectar · ${nameOf(detected)}` : 'Detectar idioma'}</option>
             {ids.map((id) => <option key={id} value={id}>{nameOf(id)}</option>)}
           </select>
@@ -149,7 +149,7 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
         </div>
       </div>
 
-      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening}>
+      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening || dictation.transcribing}>
         {slow ? 'Traduciendo…' : `Traducir al ${nameOf(targetId).toLocaleLowerCase('es')}`} <span aria-hidden="true">→</span>
       </button>
 
