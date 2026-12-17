@@ -688,6 +688,93 @@ const raw: Record<string, { emoji: string; names: string; rows: string }> = {
 🧊|1|con hielo|on the rocks|mit Eis|con ghiaccio|com gelo
 🍋|2|la rodaja de limón|slice of lemon|die Zitronenscheibe|la fetta di limone|a rodela de limão
 🥜|2|la picada|bar snacks|die Knabbereien|gli stuzzichini|os petiscos` },
+  salvajes: { emoji: '🐯', names: 'Animales salvajes|Wild animals|Wildtiere|Animali selvatici|Animais selvagens', rows: `
+🐯|1|el tigre|tiger|der Tiger|la tigre|o tigre
+🐼|1|el panda|panda|der Panda|il panda|o panda
+🐨|2|el koala|koala|der Koala|il koala|o coala
+🦏|2|el rinoceronte|rhino|das Nashorn|il rinoceronte|o rinoceronte
+🦛|2|el hipopótamo|hippo|das Nilpferd|l'ippopotamo|o hipopótamo
+🦍|2|el gorila|gorilla|der Gorilla|il gorilla|o gorila
+🐆|3|el leopardo|leopard|der Leopard|il leopardo|o leopardo
+🦌|2|el ciervo|deer|der Hirsch|il cervo|o cervo
+🦥|3|el perezoso|sloth|das Faultier|il bradipo|a preguiça
+🦦|3|la nutria|otter|der Otter|la lontra|a lontra
+🦫|3|el castor|beaver|der Biber|il castoro|o castor
+🦙|2|la llama|llama|das Lama|il lama|a lhama
+🦭|2|la foca|seal|die Robbe|la foca|a foca
+🐻‍❄️|2|el oso polar|polar bear|der Eisbär|l'orso polare|o urso-polar
+🦨|3|el zorrino|skunk|das Stinktier|la puzzola|o gambá` },
+  mundo: { emoji: '🍣', names: 'Comidas del mundo|World food|Essen aus aller Welt|Cucina dal mondo|Comidas do mundo', rows: `
+🍣|2|el sushi|sushi|das Sushi|il sushi|o sushi
+🍜|2|el ramen|ramen|die Ramen|il ramen|o lámen
+🌯|2|el burrito|burrito|der Burrito|il burrito|o burrito
+🥙|2|el kebab|kebab|der Döner|il kebab|o kebab
+🍛|2|el curry|curry|das Curry|il curry|o curry
+🥘|2|la paella|paella|die Paella|la paella|a paella
+🫕|3|la fondue|fondue|das Fondue|la fonduta|o fondue
+🥟|3|el dumpling|dumpling|die Teigtasche|il raviolo cinese|o guioza
+🧆|3|el falafel|falafel|die Falafel|il falafel|o falafel
+🥯|3|el bagel|bagel|der Bagel|il bagel|o bagel
+🥨|2|el pretzel|pretzel|die Brezel|il pretzel|o pretzel
+🫔|3|el tamal|tamale|die Tamale|il tamale|o tamale
+🍤|2|los langostinos fritos|fried prawns|die frittierten Garnelen|i gamberi fritti|o camarão frito` },
+  juguetes: { emoji: '🧩', names: 'Juguetes y juegos|Toys and games|Spielzeug und Spiele|Giocattoli e giochi|Brinquedos e jogos', rows: `
+🧩|1|el rompecabezas|jigsaw puzzle|das Puzzle|il puzzle|o quebra-cabeça
+🎲|1|el dado|dice|der Würfel|il dado|o dado
+🪁|2|el barrilete|kite|der Drachen|l'aquilone|a pipa
+🪀|2|el yoyó|yo-yo|das Jo-Jo|lo yo-yo|o ioiô
+🪅|2|la piñata|piñata|die Piñata|la pignatta|a piñata
+🎯|2|el dardo|dart|der Dartpfeil|la freccetta|o dardo
+🎳|2|los bolos|bowling|das Bowling|il bowling|o boliche
+🛝|1|el tobogán|slide|die Rutsche|lo scivolo|o escorregador
+🎠|2|la calesita|merry-go-round|das Karussell|la giostra|o carrossel
+🛹|2|la patineta|skateboard|das Skateboard|lo skateboard|o skate
+🪆|3|la mamushka|nesting doll|die Matroschka|la matrioska|a matrioska
+🃏|3|el comodín|joker|der Joker|il jolly|o curinga
+🪄|3|la varita mágica|magic wand|der Zauberstab|la bacchetta magica|a varinha mágica
+🪃|3|el bumerán|boomerang|der Bumerang|il boomerang|o bumerangue` },
+  dinero: { emoji: '💵', names: 'Dinero y trámites|Money and paperwork|Geld und Behörden|Soldi e pratiche|Dinheiro e burocracia', rows: `
+💵|1|el billete|banknote|der Geldschein|la banconota|a nota
+💶|2|el euro|euro|der Euro|l'euro|o euro
+🧾|2|el recibo|receipt|die Quittung|la ricevuta|o recibo
+🐷|2|la alcancía|piggy bank|das Sparschwein|il salvadanaio|o cofrinho
+✉️|1|el sobre|envelope|der Umschlag|la busta|o envelope
+✍️|2|la firma|signature|die Unterschrift|la firma|a assinatura
+📝|2|el formulario|form|das Formular|il modulo|o formulário
+🪪|2|el documento|ID card|der Ausweis|la carta d'identità|a carteira de identidade
+💸|3|el gasto|expense|die Ausgabe|la spesa|o gasto
+📈|3|la suba|rise|der Anstieg|l'aumento|a alta
+📉|3|la baja|fall|der Rückgang|il calo|a queda
+📊|3|el gráfico|chart|das Diagramm|il grafico|o gráfico
+🗳️|3|la urna|ballot box|die Wahlurne|l'urna|a urna` },
+  paisaje: { emoji: '⛈️', names: 'Clima y paisaje|Weather and landscape|Wetter und Landschaft|Tempo e paesaggio|Clima e paisagem', rows: `
+☔|1|el paraguas|umbrella|der Regenschirm|l'ombrello|o guarda-chuva
+⛈️|1|la tormenta|storm|das Gewitter|il temporale|a tempestade
+☃️|1|el muñeco de nieve|snowman|der Schneemann|il pupazzo di neve|o boneco de neve
+🔥|1|el fuego|fire|das Feuer|il fuoco|o fogo
+🌍|1|el mundo|world|die Welt|il mondo|o mundo
+🌅|2|el amanecer|sunrise|der Sonnenaufgang|l'alba|o nascer do sol
+🌇|2|el atardecer|sunset|der Sonnenuntergang|il tramonto|o pôr do sol
+🌡️|2|la temperatura|temperature|die Temperatur|la temperatura|a temperatura
+🪵|2|la madera|wood|das Holz|il legno|a madeira
+🏞️|2|el lago|lake|der See|il lago|o lago
+🏔️|2|el pico nevado|snowy peak|der schneebedeckte Gipfel|la vetta innevata|o pico nevado
+💦|2|las gotas|drops|die Tropfen|le gocce|as gotas
+🪺|3|el nido|nest|das Nest|il nido|o ninho
+🌌|3|la Vía Láctea|Milky Way|die Milchstraße|la Via Lattea|a Via Láctea` },
+  cuerpo2: { emoji: '💪', names: 'Más del cuerpo|More of the body|Mehr vom Körper|Altre parti del corpo|Mais do corpo', rows: `
+🙂|1|la cara|face|das Gesicht|la faccia|o rosto
+💇|1|el pelo|hair|die Haare|i capelli|o cabelo
+👄|1|los labios|lips|die Lippen|le labbra|os lábios
+👍|1|el pulgar|thumb|der Daumen|il pollice|o polegar
+💪|1|el músculo|muscle|der Muskel|il muscolo|o músculo
+💅|2|la uña|nail|der Fingernagel|l'unghia|a unha
+🧔|2|la barba|beard|der Bart|la barba|a barba
+🩸|2|la sangre|blood|das Blut|il sangue|o sangue
+👣|2|las huellas|footprints|die Fußspuren|le impronte|as pegadas
+😓|2|el sudor|sweat|der Schweiß|il sudore|o suor
+🤧|2|el estornudo|sneeze|das Niesen|lo starnuto|o espirro
+🤲|3|las palmas de las manos|palms|die Handflächen|i palmi|as palmas das mãos` },
 }
 
 const order: LanguageId[] = ['es-AR', 'en', 'de', 'it', 'pt-BR']
