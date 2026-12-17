@@ -96,7 +96,7 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
 
   return <header className="vb-top">
     <div className="vb-top-row">
-      <button type="button" className="vb-brand" onClick={() => onNavigate('dashboard')} aria-label="Vocably, ir al inicio"><VocablyLogo /></button>
+      <button type="button" className="vb-brand" onClick={() => onNavigate('dashboard')} aria-label="Vocably, ir al inicio"><VocablyLogo autoplay={false} /></button>
       <div className="vb-lang-switch" role="group" aria-label="Idioma para practicar">
         {workspaces.map((workspace) => {
           const active = workspace.id === activeLanguageId
