@@ -61,8 +61,8 @@ test('los primeros 12 niveles usan vocabulario básico con la consigna en el idi
   }
   assert.ok(wordsForLevel(1).length < wordsForLevel(12).length)
   assert.ok(wordsForLevel(13).every((word) => !isBasicId(word.id)))
-  const apple = basicLexemes('es-AR').find((word) => word.es.word === 'manzana')
-  assert.equal(apple.de.word, 'Apfel')
+  const apple = basicLexemes('es-AR').find((word) => word.es.word === 'la manzana')
+  assert.equal(apple.de.word, 'der Apfel')
   assert.equal(apple.de.definition, '🍎 la manzana')
   assert.equal(wordById(apple.id).id, apple.id)
   const meaning = buildV39Question(apple, 'meaning', 'de')

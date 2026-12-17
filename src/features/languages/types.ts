@@ -1,4 +1,4 @@
-export type ViewId = 'dashboard' | 'adventure' | 'words' | 'learning' | 'tense-lab' | 'translator' | 'corrector' | 'library'
+export type ViewId = 'dashboard' | 'adventure' | 'words' | 'learning' | 'tense-lab' | 'article-lab' | 'translator' | 'corrector' | 'library'
 export type LanguageId = 'es-AR' | 'en' | 'de' | 'it' | 'pt-BR'
 export type RegionalVariantId = 'es-AR' | 'en-US' | 'en-GB' | 'de-DE' | 'it-IT' | 'pt-BR'
 

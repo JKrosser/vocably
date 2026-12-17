@@ -3,6 +3,7 @@ import { languageKey, vocabularyV39, type V39LanguageKey, type V39Lexeme, basicL
 import { conjugatePresent, irregularVerbs, personLabels, regularVerbs } from '../../languages/conjugation.ts'
 import { expandAlternatives } from '../../languages/italianTenses.ts'
 import { tenseSystem } from '../../languages/tenses.ts'
+import { splitArticle } from '../../languages/articles.ts'
 
 export type QuestionOption = Readonly<{ id: string; text: string }>
 export type MemoryPair = Readonly<{ id: string; word: string; synonym: string }>
@@ -24,6 +25,8 @@ export type V39Question = Readonly<{
   /** Persona pedida en conjugación (índice de personLabels); -1 en el resto. */
   person: number
   explanation: string
+  /** Artículo que tiene que llevar la respuesta escrita («der», «l'»…); vacío si no lleva. */
+  article: string
 }>
 
 const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> = Object.freeze({
@@ -205,6 +208,9 @@ function buildPairs(current: V39Lexeme, languageId: LanguageId, random: () => nu
   return pairs
 }
 
+/** Se suma a la consigna cuando la respuesta escrita tiene que llevar artículo. */
+const articleHint: Readonly<Record<V39LanguageKey, string>> = Object.freeze({ es: '(con artículo)', en: '', de: '(mit Artikel)', it: '(con l’articolo)', pt: '(com artigo)' })
+
 export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, languageId: LanguageId, random: () => number = Math.random): V39Question {
   const key = languageKey[languageId], entry = item[key], text = copy[key]
   // Las opciones equivocadas salen del mismo tipo de vocabulario que la palabra: básico con básico.
@@ -218,11 +224,14 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
   const base = {
     id: mode + '-' + item.id, itemId: item.id, mode, prompt: '', hint: text[mode], expected: '', options: [] as QuestionOption[],
     fragments: [] as string[], pairs: [] as MemoryPair[], correctFeedback: entry.word, paradigm: [] as string[], alternatives: [] as string[], person: -1,
-    explanation: entry.definition,
+    explanation: entry.definition, article: '',
   }
+  // Vocabulario básico: la palabra lleva artículo en los idiomas que lo marcan, y la respuesta escrita también.
+  const { article, noun } = isBasicId(item.id) ? splitArticle(languageId, entry.word) : { article: '', noun: entry.word }
+  const withArticle = article ? ' ' + articleHint[key] : ''
   switch (mode) {
     case 'immersion':
-      return { ...base, prompt: entry.definition, hint: text.definition, expected: entry.word }
+      return { ...base, prompt: entry.definition, hint: text.definition + withArticle, expected: entry.word, article }
     case 'meaning':
       return { ...base, prompt: entry.word, hint: text.meaning, expected: entry.definition, options: options(entry.definition, distractorDefinitions, random) }
     case 'synonym':
@@ -230,9 +239,10 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
     case 'antonym':
       return { ...base, prompt: entry.word, hint: text.antonym, expected: entry.antonym, options: options(entry.antonym, antonymWords, random) }
     case 'complete':
-      return { ...base, prompt: entry.definition, hint: text.complete, expected: entry.word }
+      return { ...base, prompt: entry.definition, hint: text.complete + withArticle, expected: entry.word, article }
     case 'scramble':
-      return { ...base, prompt: entry.definition, hint: text.scramble, expected: entry.word, fragments: shuffled([...entry.word], random) }
+      // El artículo va como una ficha entera («der », «l'») y las letras del sustantivo, sueltas.
+      return { ...base, prompt: entry.definition, hint: text.scramble, expected: entry.word, fragments: shuffled([...(article ? [article.endsWith("'") ? article : article + ' '] : []), ...noun], random) }
     case 'memory': {
       // El cartel muestra las parejas del tablero, no la definición de una palabra que no está en juego.
       const pairs = buildPairs(item, languageId, random)
@@ -247,7 +257,7 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
     case 'grammar':
       return { ...base, prompt: ({ es: 'Elegí la oración que mantiene la concordancia y la relación lógica entre sus partes.', en: 'Choose the sentence with correct agreement and logical clause structure.', de: 'Wähle den Satz mit korrekter Übereinstimmung und stimmigem Satzbau.', it: 'Scegli la frase con concordanze e collegamenti logici corretti.', pt: 'Escolha a frase com concordância e articulação lógica adequadas.' } as const)[key], hint: text.grammar, expected: grammar[0], options: shuffled(grammar, random).map((value, index) => ({ id: 'grammar-' + index, text: value })) }
     case 'listening':
-      return { ...base, prompt: entry.word, hint: text.listening, expected: entry.word }
+      return { ...base, prompt: entry.word, hint: text.listening + withArticle, expected: entry.word, article }
     case 'conjugation': {
       // Niveles iniciales: solo verbos regulares; desde dificultad 3 entran también los irregulares.
       const pool = item.difficulty <= 2 ? regularVerbs(languageId) : [...regularVerbs(languageId), ...irregularVerbs(languageId), ...irregularVerbs(languageId)]

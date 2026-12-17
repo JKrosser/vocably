@@ -1,4 +1,4 @@
-import { topics, withoutArticle } from '../../words/topics.ts'
+import { topics } from '../../words/topics.ts'
 import { getBaseLanguage } from '../../onboarding/baseLanguage.ts'
 import rawVocabulary from '../content/vocabulary-v39.json' with { type: 'json' }
 import type { LanguageId, RegionalVariantId, VocabularyGameMode } from '../../languages/types.ts'
@@ -54,10 +54,11 @@ export function basicLexemes(base: LanguageId = getBaseLanguage() ?? 'es-AR'): r
     for (const id of languageIds) {
       // Si se estudia el propio idioma base, la pista va en otro idioma para que no sea la respuesta.
       const hintId: LanguageId = base !== id ? base : id === 'en' ? 'es-AR' : 'en'
-      entries[languageKey[id]] = { word: withoutArticle(word.words[id]), definition: word.emoji + ' ' + word.words[hintId], example: '', synonym: withoutArticle(word.words[hintId]), antonym: '' }
+      // La palabra va con su artículo (der Apfel, la mela): si el idioma lo marca, la respuesta también lo lleva.
+      entries[languageKey[id]] = { word: word.words[id], definition: word.emoji + ' ' + word.words[hintId], example: '', synonym: word.words[hintId], antonym: '' }
     }
     // Una misma palabra puede estar en dos temas: se usa una sola vez.
-    const key = entries.es.word.toLocaleLowerCase()
+    const key = entries.es.word.toLocaleLowerCase()  // con artículo: «la banana» y «el banana» no se confunden
     if (seen.has(key)) continue
     seen.add(key)
     list.push({ id: BASIC_PREFIX + word.id, difficulty: word.level as 1 | 2 | 3, ...entries } as V39Lexeme)
