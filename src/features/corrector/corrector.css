@@ -31,3 +31,5 @@
 .cx-list p{margin:0}
 .cx-list .cx-pair{color:#e6e9e1}
 .cx-deep-button{min-height:48px;border:1px solid var(--line);border-radius:15px;background:var(--panel2);color:#e6e9e1;font-weight:800}
+.cx-heard-list{display:grid;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+.cx-heard-list h4{margin:0;font-size:16px;color:#f4d77a}

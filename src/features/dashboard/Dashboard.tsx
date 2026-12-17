@@ -1,25 +1,61 @@
 import { BASE_LANGUAGE_OPEN, baseLanguageCopy, getBaseLanguage } from '../onboarding/baseLanguage.ts'
 import type { LanguageId, LanguageWorkspace, ViewId } from '../languages/types'
-import { displayLanguageName, displayLanguageLocale, displayLanguageSlot } from '../languages/storage'
-import { getLanguageEngine } from '../languages/engines/registry.ts'
+import { displayLanguageName } from '../languages/storage'
 import { getLearningCourse } from '../learning/content/catalog.ts'
 import { IS_PUBLIC_DEMO } from '../languages/services/claudeAssist.ts'
 import { DemoIntro } from './DemoIntro'
+import './home.css'
 type Props = { workspaces: LanguageWorkspace[]; activeLanguageId: LanguageId; onSelectLanguage: (id: LanguageId) => void; onConfigureLanguage: (id: LanguageId) => void }
 type FullProps = Props & { onNavigate: (view: ViewId) => void; onResumeLearning: (languageId: LanguageWorkspace['id']) => void }
-export function Dashboard({ workspaces, activeLanguageId, onSelectLanguage, onConfigureLanguage, onNavigate, onResumeLearning }: FullProps) {
+
+const practice: { view: ViewId; icon: string; title: string; text: string }[] = [
+  { view: 'words', icon: '≋', title: 'Repasar palabras', text: 'Deslizá, escuchá y repetí.' },
+  { view: 'tense-lab', icon: '↗', title: 'Conjugar verbos', text: 'Cada tiempo verbal, con ejemplos.' },
+  { view: 'library', icon: '▣', title: 'Mis recursos', text: 'Links y apuntes guardados.' },
+]
+
+/** Inicio: las dos herramientas de todos los días arriba, después seguir aprendiendo y el resto en una lista corta. */
+export function Dashboard({ workspaces, activeLanguageId, onConfigureLanguage, onNavigate, onResumeLearning }: FullProps) {
   const base = getBaseLanguage()
   const active = workspaces.find((item) => item.id === activeLanguageId) ?? workspaces[0]
-  const capabilities = getLanguageEngine(active.id).getCapabilities(active.variantId)
+  const name = displayLanguageName(active)
   const inProgress = [...active.learningSessions].reverse().find((session) => session.status === 'in-progress')
   const gameInProgress = [...active.gameProgress.sessions].reverse().find((session) => session.status === 'in-progress')
   const hasAvailableCourse = Boolean(getLearningCourse(active.id, active.variantId, active.studyLevel))
-  const reviewStatus = capabilities.correction ? (active.id === 'es-AR' ? 'Corrector por reglas, de alcance acotado.' : 'Corrector por reglas con revisión de Claude.') : 'Este idioma todavía no tiene corrector.'
+  const completed = active.learningSessions.filter((session) => session.status === 'completed' && session.mode === 'full').length
+  const next = gameInProgress ? { label: 'Retomar aventura', go: () => onNavigate('adventure') }
+    : inProgress ? { label: 'Retomar lección', go: () => onResumeLearning(active.id) }
+    : hasAvailableCourse ? { label: `Jugar la aventura · ${active.studyLevel}`, go: () => onNavigate('adventure') }
+    : { label: 'Hacer el test de nivel', go: () => onNavigate('learning') }
   return <div className="dashboard-view">
     {IS_PUBLIC_DEMO && <DemoIntro onNavigate={onNavigate} />}
-    <section className="welcome-card"><div className="welcome-copy"><div className="eyebrow"><span className="eyebrow-line" /> TU TABLERO PERSONAL</div><h2>Un lugar para cada<br /><span>idioma que exploras.</span></h2><p>Organiza tu aprendizaje, tus textos y tus recursos. Cada espacio guarda su propio contenido.</p><button className="button button-light" onClick={() => gameInProgress ? onNavigate('adventure') : inProgress ? onResumeLearning(active.id) : hasAvailableCourse ? onNavigate('adventure') : onNavigate('learning')}>{gameInProgress ? 'Retomar aventura' : inProgress ? 'Retomar lección' : hasAvailableCourse ? `Explorar aventura · ${active.studyLevel}` : 'Ver cursos disponibles'} <span>→</span></button></div><div className="welcome-art" aria-hidden="true"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="art-card art-card-back"><span>VOCABLY</span><i>✳</i></div><div className="art-card art-card-front"><span className="art-kicker">TU PRÓXIMO CAPÍTULO</span><strong>Palabras<br />por descubrir.</strong><span className="art-lines"><i /><i /><i /></span><span className="art-spark">✳</span></div><span className="art-star star-one">✳</span><span className="art-star star-two">✦</span></div><div className="welcome-index">01 <span>/ 05 ESPACIOS</span></div></section>
-    <section className="section-block language-section"><div className="section-heading"><div><div className="eyebrow">TUS ESPACIOS</div><h2>Cinco idiomas. Cinco caminos.</h2><p>Elegí el idioma que querés estudiar y configurá su nivel en Aprendizaje.</p></div><span className="section-count">{String(workspaces.length).padStart(2, '0')} espacios</span></div><div className="language-grid">{workspaces.map((workspace) => { const selected = workspace.id === activeLanguageId; const name = displayLanguageName(workspace); const available = Boolean(getLearningCourse(workspace.id, workspace.variantId, workspace.studyLevel)); const completed = workspace.learningSessions.filter((session) => session.status === 'completed' && session.mode === 'full').length; return <article key={workspace.id} className={`language-card ${selected ? 'current' : ''}`}><div className="language-card-top"><span className={`language-token token-${displayLanguageSlot(workspace.id)}`}>{String(displayLanguageSlot(workspace.id)).padStart(2, '0')}</span><button className="icon-button card-menu" onClick={() => onConfigureLanguage(workspace.id)} aria-label={`Configurar ${name}`}>···</button></div><div className="language-card-info"><span className="card-kicker">ESPACIO {String(displayLanguageSlot(workspace.id)).padStart(2, '0')}</span><h3>{name}</h3><p>{displayLanguageLocale(workspace.id, workspace.variantId)} · {workspace.studyLevel}</p></div><div className="language-card-meta"><span>{available ? `${completed} lecciones completadas` : 'Contenido pendiente'}</span><button onClick={() => onSelectLanguage(workspace.id)} aria-label={`${available ? 'Abrir' : 'Ver cursos para'} ${name}`}>→</button></div></article> })}</div></section>
-    <section className="section-block quick-start-section"><div className="section-heading"><div><div className="eyebrow">ACCESOS RÁPIDOS</div><h2>Continúa con una herramienta.</h2></div></div><div className="quick-start-grid"><button className="quick-start-card" onClick={() => onNavigate('learning')}><span className="quick-icon mint">▤</span><div><strong>Organizar aprendizaje</strong><p>{active.modules.length} módulos guardados localmente.</p></div><span className="quick-arrow">↗</span></button><button className="quick-start-card" onClick={() => onNavigate('translator')}><span className="quick-icon lilac">⇄</span><div><strong>Traductor</strong><p>Una frase a cuatro idiomas, con cuatro registros.</p></div><span className="quick-arrow">↗</span></button><button className="quick-start-card" onClick={() => onNavigate('corrector')}><span className="quick-icon peach">✎</span><div><strong>Corrector</strong><p>{reviewStatus}</p></div><span className="quick-arrow">↗</span></button><button className="quick-start-card" onClick={() => onNavigate('library')}><span className="quick-icon peach">▣</span><div><strong>Biblioteca personal</strong><p>{active.resources.length} recursos guardados localmente.</p></div><span className="quick-arrow">↗</span></button></div></section>
+    <section className="home-hero" aria-labelledby="home-title">
+      <h1 id="home-title">¿Qué querés hacer?</h1>
+      <div className="home-tools">
+        <button type="button" className="home-tool is-main" onClick={() => onNavigate('translator')}>
+          <span className="home-tool-icon" aria-hidden="true">⇄</span>
+          <strong>Traducir una frase</strong>
+          <span>Escribila o dictala y te la doy en 4 idiomas.</span>
+        </button>
+        <button type="button" className="home-tool" onClick={() => onNavigate('corrector')}>
+          <span className="home-tool-icon" aria-hidden="true">✎</span>
+          <strong>Corregir mi texto</strong>
+          <span>Te marco qué cambiar y por qué.</span>
+        </button>
+      </div>
+    </section>
+    <section className="home-learn" aria-labelledby="home-learn-title">
+      <div className="home-learn-head">
+        <div><h2 id="home-learn-title">Seguir con <span>{name}</span></h2><p>Nivel {active.studyLevel}{completed > 0 && <> · <span>{completed === 1 ? '1 lección completada' : `${completed} lecciones completadas`}</span></>}</p></div>
+        <button type="button" className="home-link" onClick={() => onConfigureLanguage(active.id)}>Ajustes</button>
+      </div>
+      <button type="button" className="button home-next" onClick={next.go}>{next.label} <span aria-hidden="true">→</span></button>
+      <button type="button" className="home-row" onClick={() => onNavigate('learning')}><span className="home-row-icon" aria-hidden="true">▤</span><span><strong>Lecciones y test de nivel</strong><small>Cursos de A1 a B2.</small></span><span className="home-row-go" aria-hidden="true">›</span></button>
+    </section>
+    <section className="home-more" aria-labelledby="home-more-title">
+      <h2 id="home-more-title">Practicar</h2>
+      <div className="home-list">{practice.map((item) => <button key={item.view} type="button" className="home-row" onClick={() => onNavigate(item.view)}><span className="home-row-icon" aria-hidden="true">{item.icon}</span><span><strong>{item.title}</strong><small>{item.text}</small></span><span className="home-row-go" aria-hidden="true">›</span></button>)}</div>
+    </section>
     {base && <p className="base-language-line">Tu idioma base: <strong>{baseLanguageCopy[base].name}</strong><button type="button" onClick={() => window.dispatchEvent(new Event(BASE_LANGUAGE_OPEN))}>Cambiar</button></p>}
   </div>
 }

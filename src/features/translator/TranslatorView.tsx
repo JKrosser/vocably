@@ -8,6 +8,9 @@ import { detectLanguage } from '../languages/services/languageDetect.ts'
 import { translateWithItalian, type TranslationResult } from '../languages/services/italianTranslation.ts'
 import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
 import { MultiTranslator } from './MultiTranslator.tsx'
+import { useDictation } from '../dictation/useDictation.ts'
+import { DictationControls } from '../dictation/DictationControls.tsx'
+import { dictationLanguageName, joinSpeech } from '../dictation/speech.ts'
 import './translator.css'
 
 type Props = { workspaces: LanguageWorkspace[]; activeLanguageId: LanguageWorkspace['id'] }
@@ -50,6 +53,12 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
   const autoTarget: LanguageId = sourceId === 'es-AR' ? studyLanguage : 'es-AR'
   const targetId: LanguageId = targetChoice && targetChoice !== sourceId ? targetChoice : autoTarget === sourceId ? (ids.find((id) => id !== sourceId) ?? 'it') : autoTarget
 
+  // Se dicta en el idioma elegido en «De»; con «Detectar», en el que se detectó o en español.
+  const [heardNote, setHeardNote] = useState(false)
+  const dictation = useDictation(variantOf(sourceId), (heard) => {
+    setText((previous) => joinSpeech(previous, heard)); setSourceChoice(sourceId); reset(); setHeardNote(true)
+  })
+
   useEffect(() => {
     let alive = true
     const check = () => void getSampler().then((sampler) => { if (alive) setClaudeReady(Boolean(sampler)) })
@@ -64,7 +73,8 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
     if (!text.trim() || busy) return
     abortRef.current?.abort()
     const controller = new AbortController(); abortRef.current = controller
-    setBusy(true); setCopied(null); setResult(null); setPartial('')
+    if (dictation.listening) dictation.stop()
+    setBusy(true); setCopied(null); setResult(null); setPartial(''); setHeardNote(false)
     try {
       const value = await translateWithItalian({ sourceLanguageId: sourceId, sourceVariantId: variantOf(sourceId), targetLanguageId: targetId, targetVariantId: variantOf(targetId), text }, { onPartial: setPartial, signal: controller.signal })
       if (controller.signal.aborted) return
@@ -115,7 +125,7 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
       <div className="tr-langs">
         <div className="tr-lang-row" role="group" aria-label="Idioma del texto">
           <span className="tr-lang-label">De</span>
-          <select className="tr-select" aria-label="Idioma del texto" value={sourceChoice} onChange={(event) => { setSourceChoice(event.target.value as typeof sourceChoice); reset() }}>
+          <select className="tr-select" aria-label="Idioma del texto" value={sourceChoice} disabled={dictation.listening} onChange={(event) => { setSourceChoice(event.target.value as typeof sourceChoice); reset() }}>
             <option value="auto">{sourceChoice === 'auto' && detected ? `Detectar · ${nameOf(detected)}` : 'Detectar idioma'}</option>
             {ids.map((id) => <option key={id} value={id}>{nameOf(id)}</option>)}
           </select>
@@ -127,18 +137,19 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
         </div>
       </div>
 
+      <DictationControls dictation={dictation} languageName={dictationLanguageName[sourceId] ?? nameOf(sourceId).toLocaleLowerCase('es')} locale={variantOf(sourceId)} heardNote={heardNote ? 'Si alguna palabra no es la que dijiste, corregila antes de traducir.' : null} />
       <div className="tr-input">
         <textarea value={text} lang={variantOf(sourceId)} rows={4} placeholder="Escribí o pegá un texto en cualquier idioma…"
           onChange={(event) => { setText(event.target.value); reset() }}
           onKeyDown={(event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void submit() } }} />
         <div className="tr-input-tools">
-          {text ? <button type="button" onClick={() => { setText(''); reset() }} aria-label="Borrar el texto">✕ Borrar</button> : <button type="button" onClick={() => void paste()}>⎘ Pegar</button>}
+          {text ? <button type="button" onClick={() => { setText(''); reset(); setHeardNote(false) }} aria-label="Borrar el texto">✕ Borrar</button> : <button type="button" onClick={() => void paste()}>⎘ Pegar</button>}
           {text && <button type="button" onClick={() => speak(text, sourceId)} aria-label="Escuchar el original">♫</button>}
           <small>{text.length} caracteres</small>
         </div>
       </div>
 
-      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy}>
+      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening}>
         {slow ? 'Traduciendo…' : `Traducir al ${nameOf(targetId).toLocaleLowerCase('es')}`} <span aria-hidden="true">→</span>
       </button>
 

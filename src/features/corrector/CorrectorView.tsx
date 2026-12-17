@@ -7,6 +7,9 @@ import { correctText } from '../languages/services/correctionService.ts'
 import { displayLanguageName } from '../languages/storage.ts'
 import { CLAUDE_CHANGED, getSampler, openClaudeConnection } from '../languages/services/claudeAssist.ts'
 import { deepReview, type DeepReview } from '../languages/services/italianReview.ts'
+import { useDictation } from '../dictation/useDictation.ts'
+import { joinSpeech } from '../dictation/speech.ts'
+import { DictationControls } from '../dictation/DictationControls.tsx'
 import './corrector.css'
 
 type Props = { workspace: LanguageWorkspace; workspaces?: LanguageWorkspace[] }
@@ -69,6 +72,15 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   const [copied, setCopied] = useState<string | null>(null)
   const [validation, setValidation] = useState<string | null>(null)
   const resultRef = useRef<HTMLDivElement>(null)
+  /** Lo último que entró por dictado, para pedir que se revise antes de corregir. */
+  const [dictated, setDictated] = useState<string | null>(null)
+  /** El texto actual vino (al menos en parte) del dictado: la revisión lo tiene en cuenta. */
+  const [fromDictation, setFromDictation] = useState(false)
+  const languageName = displayLanguageName(current)
+  const dictation = useDictation(current.variantId, (heard) => {
+    setText((previous) => joinSpeech(previous, heard))
+    clearResults(); setDictated(heard); setFromDictation(true)
+  })
 
   useEffect(() => {
     let alive = true
@@ -84,13 +96,14 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   async function runDeep(source: string) {
     if (!deepSupported) return
     setDeepBusy(true)
-    try { setDeep(await deepReview(source, current.id as 'it' | 'de' | 'pt-BR' | 'en')) } finally { setDeepBusy(false) }
+    try { setDeep(await deepReview(source, current.id as 'it' | 'de' | 'pt-BR' | 'en', { dictated: fromDictation })) } finally { setDeepBusy(false) }
   }
 
   async function submit() {
     const source = text
     if (!source.trim() || busy) return
-    setBusy(true); clearResults()
+    if (dictation.listening) dictation.stop()
+    setBusy(true); clearResults(); setDictated(null)
     try {
       if (capabilities.correction) {
         const result = await correctText(current.id, current.variantId, { text: source })
@@ -113,7 +126,8 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
     } finally {
       setBusy(false)
     }
-    if (deepSupported && claudeReady && autoClaude) void runDeep(source)
+    // Con texto dictado, Claude revisa siempre: separa lo que el micrófono entendió mal de los errores reales.
+    if (deepSupported && claudeReady && (autoClaude || fromDictation)) void runDeep(source)
   }
 
   async function copy(value: string) { try { await navigator.clipboard.writeText(value); setCopied(value) } catch { setCopied(null) } }
@@ -121,7 +135,7 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
     if (!item.applicable) return
     setAccepted((previous) => { const next = new Set(previous); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next })
   }
-  function replaceText(value: string) { setText(value); clearResults() }
+  function replaceText(value: string) { setText(value); clearResults(); setDictated(null); if (!value) setFromDictation(false) }
 
   const corrected = rules ? compose(rules.text, rules.items, accepted) : ''
   const changes = rules?.items.filter((item) => item.kind === 'change') ?? []
@@ -151,11 +165,13 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   return <div className="content-view corrector-view">
     <section className="cx-card">
       {choices.length > 1 && <div className="cx-langs" role="group" aria-label="Idioma del texto">
-        {choices.map((item) => <button type="button" key={item.id} className="tr-chip" aria-pressed={item.id === current.id} onClick={() => { setLanguageId(item.id); clearResults() }}>{displayLanguageName(item)}</button>)}
+        {choices.map((item) => <button type="button" key={item.id} className="tr-chip" aria-pressed={item.id === current.id} disabled={dictation.listening} onClick={() => { setLanguageId(item.id); clearResults() }}>{displayLanguageName(item)}</button>)}
       </div>}
+      <DictationControls dictation={dictation} languageName={languageName.toLowerCase()} locale={current.variantId}
+        heardNote={dictated ? 'Revisalo antes de corregir: si alguna palabra no es la que dijiste, cambiala en el texto. Así la corrección marca tus errores y no los del dictado.' : null} />
       <div className="cx-input">
         <textarea value={text} lang={current.variantId} spellCheck={false} rows={6} placeholder={placeholders[current.id] ?? `Escribí o pegá un texto en ${displayLanguageName(current)}…`}
-          onChange={(event) => { setText(event.target.value); clearResults() }}
+          onChange={(event) => { setText(event.target.value); clearResults(); if (!event.target.value) setFromDictation(false) }}
           onKeyDown={(event) => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void submit() } }} />
         <div className="tr-input-tools">
           {text ? <button type="button" onClick={() => replaceText('')}>✕ Borrar</button>
@@ -165,7 +181,7 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
       </div>
       {deepSupported && <label className="cx-auto"><input type="checkbox" checked={autoClaude} onChange={toggleAuto} disabled={claudeReady === false} /><span>{claudeLine}</span></label>}
       {deepSupported && claudeReady === false && <button type="button" className="claude-connect" onClick={openClaudeConnection}>Conectar con Claude</button>}
-      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy}>{slow ? 'Revisando…' : 'Corregir'} <span aria-hidden="true">→</span></button>
+      <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening}>{slow ? 'Revisando…' : 'Corregir'} <span aria-hidden="true">→</span></button>
     </section>
 
     <div ref={resultRef} aria-live="polite" className="cx-results">
@@ -204,7 +220,12 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
               <button type="button" onClick={() => void copy(deep.corrected)}>{copied === deep.corrected ? '✓ Copiado' : '⎘ Copiar esta versión'}</button>
               <button type="button" onClick={() => replaceText(deep.corrected)}>✎ Seguir editando</button>
             </div>
-            <ol className="cx-list">{deep.changes.map((change, index) => <li key={index}><p className="cx-pair"><del>{change.original || '∅'}</del><span aria-hidden="true">→</span><ins>{change.replacement || '∅'}</ins></p>{change.explanation && <p>{change.explanation}</p>}</li>)}</ol>
+            {deep.changes.some((change) => change.kind !== 'heard') && <ol className="cx-list">{deep.changes.filter((change) => change.kind !== 'heard').map((change, index) => <li key={index}><p className="cx-pair"><del>{change.original || '∅'}</del><span aria-hidden="true">→</span><ins>{change.replacement || '∅'}</ins></p>{change.explanation && <p>{change.explanation}</p>}</li>)}</ol>}
+            {deep.changes.some((change) => change.kind === 'heard') && <div className="cx-heard-list">
+              <h4>Puede que el micrófono haya entendido mal</h4>
+              <p className="cx-ok">Esto no cuenta como error tuyo. Fijate si dijiste la segunda palabra.</p>
+              <ol className="cx-list">{deep.changes.filter((change) => change.kind === 'heard').map((change, index) => <li key={index}><p className="cx-pair"><span>«{change.original}»</span><span aria-hidden="true">→</span><span>¿«{change.replacement}»?</span></p>{change.explanation && <p>{change.explanation}</p>}</li>)}</ol>
+            </div>}
           </> : <p className="cx-ok">Claude no encontró nada más para corregir.</p>}
         </>}
       </section>}
