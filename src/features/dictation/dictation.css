@@ -14,3 +14,11 @@
 .cx-heard{display:grid;gap:4px;padding:12px 14px;border:1px solid #3d5a6b;border-radius:14px;background:#132028;color:#dcebf3;font-size:15px;line-height:1.5}
 .cx-heard p{margin:0}
 .cx-heard small{color:#9fb6c3}
+.cx-clock{margin-left:auto;font-variant-numeric:tabular-nums;color:#ffd4d4;font-weight:700}
+.cx-level{height:8px;border-radius:99px;background:#3a2222;overflow:hidden}
+.cx-level span{display:block;height:100%;background:#ff5a5a;transform-origin:left;transition:transform .12s linear}
+.cx-listening.is-working{border-color:#3d5a6b;background:#132028}
+.cx-listening.is-working .cx-listening-head{color:#dcebf3}
+.cx-spinner{width:14px;height:14px;border-radius:50%;border:2px solid #7dd3fc;border-right-color:transparent;animation:cx-spin .8s linear infinite}
+@keyframes cx-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cx-spinner{animation:none}.cx-level span{transition:none}}

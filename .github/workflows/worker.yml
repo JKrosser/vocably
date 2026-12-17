@@ -1,0 +1,32 @@
+name: Publicar mini servidor
+
+# Publica el mini servidor (worker/) en Cloudflare cada vez que cambia en main.
+# También se puede correr a mano: pestaña Actions → «Publicar mini servidor» → «Run workflow».
+# Necesita dos secretos del repo (Settings → Secrets and variables → Actions → Secrets):
+#   CLOUDFLARE_API_TOKEN   (token con la plantilla «Edit Cloudflare Workers»)
+#   CLOUDFLARE_ACCOUNT_ID  (el «Account ID» que aparece en el panel de Cloudflare)
+# La clave de Anthropic ya está guardada en Cloudflare y no se toca.
+on:
+  push:
+    branches: [main]
+    paths: ['worker/**']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar secretos
+        id: check
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "Falta CLOUDFLARE_API_TOKEN: no se publica." >> "$GITHUB_STEP_SUMMARY"; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: cloudflare/wrangler-action@v3
+        if: steps.check.outputs.ok == 'true'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy

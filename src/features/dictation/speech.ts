@@ -8,6 +8,7 @@
 
 export type DictationError =
   | 'unsupported' | 'insecure' | 'not-allowed' | 'audio-capture' | 'network' | 'no-speech' | 'language' | 'unknown'
+  | 'too-long' | 'rate-limited' | 'transcription'
 
 type RecognitionAlternative = { transcript: string; confidence?: number }
 type RecognitionResult = { isFinal: boolean; length: number; [index: number]: RecognitionAlternative }
@@ -55,8 +56,11 @@ export function describeDictationError(error: DictationError, languageName: stri
       ? 'Acá adentro no hay permiso para el micrófono. Abrí Vocably en Chrome, en jkrosser.github.io/vocably, para dictar.'
       : 'Chrome no tiene permiso para el micrófono. Tocá el candado o el ícono de ajustes junto a la dirección → Permisos → Micrófono → Permitir, y volvé a tocar Dictar.'
     case 'audio-capture': return 'No se pudo usar el micrófono. Puede que otra app lo esté usando (una llamada, WhatsApp). Cerrala y probá de nuevo.'
-    case 'network': return 'El dictado necesita internet: Chrome manda el audio a Google para transcribirlo. Revisá la conexión y probá de nuevo.'
+    case 'network': return 'El dictado necesita internet para transcribir el audio. Revisá la conexión y probá de nuevo.'
     case 'no-speech': return 'No escuché nada. Tocá Dictar y hablá cerca del micrófono.'
+    case 'too-long': return 'La grabación es demasiado larga. Dictá de a una o dos frases (hasta dos minutos).'
+    case 'rate-limited': return 'Hiciste muchos dictados seguidos. Esperá un minuto y probá de nuevo.'
+    case 'transcription': return 'No se pudo transcribir el audio. Probá de nuevo.'
     case 'language': return `Chrome no tiene reconocimiento de voz para ${languageName} en este dispositivo.`
     default: return 'El dictado se cortó. Probá de nuevo.'
   }

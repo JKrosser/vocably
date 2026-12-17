@@ -9,6 +9,14 @@ La demo de GitHub Pages es pública, así que la clave de API no puede ir dentro
 - Solo los modelos de la app (Haiku y Sonnet), textos de hasta 6000 caracteres y respuestas de hasta 3000 tokens.
 - El corte final es el tope de gasto mensual de la consola de Anthropic.
 
+## Dictado por voz
+
+`POST /transcribe?lang=it` recibe el audio en WAV y lo transcribe con Whisper large v3 turbo en Workers AI (binding `AI` en `wrangler.toml`). No usa la clave de Anthropic: corre en la misma cuenta de Cloudflare, que en el plan gratis incluye ~10.000 «neuronas» por día (unos 200 minutos de audio). Pasado eso cuesta unos USD 0,0005 por minuto. Tiene el mismo límite de 8 pedidos por minuto por visitante.
+
+## Publicación automática
+
+`.github/workflows/worker.yml` publica el servidor cada vez que cambia `worker/` en main, si el repo tiene los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
+
 ## Publicarlo (una sola vez)
 
 1. En la consola de Anthropic: crear una clave de API y poner un tope de gasto mensual.
