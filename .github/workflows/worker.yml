@@ -4,7 +4,7 @@ name: Publicar mini servidor
 # También se puede correr a mano: pestaña Actions → «Publicar mini servidor» → «Run workflow».
 # Necesita dos secretos del repo (Settings → Secrets and variables → Actions → Secrets):
 #   CLOUDFLARE_API_TOKEN   (token con la plantilla «Edit Cloudflare Workers»)
-#   CLOUDFLARE_ACCOUNT_ID  (el «Account ID» que aparece en el panel de Cloudflare)
+#   CLOUDFLARE_ACCOUNT_ID  (opcional: si falta, wrangler lo deduce del token)
 # La clave de Anthropic ya está guardada en Cloudflare y no se toca.
 on:
   push:
@@ -23,10 +23,17 @@ jobs:
           TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           if [ -z "$TOKEN" ]; then echo "Falta CLOUDFLARE_API_TOKEN: no se publica." >> "$GITHUB_STEP_SUMMARY"; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
-      - uses: cloudflare/wrangler-action@v3
+      - uses: actions/setup-node@v4
         if: steps.check.outputs.ok == 'true'
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: worker
-          command: deploy
+          node-version: 22
+      - name: Publicar en Cloudflare
+        if: steps.check.outputs.ok == 'true'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Si no se cargó el Account ID, wrangler lo averigua con el token (hay una sola cuenta).
+          if [ -n "$ACCOUNT_ID" ]; then export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"; fi
+          npx --yes wrangler@4 deploy

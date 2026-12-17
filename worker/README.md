@@ -15,7 +15,7 @@ La demo de GitHub Pages es pública, así que la clave de API no puede ir dentro
 
 ## Publicación automática
 
-`.github/workflows/worker.yml` publica el servidor cada vez que cambia `worker/` en main, si el repo tiene los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
+`.github/workflows/worker.yml` publica el servidor cada vez que cambia `worker/` en main, si el repo tiene el secreto `CLOUDFLARE_API_TOKEN` (`CLOUDFLARE_ACCOUNT_ID` es opcional).
 
 ## Publicarlo (una sola vez)
 
