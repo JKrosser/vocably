@@ -1,6 +1,7 @@
 /** Textos con partes variables: [expresión sobre el texto en español, [en, de, it, pt]]. $1, $2… son las partes capturadas. */
 export const PATTERNS: [RegExp, [string, string, string, string]][] = [
   [/^(\d+) lecciones completadas$/, ['$1 lessons completed', '$1 Lektionen abgeschlossen', '$1 lezioni completate', '$1 lições concluídas']],
+  [/^Jugar la aventura · (.+)$/, ['Play the adventure · $1', 'Abenteuer spielen · $1', 'Gioca all’avventura · $1', 'Jogar a aventura · $1']],
   [/^Explorar aventura · (.+)$/, ['Explore adventure · $1', 'Abenteuer erkunden · $1', 'Esplora l’avventura · $1', 'Explorar aventura · $1']],
   [/^Configurar (.+) y su variante$/, ['Set up $1 and its variant', '$1 und Variante einstellen', 'Configura $1 e la sua variante', 'Configurar $1 e sua variante']],
   [/^Configurar (.+)$/, ['Set up $1', '$1 einstellen', 'Configura $1', 'Configurar $1']],

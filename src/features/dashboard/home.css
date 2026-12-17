@@ -1,0 +1,42 @@
+/*
+ * Inicio. Tres planos: fondo (--bg), superficie (--panel, tarjetas) y elevado (Traducir/Corregir, con sombra).
+ * Un solo color de acción (--accent): relleno solo en Traducir, el resto lo usa en íconos y texto.
+ * Radios (ver nested-radius.css): tarjetas R 19 con d 17 → piso 19/2 = 9,5 para lo de adentro.
+ */
+.home-hero{padding:6px 0 0}
+.home-hero h1{margin:6px 0 14px;color:var(--text);font-size:clamp(26px,7vw,34px);line-height:1.08;letter-spacing:-.8px}
+.home-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;padding:16px;border:1px solid #3a3f49;border-radius:var(--r);background:var(--panel2);color:var(--text);text-align:left;box-shadow:0 10px 26px rgba(0,0,0,.38);transition:background-color var(--dur-press) ease,transform var(--dur-press) var(--ease-out)}
+.home-tool strong{margin-top:auto;font-size:19px;line-height:1.15;letter-spacing:-.3px}
+.home-tool>span:last-child{color:var(--muted);font-size:13.5px;line-height:1.4}
+.home-tool-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:calc(var(--r) / 2);background:#2c3127;color:var(--accent);font-size:22px}
+.home-tool.is-main{border-color:transparent;background:var(--accent);color:#151912;box-shadow:0 12px 30px rgba(184,243,107,.18)}
+.home-tool.is-main>span:last-child{color:#2d3a1d}
+.home-tool.is-main .home-tool-icon{background:rgba(21,25,18,.12);color:#151912}
+#root .home-tool:not(:disabled):active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.home-tool:hover{border-color:var(--accent)}.home-tool.is-main:hover{filter:brightness(1.05)}}
+
+.home-learn{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.home-learn-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.home-learn h2,.home-more h2{margin:0;color:var(--text);font-size:18px;letter-spacing:-.2px}
+.home-learn-head p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.home-link{min-height:44px;margin:-10px -8px 0 0;padding:0 8px;border:0;background:none;color:var(--muted);font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.home-next{width:100%;min-height:50px;margin:12px 0 6px;justify-content:center;border-radius:calc(var(--r) / 2);background:var(--panel2);border:1px solid #59614d;color:var(--accent);font-size:15.5px;font-weight:800}
+.home-learn .home-row{border-radius:calc(var(--r) / 2)}
+
+.home-more{margin-top:22px}
+.home-more h2{margin-bottom:10px}
+.home-list{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.home-list .home-row+.home-row{border-top:1px solid var(--line)}
+.home-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;background:transparent;color:var(--text);text-align:left;transition:background-color var(--dur-press) ease}
+.home-learn .home-row{padding:10px 4px}
+.home-row>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.home-row strong{font-size:15px}
+.home-row small{color:var(--muted);font-size:13px}
+.home-row-icon{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:calc(var(--r) / 2);background:var(--panel2);color:var(--accent);font-size:17px}
+.home-row-go{color:var(--muted);font-size:22px;line-height:1}
+#root .home-row:not(:disabled):active{background-color:#262d21}
+@media (hover:hover) and (pointer:fine){.home-row:hover{background:#1f2228}}
+
+@media(max-width:380px){.home-tool{min-height:140px;padding:14px}.home-tool strong{font-size:17px}}
+@media(min-width:700px){.home-tool{min-height:170px;padding:20px}.home-tool strong{font-size:22px}}
