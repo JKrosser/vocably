@@ -5,6 +5,10 @@ name = "vocably-claude"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
+# Workers AI: transcribe el dictado por voz con Whisper (incluido en el plan gratis hasta ~10.000 «neuronas» por día).
+[ai]
+binding = "AI"
+
 [vars]
 # Páginas que pueden usar este servidor, separadas por coma.
 ALLOWED_ORIGINS = "https://jkrosser.github.io,http://localhost:5173"

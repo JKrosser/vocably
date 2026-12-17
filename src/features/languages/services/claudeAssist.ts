@@ -32,6 +32,8 @@ const MODEL_IDS: Readonly<Record<ApiModel, string>> = { haiku: 'claude-haiku-5-5
 const DEMO_PROXY = (import.meta.env?.VITE_CLAUDE_PROXY ?? '').trim()
 /** true en la demo pública: la versión armada con el mini servidor de demo. */
 export const IS_PUBLIC_DEMO = DEMO_PROXY !== ''
+/** Dirección del mini servidor (también transcribe el dictado), o '' si esta versión no lo usa. */
+export const demoProxyUrl = (): string => DEMO_PROXY
 /** Modelo de la demo pública: el económico, para que los créditos rindan. */
 const DEMO_MODEL: ApiModel = 'haiku'
 

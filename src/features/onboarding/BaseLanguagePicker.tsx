@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { LanguageId } from '../languages/types.ts'
 import { prefersReducedMotion } from '../../lib/motion'
 import { MorphText } from './MorphText'
+import { VocablyLogo } from '../../components/VocablyLogo'
 import { baseLanguageCopy, baseLanguageOrder } from './baseLanguage.ts'
 import './onboarding.css'
 
@@ -37,7 +38,7 @@ export function BaseLanguagePicker({ initial, canClose, onConfirm, onClose }: Pr
   return <div className="ob-screen">
     <div className="ob-card" role="dialog" aria-modal="true" aria-labelledby="ob-title">
       {canClose && <button type="button" className="modal-close" onClick={onClose} aria-label="Cerrar">×</button>}
-      <div className="ob-brand" aria-hidden="true">vocably<i>.</i></div>
+      <div className="ob-brand"><VocablyLogo center /></div>
       {/* Con movimiento reducido no se rota: se muestran las cinco preguntas juntas hasta que se elige. */}
       {selected === null && reduced
         ? <div className="ob-all" id="ob-title">{baseLanguageOrder.map((id) => <p key={id} lang={id}>{baseLanguageCopy[id].title}</p>)}</div>

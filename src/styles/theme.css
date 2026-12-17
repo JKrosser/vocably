@@ -13,7 +13,6 @@
 .vb-top{margin-bottom:8px}
 .vb-top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .vb-brand{border:0;background:none;padding:6px 2px;color:var(--text);font-size:20px;font-weight:850;letter-spacing:-.5px}
-.vb-brand span{color:var(--accent)}
 .vb-lang-switch{display:flex;align-items:center;gap:3px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
 .vb-lang-switch button{min-width:44px;min-height:40px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:800;padding:7px 9px;border-radius:9px}
 .vb-lang-switch button.active{background:var(--line);color:var(--text);box-shadow:inset 0 0 0 1px #59614d}
@@ -191,3 +190,21 @@
 .choice-options:disabled .choice-option{cursor:default}
 
 @media(max-width:480px){.vb-save:not(.is-error){gap:0;font-size:0}.vb-top-tools{gap:8px}}
+
+/* ---------- Marca: la «v» es una boca que dice la palabra y el punto, y queda en «v.» ---------- */
+.vl-logo{--vl-collapse:480ms;--vl-ease:cubic-bezier(.77,0,.175,1);display:inline-flex;align-items:baseline;white-space:nowrap;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vl-v{position:relative;z-index:1;flex:none;width:.64em;height:.6em;margin-right:.06em;overflow:visible;transform:translateY(.02em)}
+.vl-turn,.vl-arm{transform-box:view-box}
+.vl-word,.vl-slide,.vl-l{display:inline-block}
+.vl-dot{display:inline-block;flex:none;width:.27em;height:.27em;margin-left:.06em;border-radius:50%;background:var(--accent)}
+/* Antes de empezar: la boca de perfil y cerrada, sin letras ni punto. */
+.vl-logo[data-state=pre] .vl-turn{transform:rotate(90deg)}
+.vl-logo[data-state=pre] .vl-arm-l{transform:rotate(22deg)}
+.vl-logo[data-state=pre] .vl-arm-r{transform:rotate(-22deg)}
+.vl-logo[data-state=pre] .vl-l,.vl-logo[data-state=pre] .vl-dot{opacity:0}
+/* Marca corta: las letras se van por detrás de la v y el punto la acompaña. */
+.vl-logo[data-state=mark]{transform:translateX(var(--vl-center,0));transition:transform var(--vl-collapse) var(--vl-ease)}
+.vl-logo[data-state=mark] .vl-word{clip-path:var(--vl-clip);visibility:hidden;transition:visibility 0s var(--vl-collapse)}
+.vl-logo[data-state=mark] .vl-slide{transform:translateX(calc(var(--vl-shift,3.4em) * -1 - .6em));transition:transform var(--vl-collapse) var(--vl-ease)}
+.vl-logo[data-state=mark] .vl-dot{transform:translateX(calc(var(--vl-shift,3.4em) * -1 - .04em));transition:transform var(--vl-collapse) var(--vl-ease)}
+@media (prefers-reduced-motion:reduce){.vl-logo[data-state=mark],.vl-logo[data-state=mark] *{transition:none}}
