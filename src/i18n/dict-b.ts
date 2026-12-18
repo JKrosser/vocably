@@ -48,6 +48,7 @@ Hay en italiano, alemán, portugués e inglés. || There are some in Italian, Ge
 Todavía no guardaste expresiones. || You haven’t saved any expressions yet. || Du hast noch keine Ausdrücke gespeichert. || Non hai ancora salvato espressioni. || Você ainda não salvou expressões.
 Tocá ☆ Guardar en una para repasarla después. || Tap ☆ Save on one to review it later. || Tippe bei einem auf ☆ Speichern, um ihn später zu wiederholen. || Tocca ☆ Salva su una per ripassarla dopo. || Toque em ☆ Salvar em uma para revisar depois.
 Tocá para ver qué significa || Tap to see what it means || Tippen, um die Bedeutung zu sehen || Tocca per vedere cosa significa || Toque para ver o que significa
+En inglés: || In English: || Auf Englisch: || In inglese: || Em inglês:
 En rioplatense: || In Rioplatense Spanish: || Auf Rioplatense-Spanisch: || In spagnolo rioplatense: || Em espanhol rio-platense:
 Tipo de expresión || Kind of expression || Art des Ausdrucks || Tipo di espressione || Tipo de expressão
 Expresiones para deslizar || Expressions to swipe || Ausdrücke zum Wischen || Espressioni da scorrere || Expressões para deslizar
