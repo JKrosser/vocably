@@ -1,7 +1,7 @@
 import type { LanguageId } from '../types.ts'
 
 /**
- * Detección rápida del idioma de un texto (español, italiano, alemán, inglés o portugués)
+ * Detección rápida del idioma de un texto (español, italiano, alemán, inglés, portugués o francés)
  * por palabras muy frecuentes y letras propias de cada idioma. Sirve para elegir sola la dirección del traductor.
  */
 const stopwords: Readonly<Record<LanguageId, readonly string[]>> = {
@@ -10,8 +10,10 @@ const stopwords: Readonly<Record<LanguageId, readonly string[]>> = {
   de: ['der', 'die', 'das', 'und', 'ist', 'ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'nicht', 'ein', 'eine', 'einen', 'mit', 'auf', 'für', 'zu', 'von', 'den', 'dem', 'des', 'auch', 'sehr', 'aber', 'wie', 'was', 'wo', 'wann', 'warum', 'weil', 'dass', 'heute', 'morgen', 'gestern', 'jetzt', 'habe', 'hast', 'hat', 'bin', 'bist', 'sind', 'kann', 'möchte', 'danke', 'hallo', 'ja', 'nein', 'mein', 'meine', 'im', 'am', 'zum'],
   en: ['the', 'a', 'an', 'and', 'is', 'are', 'was', 'i', 'you', 'he', 'she', 'it', 'we', 'they', 'not', 'to', 'of', 'in', 'on', 'for', 'with', 'but', 'very', 'also', 'what', 'where', 'when', 'why', 'because', 'that', 'this', 'today', 'tomorrow', 'yesterday', 'now', 'have', 'has', 'do', 'does', 'can', 'want', 'thanks', 'hello', 'yes', 'my', 'your', 'be', 'will', "i'm", "don't"],
   'pt-BR': ['o', 'a', 'os', 'as', 'que', 'de', 'e', 'é', 'em', 'um', 'uma', 'por', 'com', 'para', 'pra', 'mas', 'como', 'muito', 'também', 'eu', 'você', 'tu', 'sou', 'estou', 'está', 'tem', 'não', 'do', 'da', 'no', 'na', 'ao', 'meu', 'minha', 'isso', 'isto', 'quando', 'porque', 'hoje', 'amanhã', 'ontem', 'agora', 'quero', 'tenho', 'olá', 'oi', 'obrigado', 'obrigada', 'sim', 'aqui', 'gente', 'tô'],
+  fr: ['le', 'la', 'les', 'un', 'une', 'des', 'du', 'et', 'est', 'je', 'tu', 'il', 'elle', 'nous', 'vous', 'ils', 'pas', 'ne', 'que', 'qui', 'pour', 'avec', 'mais', 'très', 'aussi', 'suis', 'es', 'sont', 'ai', 'avez', 'au', 'aux', 'ce', 'cette', 'mon', 'ma', 'mes', 'oui', 'non', 'bonjour', 'merci', 'où', 'quand', 'comment', 'pourquoi', 'parce', 'aujourd', 'demain', 'hier', 'beaucoup', 'bien', 'chez', 'dans', 'sur', 'c', 'j', 'l', 'd', 'qu', 'n', 's']
 }
 const letters: readonly [LanguageId, RegExp][] = [
+  ['fr', /[êâîûœ]|eau|aient|\b[cdjmnst]'|qu'/u],
   ['de', /[äöüß]/u], ['pt-BR', /[ãõç]|ção|ões|nh|lh/u], ['es-AR', /[ñ¿¡]|ción/u], ['it', /[àèìòù]|gli|zz|cch/u],
 ]
 

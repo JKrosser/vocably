@@ -16,6 +16,28 @@ type Row = readonly [PlacementLevel, string, string, string, string, string]
 const build = (rows: readonly Row[]): readonly PlacementQuestion[] => rows.map(([level, prompt, correct, a, b, c]) => ({ level, prompt, correct, wrong: [a, b, c] }))
 
 const QUESTIONS: Readonly<Record<LanguageId, readonly PlacementQuestion[]>> = {
+  fr: build([
+    ['A1', 'Je ___ française.', 'suis', 'es', 'est', 'sommes'],
+    ['A1', 'Comment tu t’___ ?', 'appelles', 'appelle', 'appelez', 'appellent'],
+    ['A1', 'Je voudrais ___ café, s’il vous plaît.', 'un', 'une', 'des', 'le'],
+    ['A1', 'Nous ___ à Lyon depuis deux ans.', 'habitons', 'habitent', 'habitez', 'habite'],
+    ['A1', 'Je vais ___ marché tous les samedis.', 'au', 'à le', 'du', 'en'],
+    ['A2', 'Hier, elle ___ au cinéma avec Paul.', 'est allée', 'a allé', 'va', 'allait aller'],
+    ['A2', 'Tu as vu mes clés ? Oui, je ___ ai vues sur la table.', 'les', 'leur', 'la', 'lui'],
+    ['A2', 'Quand j’étais petit, je ___ souvent au foot.', 'jouais', 'ai joué', 'joue', 'jouerai'],
+    ['A2', 'Demain, nous ___ nos grands-parents.', 'verrons', 'voyions', 'avons vu', 'verrions'],
+    ['A2', 'Ce film est ___ que l’autre.', 'meilleur', 'plus bon', 'mieux', 'le plus bon'],
+    ['B1', 'Si j’avais le temps, je ___ plus.', 'voyagerais', 'voyagerai', 'voyageais', 'voyage'],
+    ['B1', 'Il faut que tu ___ tes devoirs.', 'fasses', 'fais', 'feras', 'faisais'],
+    ['B1', 'Le livre ___ je t’ai parlé est épuisé.', 'dont', 'que', 'qui', 'où'],
+    ['B1', 'Je t’appelle dès que j’___ à la maison.', 'arrive', 'arrivais', 'arriverais', 'arriver'],
+    ['B1', 'Tu penses à ton examen ? Oui, j’___ pense tout le temps.', 'y', 'en', 'le', 'lui'],
+    ['B2', 'Si tu me l’avais dit, je t’___.', 'aurais aidé', 'aiderais', 'avais aidé', 'aidais'],
+    ['B2', '___ il pleuve, nous sommes sortis.', 'Bien qu’', 'Parce qu’', 'Puisqu’', 'Donc'],
+    ['B2', 'La réunion ___ reportée à cause de la grève.', 'a été', 'est été', 'a eu', 'avait'],
+    ['B2', 'Elle est partie sans que je ___ lui dire au revoir.', 'puisse', 'peux', 'pourrai', 'pouvais'],
+    ['B2', 'Il m’a demandé si j’___ déjà vu ce film.', 'avais', 'ai', 'aurai', 'aie'],
+  ]),
   it: build([
     ['A1', 'Io ___ italiano.', 'sono', 'sei', 'è', 'siamo'],
     ['A1', 'Come ti ___?', 'chiami', 'chiamo', 'chiama', 'chiamate'],

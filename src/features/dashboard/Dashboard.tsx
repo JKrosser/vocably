@@ -34,7 +34,7 @@ export function Dashboard({ workspaces, activeLanguageId, onConfigureLanguage, o
         <button type="button" className="home-tool is-main" onClick={() => onNavigate('translator')}>
           <span className="home-tool-icon" aria-hidden="true">⇄</span>
           <strong>Traducir una frase</strong>
-          <span>Escribila o dictala y te la doy en 4 idiomas.</span>
+          <span>Escribila o dictala y te la doy en 5 idiomas.</span>
         </button>
         <button type="button" className="home-tool" onClick={() => onNavigate('corrector')}>
           <span className="home-tool-icon" aria-hidden="true">✎</span>

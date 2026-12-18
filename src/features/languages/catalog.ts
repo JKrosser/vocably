@@ -9,6 +9,7 @@ export const languageProfiles: readonly LanguageProfile[] = [
   { id: 'de', slot: 3, name: 'Alemán', nativeName: 'Deutsch', variants: [{ id: 'de-DE', locale: 'de-DE', label: 'Deutsch (Deutschland)' }] },
   { id: 'it', slot: 4, name: 'Italiano', nativeName: 'Italiano', variants: [{ id: 'it-IT', locale: 'it-IT', label: 'Italiano (Italia)' }] },
   { id: 'pt-BR', slot: 5, name: 'Portugués brasileño', nativeName: 'Português brasileiro', variants: [{ id: 'pt-BR', locale: 'pt-BR', label: 'Português (Brasil)' }] },
+  { id: 'fr', slot: 6, name: 'Francés', nativeName: 'Français', variants: [{ id: 'fr-FR', locale: 'fr-FR', label: 'Français (France)' }] },
 ]
 
 const profileById = new Map(languageProfiles.map((profile) => [profile.id, profile]))

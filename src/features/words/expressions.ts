@@ -655,6 +655,147 @@ Situationship|flirt|Algo que no es relación pero tampoco nada.|We're not dating
 To text someone back|flirt|Contestarle el mensaje a alguien.|She still hasn't texted me back.|Todavía no me contestó.|Contestar el mensaje
 To break up|coloquial|Cortar una relación.|They broke up last month.|Cortaron el mes pasado.|Cortar
 Bless you!|coloquial|¡Salud! (cuando alguien estornuda).|— Achoo! — Bless you!|—¡Achís! —¡Salud!|¡Salud!`,
+  fr: `
+Ça marche !|coloquial|¡Dale! / De acuerdo.|— On se voit à huit heures ? — Ça marche !|—¿Nos vemos a las ocho? —¡Dale!|¡Dale!
+Ça roule ?|coloquial|¿Todo bien? / ¿Cómo va?|Salut Paul, ça roule ?|Hola Paul, ¿todo bien?|¿Todo tranqui?
+Ça va, et toi ?|coloquial|Bien, ¿y vos? La respuesta más común a «Ça va ?».|— Ça va ? — Ça va, et toi ?|—¿Todo bien? —Bien, ¿y vos?|Bien, ¿y vos?
+Pas de souci|coloquial|No hay problema.|— Tu peux m'aider ? — Pas de souci !|—¿Me podés ayudar? —¡No hay drama!|No hay drama
+Pas de problème|coloquial|No hay problema.|Tu arrives en retard ? Pas de problème.|¿Llegás tarde? No hay problema.|No pasa nada
+C'est pas grave|coloquial|No pasa nada, no es grave.|Tu as cassé le verre ? C'est pas grave.|¿Rompiste el vaso? No pasa nada.|No pasa nada
+Bof|coloquial|Más o menos, sin entusiasmo.|— Le film était bien ? — Bof.|—¿Estuvo buena la peli? —Ni fu ni fa.|Ni fu ni fa
+Bah oui !|coloquial|¡Y sí! / ¡Obvio!|— Tu viens ce soir ? — Bah oui !|—¿Venís esta noche? —¡Y sí!|¡Obvio!
+Du coup|coloquial|Entonces, así que (muletilla).|Il pleuvait, du coup on est restés à la maison.|Llovía, así que nos quedamos en casa.|Así que
+En fait|coloquial|En realidad (muletilla muy usada).|En fait, je ne suis pas d'accord.|En realidad, no estoy de acuerdo.|En realidad
+Genre|coloquial|Tipo, como (muletilla).|Il était genre super énervé.|Estaba tipo re enojado.|Tipo
+Grave|slang|Totalmente, re (para dar fuerza).|— Tu as aimé ? — Grave !|—¿Te gustó? —¡Re!|¡Re!
+Trop bien !|coloquial|¡Buenísimo!|On part en vacances demain, trop bien !|Mañana nos vamos de vacaciones, ¡buenísimo!|¡Buenísimo!
+Carrément !|coloquial|¡Totalmente! / ¡Obvio que sí!|— On va à la plage ? — Carrément !|—¿Vamos a la playa? —¡De una!|¡De una!
+N'importe quoi !|coloquial|¡Cualquiera! / ¡Qué disparate!|Il dit que la Terre est plate ? N'importe quoi !|¿Dice que la Tierra es plana? ¡Cualquiera!|¡Cualquiera!
+J'en ai marre|coloquial|Estoy harto.|J'en ai marre de ce bruit !|¡Estoy harto de este ruido!|Estoy podrido
+Ça me saoule|slang|Me cansa, me harta.|Ces réunions, ça me saoule.|Estas reuniones me tienen harto.|Me tiene re podrido
+C'est nul|coloquial|Es malísimo, no sirve.|Ce jeu est nul.|Este juego es malísimo.|Es un desastre
+C'est top !|coloquial|¡Es genial!|Ton idée, c'est top !|Tu idea es genial.|¡Es lo más!
+C'est ouf !|slang|¡Es una locura! «Ouf» es «fou» al revés (verlan).|Ce concert était ouf !|¡El recital fue una locura!|¡Una locura!
+Chelou|slang|Raro, sospechoso. Verlan de «louche».|Il est un peu chelou, ce type.|Ese tipo es medio raro.|Medio turbio
+Relou|slang|Pesado, molesto. Verlan de «lourd».|Arrête, tu es relou !|¡Pará, sos un pesado!|Sos un plomo
+Kiffer|slang|Gustar mucho, disfrutar.|Je kiffe trop cette chanson.|Me re copa este tema.|Me copa
+Ça me plaît|coloquial|Me gusta.|Ton nouvel appart, ça me plaît beaucoup.|Tu depto nuevo me gusta mucho.|Me encanta
+Mec|slang|Chabón, tipo.|C'est un mec sympa.|Es un chabón buena onda.|Chabón
+Meuf|slang|Mina, chica. Verlan de «femme».|Sa meuf est super drôle.|Su novia es re graciosa.|Mina
+Pote|slang|Amigo, compañero.|Je sors avec mes potes ce soir.|Esta noche salgo con mis amigos.|Amigo
+Bouffer|slang|Comer (informal).|On va bouffer où ?|¿Dónde vamos a morfar?|Morfar
+Bosser|slang|Trabajar (informal).|Je bosse jusqu'à vingt heures.|Laburo hasta las ocho de la noche.|Laburar
+Le boulot|slang|El trabajo (informal).|Je suis encore au boulot.|Todavía estoy en el laburo.|El laburo
+Les fringues|slang|La ropa (informal).|J'ai acheté des fringues en solde.|Me compré ropa en liquidación.|La pilcha
+La bagnole|slang|El auto (informal).|Ma bagnole est en panne.|Se me rompió el auto.|La nave
+Le fric|slang|La plata.|Je n'ai plus de fric.|No tengo más plata.|La guita
+Fauché|slang|Sin un peso.|Je suis fauché jusqu'à la fin du mois.|Estoy seco hasta fin de mes.|Estar seco
+Crevé|coloquial|Muerto de cansancio.|Après le match, j'étais crevé.|Después del partido estaba muerto.|Estar fundido
+Avoir la flemme|slang|Dar fiaca.|J'ai la flemme de faire la vaisselle.|Me da fiaca lavar los platos.|Tener fiaca
+Avoir la pêche|modismo|Estar lleno de energía.|Ce matin, j'ai la pêche !|¡Hoy estoy con todas las pilas!|Estar con todas las pilas
+Avoir la frite|modismo|Estar con mucha energía.|Après les vacances, j'ai la frite.|Después de las vacaciones estoy a mil.|Estar a mil
+Avoir le cafard|modismo|Estar bajoneado, triste.|Le dimanche soir, j'ai souvent le cafard.|Los domingos a la noche me agarra el bajón.|Estar bajoneado
+Avoir un coup de foudre|flirt|Enamorarse a primera vista.|J'ai eu un coup de foudre pour elle.|Me enamoré de ella a primera vista.|Flechazo
+Craquer pour quelqu'un|flirt|Derretirse por alguien.|Je craque complètement pour lui.|Me muero por él.|Morir por alguien
+Avoir un faible pour quelqu'un|flirt|Tener debilidad por alguien.|Elle a un faible pour les artistes.|Tiene debilidad por los artistas.|Tener debilidad
+Draguer|flirt|Levantar, chamuyar a alguien.|Il drague toutes les filles du bureau.|Chamuya a todas las chicas de la oficina.|Chamuyar
+Un râteau|flirt|Un rechazo amoroso. «Se prendre un râteau»: que te batean.|Je me suis pris un râteau hier soir.|Anoche me batearon.|Me batearon
+Poser un lapin|modismo|Dejar plantado a alguien.|Il m'a posé un lapin samedi.|El sábado me dejó plantado.|Dejar de garpe
+Sortir avec quelqu'un|flirt|Salir con alguien, estar de novio.|Tu sors avec Julie depuis quand ?|¿Desde cuándo salís con Julie?|Salir con alguien
+Un rencard|flirt|Una cita romántica.|J'ai un rencard ce soir !|¡Esta noche tengo una cita!|Una cita
+Tu me manques|flirt|Te extraño. Ojo: literalmente «vos me faltás».|Tu me manques depuis ton départ.|Te extraño desde que te fuiste.|Te extraño
+Je pense à toi|flirt|Pienso en vos.|Je pense à toi tout le temps.|Pienso en vos todo el tiempo.|Te tengo en la cabeza
+Tu es charmant|flirt|Sos encantador.|Tu es vraiment charmant ce soir.|Esta noche estás encantador.|Sos un divino
+Tu as de beaux yeux|flirt|Tenés lindos ojos.|Tu sais que tu as de beaux yeux ?|¿Sabías que tenés lindos ojos?|Qué ojos tenés
+On se fait un resto ?|flirt|¿Vamos a comer afuera?|Ça te dit, on se fait un resto samedi ?|¿Te va si vamos a comer afuera el sábado?|¿Salimos a cenar?
+Ça te dit ?|coloquial|¿Te copa? / ¿Te va?|Un ciné ce soir, ça te dit ?|¿Un cine esta noche, te va?|¿Te copa?
+Être amoureux fou|flirt|Estar locamente enamorado.|Il est amoureux fou de sa voisine.|Está loco por su vecina.|Estar perdido por alguien
+Faire les yeux doux|flirt|Mirar con ojitos tiernos.|Elle lui fait les yeux doux depuis le début de la soirée.|Le hace ojitos desde que empezó la fiesta.|Hacer ojitos
+Un bisou|flirt|Un besito.|Fais-moi un bisou !|¡Dame un beso!|Un besito
+Se faire la bise|coloquial|Saludarse con besos en la mejilla.|En France, on se fait la bise entre amis.|En Francia, los amigos se saludan con un beso.|Saludar con un beso
+Mon chéri / ma chérie|flirt|Mi amor, querido/a.|Bonne nuit, mon chéri.|Buenas noches, mi amor.|Mi amor
+Mon cœur|flirt|Mi corazón, mi amor.|Tu viens, mon cœur ?|¿Venís, mi amor?|Corazón
+Être fleur bleue|flirt|Ser muy romántico, sentimental.|Il est très fleur bleue, il adore les films d'amour.|Es re romántico, ama las pelis de amor.|Ser cursi
+Faire du pied|flirt|Tocar el pie de alguien bajo la mesa para coquetear.|Il me faisait du pied pendant le dîner.|Me tocaba el pie bajo la mesa durante la cena.|Hacer piecito
+Avoir le béguin|flirt|Gustarle alguien, estar metido.|J'ai le béguin pour mon prof de guitare.|Me gusta mi profe de guitarra.|Estar metido
+Coûter les yeux de la tête|modismo|Costar un ojo de la cara.|Cette voiture coûte les yeux de la tête.|Ese auto cuesta un ojo de la cara.|Salir un ojo de la cara
+Il pleut des cordes|modismo|Llueve a cántaros.|Prends un parapluie, il pleut des cordes.|Llevá paraguas, llueve a cántaros.|Llueve a baldazos
+Un froid de canard|modismo|Un frío tremendo.|Il fait un froid de canard ce matin.|Hace un frío de morirse esta mañana.|Un frío polar
+Avoir un chat dans la gorge|modismo|Tener carraspera.|Excusez-moi, j'ai un chat dans la gorge.|Perdón, tengo carraspera.|Tener carraspera
+Poser une colle|modismo|Hacer una pregunta muy difícil.|Là, tu me poses une colle !|¡Ahí me mataste!|Me mataste
+Les doigts dans le nez|modismo|Con los ojos cerrados, muy fácil.|J'ai réussi l'examen les doigts dans le nez.|Aprobé el examen con los ojos cerrados.|Con una mano atrás
+Ce n'est pas la mer à boire|modismo|No es para tanto, no es tan difícil.|Allez, ce n'est pas la mer à boire !|¡Dale, no es para tanto!|No es para tanto
+Casser les pieds|modismo|Hinchar, molestar.|Tu me casses les pieds avec tes questions.|Me tenés podrido con tus preguntas.|Hinchar
+Mettre les pieds dans le plat|modismo|Meter la pata, decir algo inoportuno.|Il a mis les pieds dans le plat devant tout le monde.|Metió la pata delante de todos.|Meter la pata
+Avoir la tête dans les nuages|modismo|Estar en las nubes.|Tu as encore la tête dans les nuages !|¡Otra vez estás en las nubes!|Estar en Babia
+Tomber dans les pommes|modismo|Desmayarse.|Avec la chaleur, elle est tombée dans les pommes.|Con el calor, se desmayó.|Desmayarse
+Raconter des salades|modismo|Contar mentiras, chamuyar.|Arrête de me raconter des salades.|Dejá de chamuyarme.|Chamuyar
+Avoir du pain sur la planche|modismo|Tener mucho trabajo por delante.|Cette semaine, j'ai du pain sur la planche.|Esta semana tengo un montón de laburo.|Tener para rato
+Être dans la lune|modismo|Estar distraído, en otra.|Pardon, j'étais dans la lune.|Perdón, estaba en otra.|Estar en otra
+Faire la grasse matinée|modismo|Quedarse durmiendo hasta tarde.|Dimanche, je fais la grasse matinée.|El domingo me quedo durmiendo hasta tarde.|Dormir hasta cualquier hora
+Prendre un pot|coloquial|Tomar algo, ir por un trago.|On prend un pot après le boulot ?|¿Tomamos algo después del laburo?|Tomar algo
+L'apéro|coloquial|El aperitivo antes de cenar, muy social.|Venez à la maison pour l'apéro !|¡Vengan a casa a tomar algo antes de cenar!|La picada
+Avoir le moral dans les chaussettes|modismo|Tener el ánimo por el piso.|Depuis la rupture, il a le moral dans les chaussettes.|Desde que cortó, tiene el ánimo por el piso.|Estar por el piso
+Se prendre la tête|coloquial|Complicarse, darle mil vueltas a algo.|Ne te prends pas la tête, c'est simple.|No te compliques, es fácil.|Hacerse la cabeza
+Prendre la tête|slang|Agobiar, hartar a alguien.|Ce bruit me prend la tête.|Este ruido me quema la cabeza.|Quemar la cabeza
+Être au taquet|slang|Estar a full, al máximo.|Toute l'équipe est au taquet avant le match.|Todo el equipo está a full antes del partido.|Estar a full
+Être à la bourre|slang|Estar llegando tarde.|Dépêche-toi, on est à la bourre !|¡Apurate, que llegamos tarde!|Estar re tarde
+C'est la galère|coloquial|Es un lío, un quilombo.|Trouver un appart à Paris, c'est la galère.|Conseguir depto en París es un quilombo.|Un quilombo
+Ça caille !|slang|¡Qué frío!|Ferme la fenêtre, ça caille !|¡Cerrá la ventana, que hace un frío bárbaro!|¡Qué frío!
+J'hallucine !|coloquial|¡No lo puedo creer!|Il a encore oublié ? J'hallucine !|¿Se olvidó otra vez? ¡No lo puedo creer!|¡No te puedo creer!
+Laisse tomber|coloquial|Dejá, olvidate.|Laisse tomber, ce n'est pas important.|Dejá, no es importante.|Dejá nomás
+Tant pis|coloquial|Qué se le va a hacer, mala suerte.|Il n'y a plus de place ? Tant pis.|¿No hay más lugar? Y bueno, qué se le va a hacer.|Y bueno
+Tant mieux|coloquial|Mejor así.|Tu as trouvé du travail ? Tant mieux !|¿Conseguiste trabajo? ¡Mejor!|¡Mejor!
+Vas-y !|coloquial|¡Dale! / ¡Andá!|Vas-y, tu peux le faire !|¡Dale, vos podés!|¡Dale!
+Allez !|coloquial|¡Vamos! / ¡Dale! También para despedirse.|Allez, on y va !|¡Dale, vamos!|¡Vamos!
+On y va ?|coloquial|¿Vamos?|Tout le monde est prêt ? On y va ?|¿Están todos listos? ¿Vamos?|¿Arrancamos?
+Ça dépend|coloquial|Depende.|— Tu viens demain ? — Ça dépend.|—¿Venís mañana? —Depende.|Depende
+Je m'en fiche|coloquial|Me da igual, no me importa.|Qu'il soit en retard, je m'en fiche.|Que llegue tarde me da igual.|Me importa un pepino
+Ça m'est égal|coloquial|Me da lo mismo.|Pizza ou pâtes, ça m'est égal.|Pizza o pastas, me da lo mismo.|Me da lo mismo
+C'est clair|coloquial|Obvio, claramente.|— Il fait chaud ! — C'est clair.|—¡Qué calor! —Obvio.|Obvio
+Sans blague !|coloquial|¡No me digas! / ¡En serio!|Tu pars au Japon ? Sans blague !|¿Te vas a Japón? ¡No me digas!|¡No me digas!
+T'inquiète|coloquial|Quedate tranquilo.|T'inquiète, je m'en occupe.|Quedate tranqui, yo me encargo.|Tranqui
+Pas mal|coloquial|Bastante bien, nada mal.|Ton dessin est pas mal du tout.|Tu dibujo está nada mal.|Nada mal
+Bon appétit !|coloquial|¡Buen provecho!|Le dîner est prêt, bon appétit !|La cena está lista, ¡buen provecho!|¡Buen provecho!
+À tes souhaits !|coloquial|¡Salud! (cuando alguien estornuda).|— Atchoum ! — À tes souhaits !|—¡Achís! —¡Salud!|¡Salud!
+Santé !|coloquial|¡Salud! (al brindar).|Allez, santé à tous !|¡Dale, salud a todos!|¡Salud!
+Bonne continuation|coloquial|Que te siga yendo bien.|Merci pour tout et bonne continuation !|Gracias por todo y que te siga yendo bien.|Éxitos
+À plus !|coloquial|¡Nos vemos! (también «À plus tard»).|À plus, les amis !|¡Nos vemos, chicos!|¡Nos vemos!
+À tout à l'heure|coloquial|Hasta luego (el mismo día).|Je file, à tout à l'heure !|Me voy, ¡hasta luego!|Hasta ahora
+Bonne chance !|coloquial|¡Suerte!|Bonne chance pour ton entretien !|¡Suerte en tu entrevista!|¡Mucha suerte!
+Merde !|coloquial|¡Mucha mierda! Se dice para desear suerte a actores y estudiantes.|Tu passes ton examen demain ? Merde !|¿Mañana rendís? ¡Mucha suerte!|¡Mucha mierda!|No se contesta «merci»: trae mala suerte.
+Oh là là !|coloquial|¡Uy! / ¡Madre mía! Sorpresa o preocupación.|Oh là là, quel désordre !|¡Uy, qué desorden!|¡Uy, Dios!
+Mince !|coloquial|¡Uh! / ¡Pucha! Versión suave de «merde».|Mince, j'ai oublié mes clés !|¡Pucha, me olvidé las llaves!|¡Pucha!
+Zut !|coloquial|¡Uf! / ¡Rayos! Muy suave.|Zut, le bus est parti !|¡Uf, se fue el colectivo!|¡Uh, qué macana!
+Ça vaut le coup|coloquial|Vale la pena.|Ce musée, ça vaut le coup.|Ese museo vale la pena.|Vale la pena
+Il y a du monde|coloquial|Hay mucha gente.|Il y a du monde au marché ce matin.|Hay mucha gente en el mercado esta mañana.|Está lleno
+Avoir le seum|slang|Estar re caliente, frustrado.|J'ai le seum, on a perdu en finale.|Estoy re caliente, perdimos la final.|Estar caliente
+Wesh|slang|¡Eh! / ¿Qué onda? Saludo de jóvenes.|Wesh, ça va ou quoi ?|Eh, ¿qué onda, todo bien?|¿Qué onda?
+Ouf !|coloquial|¡Uf! Alivio.|Ouf, on a eu le train !|¡Uf, llegamos al tren!|¡Uf!
+La vache !|coloquial|¡Uau! / ¡Mirá vos! Asombro.|La vache, c'est cher !|¡Uau, qué caro!|¡A la pelota!
+C'est le pied !|modismo|¡Es lo más! / ¡Qué placer!|Une semaine à la plage, c'est le pied !|Una semana en la playa, ¡es lo más!|¡Es lo más!
+Être aux anges|modismo|Estar feliz de la vida.|Depuis qu'elle a eu son bébé, elle est aux anges.|Desde que tuvo al bebé, está feliz de la vida.|Estar chocho
+Avoir le cœur sur la main|modismo|Ser muy generoso.|Ma grand-mère a le cœur sur la main.|Mi abuela es un pan de Dios.|Ser un pan de Dios
+Coup de main|coloquial|Una mano, una ayuda.|Tu peux me donner un coup de main ?|¿Me das una mano?|Dar una mano
+Être bête comme ses pieds|modismo|Ser muy tonto.|Il est bête comme ses pieds, ce chien.|Ese perro es más tonto que una puerta.|Más tonto que una puerta
+Être têtu comme une mule|modismo|Ser terco como una mula.|Mon frère est têtu comme une mule.|Mi hermano es terco como una mula.|Cabeza dura
+Revenons à nos moutons|modismo|Volvamos a lo nuestro, al tema.|Bon, revenons à nos moutons.|Bueno, volvamos al tema.|Volviendo a lo nuestro
+Il ne faut pas pousser mémé dans les orties|modismo|No hay que exagerar, no te pases.|Dix euros le café ? Faut pas pousser mémé dans les orties !|¿Diez euros el café? ¡No te zarpes!|No te zarpes
+Faire la tête|coloquial|Estar enojado sin hablar, poner trompa.|Pourquoi tu fais la tête ?|¿Por qué tenés trompa?|Poner trompa
+Être de bonne humeur|coloquial|Estar de buen humor.|Aujourd'hui, le patron est de bonne humeur.|Hoy el jefe está de buen humor.|Estar de buenas
+Avoir les boules|slang|Estar nervioso o bajoneado.|J'ai les boules avant l'examen.|Estoy re nervioso antes del examen.|Estar con los nervios de punta
+Se casser|slang|Irse, rajarse.|Bon, je me casse, salut !|Bueno, me rajo, ¡chau!|Rajarse
+Pas question !|coloquial|¡Ni hablar!|Sortir sous cette pluie ? Pas question !|¿Salir con esta lluvia? ¡Ni hablar!|¡Ni loco!
+Petit à petit, l'oiseau fait son nid|refrán|Poco a poco se llega lejos.|Tu apprends le français ? Petit à petit, l'oiseau fait son nid.|¿Aprendés francés? Paso a paso se llega.|De a poco se llega lejos
+Qui vivra verra|refrán|El tiempo dirá.|Est-ce qu'il va changer ? Qui vivra verra.|¿Va a cambiar? El tiempo dirá.|El tiempo dirá
+L'habit ne fait pas le moine|refrán|Las apariencias engañan.|Il a l'air sérieux, mais l'habit ne fait pas le moine.|Parece serio, pero las apariencias engañan.|Aunque la mona se vista de seda…
+Qui se ressemble s'assemble|refrán|Dios los cría y ellos se juntan.|Ils sont tous les deux bavards : qui se ressemble s'assemble.|Los dos son charlatanes: Dios los cría y ellos se juntan.|Dios los cría y ellos se juntan
+Après la pluie, le beau temps|refrán|Después de la tormenta llega la calma.|Courage, après la pluie, le beau temps.|Ánimo, después de la tormenta viene la calma.|No hay mal que dure cien años
+Mieux vaut tard que jamais|refrán|Más vale tarde que nunca.|Tu m'as enfin rappelé ! Mieux vaut tard que jamais.|¡Por fin me llamaste! Más vale tarde que nunca.|Más vale tarde que nunca
+Quand le chat n'est pas là, les souris dansent|refrán|Cuando el jefe no está, todos hacen lo que quieren.|Le prof est sorti et tout le monde crie : quand le chat n'est pas là, les souris dansent.|El profe salió y todos gritan: cuando no está el jefe, se arma la fiesta.|Cuando el gato no está, los ratones bailan
+Il ne faut pas vendre la peau de l'ours avant de l'avoir tué|refrán|No hay que cantar victoria antes de tiempo.|On n'a pas encore gagné : il ne faut pas vendre la peau de l'ours avant de l'avoir tué.|Todavía no ganamos: no cantes victoria antes de tiempo.|No vendas la piel del oso antes de cazarlo
+L'appétit vient en mangeant|refrán|Las ganas aparecen al empezar.|Je ne voulais pas courir, mais l'appétit vient en mangeant.|No quería correr, pero las ganas vienen solas al arrancar.|Todo es empezar
+Chacun son goût|refrán|Sobre gustos no hay nada escrito.|Tu aimes l'ananas sur la pizza ? Chacun son goût.|¿Te gusta el ananá en la pizza? Sobre gustos no hay nada escrito.|Sobre gustos no hay nada escrito`,
 }
 
 export const expressionKinds: readonly ExpressionKind[] = ['coloquial', 'slang', 'modismo', 'refrán', 'flirt']

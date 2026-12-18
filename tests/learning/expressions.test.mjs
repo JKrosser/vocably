@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { expressionsFor } from '../../src/features/words/expressions.ts'
 
-test('expressions are complete for Spanish, Italian, German, Portuguese and English', () => {
-  for (const [id, min] of [['es-AR', 130], ['it', 130], ['de', 130], ['pt-BR', 130], ['en', 100]]) {
+test('expressions are complete for Spanish, Italian, German, Portuguese, French and English', () => {
+  for (const [id, min] of [['es-AR', 130], ['it', 130], ['de', 130], ['pt-BR', 130], ['fr', 130], ['en', 100]]) {
     const list = expressionsFor(id)
     assert.ok(list.length >= min, id + ' ' + list.length)
     assert.equal(new Set(list.map((item) => item.text)).size, list.length, id + ' duplicates')

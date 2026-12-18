@@ -7,6 +7,7 @@ import { engine as englishEngine } from './en/index.ts'
 import { engine as germanEngine } from './de/index.ts'
 import { engine as italianEngine } from './it/index.ts'
 import { engine as brazilianPortugueseEngine } from './pt-br/index.ts'
+import { engine as frenchEngine } from './fr/index.ts'
 
 export const languageEngines: Readonly<Record<LanguageId, LanguageEngine>> = Object.freeze({
   'es-AR': esArEngine,
@@ -14,6 +15,7 @@ export const languageEngines: Readonly<Record<LanguageId, LanguageEngine>> = Obj
   de: germanEngine,
   it: italianEngine,
   'pt-BR': brazilianPortugueseEngine,
+  fr: frenchEngine,
 })
 
 export const regionalVariantEngines: Readonly<Record<RegionalVariantId, LanguageEngine>> = Object.freeze(

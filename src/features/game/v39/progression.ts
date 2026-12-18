@@ -70,7 +70,7 @@ export function normalizeVocabularyProgress(value: unknown, languageId: Language
     totalCorrect: nonNegative(value.totalCorrect), totalIncorrect: nonNegative(value.totalIncorrect),
     recordedActivityIds: stringIds(value.recordedActivityIds), knownWordIds: stringIds(value.knownWordIds), savedWordIds: stringIds(value.savedWordIds),
     skillClaimedLevels: integerIds(value.skillClaimedLevels, V39_LEVEL_COUNT),
-    translationTargetLanguageId: ['es-AR', 'en', 'de', 'it', 'pt-BR'].includes(String(value.translationTargetLanguageId)) && value.translationTargetLanguageId !== languageId ? value.translationTargetLanguageId as LanguageId : empty.translationTargetLanguageId,
+    translationTargetLanguageId: ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr'].includes(String(value.translationTargetLanguageId)) && value.translationTargetLanguageId !== languageId ? value.translationTargetLanguageId as LanguageId : empty.translationTargetLanguageId,
     ...(session ? { activeRun: session } : {}),
     soundEnabled: value.soundEnabled === true, musicEnabled: value.musicEnabled === true,
   }

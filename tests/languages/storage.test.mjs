@@ -8,12 +8,12 @@ function memoryStorage(seed = {}) {
   return { values, getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }
 }
 
-test('five identities are stable and ordered', () => {
-  assert.deepEqual(createDefaultWorkspaces().map((workspace) => workspace.id), ['es-AR', 'en', 'de', 'it', 'pt-BR'])
-  assert.deepEqual(languageProfiles.map((profile) => profile.id), ['es-AR', 'en', 'de', 'it', 'pt-BR'])
-  assert.deepEqual(languageProfiles.flatMap((profile) => profile.variants.map((variant) => variant.id)), ['es-AR', 'en-US', 'en-GB', 'de-DE', 'it-IT', 'pt-BR'])
-  assert.equal(languageProfiles.length, 5)
-  assert.equal(languageProfiles.reduce((count, profile) => count + profile.variants.length, 0), 6)
+test('six identities are stable and ordered', () => {
+  assert.deepEqual(createDefaultWorkspaces().map((workspace) => workspace.id), ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr'])
+  assert.deepEqual(languageProfiles.map((profile) => profile.id), ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr'])
+  assert.deepEqual(languageProfiles.flatMap((profile) => profile.variants.map((variant) => variant.id)), ['es-AR', 'en-US', 'en-GB', 'de-DE', 'it-IT', 'pt-BR', 'fr-FR'])
+  assert.equal(languageProfiles.length, 6)
+  assert.equal(languageProfiles.reduce((count, profile) => count + profile.variants.length, 0), 7)
 })
 
 test('v1 migration maps by slot and preserves workspace data and active language', () => {
@@ -74,7 +74,7 @@ test('local storage round-trips each language variant, modules and personal libr
     assert.equal(loaded.workspaces[1].variantId, 'en-GB')
     assert.deepEqual(loaded.workspaces[0].modules, [appData.workspaces[0].modules[0]])
     assert.deepEqual(loaded.workspaces[1].resources, [appData.workspaces[1].resources[0]])
-    assert.deepEqual(loaded.workspaces.slice(2).map(({ modules, resources }) => [modules, resources]), [[[], []], [[], []], [[], []]])
+    assert.deepEqual(loaded.workspaces.slice(2).map(({ modules, resources }) => [modules, resources]), [[[], []], [[], []], [[], []], [[], []]])
   } finally {
     if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
     else delete globalThis.localStorage
@@ -159,7 +159,7 @@ test('study level and learning sessions round-trip without leaking to another wo
     assert.equal(loaded.workspaces[0].learningSessions[0].draftResponse, 'sos')
     assert.equal(loaded.workspaces[0].learningSessions[0].currentExerciseIndex, 1)
     assert.deepEqual(loaded.workspaces[0].learningSessions[0].answers, data[0].learningSessions[0].answers)
-    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.learningSessions), [[], [], [], []])
+    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.learningSessions), [[], [], [], [], []])
   } finally {
     if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
     else delete globalThis.localStorage
@@ -196,8 +196,8 @@ test('game progress persists in its language workspace and ignores copied game d
     assert.equal(loaded.workspaces[0].gameProgress.sessions[0].lives, 2)
     assert.equal(loaded.workspaces[0].gameProgress.experience, 25)
     assert.equal(loaded.workspaces[0].gameProgress.soundEnabled, true)
-    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.gameProgress.sessions), [[], [], [], []])
-    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.gameProgress.experience), [0, 0, 0, 0])
+    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.gameProgress.sessions), [[], [], [], [], []])
+    assert.deepEqual(loaded.workspaces.slice(1).map((workspace) => workspace.gameProgress.experience), [0, 0, 0, 0, 0])
   } finally {
     if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
     else delete globalThis.localStorage

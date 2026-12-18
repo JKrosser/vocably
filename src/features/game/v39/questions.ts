@@ -90,6 +90,18 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     intruderType: 'ENCONTRE O INTRUSO', orderType: 'ORDENE A FRASE', grammarType: 'GRAMÁTICA E USO', listeningType: 'OUÇA E ESCREVA',
     conjugation: 'Escreva o verbo no presente para essa pessoa.', conjugationType: 'CONJUGUE O VERBO',
   },
+  fr: {
+    definition: 'Quel mot correspond à cette définition ?', meaning: 'Que veut dire ce mot ?', synonym: 'Choisis un mot de sens proche.',
+    antonym: 'Choisis un mot de sens contraire.', complete: 'Écris le mot qui correspond à la définition.',
+    scramble: 'Touche les lettres dans le bon ordre.', memory: 'Trouve quatre paires : chaque mot avec son synonyme.',
+    intruder: 'Choisis le contraire du mot indiqué.', order: 'Remets la phrase dans l’ordre en faisant attention aux liaisons logiques.',
+    grammar: 'Vérifie les accords, les formes verbales et les pronoms relatifs.', listening: 'Écoute la prononciation et écris le mot.',
+    memoryPrompt: 'Trouve quatre paires : mot et synonyme.', retry: 'Cette paire ne correspond pas. Réessaie.', memoryBasic: 'Trouve quatre paires : chaque mot avec sa traduction.', memoryPromptBasic: 'Trouve quatre paires : mot et traduction.',
+    definitionType: 'IMMERSION', meaningType: 'SENS', synonymType: 'SYNONYME', antonymType: 'CONTRAIRE',
+    completeType: 'COMPLÈTE LE MOT', scrambleType: 'REMETS LES LETTRES', memoryType: 'MÉMOIRE DES MOTS',
+    intruderType: 'TROUVE L’INTRUS', orderType: 'REMETS LA PHRASE', grammarType: 'GRAMMAIRE ET USAGE', listeningType: 'ÉCOUTE ET ÉCRIS',
+    conjugation: 'Écris le verbe au temps indiqué pour cette personne.', conjugationType: 'CONJUGUE LE VERBE',
+  },
 })
 
 /** Parte la frase de ejemplo de la palabra en tres a cinco fragmentos para ordenar. */
@@ -154,6 +166,16 @@ const grammarSets: Readonly<Record<V39LanguageKey, readonly (readonly string[])[
     ['O trem que pegamos chegou com uma hora de atraso.', 'O trem que pegamos chegaram com uma hora de atraso.', 'O trem quem pegamos chegou com uma hora de atraso.', 'O trem que pegamos chegou com um hora de atraso.'],
     ['Não encontrei ninguém no escritório.', 'Não encontrei alguém nenhum no escritório.', 'Não encontrei ninguém em o escritório.', 'Não encontramos eu ninguém no escritório.'],
   ],
+  fr: [
+    ['Hier, nous sommes allés au cinéma avec mes cousins.', 'Hier, nous avons allé au cinéma avec mes cousins.', 'Hier, nous sommes allés à le cinéma avec mes cousins.', 'Hier, nous sommes allé au cinéma avec mes cousins.'],
+    ['Ma sœur n’aime pas les films d’horreur.', 'Ma sœur ne aime pas les films d’horreur.', 'Ma sœur n’aime les films d’horreur.', 'Ma sœur n’aime pas des films d’horreur.'],
+    ['Si j’ai le temps, je t’appelle ce soir.', 'Si j’aurai le temps, je t’appelle ce soir.', 'Si je ai le temps, je t’appelle ce soir.', 'Si j’ai le temps, je appelle toi ce soir.'],
+    ['Les clés sont sur la table de la cuisine.', 'Les clés est sur la table de la cuisine.', 'Les clés sont sur le table de la cuisine.', 'Les clés sont sur la table de le cuisine.'],
+    ['J’habite dans ce quartier depuis deux ans.', 'J’habite dans ce quartier pour deux ans.', 'J’habite dans ce quartier depuis deux an.', 'Je habite dans ce quartier depuis deux ans.'],
+    ['Je veux que tu viennes dîner samedi.', 'Je veux que tu viens dîner samedi.', 'Je veux tu viennes dîner samedi.', 'Je veux que tu viennes dîner le samedi dernier.'],
+    ['Le train que nous avons pris est arrivé avec une heure de retard.', 'Le train qui nous avons pris est arrivé avec une heure de retard.', 'Le train que nous avons pris a arrivé avec une heure de retard.', 'Le train que nous avons pris est arrivé avec un heure de retard.'],
+    ['Je n’ai vu personne au bureau.', 'Je n’ai pas vu personne au bureau.', 'Je ai vu personne au bureau.', 'Je n’ai vu personne à le bureau.'],
+  ],
 })
 /** Elige siempre la misma frase para la misma palabra, repartiendo las ocho entre todo el vocabulario. */
 function grammarFor(key: V39LanguageKey, id: string): readonly string[] {
@@ -209,7 +231,7 @@ function buildPairs(current: V39Lexeme, languageId: LanguageId, random: () => nu
 }
 
 /** Se suma a la consigna cuando la respuesta escrita tiene que llevar artículo. */
-const articleHint: Readonly<Record<V39LanguageKey, string>> = Object.freeze({ es: '(con artículo)', en: '', de: '(mit Artikel)', it: '(con l’articolo)', pt: '(com artigo)' })
+const articleHint: Readonly<Record<V39LanguageKey, string>> = Object.freeze({ es: '(con artículo)', en: '', de: '(mit Artikel)', it: '(con l’articolo)', pt: '(com artigo)', fr: '(avec l’article)' })
 
 export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, languageId: LanguageId, random: () => number = Math.random): V39Question {
   const key = languageKey[languageId], entry = item[key], text = copy[key]
@@ -255,7 +277,7 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
     case 'order':
       return { ...base, prompt: shuffled(sentence, random).join('  /  '), hint: text.order, expected: sentence.join(' '), fragments: sentence }
     case 'grammar':
-      return { ...base, prompt: ({ es: 'Elegí la oración que mantiene la concordancia y la relación lógica entre sus partes.', en: 'Choose the sentence with correct agreement and logical clause structure.', de: 'Wähle den Satz mit korrekter Übereinstimmung und stimmigem Satzbau.', it: 'Scegli la frase con concordanze e collegamenti logici corretti.', pt: 'Escolha a frase com concordância e articulação lógica adequadas.' } as const)[key], hint: text.grammar, expected: grammar[0], options: shuffled(grammar, random).map((value, index) => ({ id: 'grammar-' + index, text: value })) }
+      return { ...base, prompt: ({ es: 'Elegí la oración que mantiene la concordancia y la relación lógica entre sus partes.', en: 'Choose the sentence with correct agreement and logical clause structure.', de: 'Wähle den Satz mit korrekter Übereinstimmung und stimmigem Satzbau.', it: 'Scegli la frase con concordanze e collegamenti logici corretti.', pt: 'Escolha a frase com concordância e articulação lógica adequadas.', fr: 'Choisis la phrase avec les bons accords et une structure logique.' } as const)[key], hint: text.grammar, expected: grammar[0], options: shuffled(grammar, random).map((value, index) => ({ id: 'grammar-' + index, text: value })) }
     case 'listening':
       return { ...base, prompt: entry.word, hint: text.listening + withArticle, expected: entry.word, article }
     case 'conjugation': {

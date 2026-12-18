@@ -25,7 +25,7 @@ export function ExpressionsView({ workspace, onUpdateVocabulary }: Props) {
     return [...pool].sort((a, b) => rank(a.id) - rank(b.id))
   }, [all, kind, seed, savedKey])
 
-  if (!all.length) return <div className="words-empty"><strong>Todavía no hay expresiones para este idioma.</strong><p>Hay en italiano, alemán, portugués e inglés.</p></div>
+  if (!all.length) return <div className="words-empty"><strong>Todavía no hay expresiones para este idioma.</strong><p>Hay en italiano, alemán, portugués, francés e inglés.</p></div>
 
   function speak(text: string) {
     if (!('speechSynthesis' in window)) return
