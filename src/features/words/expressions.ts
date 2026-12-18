@@ -94,7 +94,57 @@ Fare gli occhi dolci|flirt|Poner ojitos, mirar con cara de enamorado.|Smettila d
 Mollare qualcuno|slang|Cortar con alguien, dejarlo.|L'ha mollata per messaggio!|¡La dejó por mensaje!|Largar a alguien
 Che sfiga!|slang|¡Qué mala suerte!|Piove proprio oggi che andiamo al mare? Che sfiga!|¿Justo hoy que vamos a la playa llueve? ¡Qué mala leche!|¡Qué mala leche!
 Fare spallucce|modismo|Encogerse de hombros, no darle importancia.|Gli ho detto del problema e ha fatto spallucce.|Le conté el problema y se encogió de hombros.|Hacerse el desentendido
-Essere in ritardo cronico|coloquial|Llegar siempre tarde.|Giulia è in ritardo cronico.|Giulia llega siempre tarde.|Ser un impuntual crónico`,
+Essere in ritardo cronico|coloquial|Llegar siempre tarde.|Giulia è in ritardo cronico.|Giulia llega siempre tarde.|Ser un impuntual crónico
+Ti sta bene|coloquial|Te queda bien (ropa); también «te lo merecés».|Questa giacca ti sta benissimo.|Esta campera te queda bárbara.|Te queda pintado
+Che cavolo!|coloquial|¡Qué demonios! Versión suave de una palabrota.|Che cavolo stai facendo?|¿Qué corno estás haciendo?|¿Qué corno…?
+Stai tranquillo|coloquial|Quedate tranquilo.|Stai tranquillo, ci penso io.|Quedate tranquilo, yo me encargo.|Tranqui
+Non fa per me|coloquial|No es para mí, no es lo mío.|Correre la mattina non fa per me.|Salir a correr a la mañana no es lo mío.|No es lo mío
+Ce l'ho fatta!|coloquial|¡Lo logré!|Ho passato l'esame, ce l'ho fatta!|¡Aprobé el examen, lo logré!|¡Lo hice!
+Ne vale la pena|coloquial|Vale la pena.|Il viaggio è lungo, ma ne vale la pena.|El viaje es largo, pero vale la pena.|Vale la pena
+Mi dispiace|coloquial|Lo siento, me da pena.|Mi dispiace, non posso venire.|Perdón, no puedo ir.|Qué pena
+Fammi sapere|coloquial|Avisame.|Fammi sapere se vieni stasera.|Avisame si venís esta noche.|Avisame
+Sul serio?|coloquial|¿En serio?|Ti trasferisci a Milano? Sul serio?|¿Te mudás a Milán? ¿En serio?|¿En serio?
+Che noia!|coloquial|¡Qué aburrido!|Questa conferenza è lunghissima, che noia!|Esta charla es eterna, ¡qué aburrido!|¡Qué embole!
+Mi sa che…|coloquial|Me parece que…|Mi sa che piove più tardi.|Me parece que más tarde llueve.|Me parece que…
+Ma va!|coloquial|¡Andá! / ¡No digas pavadas!|— Sono stanco morto. — Ma va, hai dormito dieci ore!|—Estoy muerto. —¡Andá, si dormiste diez horas!|¡Andá!
+Ci sono|coloquial|Estoy, me prendo; también «ya entendí».|— Andiamo al cinema? — Ci sono!|—¿Vamos al cine? —¡Me prendo!|Me prendo
+Lascia perdere|coloquial|Dejá, olvidate.|Lascia perdere, non è importante.|Dejá, no es importante.|Dejá, ni te gastes
+Non ce la faccio più|coloquial|No doy más.|Ho camminato tutto il giorno, non ce la faccio più.|Caminé todo el día, no doy más.|No doy más
+Essere stufo|coloquial|Estar harto.|Sono stufo di questo traffico.|Estoy harto de este tránsito.|Estar podrido
+Beato te!|coloquial|¡Qué suerte tenés! (con un poco de envidia sana).|Vai alle Maldive? Beato te!|¿Te vas a Maldivas? ¡Qué suerte!|¡Qué afortunado!
+Figo|slang|Copado, lindo, genial (persona o cosa).|Il tuo amico è proprio figo.|Tu amigo es re lindo.|Re copado
+Gasato|slang|Entusiasmado, manija.|Sono gasatissimo per il concerto!|¡Estoy re manija con el recital!|Estar manija
+Sgamare|slang|Descubrir a alguien en algo que escondía.|Mia madre mi ha sgamato a fumare.|Mi vieja me agarró fumando.|Agarrar con las manos en la masa
+Spaccare|slang|Romperla, ser buenísimo.|Questa canzone spacca!|¡Este tema la rompe!|Romperla
+Essere un pezzo di pane|modismo|Ser buenísima persona.|Mio zio è un pezzo di pane.|Mi tío es un pan de Dios.|Ser un pan de Dios
+Avere le farfalle nello stomaco|flirt|Sentir mariposas en la panza.|Quando lo vedo ho le farfalle nello stomaco.|Cuando lo veo siento mariposas en la panza.|Mariposas en la panza
+Fare il pieno|coloquial|Llenar el tanque; también «cargarse de algo».|Prima di partire devo fare il pieno.|Antes de salir tengo que llenar el tanque.|Llenar el tanque
+Non avere peli sulla lingua|modismo|Decir las cosas sin filtro.|Mia nonna non ha peli sulla lingua.|Mi abuela no tiene pelos en la lengua.|No tener pelos en la lengua
+Essere come il prezzemolo|modismo|Estar en todos lados.|Marco è come il prezzemolo, lo trovi a ogni festa.|Marco está en todas, lo encontrás en cada fiesta.|Estar en todas
+Rimanerci male|coloquial|Quedar dolido, sentirse mal por algo.|Non mi ha invitato e ci sono rimasto male.|No me invitó y me quedé mal.|Quedar mal
+Avere fegato|modismo|Tener agallas.|Ci vuole fegato per lasciare tutto e partire.|Hay que tener agallas para dejar todo e irse.|Tener agallas
+Toccare ferro|modismo|Tocar madera para que no pase algo malo.|Finora tutto bene, tocchiamo ferro!|Hasta ahora todo bien, ¡toquemos madera!|Tocar madera
+Cadere dalle nuvole|modismo|Sorprenderse de algo que todos sabían.|Quando gli ho detto del matrimonio è caduto dalle nuvole.|Cuando le conté del casamiento no tenía ni idea.|Caerse de la palmera
+Prendere un granchio|modismo|Equivocarse feo.|Ho preso un granchio con l'orario del treno.|Le pifié feo con el horario del tren.|Pifiarla
+Essere nel pallone|modismo|Estar desbordado, confundido.|Con tutti questi esami sono nel pallone.|Con todos estos exámenes estoy desbordado.|Estar a mil
+Fare orecchie da mercante|modismo|Hacerse el sordo.|Gli chiedo i soldi ma fa orecchie da mercante.|Le pido la plata pero se hace el sordo.|Hacerse el sordo
+Avere la puzza sotto il naso|modismo|Ser creído, estirado.|Quella ragazza ha la puzza sotto il naso.|Esa chica es re creída.|Ser un agrandado
+Fare un salto|coloquial|Pasar un rato por un lugar.|Faccio un salto in farmacia e torno.|Paso un toque por la farmacia y vuelvo.|Pasar un toque
+In un batter d'occhio|modismo|En un abrir y cerrar de ojos.|Ha finito la pizza in un batter d'occhio.|Se terminó la pizza en un toque.|En un toque
+Buttare la pasta|coloquial|Poner la pasta en el agua hirviendo; la frase de «ya llego».|Arrivo tra dieci minuti, butta la pasta!|Llego en diez minutos, ¡poné los fideos!|Poné el agua
+Essere di turno|coloquial|Estar de guardia o tocarle a uno.|Stasera la farmacia di turno è in piazza.|Esta noche la farmacia de turno está en la plaza.|Estar de turno
+A buon mercato|coloquial|Barato.|Qui si mangia bene e a buon mercato.|Acá se come bien y barato.|Bien de precio
+Fare colazione al bar|coloquial|Desayunar en el bar: cappuccino y cornetto parados en la barra.|Ogni mattina faccio colazione al bar sotto casa.|Todas las mañanas desayuno en el bar de abajo.|Desayunar en el café
+Fare l'aperitivo|coloquial|Ir a tomar algo antes de cenar, con picada.|Dopo il lavoro facciamo l'aperitivo?|¿Después del laburo vamos a tomar algo?|Ir a tomar algo
+Il conto, per favore|coloquial|La cuenta, por favor.|Scusi, il conto, per favore.|Disculpe, la cuenta, por favor.|¿Me traés la cuenta?
+Tutto il mondo è paese|refrán|En todos lados pasa lo mismo.|Anche qui c'è burocrazia: tutto il mondo è paese.|Acá también hay burocracia: en todos lados se cuecen habas.|En todos lados se cuecen habas
+Il mattino ha l'oro in bocca|refrán|Al que madruga, Dios lo ayuda.|Studia presto: il mattino ha l'oro in bocca.|Estudiá temprano: al que madruga Dios lo ayuda.|Al que madruga, Dios lo ayuda
+Paese che vai, usanza che trovi|refrán|Donde fueres, haz lo que vieres.|Qui si cena alle dieci: paese che vai, usanza che trovi.|Acá se cena a las diez: donde fueres, haz lo que vieres.|Donde fueres, haz lo que vieres
+Meglio tardi che mai|refrán|Más vale tarde que nunca.|Sei arrivato! Meglio tardi che mai.|¡Llegaste! Más vale tarde que nunca.|Más vale tarde que nunca
+Sei la mia anima gemella|flirt|Sos mi alma gemela.|Ti conosco da un mese ma sento che sei la mia anima gemella.|Te conozco hace un mes pero siento que sos mi alma gemela.|Sos mi media naranja
+Mi dai il tuo numero?|flirt|¿Me pasás tu número?|È stato bello parlare con te, mi dai il tuo numero?|Me encantó hablar con vos, ¿me pasás tu número?|¿Me pasás tu número?
+Ti penso|flirt|Pienso en vos.|Ti penso sempre prima di dormire.|Siempre pienso en vos antes de dormir.|Pienso en vos
+Ci facciamo un giro?|flirt|¿Damos una vuelta? Para invitar sin presión.|È una bella serata, ci facciamo un giro?|Está linda la noche, ¿damos una vuelta?|¿Pegamos una vuelta?`,
   de: `
 Na?|coloquial|¿Qué tal? Saludo muy corto entre conocidos.|Na, alles gut?|¿Qué onda, todo bien?|¿Qué onda?
 Alles klar|coloquial|Listo, entendido, todo bien.|Alles klar, bis morgen!|¡Listo, hasta mañana!|Listo
@@ -179,7 +229,57 @@ Schluss machen|coloquial|Cortar una relación.|Sie hat gestern mit ihm Schluss g
 Sich verlieben|flirt|Enamorarse.|Ich habe mich in Italien verliebt – in das Land und in eine Person.|Me enamoré en Italia: del país y de una persona.|Enamorarse
 Das ist der Hammer!|slang|¡Es tremendo! (muy bueno o muy malo).|Die Aussicht hier ist der Hammer!|¡La vista acá es tremenda!|¡Es tremendo!
 Ich bin dran|coloquial|Me toca a mí.|Warte, jetzt bin ich dran!|¡Pará, ahora me toca a mí!|Me toca
-Abwarten und Tee trinken|refrán|Hay que tener paciencia y esperar.|Die Antwort kommt bestimmt. Abwarten und Tee trinken.|Ya va a llegar la respuesta. Paciencia.|Paciencia y a esperar`,
+Abwarten und Tee trinken|refrán|Hay que tener paciencia y esperar.|Die Antwort kommt bestimmt. Abwarten und Tee trinken.|Ya va a llegar la respuesta. Paciencia.|Paciencia y a esperar
+Servus!|coloquial|¡Hola! o ¡Chau! En el sur de Alemania y Austria.|Servus, wie geht's?|¡Hola! ¿Cómo andás?|¡Buenas!
+Moin!|coloquial|¡Hola! En el norte, a cualquier hora del día.|Moin, alles fit?|¡Buenas! ¿Todo bien?|¡Buenas!
+Tschüss!|coloquial|¡Chau!|Tschüss, bis Montag!|¡Chau, hasta el lunes!|¡Chau!
+Bis gleich!|coloquial|¡Hasta ahora! / ¡Nos vemos en un rato!|Ich hol nur schnell Brot, bis gleich!|Voy a buscar pan, ¡ya vuelvo!|¡Ahora nos vemos!
+Wie geht's?|coloquial|¿Cómo estás?|Hey Lisa, wie geht's?|Hola Lisa, ¿cómo andás?|¿Cómo andás?
+Nicht schlecht!|coloquial|¡Nada mal!|Du hast den Kuchen selbst gemacht? Nicht schlecht!|¿Hiciste la torta vos? ¡Nada mal!|¡Nada mal!
+Das ist mir egal|coloquial|Me da igual.|Pizza oder Pasta? Das ist mir egal.|¿Pizza o pasta? Me da igual.|Me da lo mismo
+Sag bloß!|coloquial|¡No me digas!|Sag bloß, du hast gekündigt!|¡No me digas que renunciaste!|¡No me digas!
+Nimm's nicht so schwer|coloquial|No te lo tomes tan a pecho.|Nimm's nicht so schwer, das passiert jedem.|No te lo tomes tan a pecho, le pasa a cualquiera.|No te hagas drama
+Ich bin müde|coloquial|Estoy cansado.|Ich bin müde, ich geh ins Bett.|Estoy cansado, me voy a la cama.|Estoy fusilado
+Lass uns…|coloquial|Dale, vamos a… (para proponer).|Lass uns heute Abend kochen.|Dale, cocinemos esta noche.|Dale, hagamos…
+Auf jeden Fall|coloquial|Sí o sí, sin duda.|Kommst du zur Party? Auf jeden Fall!|¿Venís a la fiesta? ¡Sí o sí!|Sí o sí
+Mal sehen|coloquial|Vamos a ver.|Vielleicht fahren wir ans Meer, mal sehen.|Capaz vamos a la playa, vamos a ver.|Vemos
+Keine Sorge|coloquial|No te preocupes.|Keine Sorge, ich bringe dich nach Hause.|No te preocupes, te llevo a tu casa.|Tranqui
+Das gibt's doch nicht!|coloquial|¡No puede ser!|Schon wieder Stau? Das gibt's doch nicht!|¿Otra vez embotellamiento? ¡No puede ser!|¡No puede ser!
+Nervig|coloquial|Molesto, que cansa.|Die Baustelle vor dem Haus ist so nervig.|La obra frente a casa es re molesta.|Un embole
+Chillen|slang|Relajarse, no hacer nada.|Am Wochenende will ich nur chillen.|El finde solo quiero estar tirado.|Estar de fiaca
+Digga|slang|Che, amigo (muy de jóvenes, sobre todo en Hamburgo).|Digga, was geht?|Che, ¿qué onda?|Che, boludo
+Was geht?|slang|¿Qué onda?|Hey, was geht heute Abend?|Che, ¿qué onda esta noche?|¿Qué onda?
+Mega|slang|Re, muy (delante de un adjetivo).|Das Konzert war mega gut!|¡El recital estuvo re bueno!|Re
+Sich verpeilen|slang|Olvidarse, colgarse.|Sorry, ich hab's total verpeilt.|Perdón, me re colgué.|Colgarse
+Abfeiern|slang|Festejar a lo grande; también «bancar a full algo».|Wir haben bis fünf Uhr abgefeiert.|Estuvimos de joda hasta las cinco.|Ir de joda
+Kohle|slang|Plata.|Ich hab keine Kohle mehr.|No me queda más guita.|Guita
+Zocken|slang|Jugar a la compu o la consola.|Wir haben die ganze Nacht gezockt.|Estuvimos jugando a la Play toda la noche.|Viciar
+Ätzend|slang|Horrible, una porquería.|Montagmorgen ist einfach ätzend.|El lunes a la mañana es un asco.|Un asco
+Jemandem einen Bären aufbinden|modismo|Hacerle creer a alguien una mentira.|Du willst mir einen Bären aufbinden!|¡Me querés hacer el cuento!|Hacer el cuento
+Den Faden verlieren|modismo|Perder el hilo.|Entschuldigung, ich habe den Faden verloren.|Perdón, perdí el hilo.|Perder el hilo
+Auf dem Schlauch stehen|modismo|No caer, no entender algo obvio.|Ich stehe gerade auf dem Schlauch, erklär's nochmal.|No caigo, explicámelo de nuevo.|No caer
+Das ist ein Katzensprung|modismo|Está a dos pasos.|Der Bahnhof ist nur ein Katzensprung von hier.|La estación está a dos cuadras de acá.|Está a la vuelta
+Eine Extrawurst wollen|modismo|Querer un trato especial.|Er will immer eine Extrawurst.|Siempre quiere que lo traten distinto.|Pedir coronita
+Ins Gras beißen|modismo|Morir (informal).|Mein alter Laptop hat ins Gras gebissen.|Mi notebook vieja pasó a mejor vida.|Estirar la pata
+Jemandem die Daumen halten|modismo|Desearle suerte (como en Austria).|Ich halte dir für morgen die Daumen.|Te deseo suerte para mañana.|Cruzar los dedos
+Zwei linke Hände haben|modismo|Ser muy torpe con las manos.|Beim Basteln habe ich zwei linke Hände.|Para las manualidades soy un desastre.|Ser un queso
+Kopf hoch!|modismo|¡Arriba ese ánimo!|Kopf hoch, das wird schon wieder.|Arriba ese ánimo, ya se va a arreglar.|¡Arriba!
+Alles in Butter|modismo|Todo en orden.|Keine Sorge, alles in Butter.|No te preocupes, todo bajo control.|Todo joya
+Die Katze im Sack kaufen|modismo|Comprar algo sin verlo.|Online ein Auto kaufen? Das ist die Katze im Sack.|¿Comprar un auto por internet? Es comprar a ciegas.|Comprar a ciegas
+Sich zum Affen machen|modismo|Hacer el ridículo.|Ich mache mich beim Tanzen immer zum Affen.|Cuando bailo siempre hago el ridículo.|Hacer papelón
+Es ist mir peinlich|coloquial|Me da vergüenza.|Es ist mir peinlich, aber ich habe deinen Namen vergessen.|Me da vergüenza, pero me olvidé tu nombre.|Qué vergüenza
+Gemütlich|coloquial|Cómodo, acogedor, sin apuro.|Das Café ist richtig gemütlich.|El café es re acogedor.|Re cómodo
+Stimmt so|coloquial|Quedate con el cambio (al pagar).|Das macht 9,50. — Stimmt so.|Son 9,50. —Así está bien, quedate con el vuelto.|Quedate con el vuelto
+Zahlen, bitte!|coloquial|¡La cuenta, por favor!|Entschuldigung, zahlen, bitte!|Disculpe, ¡la cuenta, por favor!|¿Me cobrás?
+Zusammen oder getrennt?|coloquial|¿Junto o separado? (lo pregunta el mozo).|Zusammen oder getrennt? — Getrennt, bitte.|¿Junto o separado? —Separado, por favor.|¿Junto o separado?
+Wer A sagt, muss auch B sagen|refrán|Si empezás algo, terminalo.|Du hast zugesagt; wer A sagt, muss auch B sagen.|Dijiste que sí: ahora bancátela.|Ahora bancátela
+Morgenstund hat Gold im Mund|refrán|Al que madruga, Dios lo ayuda.|Steh früh auf: Morgenstund hat Gold im Mund.|Levantate temprano: al que madruga Dios lo ayuda.|Al que madruga, Dios lo ayuda
+Wer zuletzt lacht, lacht am besten|refrán|El que ríe último ríe mejor.|Warte nur: wer zuletzt lacht, lacht am besten.|Esperá nomás: el que ríe último ríe mejor.|El que ríe último ríe mejor
+Ich hab dich lieb|flirt|Te quiero (cariño, también entre amigos y familia).|Gute Nacht, ich hab dich lieb.|Buenas noches, te quiero.|Te quiero
+Ich liebe dich|flirt|Te amo. Se reserva para la pareja.|Ich liebe dich, seit ich dich kenne.|Te amo desde que te conozco.|Te amo
+Darf ich dich einladen?|flirt|¿Te puedo invitar? (y pago yo).|Darf ich dich auf einen Kaffee einladen?|¿Te puedo invitar un café?|¿Te invito algo?
+Du gehst mir nicht aus dem Kopf|flirt|No te puedo sacar de la cabeza.|Seit gestern gehst du mir nicht aus dem Kopf.|Desde ayer no te puedo sacar de la cabeza.|No te saco de la cabeza
+Toi, toi, toi!|modismo|¡Mucha suerte! Se dice a menudo tocando madera.|Morgen ist deine Prüfung? Toi, toi, toi!|¿Mañana es tu examen? ¡Mucha suerte!|¡Merde!|Sin «danke» como respuesta: trae mala suerte.`,
   'pt-BR': `
 Tri|slang|Muy; también «genial». Típico de Rio Grande do Sul.|A festa foi tri legal!|¡La fiesta estuvo re buena!|Re
 Bah!|coloquial|¡Uh! / ¡Guau! Muy del sur de Brasil.|Bah, que frio!|¡Uh, qué frío!|¡Uh!
@@ -268,7 +368,56 @@ Tô a fim de você|flirt|Me gustás.|Vou ser sincero: tô a fim de você.|Te voy
 Quer namorar comigo?|flirt|¿Querés ser mi novia (o novio)?|Faz tempo que eu quero te perguntar: quer namorar comigo?|Hace rato que te quiero preguntar: ¿querés ser mi novia?|¿Querés ser mi novia?
 Ficante|flirt|Persona con la que salís sin compromiso.|Ele não é meu namorado, é só um ficante.|No es mi novio, es alguien con quien salgo.|Alguien con quien salís
 Dar bola|flirt|Mostrar interés por quien te busca.|Ela não me deu bola.|No me dio bola.|Dar bola
-`,
+Cadê?|coloquial|¿Dónde está?|Cadê minha chave?|¿Dónde está mi llave?|¿Dónde está?
+Tô morto|coloquial|Estoy muerto de cansancio.|Trabalhei doze horas, tô morto.|Laburé doce horas, estoy muerto.|Estoy fusilado
+Tanto faz|coloquial|Da igual.|Cinema ou praia? Tanto faz.|¿Cine o playa? Me da igual.|Me da lo mismo
+Que pena!|coloquial|¡Qué lástima!|Você não pode vir? Que pena!|¿No podés venir? ¡Qué lástima!|¡Qué lástima!
+Tá tranquilo|coloquial|Está todo bien, sin problema.|Pode chegar mais tarde, tá tranquilo.|Podés llegar más tarde, está todo bien.|Todo tranqui
+Demorou!|slang|¡De una! (para aceptar un plan).|— Vamos pra praia amanhã? — Demorou!|—¿Vamos a la playa mañana? —¡De una!|¡De una!
+Mó|slang|Re, muy (de «maior»). Muy de São Paulo y Río.|Tava mó calor ontem.|Ayer hacía re calor.|Re
+Top|slang|Genial.|O show foi top!|¡El show estuvo genial!|Un golazo
+Zoar|slang|Cargar a alguien, joder en broma.|Para de me zoar!|¡Dejá de cargarme!|Cargar
+Mano|slang|Che, hermano (muy paulista).|Mano, você viu o jogo?|Che, ¿viste el partido?|Che, loco
+Parça|slang|Amigo de fierro (de «parceiro»).|Ele é meu parça desde a escola.|Es mi amigo de fierro desde el colegio.|Amigo de fierro
+Treta|slang|Bardo, pelea, quilombo.|Rolou uma treta no grupo da família.|Se armó bardo en el grupo de la familia.|Bardo
+Rachar a conta|coloquial|Dividir la cuenta.|Vamos rachar a conta?|¿Dividimos la cuenta?|Dividir la cuenta
+Ficar puto|slang|Calentarse, enojarse mucho. Vulgar.|Ele ficou puto com o atraso.|Se calentó mal con el retraso.|Calentarse|Vulgar: evitalo en contextos formales.
+Vacilar|slang|Mandarse una macana, descuidarse.|Vacilei e esqueci seu aniversário.|Me mandé una macana y me olvidé de tu cumple.|Mandarse una cagada
+Sextou!|slang|¡Llegó el viernes! (de «sexta-feira»).|Sextou! Bora tomar uma?|¡Llegó el viernes! ¿Vamos a tomar algo?|¡Viernes, por fin!
+Tomar uma|coloquial|Tomar algo (casi siempre una cerveza).|Depois do trabalho vamos tomar uma?|¿Después del laburo vamos a tomar una birra?|Tomar una birra
+Fazer corpo mole|modismo|Hacerse el vago, no esforzarse.|Para de fazer corpo mole e me ajuda!|¡Dejá de hacerte el vago y ayudame!|Hacerse el sota
+Estar na mesma|modismo|Seguir igual.|Faz um ano e ele tá na mesma.|Pasó un año y sigue igual.|Seguir en la misma
+Ir com a cara|modismo|Caerte bien alguien.|Não fui com a cara dele.|No me cayó bien.|Caerte bien
+Dar uma de…|modismo|Hacerse el…|Ele deu uma de esperto.|Se hizo el vivo.|Hacerse el…
+Entrar pelo cano|modismo|Salir mal parado.|Confiei nele e entrei pelo cano.|Le confié y me salió el tiro por la culata.|Salir el tiro por la culata
+Fazer uma tempestade em copo d'água|modismo|Hacer un drama por nada.|Não faz tempestade em copo d'água, é só um arranhão.|No hagas un drama, es solo un rayón.|Ahogarse en un vaso de agua
+Pagar o pato|modismo|Pagar los platos rotos.|Eles brigaram e eu paguei o pato.|Ellos se pelearon y yo pagué los platos rotos.|Pagar los platos rotos
+Abrir o jogo|modismo|Decir la verdad, blanquear.|Vou abrir o jogo com você.|Te voy a blanquear algo.|Blanquear
+Ter um parafuso a menos|modismo|Estar medio loco.|Esse cara tem um parafuso a menos.|A ese le falta un tornillo.|Faltarle un tornillo
+Chover no molhado|modismo|Decir algo obvio.|Falar que o trânsito é ruim é chover no molhado.|Decir que el tránsito es malo es llover sobre mojado.|Descubrir la pólvora
+Puxar o saco|modismo|Chuparle las medias a alguien.|Ele vive puxando o saco do chefe.|Vive chupándole las medias al jefe.|Chupar las medias
+Enfiar o pé na jaca|modismo|Pasarse de rosca (comer, tomar, gastar).|No Carnaval eu enfiei o pé na jaca.|En Carnaval me pasé de rosca.|Pasarse de rosca
+Acordar com o pé esquerdo|modismo|Levantarse con el pie izquierdo.|Hoje acordei com o pé esquerdo.|Hoy me levanté con el pie izquierdo.|Levantarse con el pie izquierdo
+Dor de cotovelo|modismo|Celos, despecho.|Isso é dor de cotovelo porque ela tá namorando.|Eso es puro despecho porque ella está de novia.|Estar ardido
+Fazer as pazes|coloquial|Reconciliarse, amigarse.|Já fizemos as pazes.|Ya nos amigamos.|Amigarse
+Que isso!|coloquial|¡Por favor, no es nada! / ¡Qué decís!|— Obrigado pela ajuda! — Que isso!|—¡Gracias por la ayuda! —¡Por favor!|¡No es nada!
+Com licença|coloquial|Permiso / Disculpá.|Com licença, posso passar?|Permiso, ¿puedo pasar?|Permiso
+Tá de brincadeira!|coloquial|¡Me estás jodiendo!|Acabou a luz de novo? Tá de brincadeira!|¿Se cortó la luz otra vez? ¡Me estás jodiendo!|¡Me estás cargando!
+Fico feliz|coloquial|Me alegro.|Fico feliz que você veio!|¡Me alegro de que hayas venido!|Me alegro
+A gente se vê|coloquial|Nos vemos.|Tchau, a gente se vê amanhã!|¡Chau, nos vemos mañana!|Nos vemos
+Vai dar tudo certo|coloquial|Va a salir todo bien.|Calma, vai dar tudo certo.|Tranqui, va a salir todo bien.|Va a salir todo bien
+Pode crer!|slang|¡Totalmente! ¡Ni que lo digas!|— Esse lugar é lindo. — Pode crer!|—Este lugar es hermoso. —¡Totalmente!|¡Posta!
+Tô de boa|slang|Estoy tranqui, no necesito nada.|— Quer mais? — Não, tô de boa.|—¿Querés más? —No, estoy bien.|Estoy bien
+Me dá um desconto?|coloquial|¿Me hacés un descuento? Clave en ferias y playas.|Levo três, me dá um desconto?|Me llevo tres, ¿me hacés un descuento?|¿Me hacés precio?
+Saideira|coloquial|La última (bebida antes de irse).|Bora pedir a saideira?|¿Pedimos la última?|La del estribo
+Quem tem boca vai a Roma|refrán|Preguntando se llega a Roma.|Não sabe o caminho? Quem tem boca vai a Roma.|¿No sabés el camino? Preguntando se llega a Roma.|Preguntando se llega a Roma
+Em boca fechada não entra mosquito|refrán|En boca cerrada no entran moscas.|Melhor não comentar: em boca fechada não entra mosquito.|Mejor no comentar: en boca cerrada no entran moscas.|En boca cerrada no entran moscas
+De grão em grão a galinha enche o papo|refrán|De a poco se llega.|Guarde um pouco por mês: de grão em grão a galinha enche o papo.|Guardá un poco por mes: de a poco se llena la alcancía.|Paso a paso se llega lejos
+Você não sai da minha cabeça|flirt|No te puedo sacar de la cabeza.|Desde a festa você não sai da minha cabeça.|Desde la fiesta no te saco de la cabeza.|No te saco de la cabeza
+Te amo|flirt|Te amo. En Brasil se dice bastante, también en familia.|Boa noite, te amo.|Buenas noches, te amo.|Te amo
+Gamado|flirt|Enamoradísimo, metejoneado.|Ele tá gamado na vizinha.|Está re metejoneado con la vecina.|Metejoneado
+Chegar em alguém|flirt|Encarar a alguien para levantar.|Vou chegar nela antes que acabe a festa.|La voy a encarar antes de que termine la fiesta.|Encarar
+Tirar onda|slang|Fanfarronear, hacerse el canchero.|Ele chegou de carro novo tirando onda.|Llegó con el auto nuevo haciéndose el canchero.|Hacerse el canchero`,
   en: `
 It's a piece of cake|modismo|Es facilísimo.|Don't worry, the test is a piece of cake.|No te preocupes, el examen es una papa.|Es una papa
 Break a leg!|modismo|¡Suerte! Sobre todo antes de actuar o presentar algo.|Break a leg tonight!|¡Mucha suerte esta noche!|¡Mucha suerte!
@@ -302,7 +451,77 @@ To hit on someone|flirt|Tirarle onda a alguien.|Was that guy hitting on you?|¿E
 To be into someone|flirt|Gustarte alguien.|I'm really into you.|Me gustás mucho.|Gustarte alguien
 To slide into someone's DMs|slang|Escribirle a alguien por privado para levantar.|He slid into my DMs last night.|Anoche me escribió por privado.|Escribir por privado
 To get stood up|modismo|Que te dejen plantado.|I got stood up on our first date.|Me dejaron plantado en la primera cita.|Que te dejen plantado
-Butterflies in my stomach|flirt|Mariposas en la panza.|I get butterflies in my stomach when I see her.|Siento mariposas en la panza cuando la veo.|Mariposas en la panza`,
+Butterflies in my stomach|flirt|Mariposas en la panza.|I get butterflies in my stomach when I see her.|Siento mariposas en la panza cuando la veo.|Mariposas en la panza
+What's up?|coloquial|¿Qué onda? / ¿Qué tal?|Hey man, what's up?|Che, ¿qué onda?|¿Qué onda?
+How's it going?|coloquial|¿Cómo va?|Hi Sarah, how's it going?|Hola Sarah, ¿cómo va?|¿Cómo va?
+Catch you later|coloquial|Nos vemos.|I gotta run, catch you later!|Me tengo que ir, ¡nos vemos!|Nos vemos
+Take care|coloquial|Cuidate.|Bye, take care!|¡Chau, cuidate!|Cuidate
+Sounds good|coloquial|Me parece bien, dale.|— Dinner at eight? — Sounds good.|—¿Cenamos a las ocho? —Dale.|Dale
+I'm good, thanks|coloquial|Estoy bien, gracias; también «no, gracias» al rechazar algo.|— Want another beer? — I'm good, thanks.|—¿Querés otra cerveza? —No, estoy bien, gracias.|Estoy bien
+Fair enough|coloquial|Es razonable, tenés razón.|— I can't come, I'm working. — Fair enough.|—No puedo ir, estoy laburando. —Bueno, entiendo.|Tiene lógica
+Whatever|coloquial|Lo que sea, me da igual (a veces con fastidio).|Whatever, do what you want.|Como quieras, hacé lo que quieras.|Lo que sea
+I'm starving|coloquial|Me muero de hambre.|Let's eat, I'm starving!|¡Comamos, me muero de hambre!|Estoy muerto de hambre
+I'm beat|coloquial|Estoy muerto de cansancio.|I worked all day, I'm beat.|Laburé todo el día, estoy muerto.|Estoy fusilado
+Hang on|coloquial|Esperá un segundo.|Hang on, let me grab my keys.|Esperá, agarro las llaves.|Bancá un toque
+It's up to you|coloquial|Vos decidís.|Pizza or sushi? It's up to you.|¿Pizza o sushi? Vos decidís.|Como quieras
+I'm on my way|coloquial|Estoy en camino.|Sorry, I'm on my way!|¡Perdón, ya estoy yendo!|Ya salgo
+Never mind|coloquial|No importa, olvidate.|Never mind, I found it.|No importa, ya lo encontré.|Olvidate
+Make yourself at home|coloquial|Ponete cómodo.|Come in, make yourself at home.|Pasá, ponete cómodo.|Estás en tu casa
+Can I get the check?|coloquial|¿Me traés la cuenta? En el Reino Unido: «the bill».|Excuse me, can I get the check?|Disculpe, ¿me trae la cuenta?|¿Me traés la cuenta?
+For here or to go?|coloquial|¿Para comer acá o para llevar?|— A latte, please. — For here or to go?|—Un latte, por favor. —¿Para tomar acá o para llevar?|¿Para acá o para llevar?
+Keep the change|coloquial|Quedate con el cambio.|Here's twenty, keep the change.|Acá tenés veinte, quedate con el vuelto.|Quedate con el vuelto
+I'm just looking|coloquial|Solo estoy mirando (en un negocio).|— Can I help you? — I'm just looking, thanks.|—¿Te ayudo? —Solo miro, gracias.|Estoy mirando nomás
+That's a rip-off!|coloquial|¡Es un robo!|Ten dollars for a coffee? That's a rip-off!|¿Diez dólares un café? ¡Es un afano!|¡Es un afano!
+Awesome!|coloquial|¡Genial!|You got tickets? Awesome!|¿Conseguiste entradas? ¡Genial!|¡Bárbaro!
+I'm so done|slang|No doy más, estoy harto.|Three exams this week, I'm so done.|Tres exámenes esta semana, no doy más.|Estoy podrido
+No cap|slang|En serio, sin mentir.|That was the best burger ever, no cap.|Fue la mejor hamburguesa de mi vida, posta.|Posta
+It slaps|slang|Está buenísimo (música o comida).|This song slaps!|¡Este tema está tremendo!|Está tremendo
+Vibe|slang|Onda, ambiente.|This place has a great vibe.|Este lugar tiene muy buena onda.|Onda
+Sus|slang|Sospechoso, raro.|He's acting kind of sus.|Está medio raro.|Medio turbio
+FOMO|slang|Miedo a perderse algo (fear of missing out).|I'm going because of FOMO.|Voy porque no me quiero perder nada.|No querer perderse nada
+To bail|slang|Cancelar a último momento, borrarse.|Sorry, I have to bail tonight.|Perdón, me tengo que borrar esta noche.|Borrarse
+Salty|slang|Picado, resentido.|He's still salty about losing.|Sigue picado por haber perdido.|Estar picado
+Legit|slang|De verdad, posta; también «muy bueno».|This taco place is legit.|Este lugar de tacos es posta bueno.|Posta
+Busted|slang|Atrapado, descubierto.|Busted! I saw you eating my fries.|¡Te agarré! Te vi comiendo mis papas.|¡Te agarré!
+To flex|slang|Fanfarronear, mostrar.|He's always flexing his new car.|Siempre está mostrando el auto nuevo.|Hacerse el canchero
+Dude|slang|Che, loco, amigo.|Dude, that was crazy!|Che, ¡eso fue una locura!|Che, boludo
+To binge-watch|slang|Ver muchos capítulos de corrido.|We binge-watched the whole season.|Nos vimos la temporada entera de un saque.|Maratonear
+To be a couch potato|modismo|Ser un vago que vive tirado en el sillón.|On Sundays I'm a total couch potato.|Los domingos soy un vago total.|Estar tirado
+Spill the beans|modismo|Contar un secreto.|Come on, spill the beans!|¡Dale, contá!|Largar el rollo
+To cost peanuts|modismo|Costar dos pesos.|The bus here costs peanuts.|Acá el colectivo sale dos pesos.|Salir dos mangos
+To be over the moon|modismo|Estar feliz de la vida.|She was over the moon about the news.|Estaba chocha con la noticia.|Estar chocho
+To beat around the bush|modismo|Andar con vueltas.|Stop beating around the bush and tell me.|Dejá de dar vueltas y decime.|Andar con vueltas
+To call it a night|modismo|Dar por terminada la noche.|It's late, let's call it a night.|Es tarde, cortemos acá por hoy.|Cortarla por hoy
+To cut corners|modismo|Hacer algo a las apuradas para ahorrar.|They cut corners on the renovation.|Hicieron la reforma de cualquier manera.|Atar con alambre
+To hit the road|modismo|Salir, ponerse en marcha.|It's getting late, let's hit the road.|Se hace tarde, arranquemos.|Arrancar
+To feel blue|modismo|Estar bajón.|I'm feeling a bit blue today.|Hoy estoy medio bajón.|Estar bajón
+To sleep on it|modismo|Pensarlo con la almohada.|I'll sleep on it and tell you tomorrow.|Lo consulto con la almohada y mañana te digo.|Consultarlo con la almohada
+To be in hot water|modismo|Estar en problemas.|He's in hot water with his boss.|Está en problemas con el jefe.|Estar en el horno
+To let the cat out of the bag|modismo|Contar un secreto sin querer.|Who let the cat out of the bag about the party?|¿Quién mandó al frente lo de la fiesta?|Mandar al frente
+To kill two birds with one stone|modismo|Matar dos pájaros de un tiro.|I'll go to the bank and kill two birds with one stone.|Voy al banco y mato dos pájaros de un tiro.|Matar dos pájaros de un tiro
+The ball is in your court|modismo|Ahora te toca a vos decidir.|I made my offer, the ball is in your court.|Hice mi oferta, ahora decidís vos.|La pelota está en tu cancha
+To bite off more than you can chew|modismo|Abarcar más de lo que podés.|I bit off more than I could chew with three jobs.|Con tres laburos abarqué más de lo que podía.|Quien mucho abarca poco aprieta
+To break the ice|modismo|Romper el hielo.|He told a joke to break the ice.|Contó un chiste para romper el hielo.|Romper el hielo
+To go Dutch|modismo|Pagar cada uno lo suyo.|Let's go Dutch on dinner.|Paguemos cada uno lo suyo.|Pagar a la romana
+To jump on the bandwagon|modismo|Subirse a la moda.|Everyone's jumping on the bandwagon.|Todos se están subiendo a la ola.|Subirse a la ola
+To keep an eye on|modismo|Echarle un ojo a algo.|Can you keep an eye on my bag?|¿Me mirás la mochila?|Echar un ojo
+To have a blast|modismo|Pasarla bárbaro.|We had a blast at the wedding.|La pasamos bárbaro en el casamiento.|Pasarla bomba
+Actions speak louder than words|refrán|Los hechos valen más que las palabras.|Stop promising: actions speak louder than words.|Dejá de prometer: hechos, no palabras.|Hechos, no palabras
+Don't judge a book by its cover|refrán|Las apariencias engañan.|The place looks bad, but don't judge a book by its cover.|El lugar no parece gran cosa, pero las apariencias engañan.|Las apariencias engañan
+When in Rome, do as the Romans do|refrán|Donde fueres, haz lo que vieres.|They eat dinner at ten here: when in Rome…|Acá cenan a las diez: donde fueres…|Donde fueres, haz lo que vieres
+The early bird catches the worm|refrán|Al que madruga, Dios lo ayuda.|Get there at seven: the early bird catches the worm.|Llegá a las siete: al que madruga Dios lo ayuda.|Al que madruga, Dios lo ayuda
+Practice makes perfect|refrán|La práctica hace al maestro.|Keep speaking English, practice makes perfect.|Seguí hablando inglés, la práctica hace al maestro.|La práctica hace al maestro
+There's no place like home|refrán|Como en casa, en ningún lado.|After three months traveling: there's no place like home.|Después de tres meses de viaje: como en casa, en ningún lado.|Como en casa, en ningún lado
+You're cute|flirt|Sos lindo/linda (con onda).|You know you're cute, right?|Sabés que sos re lindo, ¿no?|Sos re lindo
+Can I buy you a drink?|flirt|¿Te invito un trago?|Hi, can I buy you a drink?|Hola, ¿te invito un trago?|¿Te invito algo?
+To have chemistry|flirt|Tener química.|We have great chemistry.|Tenemos mucha química.|Tener química
+To fall for someone|flirt|Enamorarse de alguien.|I think I'm falling for you.|Creo que me estoy enamorando de vos.|Enamorarse
+I can't stop thinking about you|flirt|No puedo dejar de pensar en vos.|Since our date, I can't stop thinking about you.|Desde la cita no puedo dejar de pensar en vos.|No te saco de la cabeza
+To make a move|flirt|Lanzarse, dar el paso.|He was too shy to make a move.|Era muy tímido para encarar.|Encarar
+Situationship|flirt|Algo que no es relación pero tampoco nada.|We're not dating, it's more of a situationship.|No somos novios, es más bien un «algo».|Estar en algo
+To text someone back|flirt|Contestarle el mensaje a alguien.|She still hasn't texted me back.|Todavía no me contestó.|Contestar el mensaje
+To break up|coloquial|Cortar una relación.|They broke up last month.|Cortaron el mes pasado.|Cortar
+Bless you!|coloquial|¡Salud! (cuando alguien estornuda).|— Achoo! — Bless you!|—¡Achís! —¡Salud!|¡Salud!`,
 }
 
 export const expressionKinds: readonly ExpressionKind[] = ['coloquial', 'slang', 'modismo', 'refrán', 'flirt']
