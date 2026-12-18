@@ -11,6 +11,7 @@ const labels = {
   de: { title: 'Präsens', sample: 'lernen', placeholder: 'Probiere lernen, fahren oder sein' },
   it: { title: 'Presente indicativo', sample: 'parlare', placeholder: 'Prova parlare, capire o essere' },
   'pt-BR': { title: 'Presente do indicativo', sample: 'falar', placeholder: 'Tente falar, ter ou fazer' },
+  fr: { title: 'Présent de l’indicatif', sample: 'parler', placeholder: 'Essaie parler, finir ou être' },
 } as const
 
 export function TenseLabView({ workspace }: Props) {

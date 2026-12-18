@@ -10,13 +10,14 @@ const reviewLanguages = {
   it: { name: 'italiano', focus: 'gramática, tiempos y modos verbales, preposiciones, concordancias, ortografía, léxico y expresiones poco naturales' },
   de: { name: 'alemán', focus: 'gramática, casos y declinación (artículos y adjetivos), orden de la oración (verbo en segunda posición y al final en subordinadas), tiempos verbales, preposiciones, mayúsculas, ortografía, léxico y expresiones poco naturales' },
   'pt-BR': { name: 'portugués de Brasil', focus: 'gramática, contracciones, tiempos y modos verbales (incluido el futuro do subjuntivo y el infinitivo pessoal), colocación de pronombres, preposiciones y regencia, acentuación, falsos amigos con el español, léxico y expresiones poco naturales. Aceptá el portugués coloquial de Brasil («a gente», «pra», «tô», «eu vi ele») cuando el texto es informal' },
+  fr: { name: 'francés', focus: 'gramática, concordancias de género y número, acuerdo del participio pasado, elisiones y contracciones (au, du, j’ai), negación con «ne… pas», tiempos y modos verbales (passé composé frente a imparfait, subjonctif), preposiciones, acentos, falsos amigos con el español y expresiones poco naturales' },
   en: { name: 'inglés', focus: 'gramática, tiempos verbales (present perfect frente a past simple), tercera persona, preposiciones y phrasal verbs, artículos, orden de las palabras, contables e incontables, falsos amigos con el español y expresiones poco naturales' },
 } as const
 
 /** Revisión completa de un texto en italiano con Claude: tiempos, preposiciones, léxico y naturalidad. */
 export async function deepReviewItalian(text: string): Promise<DeepReview> { return deepReview(text, 'it') }
 
-/** Revisión completa con Claude para los idiomas con corrector completo (italiano, alemán y portugués). */
+/** Revisión completa con Claude para los idiomas con corrector completo (italiano, alemán, portugués, inglés y francés). */
 export async function deepReview(text: string, languageId: keyof typeof reviewLanguages, options: { dictated?: boolean } = {}): Promise<DeepReview> {
   const language = reviewLanguages[languageId]
   const sampler = await getSampler()

@@ -110,7 +110,41 @@ function transcribePortugueseWord(input: string): string {
   return applyAccent(s, [...word.matchAll(/[aeiouáéíóúâêôãõ]+/gu)].length)
 }
 
-const transcribers: Partial<Record<LanguageId, (word: string) => string>> = { de: transcribeGermanWord, it: transcribeItalianWord, 'pt-BR': transcribePortugueseWord }
+// ───────────── Francés ─────────────
+/**
+ * El acento cae siempre en la última sílaba que suena, así que no se marca.
+ * La «j» y la «g» suave suenan como la «y» rioplatense; «u» y «eu» no existen en español: quedan «ü» y «ö».
+ */
+function transcribeFrenchWord(input: string): string {
+  const word = input.toLocaleLowerCase('fr').normalize('NFC')
+  const syllables = [...word.matchAll(/[aeiouyàâäéèêëîïôöûùüœ]+/gu)].length
+  const C = '[bcdfghjklmnpqrstvwxzJYSGKFTÑ§]'
+  const Vx = '[aeiouyàâäéèêëîïôöûùüœOUÖEẼÃÕ]'
+  // Mayúsculas = sonidos ya resueltos, para que otra regla no los vuelva a tocar.
+  const rules: [RegExp, string][] = [
+    [/^([ldmtsc])es$/u, '$1E'], [/(ez|et)$/u, 'E'],
+    [/ge(?=[aoâu])/gu, 'J'], [/gu(?=[eiyéèêE])/gu, 'G'], [/g(?=[eiyéèêE])/gu, 'J'], [/j/gu, 'J'], [/ç/gu, 'S'], [/c(?=[eiyéèêE])/gu, 'S'],
+    [/qu/gu, 'K'], [/ch/gu, '§'], [/ph/gu, 'F'], [/th/gu, 'T'], [/gn/gu, 'Ñ'], [/tion/gu, 'Sion'], [/h/gu, ''],
+    [/^(v|m|tranK)ill/u, '$1il'], [/(?<=[aeou])il$/u, 'Y'], [/(?<=[aeou])ill/gu, 'Y'], [/ill/gu, 'iY'],
+    [/eau|au/gu, 'O'], [/oin(?![aeiouy])/gu, 'UẼ'], [/ien(?![aeiouyn])/gu, 'IẼ'],
+    [new RegExp(`(ain|ein|aim|in|im|un|um|yn)(?!${Vx}|n|m)`, 'gu'), 'Ẽ'], [new RegExp(`(an|am|en|em)(?!${Vx}|n|m)`, 'gu'), 'Ã'], [new RegExp(`(on|om)(?!${Vx}|n|m)`, 'gu'), 'Õ'],
+    [/oi/gu, 'UA'], [/ou|où|oû/gu, 'U'], [/œu|eu|œ/gu, 'Ö'], [/ai|ei|[éèêë]/gu, 'E'],
+  ]
+  let s = word.replace(/er$/u, syllables > 1 ? 'E' : 'er')
+  for (const [pattern, replacement] of rules) s = s.replace(pattern, replacement)
+  // Letras finales que no suenan: -e, -es, -s, -t, -d, -x, -z, -p, -g
+  if (syllables > 1 && /es?$/u.test(s)) s = s.replace(/es?$/u, '')
+  else s = s.replace(/(?<=.)s$/u, '').replace(/(?<=.)[tdxzpg]$/u, '')
+  // La «e» sin tilde en sílaba abierta suena como una «ö» breve: petit → pöti, je → yö.
+  s = s.replace(new RegExp(`e(?=${C}${Vx})`, 'gu'), 'ö').replace(/e$/u, 'ö')
+  s = s.replace(/[àâä]/gu, 'a').replace(/[îï]/gu, 'i').replace(/ô/gu, 'o').replace(/[ûùü]/gu, 'u').replace(/u/gu, 'ü').replace(/y/gu, 'i').replace(/x/gu, 'ks').replace(/z/gu, 's').replace(/[cq]/gu, 'k')
+  if (syllables > 1) s = s.replace(/E$/u, 'é')
+  s = s.replace(/J$/u, '§').replace(/J/gu, 'y').replace(/Ẽ/gu, 'en').replace(/Ã/gu, 'an').replace(/Õ/gu, 'on').replace(/Ö/gu, 'ö').replace(/[A-ZÑ]/gu, (letter) => letter.toLocaleLowerCase())
+  s = s.replace(/ss/gu, 's').replace(/([bdfgklmnprtv])\1/gu, '$1')
+  return finish(s)
+}
+
+const transcribers: Partial<Record<LanguageId, (word: string) => string>> = { de: transcribeGermanWord, it: transcribeItalianWord, 'pt-BR': transcribePortugueseWord, fr: transcribeFrenchWord }
 
 /** ¿Hay transcripción rioplatense para palabras de este idioma? */
 export function hasRioplatensePhonetics(languageId: LanguageId): boolean { return Boolean(transcribers[languageId]) }

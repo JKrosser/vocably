@@ -8,7 +8,7 @@ import { getBaseLanguage } from '../../onboarding/baseLanguage.ts'
 import { articleNote, toleranceNote } from './evaluation.ts'
 import { translateSnippet } from '../../languages/services/snippetTranslation.ts'
 
-const exampleLabel = { es: 'Ejemplo', en: 'Example', de: 'Beispiel', it: 'Esempio', pt: 'Exemplo' } as const
+const exampleLabel = { es: 'Ejemplo', en: 'Example', de: 'Beispiel', it: 'Esempio', pt: 'Exemplo', fr: 'Exemple' } as const
 
 type Props = {
   question: V39Question
@@ -39,7 +39,7 @@ function ClickableText({ text, languageId, onLookup, allWords = false, uniform =
   })}</>
 }
 
-const nativeName: Record<string, string> = { 'es-AR': 'Español', en: 'English', de: 'Deutsch', it: 'Italiano', 'pt-BR': 'Português' }
+const nativeName: Record<string, string> = { 'es-AR': 'Español', en: 'English', de: 'Deutsch', it: 'Italiano', 'pt-BR': 'Português', fr: 'Français' }
 
 export function V39ActivityStage({ question, run, languageId, variantId, translateTo, skillHint, onDraft, onSubmit, onMemoryPair, onNext, onGiveUp, onUseSkill }: Props) {
   const ui = gameUi(languageId)

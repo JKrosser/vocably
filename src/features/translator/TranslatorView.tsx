@@ -17,8 +17,8 @@ type Props = { workspaces: LanguageWorkspace[]; activeLanguageId: LanguageWorksp
 type HistoryItem = { text: string; translation: string; from: LanguageId; to: LanguageId; at: number }
 
 const HISTORY_KEY = 'vocably.translator.history'
-const shortName: Partial<Record<LanguageId, string>> = { 'es-AR': 'Español', it: 'Italiano', de: 'Alemán', en: 'Inglés', 'pt-BR': 'Portugués' }
-const flag: Partial<Record<LanguageId, string>> = { 'es-AR': 'ES', it: 'IT', de: 'DE', en: 'EN', 'pt-BR': 'PT' }
+const shortName: Partial<Record<LanguageId, string>> = { 'es-AR': 'Español', it: 'Italiano', de: 'Alemán', en: 'Inglés', 'pt-BR': 'Portugués', fr: 'Francés' }
+const flag: Partial<Record<LanguageId, string>> = { 'es-AR': 'ES', it: 'IT', de: 'DE', en: 'EN', 'pt-BR': 'PT', fr: 'FR' }
 
 function readHistory(): HistoryItem[] {
   try { const value = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? '[]'); return Array.isArray(value) ? value.slice(0, 20) : [] } catch { return [] }
@@ -27,7 +27,7 @@ function writeHistory(items: HistoryItem[]) { try { localStorage.setItem(HISTORY
 
 function SingleTranslator({ workspaces, activeLanguageId }: Props) {
   // Orden fijo: español, los idiomas con corrector completo y después el resto.
-  const preferred: LanguageId[] = ['es-AR', 'it', 'de', 'en', 'pt-BR']
+  const preferred: LanguageId[] = ['es-AR', 'it', 'de', 'en', 'pt-BR', 'fr']
   const ids = workspaces.map((item) => item.id).sort((a, b) => (preferred.indexOf(a) + 99) % 99 - (preferred.indexOf(b) + 99) % 99)
   const variantOf = (id: LanguageId) => workspaces.find((item) => item.id === id)?.variantId ?? defaultVariantForLanguage(id)
   const nameOf = (id: LanguageId) => shortName[id] ?? getLanguageProfile(id).name

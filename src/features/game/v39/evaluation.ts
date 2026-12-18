@@ -57,6 +57,8 @@ function matchKind(actual: string, expected: string, languageId: LanguageId): Ma
 function withoutPronoun(question: V39Question, actual: string, languageId: LanguageId): string {
   if (question.mode !== 'conjugation' || question.person < 0) return actual
   for (const pronoun of pronounVariants[languageId][question.person] ?? []) {
+    // Francés: «j'ai parlé» se escribe sin espacio después del pronombre.
+    if (pronoun.endsWith("'") && actual.startsWith(pronoun)) return actual.slice(pronoun.length).trim()
     if (actual.startsWith(pronoun + ' ')) return actual.slice(pronoun.length + 1).trim()
   }
   return actual
@@ -114,6 +116,7 @@ const toleranceCopy: Readonly<Record<LanguageId, Readonly<{ accents: string; typ
   de: { accents: 'Achte auf Umlaute und Akzente: „{w}“.', typo: 'Fast: Es heißt „{w}“.' },
   it: { accents: 'Attenzione agli accenti: si scrive «{w}».', typo: 'Quasi: si scrive «{w}».' },
   'pt-BR': { accents: 'Atenção aos acentos: escreve-se “{w}”.', typo: 'Quase: escreve-se “{w}”.' },
+  fr: { accents: 'Attention aux accents : on écrit « {w} ».', typo: 'Presque : on écrit « {w} ».' },
 })
 
 /** Si el sustantivo está bien pero falta el artículo o es otro. Solo en las preguntas que piden artículo. */
@@ -131,6 +134,7 @@ const articleCopy: Readonly<Record<LanguageId, Readonly<{ missing: string; wrong
   de: { missing: 'Der Artikel fehlt: „{w}“.', wrong: 'Das Wort stimmt, aber der Artikel nicht: „{w}“.' },
   it: { missing: 'Manca l’articolo: «{w}».', wrong: 'La parola è giusta, ma l’articolo no: «{w}».' },
   'pt-BR': { missing: 'Falta o artigo: “{w}”.', wrong: 'A palavra está certa, mas o artigo não: “{w}”.' },
+  fr: { missing: 'Il manque l’article : « {w} ».', wrong: 'Le mot est juste, mais pas l’article : « {w} ».' },
 })
 
 /** Aviso cuando la respuesta falló solo por el artículo; vacío en el resto de los casos. */

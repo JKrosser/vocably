@@ -7,12 +7,12 @@ import { baseLanguageCopy, baseLanguageOrder } from './baseLanguage.ts'
 import './onboarding.css'
 
 /** Texto del botón mientras todavía no se eligió idioma: acompaña la rotación de la pregunta. */
-const waiting: Record<LanguageId, string> = { 'es-AR': 'Elegí un idioma', en: 'Choose a language', de: 'Wähle eine Sprache', it: 'Scegli una lingua', 'pt-BR': 'Escolha um idioma' }
+const waiting: Record<LanguageId, string> = { 'es-AR': 'Elegí un idioma', en: 'Choose a language', de: 'Wähle eine Sprache', it: 'Scegli una lingua', 'pt-BR': 'Escolha um idioma', fr: 'Choisis une langue' }
 
 type Props = { initial: LanguageId | null; canClose: boolean; onConfirm: (id: LanguageId) => void; onClose: () => void }
 
 /**
- * Pantalla para elegir el idioma base. Mientras no hay ninguno elegido, la pregunta va rotando por los cinco idiomas;
+ * Pantalla para elegir el idioma base. Mientras no hay ninguno elegido, la pregunta va rotando por los seis idiomas;
  * al elegir uno, la pregunta, la ayuda y el botón quedan en ese idioma.
  */
 export function BaseLanguagePicker({ initial, canClose, onConfirm, onClose }: Props) {

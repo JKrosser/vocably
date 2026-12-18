@@ -12,10 +12,10 @@ import { dictationLanguageName, joinSpeech } from '../dictation/speech.ts'
 
 type Props = { workspaces: LanguageWorkspace[] }
 
-const order: LanguageId[] = ['it', 'en', 'de', 'pt-BR', 'es-AR']
-const code: Record<LanguageId, string> = { 'es-AR': 'ES', it: 'IT', en: 'EN', de: 'DE', 'pt-BR': 'PT' }
-const names: Record<LanguageId, string> = { 'es-AR': 'Español', it: 'Italiano', en: 'English', de: 'Deutsch', 'pt-BR': 'Português (Brasil)' }
-const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR' }
+const order: LanguageId[] = ['it', 'en', 'de', 'pt-BR', 'fr', 'es-AR']
+const code: Record<LanguageId, string> = { 'es-AR': 'ES', it: 'IT', en: 'EN', de: 'DE', 'pt-BR': 'PT', fr: 'FR' }
+const names: Record<LanguageId, string> = { 'es-AR': 'Español', it: 'Italiano', en: 'English', de: 'Deutsch', 'pt-BR': 'Português (Brasil)', fr: 'Français' }
+const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR', fr: 'fr-FR' }
 const TAB_KEY = 'vocably.translator.tab'
 const CONTEXT_LIMIT = 3
 

@@ -1,0 +1,6 @@
+export { analyzeAdjective, analyzeNoun, analyzeNounReadings, analyzeSubject, analyzeVerb, conjugatePresent, pluralizeNoun } from './morphology.ts'
+export { validateFrenchText, expectedArticle, articleForms } from './validators.ts'
+export { explainFrenchIssue } from './explanations.ts'
+export { nouns, adjectives, subjectPronouns } from './lexicon.ts'
+export { grammar } from './grammar.ts'
+export { syntax } from './syntax.ts'

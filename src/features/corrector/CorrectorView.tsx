@@ -57,7 +57,7 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   const current = workspaces.find((item) => item.id === languageId) ?? workspace
   const engine = getLanguageEngine(current.id)
   const capabilities = engine.getCapabilities(current.variantId)
-  const deepSupported = current.id === 'it' || current.id === 'de' || current.id === 'pt-BR' || current.id === 'en'
+  const deepSupported = current.id === 'it' || current.id === 'de' || current.id === 'pt-BR' || current.id === 'en' || current.id === 'fr'
 
   const [text, setText] = useState('')
   const [rules, setRules] = useState<RuleReview | null>(null)
@@ -96,7 +96,7 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   async function runDeep(source: string) {
     if (!deepSupported) return
     setDeepBusy(true)
-    try { setDeep(await deepReview(source, current.id as 'it' | 'de' | 'pt-BR' | 'en', { dictated: fromDictation })) } finally { setDeepBusy(false) }
+    try { setDeep(await deepReview(source, current.id as 'it' | 'de' | 'pt-BR' | 'en' | 'fr', { dictated: fromDictation })) } finally { setDeepBusy(false) }
   }
 
   async function submit() {

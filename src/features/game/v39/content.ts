@@ -3,14 +3,14 @@ import { getBaseLanguage } from '../../onboarding/baseLanguage.ts'
 import rawVocabulary from '../content/vocabulary-v39.json' with { type: 'json' }
 import type { LanguageId, RegionalVariantId, VocabularyGameMode } from '../../languages/types.ts'
 
-export type V39LanguageKey = 'es' | 'en' | 'de' | 'it' | 'pt'
+export type V39LanguageKey = 'es' | 'en' | 'de' | 'it' | 'pt' | 'fr'
 export type V39Lexeme = Readonly<{
   id: string
   difficulty: 1 | 2 | 3 | 4 | 5
 } & Record<V39LanguageKey, Readonly<{ word: string; definition: string; example: string; synonym: string; antonym: string }>>>
 
 export const vocabularyV39 = rawVocabulary as readonly V39Lexeme[]
-export const languageKey: Readonly<Record<LanguageId, V39LanguageKey>> = Object.freeze({ 'es-AR': 'es', en: 'en', de: 'de', it: 'it', 'pt-BR': 'pt' })
+export const languageKey: Readonly<Record<LanguageId, V39LanguageKey>> = Object.freeze({ 'es-AR': 'es', en: 'en', de: 'de', it: 'it', 'pt-BR': 'pt', fr: 'fr' })
 
 export const worldNames = Object.freeze([
   { id: 'forest', title: 'Bosque inicial', levelStart: 1, levelEnd: 12, icon: '🌲' },

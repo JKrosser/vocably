@@ -92,17 +92,36 @@ const labels = {
     explanation: 'Explicação', noCoverage: 'Sem cobertura para esta resposta.', move: 'Avançando', mapHint: 'Escolha uma casa disponível. O próximo nível é liberado ao superar o anterior.',
     firstWinOnly: 'As recompensas de cada nível só podem ser recebidas uma vez.', source: 'Vocabulário herdado de Vocabulary Personal v3.9.',
   },
+  fr: {
+    adventure: 'Aventure', selectLanguage: 'Choisis une langue', selectVariant: 'Variante régionale', board: 'Ton parcours', world: 'Monde',
+    level: 'Niveau', completed: 'réussi', locked: 'Verrouillé', available: 'Disponible', boss: 'BOSS', freePractice: 'Entraînement libre',
+    chooseMode: 'Choisis un mode de jeu', startPractice: 'Commencer l’entraînement', characters: 'Choisis ton personnage', selected: 'Choisi',
+    startLevel: 'Jouer le niveau', abandon: 'Abandonner', lockedByRun: 'Une partie est en cours : reprends-la ou abandonne-la (tout en haut) pour choisir un autre mode ou une autre capacité.', resume: 'Reprendre la partie', retry: 'Refaire le niveau', returnMap: 'Retour à la carte', check: 'Vérifier',
+    next: 'Suivant', continue: 'Continuer', answer: 'Ta réponse', tapLetters: 'Touche les lettres dans l’ordre', clear: 'Effacer',
+    useSkill: 'Utiliser la capacité', skillUsed: 'Capacité utilisée', listen: 'Écouter la prononciation', translation: 'Voir la traduction',
+    translateTo: 'Traduire en', translationPending: 'Aucune traduction n’est enregistrée pour cette forme.',
+    correct: 'Bravo !', incorrect: 'Mauvaise réponse.', notEvaluable: 'Cette réponse n’a pas pu être évaluée avec le vocabulaire enregistré.',
+    pass: 'Niveau réussi !', fail: 'Pas encore', required: 'Il faut atteindre l’objectif de bonnes réponses et garder au moins une vie.',
+    accuracy: 'Précision', lives: 'Vies', rewards: 'Récompenses', experience: 'Expérience', coins: 'Pièces', stars: 'Étoiles',
+    streak: 'Série', knownWords: 'Mots connus', practiceStats: 'Résultats', sound: 'Effets', music: 'Musique',
+    academic: 'Défi académique · es-AR A1', academicText: 'La leçon et le jeu enregistrent leur progression séparément.',
+    noVoice: 'La synthèse vocale n’est pas disponible dans ce navigateur.', bossIntro: 'Un gardien bloque le chemin !',
+    saved: 'Enregistré sur cet appareil', saveError: 'Impossible d’enregistrer ; l’activité reste à l’écran.',
+    explanation: 'Explication', noCoverage: 'Pas de couverture pour cette réponse.', move: 'En route', mapHint: 'Choisis une case disponible. Le niveau suivant s’ouvre quand tu réussis le précédent.',
+    firstWinOnly: 'Les récompenses d’un niveau ne se gagnent qu’une fois.', source: 'Vocabulaire repris de Vocabulary Personal v3.9.',
+  },
 } as const
 
 export type GameUiKey = keyof typeof labels.es
 export function gameUi(languageId: LanguageId): Readonly<Record<GameUiKey, string>> { return labels[languageKey[languageId]] }
 
 const languageNames: Readonly<Record<keyof typeof labels, Readonly<Record<keyof typeof labels, string>>>> = {
-  es: { es: 'español', en: 'inglés', de: 'alemán', it: 'italiano', pt: 'portugués' },
-  en: { es: 'Spanish', en: 'English', de: 'German', it: 'Italian', pt: 'Portuguese' },
-  de: { es: 'Spanisch', en: 'Englisch', de: 'Deutsch', it: 'Italienisch', pt: 'Portugiesisch' },
-  it: { es: 'spagnolo', en: 'inglese', de: 'tedesco', it: 'italiano', pt: 'portoghese' },
-  pt: { es: 'espanhol', en: 'inglês', de: 'alemão', it: 'italiano', pt: 'português' },
+  es: { es: 'español', en: 'inglés', de: 'alemán', it: 'italiano', pt: 'portugués', fr: 'francés' },
+  en: { es: 'Spanish', en: 'English', de: 'German', it: 'Italian', pt: 'Portuguese', fr: 'French' },
+  de: { es: 'Spanisch', en: 'Englisch', de: 'Deutsch', it: 'Italienisch', pt: 'Portugiesisch', fr: 'Französisch' },
+  it: { es: 'spagnolo', en: 'inglese', de: 'tedesco', it: 'italiano', pt: 'portoghese', fr: 'francese' },
+  pt: { es: 'espanhol', en: 'inglês', de: 'alemão', it: 'italiano', pt: 'português', fr: 'francês' },
+  fr: { es: 'espagnol', en: 'anglais', de: 'allemand', it: 'italien', pt: 'portugais', fr: 'français' },
 }
 const wrongLanguage: Readonly<Record<keyof typeof labels, string>> = {
   es: '«{word}» es {other}. Acá se pide la palabra en {target}.',
@@ -110,6 +129,7 @@ const wrongLanguage: Readonly<Record<keyof typeof labels, string>> = {
   de: '„{word}“ ist {other}. Gesucht ist das Wort auf {target}.',
   it: '«{word}» è {other}. Qui serve la parola in {target}.',
   pt: '«{word}» é {other}. Aqui a resposta é em {target}.',
+  fr: '« {word} » est un mot en {other}. Ici, on attend le mot en {target}.',
 }
 const unknownWord: Readonly<Record<keyof typeof labels, string>> = {
   es: '«{word}» no está entre las palabras de este juego en {target}. Revisá cómo está escrita o probá con otra.',
@@ -117,6 +137,7 @@ const unknownWord: Readonly<Record<keyof typeof labels, string>> = {
   de: '„{word}“ gehört nicht zu den Wörtern dieses Spiels auf {target}. Prüfe die Schreibweise oder versuch ein anderes.',
   it: '«{word}» non è tra le parole di questo gioco in {target}. Controlla come è scritta o provane un’altra.',
   pt: '«{word}» não está entre as palavras deste jogo em {target}. Confira a grafia ou tente outra.',
+  fr: '« {word} » ne fait pas partie des mots de ce jeu en {target}. Vérifie l’orthographe ou essaie un autre mot.',
 }
 
 /**
@@ -129,6 +150,6 @@ export function explainUnknownAnswer(languageId: LanguageId, word: string, other
   return template.replace('{word}', word.trim()).replace('{other}', other ? names[languageKey[other]] : '').replace('{target}', names[key])
 }
 
-const dontKnow: Readonly<Record<keyof typeof labels, string>> = { es: 'No la sé · ver la respuesta', en: 'I don’t know · show the answer', de: 'Weiß ich nicht · Lösung zeigen', it: 'Non lo so · mostra la risposta', pt: 'Não sei · ver a resposta' }
+const dontKnow: Readonly<Record<keyof typeof labels, string>> = { es: 'No la sé · ver la respuesta', en: 'I don’t know · show the answer', de: 'Weiß ich nicht · Lösung zeigen', it: 'Non lo so · mostra la risposta', pt: 'Não sei · ver a resposta', fr: 'Je ne sais pas · voir la réponse' }
 /** Texto del botón para rendirse en una pregunta de escribir. */
 export function dontKnowLabel(languageId: LanguageId): string { return dontKnow[languageKey[languageId]] }

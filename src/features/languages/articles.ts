@@ -8,7 +8,7 @@ import type { LanguageId } from './types.ts'
 export type ArticleLanguage = Exclude<LanguageId, 'en'>
 export type Gender = 'm' | 'f' | 'n'
 
-export const articleLanguages: readonly ArticleLanguage[] = ['es-AR', 'de', 'it', 'pt-BR']
+export const articleLanguages: readonly ArticleLanguage[] = ['es-AR', 'de', 'it', 'pt-BR', 'fr']
 export const hasArticles = (id: LanguageId): id is ArticleLanguage => id !== 'en'
 
 /** Artículos determinados que pueden ir delante del sustantivo, en el orden en que se muestran como opciones. */
@@ -17,6 +17,7 @@ export const definiteArticles: Readonly<Record<ArticleLanguage, readonly string[
   de: ['der', 'die', 'das'],
   it: ['il', 'lo', "l'", 'la', 'i', 'gli', 'le'],
   'pt-BR': ['o', 'a', 'os', 'as'],
+  fr: ['le', 'la', "l'", 'les'],
 })
 
 const apostrophes = /[’`´]/gu
@@ -25,7 +26,7 @@ const apostrophes = /[’`´]/gu
 export function splitArticle(languageId: LanguageId, text: string): { article: string; noun: string } {
   const clean = text.normalize('NFC').trim().replace(apostrophes, "'").replace(/\s+/gu, ' ')
   if (!hasArticles(languageId)) return { article: '', noun: clean }
-  if (languageId === 'it' && /^l'/iu.test(clean)) return { article: "l'", noun: clean.slice(2).trim() }
+  if ((languageId === 'it' || languageId === 'fr') && /^l'/iu.test(clean)) return { article: "l'", noun: clean.slice(2).trim() }
   const [first = '', ...rest] = clean.split(' ')
   if (rest.length && definiteArticles[languageId].includes(first.toLocaleLowerCase())) return { article: first.toLocaleLowerCase(), noun: rest.join(' ') }
   return { article: '', noun: clean }
@@ -40,6 +41,13 @@ export function readArticle(languageId: ArticleLanguage, article: string, noun: 
       : article === 'os' ? { gender: 'm', plural: true } : article === 'as' ? { gender: 'f', plural: true } : undefined
     case 'de': return article === 'der' ? { gender: 'm', plural: false } : article === 'das' ? { gender: 'n', plural: false }
       : article === 'die' ? { gender: 'f', plural } : undefined
+    case 'fr': {
+      if (article === 'le') return { gender: 'm', plural: false }
+      if (article === 'la') return { gender: 'f', plural: false }
+      // «l'» y «les» no dicen el género: sale de la lista de femeninas.
+      if (article === "l'" || article === 'les') return { gender: frenchFeminine.has(noun.toLocaleLowerCase('fr')) ? 'f' : 'm', plural: article === 'les' }
+      return undefined
+    }
     case 'it': {
       if (article === 'il' || article === 'lo') return { gender: 'm', plural: false }
       if (article === 'la') return { gender: 'f', plural: false }
@@ -64,10 +72,26 @@ export function italianOnset(noun: string): 'vowel' | 'special' | 'consonant' {
   return 'consonant'
 }
 
+/**
+ * Francés: femeninas que van con «l'» o «les» en «Temas», donde el artículo no muestra el género.
+ * Las demás con «l'» o «les» son masculinas.
+ */
+export const frenchFeminine: ReadonlySet<string> = new Set([
+  'orange', 'eau', 'huile', 'aubergine', 'assiette', 'armoire', 'école', 'église', 'île', 'oreille', 'épaule', 'herbe', 'étoile', 'horloge', 'ambulance',
+  'abeille', 'araignée', 'autruche', 'usine', 'université', 'épicerie', 'avocate', 'infirmière', 'écharpe', 'ampoule', 'éponge', 'enveloppe', 'étagère', 'entrée',
+  'arachide', 'olive', 'omelette', 'addition', 'agrafeuse', 'aquarelle', 'ancre', 'antenne', 'auberge', 'affiche', 'aile', 'algue', 'eau gazeuse', 'heure', 'histoire',
+  'cerises', 'fraises', 'pommes', 'myrtilles', 'lunettes', 'chaussures', 'chaussettes', 'bottes', 'baskets', 'sandales', 'lentilles', 'pâtes', 'frites', 'tongs', 'jumelles', 'ciseaux',
+])
+/** Palabras con h aspirada: no se apostrofan (le haricot, la hache, le homard). */
+export function frenchAspiratedH(noun: string): boolean {
+  return /^(haricot|hache|homard|hamburger|hamac|hibou|hérisson|héros|haie|hall|hanche|hangar|hasard|hauteur|honte|housse|huit|hockey|hotte|hublot|hamster|harpe|hutte|hêtre)/iu.test(noun)
+}
+
 /** Artículo indeterminado («un», «eine», «uma»…) para mostrar junto al determinado. Vacío si no existe (plural). */
 export function indefiniteArticle(languageId: ArticleLanguage, gender: Gender, plural: boolean, noun: string): string {
-  if (plural) return languageId === 'es-AR' ? (gender === 'f' ? 'unas' : 'unos') : languageId === 'pt-BR' ? (gender === 'f' ? 'umas' : 'uns') : ''
+  if (plural) return languageId === 'es-AR' ? (gender === 'f' ? 'unas' : 'unos') : languageId === 'pt-BR' ? (gender === 'f' ? 'umas' : 'uns') : languageId === 'fr' ? 'des' : ''
   switch (languageId) {
+    case 'fr': return gender === 'f' ? 'une' : 'un'
     case 'es-AR': return gender === 'f' && !feminineWithEl(noun) ? 'una' : 'un'
     case 'pt-BR': return gender === 'f' ? 'uma' : 'um'
     case 'de': return gender === 'f' ? 'eine' : 'ein'
@@ -118,6 +142,16 @@ export function articleReason(languageId: ArticleLanguage, article: string, noun
       if (article === 'el' && /ma$/u.test(word) && !/^(cama|forma|goma|llama|pluma|rama|broma|lima|calma|crema|toma)$/u.test(word)) return 'Muchas terminadas en -ma que vienen del griego son masculinas: el problema, el idioma.'
       if (article === 'la' && word.endsWith('a')) return 'Termina en -a: casi siempre femenina.'
       if (article === 'el' && word.endsWith('o')) return 'Termina en -o: casi siempre masculina.'
+      return ''
+    }
+    case 'fr': {
+      const feminine = frenchFeminine.has(word)
+      if (article === "l'") return `Empieza con vocal o con h muda: «le» y «la» se apostrofan y quedan «l'». Es ${feminine ? 'femenina: une' : 'masculina: un'} ${noun}.`
+      if (article === 'les') return 'En plural el artículo es siempre «les», para masculino y femenino. Delante de vocal se liga: les‿oranges.'
+      if (frenchAspiratedH(noun)) return 'Empieza con h aspirada: no se apostrofa ni se liga (le haricot, les haricots).'
+      if (article === 'la' && /(tion|sion|té|ure|ette|ence|ance|ie|ade|ude)$/u.test(word) && !/^(lycée|musée|incendie|génie|parapluie)$/u.test(word)) return 'Las terminadas en -tion, -sion, -té, -ure, -ette, -ence, -ance e -ie son casi siempre femeninas: la.'
+      if (article === 'le' && /(ment|age|eau|isme|oir|ier|in|on|et)$/u.test(word)) return 'Las terminadas en -ment, -age, -eau, -isme, -oir, -ier, -et y la mayoría en -in y -on son masculinas: le.'
+      if (article === 'la' && word.endsWith('e')) return 'Muchas terminadas en -e muda son femeninas, aunque hay excepciones (le fromage, le musée).'
       return ''
     }
     case 'pt-BR': {
@@ -201,6 +235,21 @@ export const articleGuides: Readonly<Record<ArticleLanguage, ArticleGuide>> = Ob
       { title: 'Siempre femeninas', text: 'Las terminadas en -ção, -são, -dade y -gem.', examples: 'a canção · a cidade · a viagem' },
       { title: 'Distinto que en español', text: 'Algunas palabras cambian de género. Conviene memorizarlas.', examples: 'o leite (la leche) · o sal (la sal) · a ponte (el puente) · a árvore (el árbol)' },
       { title: 'En Brasil va con nombres', text: 'En el habla de Brasil es común usar artículo delante de nombres propios y posesivos.', examples: 'o João chegou · a minha casa' },
+    ],
+  },
+  fr: {
+    title: 'Le, la, l\', les',
+    tables: [
+      { caption: 'Artículos', columns: ['', 'Masculino', 'Femenino', 'Plural'], rows: [['Definido', 'le', 'la', 'les'], ['Delante de vocal o h muda', "l'", "l'", 'les'], ['Indefinido', 'un', 'une', 'des'], ['Partitivo (algo de)', 'du', 'de la', 'des']] },
+      { caption: 'Contracciones (obligatorias)', columns: ['', 'le', 'la', "l'", 'les'], rows: [['à', 'au', 'à la', "à l'", 'aux'], ['de', 'du', 'de la', "de l'", 'des']] },
+    ],
+    rules: [
+      { title: 'Aprendé la palabra con su artículo', text: 'En francés la terminación casi nunca suena: el género se aprende con la palabra. Con «l’» no se nota, así que memorizala con «un» o «une».', examples: 'le pain · la pomme · une orange · un œuf' },
+      { title: 'Delante de vocal: l\'', text: '«le» y «la» pierden la vocal delante de vocal o de h muda. Con h aspirada no: le haricot, la hache.', examples: "l'eau · l'homme · l'hôpital · le hibou" },
+      { title: 'Casi siempre femeninas', text: 'Las terminadas en -tion, -sion, -té, -ure, -ette, -ence, -ance e -ie.', examples: 'la nation · la liberté · la voiture · la chaussette' },
+      { title: 'Casi siempre masculinas', text: 'Las terminadas en -ment, -age, -eau, -isme, -oir e -ier.', examples: 'le moment · le fromage · le bateau · le miroir · le cahier' },
+      { title: 'Contracciones obligatorias', text: '«à le» y «de le» no existen: se dice «au» y «du». En plural, «aux» y «des».', examples: 'je vais au marché · le prix du pain · aux enfants' },
+      { title: 'Distinto que en español', text: 'Algunas cambian de género respecto al español. Conviene memorizarlas.', examples: 'le lait (la leche) · la mer (el mar) · le nez (la nariz) · la dent (el diente) · le lit' },
     ],
   },
 })
