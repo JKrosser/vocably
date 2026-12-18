@@ -63,9 +63,9 @@ export function ExpressionsView({ workspace, onUpdateVocabulary }: Props) {
               </button>
             </div>
             <div className="word-details">
-              {open && <p className="word-definition">{item.meaning}</p>}
+              {open && <p className="word-definition" lang={workspace.id === 'es-AR' ? 'en' : undefined}>{item.meaning}</p>}
               <p className="word-example" lang={workspace.variantId}>«{item.example}»<button type="button" onClick={() => speak(item.example)} aria-label="Escuchar el ejemplo">♫</button></p>
-              {open && <p className="word-example-translation"><small>En rioplatense:</small> {item.exampleEs}</p>}
+              {open && <p className="word-example-translation"><small>{workspace.id === 'es-AR' ? 'En inglés:' : 'En rioplatense:'}</small> {item.exampleEs}</p>}
               {open && item.note && <p className="expression-note">ⓘ {item.note}</p>}
             </div>
             <div className="word-actions is-single">
