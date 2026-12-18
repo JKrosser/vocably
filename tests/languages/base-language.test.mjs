@@ -26,7 +26,7 @@ test('no se deja como idioma de estudio el propio idioma base', () => {
   assert.equal(studyLanguageFor('de', 'es-AR'), 'de')
 })
 
-test('los cinco idiomas tienen todos los textos de la pantalla de bienvenida', () => {
-  assert.equal(baseLanguageOrder.length, 5)
+test('los seis idiomas tienen todos los textos de la pantalla de bienvenida', () => {
+  assert.equal(baseLanguageOrder.length, 6)
   for (const id of baseLanguageOrder) for (const key of ['name', 'code', 'title', 'hint', 'confirm', 'later']) assert.ok(baseLanguageCopy[id][key].length > 1, `${id}.${key}`)
 })

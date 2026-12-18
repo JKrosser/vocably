@@ -7,10 +7,10 @@ import { ROWS_C } from '../src/i18n/dict-c.ts'
 
 const rows = (ROWS_A + '\n' + ROWS_B + '\n' + ROWS_C).split('\n').filter((line) => line.trim())
 
-test('cada fila del diccionario tiene los cinco idiomas completos', () => {
+test('cada fila del diccionario tiene los seis idiomas completos', () => {
   for (const row of rows) {
     const cells = row.split(' || ')
-    assert.equal(cells.length, 5, row.slice(0, 50))
+    assert.equal(cells.length, 6, row.slice(0, 50))
     for (const cell of cells) assert.ok(cell.trim().length > 0, row.slice(0, 50))
   }
   assert.ok(rows.length > 350)
@@ -27,5 +27,8 @@ test('traduce textos fijos, variables, mayúsculas y conserva los espacios', () 
   assert.equal(t('PALABRAS · ESPAÑOL RIOPLATENSE', 'it'), 'PAROLE · SPAGNOLO RIOPLATENSE')
   assert.equal(t('Guardadas · ', 'pt'), 'Guardadas · ')
   assert.equal(t(' Cerrar ', 'pt'), ' Fechar ')
+  assert.equal(t('Traductor', 'fr'), 'Traducteur')
+  assert.equal(t('3 lecciones completadas', 'fr'), '3 leçons terminées')
+  assert.equal(t('PALABRAS · ESPAÑOL RIOPLATENSE', 'fr'), 'MOTS · ESPAGNOL RIOPLATENSE')
   assert.equal(t('una frase cualquiera del usuario', 'en'), 'una frase cualquiera del usuario')
 })

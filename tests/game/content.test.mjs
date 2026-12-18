@@ -33,7 +33,7 @@ test('una palabra escrita en otro idioma se explica en vez de decir solo «no ev
 test('el intruso siempre tiene 4 opciones distintas y nunca la palabra de la consigna', async () => {
   const { buildV39Question } = await import('../../src/features/game/v39/questions.ts')
   const { vocabularyV39 } = await import('../../src/features/game/v39/content.ts')
-  for (const languageId of ['es-AR', 'en', 'de', 'it', 'pt-BR']) for (const item of vocabularyV39) {
+  for (const languageId of ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr']) for (const item of vocabularyV39) {
     const question = buildV39Question(item, 'intruder', languageId)
     const texts = question.options.map((option) => option.text.trim().toLocaleLowerCase())
     assert.equal(new Set(texts).size, 4, item.id + ' ' + languageId)

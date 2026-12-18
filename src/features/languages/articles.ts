@@ -77,10 +77,14 @@ export function italianOnset(noun: string): 'vowel' | 'special' | 'consonant' {
  * Las demás con «l'» o «les» son masculinas.
  */
 export const frenchFeminine: ReadonlySet<string> = new Set([
-  'orange', 'eau', 'huile', 'aubergine', 'assiette', 'armoire', 'école', 'église', 'île', 'oreille', 'épaule', 'herbe', 'étoile', 'horloge', 'ambulance',
-  'abeille', 'araignée', 'autruche', 'usine', 'université', 'épicerie', 'avocate', 'infirmière', 'écharpe', 'ampoule', 'éponge', 'enveloppe', 'étagère', 'entrée',
-  'arachide', 'olive', 'omelette', 'addition', 'agrafeuse', 'aquarelle', 'ancre', 'antenne', 'auberge', 'affiche', 'aile', 'algue', 'eau gazeuse', 'heure', 'histoire',
-  'cerises', 'fraises', 'pommes', 'myrtilles', 'lunettes', 'chaussures', 'chaussettes', 'bottes', 'baskets', 'sandales', 'lentilles', 'pâtes', 'frites', 'tongs', 'jumelles', 'ciseaux',
+  'abeille', 'addition', 'affiche', 'agrafeuse', 'aiguille', 'aile', 'algue', 'ambulance', 'ampoule', 'ancre', 'antenne', 'aquarelle', 'arachide',
+  'araignée', 'armoire', 'assiette', 'auberge', 'aubergine', 'autruche', 'avocate', 'baguettes', 'baskets', 'bottes', 'cacahuètes', 'cartes',
+  'cerises', 'chaussettes', 'chaussures', 'chaussures de randonnée', 'ciseaux', 'crevettes frites', 'crêpes', 'eau', 'eau gazeuse', 'empanada',
+  'empreintes de pas', 'enceinte', 'entrée', 'enveloppe', 'escalade', 'fraises', 'frites', 'gouttes', 'herbe', 'heure', 'histoire', 'horloge',
+  'huile', 'imprimante', 'infirmière', 'invitation', 'jumelles', 'lentilles', 'lunettes', 'lunettes de soleil', 'lèvres', 'myrtilles', 'olive',
+  'omelette', 'orange', 'oreille', 'paumes des mains', 'pommes', 'pâtes', 'sandales', 'toilettes', 'tongs', 'université', 'urne', 'usine', 'écharpe',
+  'échelle', 'école', 'église', 'épaule', 'épicerie', 'épingle à nourrice', 'éponge', 'éprouvette', 'équerre', 'équitation', 'étagère', 'étiquette',
+  'étoile', 'étoile filante', 'île',
 ])
 /** Palabras con h aspirada: no se apostrofan (le haricot, la hache, le homard). */
 export function frenchAspiratedH(noun: string): boolean {

@@ -37,7 +37,7 @@ function shuffle<T>(items: readonly T[]): T[] {
 
 export function ArticleLabView({ workspace }: Props) {
   if (!hasArticles(workspace.id)) return <div className="content-view tense-lab">
-    <section className="tense-lab-card"><h3>El inglés no tiene género</h3><p className="tense-note">Siempre es «the», y «a» o «an» según el sonido con que empieza la palabra: a banana, an apple, an hour. Elegí alemán, italiano, portugués o español para usar el taller.</p></section>
+    <section className="tense-lab-card"><h3>El inglés no tiene género</h3><p className="tense-note">Siempre es «the», y «a» o «an» según el sonido con que empieza la palabra: a banana, an apple, an hour. Elegí alemán, italiano, portugués, francés o español para usar el taller.</p></section>
   </div>
   return <ArticleLab key={workspace.id} languageId={workspace.id} variant={workspace.variantId} />
 }

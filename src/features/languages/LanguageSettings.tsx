@@ -18,6 +18,8 @@ export function LanguageSettings({ workspace, onClose, onSelectVariant }: Props)
       ? 'Alemán: cursos de A1 a B2, corrector por reglas con revisión de Claude, seis tiempos verbales, expresiones y traductor.'
       : workspace.id === 'pt-BR'
         ? 'Portugués de Brasil: cursos de A1 a B2, corrector por reglas con revisión de Claude, seis tiempos verbales, expresiones y traductor.'
+        : workspace.id === 'fr'
+          ? 'Francés: cursos de A1 a B2, corrector por reglas con revisión de Claude, seis tiempos verbales, artículos, expresiones y traductor.'
         : workspace.id === 'en'
           ? 'Inglés: cursos de A1 a B2, corrector por reglas con revisión de Claude, seis tiempos verbales, expresiones y traductor.'
           : workspace.id === 'es-AR'

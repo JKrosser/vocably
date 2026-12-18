@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { languageEngines, getEngineForVariant } from '../../src/features/languages/engines/registry.ts'
 
 test('each language identity has its own engine and the two English locales share that engine', () => {
-  const ids = ['es-AR', 'en', 'de', 'it', 'pt-BR']
+  const ids = ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr']
   const instances = ids.map((id) => languageEngines[id])
-  assert.equal(new Set(instances).size, 5)
+  assert.equal(new Set(instances).size, 6)
   assert.equal(getEngineForVariant('en-US'), languageEngines.en)
   assert.equal(getEngineForVariant('en-GB'), languageEngines.en)
   assert.equal(getEngineForVariant('en-US'), getEngineForVariant('en-GB'))
