@@ -1,6 +1,6 @@
 # Vocably
 
-**A language-practice app for Spanish speakers learning Italian, English, German or Portuguese, built with Claude Code.**
+**A language-practice app for Spanish speakers learning Italian, English, German, Portuguese or French, built with Claude Code.**
 
 **Try it:** https://jkrosser.github.io/vocably/ (no sign-up; pick *English* on the first screen)
 
@@ -25,7 +25,7 @@ The next step is grounding more of the content in grammar references and study b
 
 ## What to try in 60 seconds
 
-1. **4-register translator.** Tap an example sentence. You get it in Italian, English, German and Portuguese, each in four registers: slang, chat, neutral and formal, with a pronunciation hint written for Spanish speakers. This calls Claude live.
+1. **4-register translator.** Tap an example sentence. You get it in Italian, English, German, Portuguese and French, each in four registers: slang, chat, neutral and formal, with a pronunciation hint written for Spanish speakers. This calls Claude live.
 2. **Adventure.** A map with levels and bosses to practice vocabulary.
 3. **Level test.** Up to 20 questions to place you between A1 and B2.
 
