@@ -4,7 +4,7 @@ import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
 import { displayLanguageName } from '../languages/storage.ts'
 import { languageKey, vocabularyV39, type V39Lexeme } from '../game/v39/content.ts'
 import { germanArticle } from '../languages/engines/de/correction.ts'
-import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
+import { hasPhonetics, phonetics, phoneticsHint } from '../languages/phonetics.ts'
 import { TopicsView } from './TopicsView.tsx'
 import { ExpressionsView } from './ExpressionsView.tsx'
 import './words.css'
@@ -89,8 +89,8 @@ export function WordFeedView({ workspace, workspaces, onUpdateVocabulary }: Prop
   }
   function reveal(id: string) { setRevealed((previous) => new Set(previous).add(id)) }
 
-  // La fonética se escribe con la ortografía rioplatense: se muestra cuando la traducción es al español.
-  const showPhonetics = targetId === 'es-AR' && hasRioplatensePhonetics(workspace.id)
+  // La fonética se escribe con la ortografía del idioma de la traducción, que es el de la persona.
+  const showPhonetics = hasPhonetics(workspace.id, targetId)
   const targetKey = languageKey[targetId]
   const target = workspaces.find((item) => item.id === targetId)
   const learnedCount = progress.knownWordIds.length
@@ -126,7 +126,7 @@ export function WordFeedView({ workspace, workspaces, onUpdateVocabulary }: Prop
             <div className="word-card-top"><span className="word-level">{levelNames[item.difficulty]}</span>{known.has(item.id) && <span className="word-known">✓ La sabés</span>}</div>
             <div className="word-main">
               <h2 lang={workspace.variantId}>{workspace.id === 'de' && germanArticle(entry.word) && <span className="word-article">{germanArticle(entry.word)} </span>}{entry.word}</h2>
-              {showPhonetics && <p className="word-phonetics" title="Cómo se lee, con la ortografía del español rioplatense (la tilde marca la sílaba tónica)">[{rioplatensePhonetics(workspace.id, (workspace.id === 'de' && germanArticle(entry.word) ? germanArticle(entry.word) + ' ' : '') + entry.word)}]</p>}
+              {showPhonetics && <p className="word-phonetics" title={phoneticsHint(targetId)}>[{phonetics(workspace.id, (workspace.id === 'de' && germanArticle(entry.word) ? germanArticle(entry.word) + ' ' : '') + entry.word, targetId)}]</p>}
               <button type="button" className="word-listen" onClick={() => speak(entry.word)} aria-label={'Escuchar ' + entry.word}>♫ Escuchar</button>
               <button type="button" className={'word-translation' + (isOpen ? ' is-open' : '')} onClick={() => reveal(item.id)} aria-expanded={isOpen}>
                 {isOpen ? <span lang={target?.variantId}>{translation.word}</span> : <span>Tocá para ver la traducción</span>}

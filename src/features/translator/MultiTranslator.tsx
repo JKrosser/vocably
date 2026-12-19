@@ -6,7 +6,8 @@ import { demoExamples, recordedTranslation } from './demoExamples.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
 import { isComplete, registerLabels, registers, translateMulti, type MultiTranslation } from '../languages/services/multiTranslation.ts'
 import { memorySize, phraseKey, recallTranslation, recentMemory, rememberTranslation, syncMemoryFromArtifact, type MemoryEntry } from '../languages/services/memory.ts'
-import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
+import { hasPhonetics, phonetics } from '../languages/phonetics.ts'
+import { getBaseLanguage } from '../onboarding/baseLanguage.ts'
 import { useDictation } from '../dictation/useDictation.ts'
 import { DictationControls } from '../dictation/DictationControls.tsx'
 import { dictationLanguageName, joinSpeech } from '../dictation/speech.ts'
@@ -132,10 +133,11 @@ export function MultiTranslator({ workspaces }: Props) {
     setTranslations(entry.translations); setOrigin('memory'); lastSource.current = entry.source
   }
   function phoneticFor(id: LanguageId, value: string, given?: string): string | undefined {
-    if (sourceId !== 'es-AR') return undefined
-    if (given) return given
-    if (!hasRioplatensePhonetics(id)) return undefined
-    const computed = rioplatensePhonetics(id, value)
+    // La pronunciación se escribe con la ortografía del idioma de la persona (el base).
+    const reader = getBaseLanguage() ?? 'es-AR'
+    if (given && reader === 'es-AR' && sourceId === 'es-AR') return given
+    if (!hasPhonetics(id, reader)) return undefined
+    const computed = phonetics(id, value, reader)
     return computed && computed.toLocaleLowerCase() !== value.toLocaleLowerCase() ? computed : undefined
   }
 
