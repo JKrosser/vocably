@@ -158,3 +158,50 @@ test('habilidades de Vira: primera letra, eco, libreta y reintento amable', asyn
   assert.equal(answerVocabularyQuestion(absorbed, 'x', 'incorrect', 't3').lives, shield.lives - 1)
   assert.equal(absorbWithShield(shield, 'correct', 't2'), undefined)
 })
+
+test('ropero de Vira: piezas por mundo, tienda con precio fijo y conjuntos viejos', async () => {
+  const { createVocabularyProgress, normalizeVocabularyProgress } = await import('../../src/features/game/v39/progression.ts')
+  const { buyCosmetic, equipCosmetic, isUnlocked, itemById, wardrobe } = await import('../../src/features/game/v39/wardrobe.ts')
+  const base = createVocabularyProgress('de')
+  assert.deepEqual(base.cosmetics, { head: 'cap', outfit: 'jacket', accessory: 'satchel' })
+  // Cada mundo tiene un conjunto completo (sombrero, ropa, accesorio) y todas las piezas tienen nombre en los 6 idiomas.
+  for (const set of ['starter', 'forest', 'mountain', 'city', 'castle']) assert.deepEqual(wardrobe.filter((item) => item.set === set).map((item) => item.slot).sort(), ['accessory', 'head', 'outfit'])
+  assert.ok(wardrobe.every((item) => Object.values(item.names).length === 6 && Object.values(item.names).every(Boolean)))
+  // Las piezas de mundo se ganan con el jefe; no se pueden poner antes.
+  assert.equal(equipCosmetic(base, 'leaf-hat'), base)
+  const forest = { ...base, completedLevels: [12] }
+  assert.ok(isUnlocked(itemById('leaf-hat'), forest))
+  assert.equal(equipCosmetic(forest, 'leaf-hat').cosmetics.head, 'leaf-hat')
+  // Tienda: sin monedas no compra; con monedas descuenta el precio exacto y equipa.
+  assert.equal(buyCosmetic(base, 'spyglass'), base)
+  const bought = buyCosmetic({ ...base, coins: 160 }, 'spyglass')
+  assert.equal(bought.coins, 10)
+  assert.deepEqual(bought.ownedCosmetics, ['spyglass'])
+  assert.equal(bought.cosmetics.accessory, 'spyglass')
+  assert.equal(buyCosmetic(bought, 'spyglass'), bought)
+  // Un guardado viejo (traveler, mage…) vuelve al conjunto inicial; lo comprado se conserva.
+  const old = normalizeVocabularyProgress({ ...JSON.parse(JSON.stringify(bought)), cosmetics: { head: 'mage', outfit: 'medic', accessory: 'spyglass' } }, 'de')
+  assert.deepEqual(old.cosmetics, { head: 'cap', outfit: 'jacket', accessory: 'spyglass' })
+  assert.deepEqual(old.ownedCosmetics, ['spyglass'])
+})
+
+test('los objetos puestos dan la habilidad y los perks', async () => {
+  const { createVocabularyProgress, normalizeVocabularyProgress, startVocabularyRun, levelCoins, bonusLives, finishVocabularyRun } = await import('../../src/features/game/v39/progression.ts')
+  const { buyCosmetic, equipCosmetic, wardrobe } = await import('../../src/features/game/v39/wardrobe.ts')
+  const base = createVocabularyProgress('fr')
+  assert.equal(base.selectedCharacterId, 'traveler')
+  assert.ok(wardrobe.filter((item) => item.slot === 'accessory').every((item) => item.skill), 'todo accesorio da una habilidad')
+  // El catalejo da «Eco» (mage); comprar y ponerlo cambia la habilidad, y se mantiene al cargar.
+  const spy = buyCosmetic({ ...base, coins: 150 }, 'spyglass')
+  assert.equal(spy.selectedCharacterId, 'mage')
+  assert.equal(normalizeVocabularyProgress(JSON.parse(JSON.stringify({ ...spy, selectedCharacterId: 'medic' })), 'fr').selectedCharacterId, 'mage')
+  // Sombrero de mundo: +5 monedas por nivel nuevo. Ropa de mundo: una vida extra.
+  const dressed = equipCosmetic(equipCosmetic({ ...base, completedLevels: [12] }, 'leaf-hat'), 'leaf-cloak')
+  assert.equal(levelCoins(base), 20)
+  assert.equal(levelCoins(dressed), 25)
+  assert.equal(bonusLives(dressed), 1)
+  const run = startVocabularyRun({ id: 'x', languageId: 'fr', variantId: 'fr-FR', kind: 'board', level: 13, mode: 'meaning', difficulty: 1, questionIds: ['v39-001'], now: 't', bonusLives: bonusLives(dressed) })
+  assert.equal(run.maxLives, 4)
+  const won = finishVocabularyRun(dressed, { ...run, correct: 1 }, { now: 't', day: '2026-12-19' })
+  assert.equal(won.progress.coins, 25)
+})

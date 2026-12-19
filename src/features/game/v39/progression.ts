@@ -1,24 +1,19 @@
 import { isVariantForLanguage } from '../../languages/catalog.ts'
-import type { CharacterCosmetics, GameCharacterId, LanguageId, RegionalVariantId, VocabularyAnswerStatus, VocabularyGameMode, VocabularyGameProgress, VocabularyRun } from '../../languages/types.ts'
+import { EXTRA_COINS, itemById, normalizeLook, perksOf, skillOf, STARTER_LOOK } from './wardrobe.ts'
+import type { LanguageId, RegionalVariantId, VocabularyAnswerStatus, VocabularyGameMode, VocabularyGameProgress, VocabularyRun } from '../../languages/types.ts'
 
 export const V39_LEVEL_COUNT = 48
 export const V39_LEVEL_MODES: readonly VocabularyGameMode[] = ['immersion', 'meaning', 'complete', 'synonym', 'memory', 'antonym', 'intruder', 'order', 'grammar', 'listening', 'scramble', 'meaning', 'conjugation']
 export const createVocabularyProgress = (languageId: LanguageId): VocabularyGameProgress => ({
   languageId, highestCompletedLevel: 0, completedLevels: [], bestStarsByLevel: {}, rewardedLevels: [],
   experience: 0, coins: 0, stars: 0, currentStreak: 0, longestStreak: 0, totalCorrect: 0, totalIncorrect: 0,
-  recordedActivityIds: [], knownWordIds: [], savedWordIds: [], selectedCharacterId: 'traveler', cosmetics: { head: 'traveler', outfit: 'traveler', accessory: 'traveler' }, skillClaimedLevels: [], reviewWordIds: [], translationTargetLanguageId: languageId === 'es-AR' ? 'en' : 'es-AR', soundEnabled: false, musicEnabled: false,
+  recordedActivityIds: [], knownWordIds: [], savedWordIds: [], selectedCharacterId: 'traveler', cosmetics: { ...STARTER_LOOK }, skillClaimedLevels: [], reviewWordIds: [], ownedCosmetics: [], translationTargetLanguageId: languageId === 'es-AR' ? 'en' : 'es-AR', soundEnabled: false, musicEnabled: false,
 })
 
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
 const nonNegative = (value: unknown, fallback = 0) => typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : fallback
 const stringIds = (value: unknown, limit = 20_000): string[] => Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === 'string').slice(0, limit))] : []
 const integerIds = (value: unknown, max: number): number[] => Array.isArray(value) ? [...new Set(value.filter((item): item is number => typeof item === 'number' && Number.isInteger(item) && item >= 1 && item <= max))] : []
-const characters: readonly GameCharacterId[] = ['traveler', 'mage', 'merchant', 'medic']
-const cosmetics = (value: unknown, fallback: GameCharacterId): CharacterCosmetics => {
-  if (!record(value)) return { head: fallback, outfit: fallback, accessory: fallback }
-  const pick = (key: keyof CharacterCosmetics) => characters.includes(value[key] as GameCharacterId) ? value[key] as GameCharacterId : fallback
-  return { head: pick('head'), outfit: pick('outfit'), accessory: pick('accessory') }
-}
 const modes: readonly VocabularyGameMode[] = ['immersion', 'meaning', 'synonym', 'antonym', 'complete', 'scramble', 'memory', 'intruder', 'order', 'grammar', 'listening', 'conjugation']
 const answerStatuses: readonly VocabularyAnswerStatus[] = ['correct', 'incorrect', 'ambiguous', 'not-evaluable']
 
@@ -54,13 +49,15 @@ function normalizeRun(value: unknown, languageId: LanguageId): VocabularyRun | u
 export function normalizeVocabularyProgress(value: unknown, languageId: LanguageId): VocabularyGameProgress {
   const empty = createVocabularyProgress(languageId)
   if (!record(value) || value.languageId !== languageId) return empty
-  const character = characters.includes(value.selectedCharacterId as GameCharacterId) ? value.selectedCharacterId as GameCharacterId : empty.selectedCharacterId
+  // La habilidad la da el accesorio puesto.
+  const look = normalizeLook(value.cosmetics)
+  const character = skillOf(look)
   const stars = record(value.bestStarsByLevel) ? Object.fromEntries(Object.entries(value.bestStarsByLevel)
     .filter(([level, count]) => Number(level) >= 1 && Number(level) <= V39_LEVEL_COUNT && typeof count === 'number')
     .map(([level, count]) => [level, Math.max(0, Math.min(3, Math.floor(count as number)))])) : {}
   const session = normalizeRun(value.activeRun, languageId)
   return {
-    ...empty, selectedCharacterId: character, cosmetics: cosmetics(value.cosmetics, character),
+    ...empty, selectedCharacterId: character, cosmetics: look,
     highestCompletedLevel: Math.min(V39_LEVEL_COUNT, nonNegative(value.highestCompletedLevel)),
     completedLevels: integerIds(value.completedLevels, V39_LEVEL_COUNT), bestStarsByLevel: stars,
     rewardedLevels: integerIds(value.rewardedLevels, V39_LEVEL_COUNT),
@@ -69,7 +66,7 @@ export function normalizeVocabularyProgress(value: unknown, languageId: Language
     ...(typeof value.lastActiveDay === 'string' ? { lastActiveDay: value.lastActiveDay } : {}),
     totalCorrect: nonNegative(value.totalCorrect), totalIncorrect: nonNegative(value.totalIncorrect),
     recordedActivityIds: stringIds(value.recordedActivityIds), knownWordIds: stringIds(value.knownWordIds), savedWordIds: stringIds(value.savedWordIds),
-    skillClaimedLevels: integerIds(value.skillClaimedLevels, V39_LEVEL_COUNT), reviewWordIds: stringIds(value.reviewWordIds, REVIEW_LIMIT),
+    skillClaimedLevels: integerIds(value.skillClaimedLevels, V39_LEVEL_COUNT), reviewWordIds: stringIds(value.reviewWordIds, REVIEW_LIMIT), ownedCosmetics: stringIds(value.ownedCosmetics, 100).filter((id) => itemById(id)?.price !== undefined),
     translationTargetLanguageId: ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr'].includes(String(value.translationTargetLanguageId)) && value.translationTargetLanguageId !== languageId ? value.translationTargetLanguageId as LanguageId : empty.translationTargetLanguageId,
     ...(session ? { activeRun: session } : {}),
     soundEnabled: value.soundEnabled === true, musicEnabled: value.musicEnabled === true,
@@ -79,9 +76,11 @@ export function normalizeVocabularyProgress(value: unknown, languageId: Language
 export function startVocabularyRun(input: Readonly<{
   id: string; languageId: LanguageId; variantId: RegionalVariantId; kind: 'board' | 'practice'; level: number | null
   mode: VocabularyGameMode; difficulty: number; questionIds: readonly string[]; now: string
+  /** Vidas extra por la ropa puesta (perk «extra-life»). */
+  bonusLives?: number
 }>, existing?: VocabularyRun): VocabularyRun {
   if (existing?.status === 'in-progress' && existing.languageId === input.languageId) return existing
-  const maxLives = input.mode === 'memory' ? 5 : 3
+  const maxLives = Math.min(5, (input.mode === 'memory' ? 5 : 3) + Math.max(0, input.bonusLives ?? 0))
   return {
     id: input.id, languageId: input.languageId, variantId: input.variantId, kind: input.kind, status: 'in-progress',
     level: input.kind === 'board' ? input.level : null, mode: input.mode, difficulty: input.difficulty,
@@ -134,6 +133,11 @@ function updateStreak(progress: VocabularyGameProgress, day: string) {
   return { ...progress, lastActiveDay: day, currentStreak, longestStreak: Math.max(progress.longestStreak, currentStreak) }
 }
 
+/** Monedas por ganar un nivel por primera vez: 20, o 25 con un sombrero que da «extra-coins». */
+export function levelCoins(progress: Pick<VocabularyGameProgress, 'cosmetics'>): number { return 20 + (perksOf(progress.cosmetics).has('extra-coins') ? EXTRA_COINS : 0) }
+/** Vidas extra que da la ropa puesta. */
+export function bonusLives(progress: Pick<VocabularyGameProgress, 'cosmetics'>): number { return perksOf(progress.cosmetics).has('extra-life') ? 1 : 0 }
+
 export function finishVocabularyRun(progress: VocabularyGameProgress, run: VocabularyRun, options: Readonly<{ now: string; day: string }>): Readonly<{ progress: VocabularyGameProgress; run: VocabularyRun }> {
   if (run.status !== 'in-progress') return { progress, run }
   const denominator = run.correct + run.incorrect
@@ -150,7 +154,7 @@ export function finishVocabularyRun(progress: VocabularyGameProgress, run: Vocab
   }
   if (progress.rewardedLevels.includes(level)) return { progress: base, run: completed }
   return {
-    progress: updateStreak({ ...base, rewardedLevels: [...progress.rewardedLevels, level], experience: progress.experience + 20, coins: progress.coins + 20, stars: progress.stars + (level % 6 === 0 ? 3 : 1) }, options.day),
+    progress: updateStreak({ ...base, rewardedLevels: [...progress.rewardedLevels, level], experience: progress.experience + 20, coins: progress.coins + levelCoins(progress), stars: progress.stars + (level % 6 === 0 ? 3 : 1) }, options.day),
     run: completed,
   }
 }
