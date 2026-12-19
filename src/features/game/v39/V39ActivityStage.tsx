@@ -24,6 +24,8 @@ type Props = {
   /** «No la sé»: se rinde en esta pregunta. */
   onGiveUp: () => void
   onUseSkill: () => void
+  /** La habilidad equipada no sirve en esta pregunta (p. ej. Libreta en una conversación). */
+  skillDisabled?: boolean
 }
 
 /** Cada palabra se puede tocar: las del vocabulario se resaltan y se traducen al instante; el resto, con Claude. */
@@ -41,7 +43,7 @@ function ClickableText({ text, languageId, onLookup, allWords = false, uniform =
 
 const nativeName: Record<string, string> = { 'es-AR': 'Español', en: 'English', de: 'Deutsch', it: 'Italiano', 'pt-BR': 'Português', fr: 'Français' }
 
-export function V39ActivityStage({ question, run, languageId, variantId, translateTo, skillHint, onDraft, onSubmit, onMemoryPair, onNext, onGiveUp, onUseSkill }: Props) {
+export function V39ActivityStage({ question, run, languageId, variantId, translateTo, skillHint, onDraft, onSubmit, onMemoryPair, onNext, onGiveUp, onUseSkill, skillDisabled = false }: Props) {
   const ui = gameUi(languageId)
   // Las ayudas (consultar y escuchar) van siempre en el idioma de la persona, no en el que estudia.
   const helpUi = gameUi(getBaseLanguage() ?? translateTo)
@@ -265,7 +267,11 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
   const missingArticle = lastAnswer?.status === 'incorrect' ? articleNote(question, lastAnswer.response, languageId) : ''
   const exampleSentence = question.mode === 'memory' || question.mode === 'conjugation' ? '' : wordById(question.itemId)?.[languageKey[languageId]].example ?? ''
   return <article ref={articleRef} className={'v39-question mode-' + question.mode + (typing ? ' is-typing' : '')}>
-    <div className="v39-question-top"><span>{questionModeLabel(question.mode, languageId)}</span><button type="button" className="v39-skill-button" onClick={() => { onUseSkill(); setUsedSkill(true) }} disabled={run.perkUsed || usedSkill || question.mode === 'memory'}>{run.perkUsed || usedSkill ? ui.skillUsed : ui.useSkill}</button></div>
+    <div className="v39-question-top"><span>{questionModeLabel(question.mode, languageId)}</span><button type="button" className="v39-skill-button" onClick={() => { onUseSkill(); setUsedSkill(true) }} disabled={run.perkUsed || usedSkill || question.mode === 'memory' || skillDisabled}>{run.perkUsed || usedSkill ? ui.skillUsed : ui.useSkill}</button></div>
+    {question.mode === 'conversation' && <div className="v39-chat" aria-label={question.speaker}>
+      {question.transcript?.map((line, index) => <div key={index} className="v39-chat-pair"><p className="v39-chat-npc"><span>{question.speaker}</span>{line.npc}</p><p className="v39-chat-you"><span>Vira</span>{line.you}</p></div>)}
+      <p className="v39-chat-speaker">{question.speaker}</p>
+    </div>}
     {secret
       ? <h2 className="v39-prompt v39-secret" aria-label="?">{[...question.prompt].map((char, index) => char === ' ' ? <i key={index} /> : <b key={index}>?</b>)}</h2>
       : <h2 className="v39-prompt"><ClickableText text={question.prompt} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords /></h2>}
@@ -275,7 +281,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
       {!secret && <button type="button" className="v39-context-button" onClick={() => void translatePrompt()}>▤ {helpUi.translation}</button>}
       <button type="button" className="v39-context-button" onClick={() => speak(question.prompt)}>♫ {helpUi.listen}</button>
     </div>
-    {question.mode === 'meaning' || question.mode === 'synonym' || question.mode === 'antonym' || question.mode === 'intruder' || question.mode === 'grammar' ? <div className="v39-options">
+    {question.mode === 'meaning' || question.mode === 'synonym' || question.mode === 'antonym' || question.mode === 'intruder' || question.mode === 'grammar' || question.mode === 'conversation' ? <div className="v39-options">
       {question.options.map((option) => <button type="button" key={option.id} className="v39-option" disabled={locked} onClick={() => onSubmit(option.text)}><ClickableText text={option.text} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords={question.mode !== 'meaning'} uniform /></button>)}
     </div> : null}
     {question.mode === 'immersion' || question.mode === 'complete' || question.mode === 'listening' || question.mode === 'conjugation' ? <div className="v39-answer-tools">

@@ -33,7 +33,7 @@ export type GameAnswer = { id: string; activityId: string; response: string; sta
 export type GameCharacterId = 'traveler' | 'mage' | 'merchant' | 'medic'
 /** Piezas puestas, por id del ropero de Vira (wardrobe.tsx). */
 export type CharacterCosmetics = { head: string; outfit: string; accessory: string }
-export type VocabularyGameMode = 'immersion' | 'meaning' | 'synonym' | 'antonym' | 'complete' | 'scramble' | 'memory' | 'intruder' | 'order' | 'grammar' | 'listening' | 'conjugation'
+export type VocabularyGameMode = 'immersion' | 'meaning' | 'synonym' | 'antonym' | 'complete' | 'scramble' | 'memory' | 'intruder' | 'order' | 'grammar' | 'listening' | 'conjugation' | 'conversation'
 export type VocabularyAnswerStatus = 'correct' | 'incorrect' | 'ambiguous' | 'not-evaluable'
 export type VocabularyRun = {
   id: string; languageId: LanguageId; variantId: RegionalVariantId; kind: 'board' | 'practice'; status: 'in-progress' | 'completed' | 'failed'

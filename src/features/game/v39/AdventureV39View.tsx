@@ -12,7 +12,8 @@ import { characterDetails, GameCharacter, notebookCopy, skillEffectText } from '
 import { WardrobeModal } from './WardrobePanel.tsx'
 import { wardrobeCopy } from './wardrobe.ts'
 import { companionCopy, Punto, puntoLine, type PuntoMood } from './companion.tsx'
-import { buildV39Question, questionModeLabel } from './questions.ts'
+import { buildConversationQuestion, buildV39Question, questionModeLabel } from './questions.ts'
+import { conversationForLevel, conversationTurnId, isConversationId } from './conversations.ts'
 import { gameUi } from './ui.ts'
 import { PREVIEW_COINS, PREVIEW_MODE } from './preview.ts'
 import './v39.css'
@@ -94,10 +95,12 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
   const equippedPerk = progress.selectedCharacterId
   const playerLevel = Math.floor(progress.experience / 100) + 1
   const practiceTotal = progress.totalCorrect + progress.totalIncorrect
-  const currentWord = activeRun ? wordById(activeRun.questionIds[activeRun.questionIndex] ?? '') : undefined
-  const currentQuestion = useMemo(() => currentWord && activeRun
-    ? buildV39Question(currentWord, activeRun.mode, workspace.id, seededRandom(activeRun.id + ':' + currentWord.id + ':' + activeRun.mode))
-    : undefined, [currentWord?.id, activeRun?.id, activeRun?.mode, workspace.id])
+  const currentItemId = activeRun?.questionIds[activeRun.questionIndex] ?? ''
+  const currentWord = activeRun && !isConversationId(currentItemId) ? wordById(currentItemId) : undefined
+  const currentQuestion = useMemo(() => !activeRun ? undefined
+    : isConversationId(currentItemId) ? buildConversationQuestion(currentItemId, workspace.id, seededRandom(activeRun.id + ':' + currentItemId))
+    : currentWord ? buildV39Question(currentWord, activeRun.mode, workspace.id, seededRandom(activeRun.id + ':' + currentWord.id + ':' + activeRun.mode))
+    : undefined, [currentItemId, currentWord?.id, activeRun?.id, activeRun?.mode, workspace.id])
   const engine = getLanguageEngine(workspace.id)
   const engineCapabilities = engine.getCapabilities(workspace.variantId)
 
@@ -154,6 +157,16 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     }
     const difficulty = level ? difficultyForLevel(level) : 5
     const count = kind === 'board' ? questionCountForLevel(level ?? 1) : 10
+    // Jefe: los turnos de su conversación, en orden.
+    const conversation = mode === 'conversation' && level ? conversationForLevel(level) : undefined
+    if (conversation) {
+      const run = startVocabularyRun({
+        id: randomId(), languageId: workspace.id, variantId: workspace.variantId, kind, level, mode, difficulty,
+        questionIds: conversation.turns[languageKey[workspace.id]].map((_, turn) => conversationTurnId(conversation.level, turn)), now: now(), bonusLives: bonusLives(progress),
+      }, stale ? undefined : activeRun)
+      persistRun(progress, run); setMessage(''); setSkillMessage(''); setScreen('play')
+      return
+    }
     const available = (level ? wordsForLevel(level) : vocabularyV39).filter((item) => eligibleForMode(mode, item.id, workspace.id))
     if (available.length < count) {
       setMessage('Esta modalidad no tiene suficientes entradas revisadas para armar una ronda completa en este idioma.')
@@ -366,11 +379,11 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
       <div className="v39-progress-track"><span style={{ transform: `translateX(${Math.round((activeRun.questionIndex / activeRun.questionIds.length) * 100) - 100}%)` }}/></div>
       <div className="v39-progress-label"><span>{activeRun.questionIndex + 1} / {activeRun.questionIds.length}</span><span>{activeRun.kind === 'board' ? ui.level + ' ' + activeRun.level + (isBossLevel(activeRun.level ?? 0) ? ' · ' + ui.bossIntro : '') : ui.freePractice}</span></div>
       {inDungeon && <div className="v39-boss" aria-hidden="true">
-        <i className="v39-torch" /><BossFigure hurt={activeRun.questionIndex} /><i className="v39-torch" />
+        <i className="v39-torch" />{activeRun.mode === 'conversation' && conversationForLevel(activeRun.level ?? 0) ? <span key={activeRun.questionIndex} className="v39-boss-npc">{conversationForLevel(activeRun.level ?? 0)!.emoji}</span> : <BossFigure hurt={activeRun.questionIndex} />}<i className="v39-torch" />
         <div className="v39-boss-hp"><span style={{ transform: `scaleX(${1 - activeRun.questionIndex / activeRun.questionIds.length})` }} /></div>
       </div>}
       <div className={'v39-duo is-' + puntoMood} aria-live="polite"><GameCharacter cosmetics={progress.cosmetics}/><Punto mood={puntoMood}/><p className="v39-punto-bubble">{puntoLine(workspace.id, puntoMood, puntoTurn)}</p></div>
-      <V39ActivityStage key={activeRun.id + '-' + currentQuestion.id} question={currentQuestion} run={activeRun} languageId={workspace.id} variantId={activeRun.variantId} translateTo={progress.translationTargetLanguageId} skillHint={skillMessage} onDraft={saveDraft} onSubmit={submitAnswer} onMemoryPair={memoryPair} onNext={nextQuestion} onGiveUp={() => submitAnswer('', true)} onUseSkill={useSkill}/>
+      <V39ActivityStage key={activeRun.id + '-' + currentQuestion.id} question={currentQuestion} run={activeRun} languageId={workspace.id} variantId={activeRun.variantId} translateTo={progress.translationTargetLanguageId} skillHint={skillMessage} onDraft={saveDraft} onSubmit={submitAnswer} onMemoryPair={memoryPair} onNext={nextQuestion} onGiveUp={() => submitAnswer('', true)} onUseSkill={useSkill} skillDisabled={equippedPerk === 'merchant' && activeRun.mode === 'conversation'}/>
       {saveStatus === 'error' && <p className="v39-save-error" role="alert">{ui.saveError}</p>}
       <div className="v39-translation-target"><label>{ui.translateTo}<select value={progress.translationTargetLanguageId} onChange={(event) => setTranslationTarget(event.target.value as LanguageId)}>{languageProfiles.filter((profile) => profile.id !== workspace.id).map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}</select></label></div>
     </section>}
