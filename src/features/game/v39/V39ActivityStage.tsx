@@ -185,6 +185,17 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
   function clearLetters() {
     onDraft([])
   }
+  /** Saca solo la última letra o pieza puesta, para corregir sin rearmar todo. */
+  function undoLetter() {
+    if (locked || !run.draft.length) return
+    onDraft(run.draft.slice(0, -1))
+  }
+  function undoOrderPiece() {
+    if (locked || !orderedIds.length) return
+    const next = orderedIds.slice(0, -1)
+    setOrderedIds(next)
+    onDraft(next)
+  }
   function clearOrder() {
     setOrderedIds([])
     onDraft([])
@@ -224,6 +235,21 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
       if (article?.isConnected) window.requestAnimationFrame(() => article.querySelector<HTMLElement>('.v39-prompt')?.scrollIntoView({ block: 'start', behavior: 'auto' }))
     }
   }, [typing])
+  // Con teclado físico, Retroceso también borra la última letra o pieza.
+  const undoRef = useRef<() => void>(() => {})
+  useEffect(() => { undoRef.current = question.mode === 'scramble' ? undoLetter : question.mode === 'order' ? undoOrderPiece : () => {} })
+  useEffect(() => {
+    if (question.mode !== 'scramble' && question.mode !== 'order') return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Backspace' || event.repeat) return
+      const target = event.target as HTMLElement | null
+      if (target?.closest('input, textarea, select, [contenteditable]')) return
+      event.preventDefault()
+      undoRef.current()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [question.mode])
   function leaveTyping() {
     window.setTimeout(() => { if (document.activeElement !== inputRef.current) setTypingQuestionId(null) }, 220)
   }
@@ -260,7 +286,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
     {question.mode === 'scramble' ? <div className="v39-letter-game">
       <div className="v39-built-word" aria-live="polite">{run.draft.map((id) => keyLetters[Number(id)]?.text).join('')}</div>
       <div className="v39-tiles">{keyLetters.map((letter) => <button type="button" key={letter.id} className="v39-tile" disabled={locked || run.draft.includes(letter.id)} onClick={() => chooseLetter(letter.id)}>{letter.text}</button>)}</div>
-      <div className="v39-actions"><button type="button" className="v39-button secondary" onClick={clearLetters} disabled={locked}>{ui.clear}</button><button type="button" className="v39-button primary" onClick={submitScramble} disabled={locked || run.draft.length !== keyLetters.length}>{ui.check} →</button></div>
+      <div className="v39-actions"><button type="button" className="v39-button secondary" onClick={undoLetter} disabled={locked || !run.draft.length}>{ui.undoOne}</button><button type="button" className="v39-button secondary" onClick={clearLetters} disabled={locked || !run.draft.length}>{ui.clear}</button><button type="button" className="v39-button primary" onClick={submitScramble} disabled={locked || run.draft.length !== keyLetters.length}>{ui.check} →</button></div>
     </div> : null}
     {question.mode === 'memory' ? <div className="v39-memory">
       <div className="v39-memory-grid">{memoryCards.map((card) => {
@@ -273,7 +299,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
       <p className="v39-fragment-prompt">{question.prompt}</p>
       <div className="v39-built-order">{orderedIds.map((id) => question.prompt.split('  /  ')[Number(id)]).join(' ')}</div>
       <div className="v39-tiles">{question.prompt.split('  /  ').map((fragment, index) => <button type="button" key={index} className="v39-tile fragment" disabled={locked || orderedIds.includes(String(index))} onClick={() => chooseOrderPiece(String(index))}><ClickableText text={fragment} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} /></button>)}</div>
-      <div className="v39-actions"><button type="button" className="v39-button secondary" onClick={clearOrder} disabled={locked}>{ui.clear}</button><button type="button" className="v39-button primary" onClick={submitOrder} disabled={locked || orderedIds.length !== question.fragments.length}>{ui.check} →</button></div>
+      <div className="v39-actions"><button type="button" className="v39-button secondary" onClick={undoOrderPiece} disabled={locked || !orderedIds.length}>{ui.undoOne}</button><button type="button" className="v39-button secondary" onClick={clearOrder} disabled={locked || !orderedIds.length}>{ui.clear}</button><button type="button" className="v39-button primary" onClick={submitOrder} disabled={locked || orderedIds.length !== question.fragments.length}>{ui.check} →</button></div>
     </div> : null}
     {skillHint && <p className="v39-skill-hint" role="status">{skillHint}</p>}
     {statusCopy && <div className={'v39-feedback ' + (lastAnswer?.status === 'correct' ? 'correct' : lastAnswer?.status === 'incorrect' ? 'incorrect' : 'note')} role="status">
