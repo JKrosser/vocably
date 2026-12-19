@@ -2,6 +2,8 @@ import { BASE_LANGUAGE_OPEN, baseLanguageCopy, getBaseLanguage } from '../onboar
 import type { LanguageId, LanguageWorkspace, ViewId } from '../languages/types'
 import { displayLanguageName } from '../languages/storage'
 import { getLearningCourse } from '../learning/content/catalog.ts'
+import { IS_PUBLIC_DEMO } from '../languages/services/claudeAssist.ts'
+import { DemoIntro } from './DemoIntro'
 import { hasArticles } from '../languages/articles.ts'
 import './home.css'
 type Props = { workspaces: LanguageWorkspace[]; activeLanguageId: LanguageId; onSelectLanguage: (id: LanguageId) => void; onConfigureLanguage: (id: LanguageId) => void }
@@ -28,6 +30,7 @@ export function Dashboard({ workspaces, activeLanguageId, onConfigureLanguage, o
     : hasAvailableCourse ? { label: `Jugar la aventura · ${active.studyLevel}`, go: () => onNavigate('adventure') }
     : { label: 'Hacer el test de nivel', go: () => onNavigate('learning') }
   return <div className="dashboard-view">
+    {IS_PUBLIC_DEMO && <DemoIntro onNavigate={onNavigate} />}
     <section className="home-hero" aria-labelledby="home-title">
       <h1 id="home-title">¿Qué querés hacer?</h1>
       <div className="home-tools">

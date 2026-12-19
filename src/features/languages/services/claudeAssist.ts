@@ -30,6 +30,8 @@ export const VOCABLY_IN_CLAUDE = 'https://claude.ai/artifact/8ruw9Aj1FG1DEzFLQpn
 const MODEL_IDS: Readonly<Record<ApiModel, string>> = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5' }
 /** Dirección del mini servidor de demo. Se define al armar la app (variable VITE_CLAUDE_PROXY); vacía, no se usa. */
 const DEMO_PROXY = (import.meta.env?.VITE_CLAUDE_PROXY ?? '').trim()
+/** true en la demo pública: la versión armada con el mini servidor de demo. */
+export const IS_PUBLIC_DEMO = DEMO_PROXY !== ''
 /** Dirección del mini servidor (también transcribe el dictado), o '' si esta versión no lo usa. */
 export const demoProxyUrl = (): string => DEMO_PROXY
 /** Modelo de la demo pública: el económico, para que los créditos rindan. */

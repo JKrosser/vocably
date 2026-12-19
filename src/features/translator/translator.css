@@ -74,3 +74,8 @@
 .mt-phonetic{font-size:13px;line-height:1.3}
 .mt-tab{min-height:40px;font-size:15px}
 .mt-language{display:none}
+/* Demo pública: frases de ejemplo para probar el traductor con un toque. */
+.mt-examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.mt-examples span{width:100%;color:var(--muted);font-size:13px}
+.mt-examples button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font-size:14px;text-align:left}
+.mt-examples button:hover{border-color:var(--accent)}
