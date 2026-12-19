@@ -30,7 +30,6 @@ export function Dashboard({ workspaces, activeLanguageId, onConfigureLanguage, o
     : hasAvailableCourse ? { label: `Jugar la aventura · ${active.studyLevel}`, go: () => onNavigate('adventure') }
     : { label: 'Hacer el test de nivel', go: () => onNavigate('learning') }
   return <div className="dashboard-view">
-    {IS_PUBLIC_DEMO && <DemoIntro onNavigate={onNavigate} />}
     <section className="home-hero" aria-labelledby="home-title">
       <h1 id="home-title">¿Qué querés hacer?</h1>
       <div className="home-tools">
@@ -59,5 +58,6 @@ export function Dashboard({ workspaces, activeLanguageId, onConfigureLanguage, o
       <div className="home-list">{practice.filter((item) => item.view !== 'article-lab' || hasArticles(active.id)).map((item) => <button key={item.view} type="button" className="home-row" onClick={() => onNavigate(item.view)}><span className="home-row-icon" aria-hidden="true">{item.icon}</span><span><strong>{item.title}</strong><small>{item.text}</small></span><span className="home-row-go" aria-hidden="true">›</span></button>)}</div>
     </section>
     {base && <p className="base-language-line">Tu idioma base: <strong>{baseLanguageCopy[base].name}</strong><button type="button" onClick={() => window.dispatchEvent(new Event(BASE_LANGUAGE_OPEN))}>Cambiar</button></p>}
+    {IS_PUBLIC_DEMO && <DemoIntro />}
   </div>
 }
