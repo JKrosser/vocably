@@ -321,3 +321,4 @@ body.vb-dungeon .vb-top{background:#131019;border-color:#2c2634}
 .v39-shop-item{display:grid;gap:6px}
 .v39-shop-item .v39-button{min-height:40px;padding:6px 8px;font-size:13px}
 @media(max-width:620px){.v39-wardrobe{grid-template-columns:1fr}.v39-wardrobe-preview{position:static}}
+.v39-preview-note{margin:12px 0;padding:10px 14px;border:1px dashed #e8c25a;border-radius:14px;background:#2a2616;color:#ffe9a8;font-size:14px;line-height:1.4}
