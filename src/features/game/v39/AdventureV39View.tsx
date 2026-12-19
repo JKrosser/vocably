@@ -378,8 +378,8 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
       <div className="v39-play-heading"><button className="v39-text-button" type="button" onClick={leaveRun}>← {ui.returnMap}</button><div><span className="v39-eyebrow">{activeRun.kind === 'board' ? (isBossLevel(activeRun.level ?? 0) ? ui.boss : ui.level + ' ' + activeRun.level) : ui.freePractice}</span><strong>{questionModeLabel(activeRun.mode, workspace.id)}</strong></div><div className="v39-lives" aria-label={activeRun.lives + ' ' + ui.lives}>{'♥'.repeat(activeRun.lives)}<i>{'♡'.repeat(activeRun.maxLives - activeRun.lives)}</i></div></div>
       <div className="v39-progress-track"><span style={{ transform: `translateX(${Math.round((activeRun.questionIndex / activeRun.questionIds.length) * 100) - 100}%)` }}/></div>
       <div className="v39-progress-label"><span>{activeRun.questionIndex + 1} / {activeRun.questionIds.length}</span><span>{activeRun.kind === 'board' ? ui.level + ' ' + activeRun.level + (isBossLevel(activeRun.level ?? 0) ? ' · ' + ui.bossIntro : '') : ui.freePractice}</span></div>
-      {inDungeon && <div className="v39-boss" aria-hidden="true">
-        <i className="v39-torch" />{activeRun.mode === 'conversation' && conversationForLevel(activeRun.level ?? 0) ? <span key={activeRun.questionIndex} className="v39-boss-npc">{conversationForLevel(activeRun.level ?? 0)!.emoji}</span> : <BossFigure hurt={activeRun.questionIndex} />}<i className="v39-torch" />
+      {inDungeon && activeRun.mode !== 'conversation' && <div className="v39-boss" aria-hidden="true">
+        <i className="v39-torch" /><BossFigure hurt={activeRun.questionIndex} /><i className="v39-torch" />
         <div className="v39-boss-hp"><span style={{ transform: `scaleX(${1 - activeRun.questionIndex / activeRun.questionIds.length})` }} /></div>
       </div>}
       <div className={'v39-duo is-' + puntoMood} aria-live="polite"><GameCharacter cosmetics={progress.cosmetics}/><Punto mood={puntoMood}/><p className="v39-punto-bubble">{puntoLine(workspace.id, puntoMood, puntoTurn)}</p></div>

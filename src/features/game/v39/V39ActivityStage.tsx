@@ -268,11 +268,16 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
   const exampleSentence = question.mode === 'memory' || question.mode === 'conjugation' ? '' : wordById(question.itemId)?.[languageKey[languageId]].example ?? ''
   return <article ref={articleRef} className={'v39-question mode-' + question.mode + (typing ? ' is-typing' : '')}>
     <div className="v39-question-top"><span>{questionModeLabel(question.mode, languageId)}</span><button type="button" className="v39-skill-button" onClick={() => { onUseSkill(); setUsedSkill(true) }} disabled={run.perkUsed || usedSkill || question.mode === 'memory' || skillDisabled}>{run.perkUsed || usedSkill ? ui.skillUsed : ui.useSkill}</button></div>
-    {question.mode === 'conversation' && <div className="v39-chat" aria-label={question.speaker}>
-      {question.transcript?.map((line, index) => <div key={index} className="v39-chat-pair"><p className="v39-chat-npc"><span>{question.speaker}</span>{line.npc}</p><p className="v39-chat-you"><span>Vira</span>{line.you}</p></div>)}
-      <p className="v39-chat-speaker">{question.speaker}</p>
-    </div>}
-    {secret
+    {question.mode === 'conversation' && (() => {
+      // Tarjetas: el guardián con lo que dice ahora y, chiquita, la última respuesta de Vira para no perder el hilo.
+      const [avatar = '', ...name] = (question.speaker ?? '').split(' '), last = question.transcript?.at(-1)
+      return <div className="v39-talk">
+        {last && <div className="v39-talk-last"><span>{name.join(' ')}:</span> {last.npc} <b>→ Vira:</b> {last.you}</div>}
+        <div className="v39-talk-card"><span className="v39-talk-avatar" aria-hidden="true">{avatar}</span><div><strong>{name.join(' ')}</strong>
+          <h2 className="v39-prompt"><ClickableText text={question.prompt} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords /></h2></div></div>
+      </div>
+    })()}
+    {question.mode === 'conversation' ? null : secret
       ? <h2 className="v39-prompt v39-secret" aria-label="?">{[...question.prompt].map((char, index) => char === ' ' ? <i key={index} /> : <b key={index}>?</b>)}</h2>
       : <h2 className="v39-prompt"><ClickableText text={question.prompt} languageId={languageId} onLookup={(word, context) => void lookup(word, context)} allWords /></h2>}
     <p className="v39-hint">{question.hint}</p>
