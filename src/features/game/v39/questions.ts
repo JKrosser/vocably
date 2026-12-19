@@ -215,6 +215,26 @@ function uniqueDistractors(correct: string, values: readonly string[]): string[]
   return result
 }
 
+/**
+ * Opciones equivocadas de «Significado»: definiciones de palabras de la misma clase (verbo con verbo, adjetivo con
+ * adjetivo), primero las del mismo tema o de dificultad parecida, y nunca la de un sinónimo, que también sería correcta.
+ */
+function meaningDistractors(item: V39Lexeme, pool: readonly V39Lexeme[], key: V39LanguageKey, random: () => number): string[] {
+  const norm = (value: string) => value.trim().normalize('NFC').toLocaleLowerCase()
+  const entry = item[key], word = norm(entry.word), synonym = norm(entry.synonym), definition = norm(entry.definition)
+  const candidates = pool.filter((other) => {
+    const value = other[key]
+    if (other.id === item.id || !value.definition || norm(value.definition) === definition) return false
+    const otherWord = norm(value.word), otherSynonym = norm(value.synonym)
+    // Si una es sinónimo de la otra, su definición también vale: quedaría más de una respuesta correcta.
+    return otherWord !== word && otherWord !== synonym && (!otherSynonym || (otherSynonym !== word && otherSynonym !== synonym))
+  })
+  const closeness = (other: V39Lexeme) => (other.pos === item.pos ? 0 : 100)
+    + (item.topic ? (other.topic === item.topic ? 0 : 10) : Math.abs(other.difficulty - item.difficulty))
+  // Se devuelven solo las tres más cercanas: `options` mezcla lo que recibe y no respetaría el orden.
+  return uniqueDistractors(entry.definition, shuffled(candidates, random).sort((a, b) => closeness(a) - closeness(b)).map((other) => other[key].definition)).slice(0, 3)
+}
+
 function buildPairs(current: V39Lexeme, languageId: LanguageId, random: () => number): MemoryPair[] {
   const key = languageKey[languageId]
   const source = isBasicId(current.id) ? basicLexemes() : vocabularyV39
@@ -240,7 +260,7 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
   const all = pool.map((word) => word[key])
   const grammar = grammarFor(key, item.id)
   const sentence = orderFragments(entry.example)
-  const distractorDefinitions = all.filter((value) => value.word !== entry.word).map((value) => value.definition)
+  const distractorDefinitions = meaningDistractors(item, pool, key, random)
   const synonymWords = all.filter((value) => value.word !== entry.word).map((value) => value.synonym)
   const antonymWords = all.filter((value) => value.word !== entry.word).map((value) => value.antonym)
   const base = {
