@@ -1,40 +1,70 @@
 # Vocably
 
-Aplicación modular de aprendizaje y herramientas de idioma con React, TypeScript y Vite.
+**A language-practice app for Spanish speakers learning Italian, English, German, Portuguese or French, built with Claude Code.**
 
-## Identidades lingüísticas y variantes
+**Try it:** https://jkrosser.github.io/vocably/ (no sign-up; pick *English* on the first screen)
 
-Vocably conserva cinco identidades de idioma y seis configuraciones regionales:
+> Status, stated plainly: this is a **prototype**, tested by **5 testers** besides me. It is not a product with users.
 
-| Identidad / motor | Variante(s) seleccionable(s) |
-| --- | --- |
-| `es-AR` — Español rioplatense | `es-AR` |
-| `en` — Inglés | `en-US`, `en-GB` |
-| `de` — Alemán | `de-DE` |
-| `it` — Italiano | `it-IT` |
-| `pt-BR` — Portugués brasileño | `pt-BR` |
+![Vocably home screen](docs/img/home.png)
 
-Los IDs de idioma y los espacios de trabajo existentes no cambian. La variante seleccionada se guarda en `variantId` dentro de cada espacio; el inglés usa `en-US` como valor predeterminado para espacios existentes sin selección regional. Los alias, los locales previos, los módulos, los recursos y la migración `vocably.app.v1` siguen conservándose.
+## The problem
 
-## Arquitectura de motores
+I travel a lot, and I kept running into the same situation: I'd use a translator and get something that was either unreliable or not what a native speaker would actually say. Knowing the right words isn't enough if the tone is wrong.
 
-- `src/features/languages/catalog.ts` declara las cinco identidades y las seis variantes, además de sus asociaciones.
-- `src/features/languages/engines/registry.ts` registra cinco motores por identidad y resuelve variantes hacia su motor. `en-US` y `en-GB` apuntan a la misma instancia inglesa.
-- `src/features/languages/engines/contract.ts` define contratos comunes con `variantId` explícito: análisis, validación, explicación gramatical, consulta de capacidades, aprendizaje, traducción y corrección.
-- `src/features/languages/engines/<motor>/core/` separa puntos de extensión para lexicón, morfología, sintaxis, gramática, excepciones y validadores. Los esquemas comunes están en `engines/core/dataContracts.ts`.
-- `src/features/languages/engines/<motor>/regional/<locale>/` reserva extensiones regionales independientes para esas mismas categorías. `es-AR`, `it-IT`, el núcleo inglés con tablas en-US/en-GB, `pt-BR` y `de-DE` incluyen lexicones y validadores determinísticos acotados.
-- `src/features/languages/services/` sirve de límite entre la interfaz y los motores; los módulos pasan la variante seleccionada.
+## How it grew
 
-El motor `es-AR` ofrece análisis y validación determinísticos de alcance acotado, además de explicaciones y corrección segura. La fase nominal/verbal admite solo los lexemas, paradigmas y celdas declarados; su alcance está en [docs/es-ar-morphology.md](docs/es-ar-morphology.md). El motor `it-IT` analiza y valida un inventario acotado de sustantivos, artículos, adjetivos y presente indicativo, y explica hallazgos documentados; su alcance y fuentes están en [docs/it-it-engine.md](docs/it-it-engine.md). El inglés comparte su núcleo entre `en-US` y `en-GB`, con tablas regionales separadas para ortografía, vocabulario y el participio de `travel`; analiza y valida únicamente el inventario documentado de nombres, pronombres y marcos positivos de presente simple/continuo. El alcance y las fuentes están en [docs/en-engine.md](docs/en-engine.md). El motor `pt-BR` ofrece análisis, validación y explicaciones para un inventario declarado de nombres, pronombres, contracciones, presente y concordancia; sus fuentes y límites están en [docs/pt-br-engine.md](docs/pt-br-engine.md). Aprendizaje generado y traducción siguen `not-configured` en los cuatro; ni inglés ni portugués aplican corrección automática. Alemán ofrece análisis, validación y explicaciones para sustantivos y verbos registrados, artículos/pronombres en nominativo-acusativo y marcos acotados de orden de palabras; su alcance y fuentes están en [docs/de-de-engine.md](docs/de-de-engine.md). No se genera morfología para lexemas no registrados ni se activan dativo, traducción, aprendizaje o corrección automática.
+1. **Chats.** I set up AI chats where I'd send one sentence and get natural translations back in several languages. Then I realised I needed more than one version: a formal one, a more casual one, one I could paste straight into a chat. That became a single chat with fixed instructions that returned, for each of 4 languages, one version per register.
+2. **A simple web page.** Copying instructions into a chat was clumsy, so I turned it into a basic HTML page, with Claude helping me make it look good. That's the first thing I built.
+3. **Vocabulary.** I speak 5 languages, and in my experience vocabulary is what moves you forward fastest. So I added the Words section: new words with their definitions.
+4. **Pronunciation.** Reading a word isn't the same as hearing it, so I added a phonetic spelling for Spanish speakers and then a button to hear it read aloud in that language.
+5. **Courses.** To go deeper, I added courses with the basic rules of each language.
+6. **Mini-games and Adventure.** To practise every day, I added mini-games, which grew into an Adventure for each language that goes from A1 to B2, the highest level the app covers today.
 
-## Incorporar una variante regional
+The next step is grounding more of the content in grammar references and study books.
 
-1. Añadir su ID regional al tipo `RegionalVariantId` y declararla en el catálogo bajo la identidad de idioma existente.
-2. Crear el punto de extensión `regional/<locale>/` dentro del motor de ese idioma para datos o excepciones que pertenezcan solo a la variante.
-3. Asociar la variante con el mismo motor en el registro. No crear una nueva identidad ni otro espacio salvo que sea un idioma nuevo.
-4. Confirmar que el selector persiste la variante y añadir pruebas de contrato y de resolución para ella.
-5. Incorporar contenido únicamente con fuentes revisadas y pruebas específicas; no activar capacidades hasta que su implementación y datos estén completos.
+## What to try in 60 seconds
 
-## Verificación y desarrollo
+1. **4-register translator.** Tap an example sentence. You get it in Italian, English, German, Portuguese and French, each in four registers: slang, chat, neutral and formal, with a pronunciation hint written for Spanish speakers. This calls Claude live.
+2. **Adventure.** A map with levels and bosses to practice vocabulary.
+3. **Level test.** Up to 20 questions to place you between A1 and B2.
 
-`npm test` · `npm run build` · `npm run lint` · `npm run dev`
+Also in the menu: courses, words, verb tenses and a corrector.
+
+<img src="docs/img/translator-mobile.png" alt="Translator on a phone" width="320">
+
+## Product decisions I made
+
+- **Fixed the access problem before adding features.** My first testers opened the shared link and got "Page not found". The cause was that the hosted version was private, not a bug in the app. I moved the demo to a public GitHub Pages site that redeploys on every merge.
+- **Live AI without exposing my API key.** Visitors don't need an account or a key. Requests go through a small Cloudflare Worker that holds the key, only accepts requests from this site, uses a fast low-cost model (Claude Haiku), and limits requests per visitor and in total per minute.
+- **Honest fallback.** If Claude can't answer (rate limit, outage, budget used up), the example sentences show a real Claude answer recorded for the demo, labelled as recorded.
+- **Cut scope for the demo.** The home screen points to the three parts that work best. Parts that are still rough, like Adventure and a few untranslated labels, are left as they are instead of being polished for the demo.
+
+## How I built it with Claude Code
+
+I started the project with OpenAI Codex and continued it with Claude Code. The split of work:
+
+- **Me:** concrete instructions, the approach and the product decisions, a small part of the code, and testing every change.
+- **Claude:** the heavy code, everything behind the interface (data, language engines, the API proxy, the deploy), and development advice on things I didn't know.
+- Recent changes go through pull requests that I review and merge myself. Examples from this repo: the GitHub Pages deploy workflow, the Cloudflare Worker proxy in [`worker/`](worker/), the demo mode with recorded fallback, and the interface translation layer (Spanish, English, German, Italian, Portuguese, French).
+
+## Tech, briefly
+
+- React 19, TypeScript, Vite. Android build with Capacitor.
+- 151 automated tests (`npm test`), lint with oxlint, deploy with GitHub Actions to GitHub Pages.
+- Rule-based language engines per language (Rioplatense Spanish, English US/UK, German, Italian, Brazilian Portuguese) with a documented, deliberately small scope. Details in [docs/architecture.md](docs/architecture.md) (Spanish).
+- Claude is used for the translator and for reviewing answers; everything else runs in the browser.
+
+## Run it locally
+
+```bash
+npm ci
+npm run dev    # http://localhost:5173
+npm test
+```
+
+Without `VITE_CLAUDE_PROXY` set, the app runs without live AI.
+
+## What I'd do next
+
+Test with more learners outside my circle, measure whether the register view helps people choose the right phrasing, and then decide which language to build out first instead of growing all five at once.

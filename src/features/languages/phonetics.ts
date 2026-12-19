@@ -118,14 +118,14 @@ function transcribePortugueseWord(input: string): string {
 function transcribeFrenchWord(input: string): string {
   const word = input.toLocaleLowerCase('fr').normalize('NFC')
   const syllables = [...word.matchAll(/[aeiouyàâäéèêëîïôöûùüœ]+/gu)].length
-  const C = '[bcdfghjklmnpqrstvwxzJYSGKFTÑ§]'
+  const C = '[bcdfghjklmnpqrstvwxzJY¥SGKFTÑ§]'
   const Vx = '[aeiouyàâäéèêëîïôöûùüœOUÖEẼÃÕ]'
   // Mayúsculas = sonidos ya resueltos, para que otra regla no los vuelva a tocar.
   const rules: [RegExp, string][] = [
     [/^([ldmtsc])es$/u, '$1E'], [/(ez|et)$/u, 'E'],
     [/ge(?=[aoâu])/gu, 'J'], [/gu(?=[eiyéèêE])/gu, 'G'], [/g(?=[eiyéèêE])/gu, 'J'], [/j/gu, 'J'], [/ç/gu, 'S'], [/c(?=[eiyéèêE])/gu, 'S'],
     [/qu/gu, 'K'], [/ch/gu, '§'], [/ph/gu, 'F'], [/th/gu, 'T'], [/gn/gu, 'Ñ'], [/tion/gu, 'Sion'], [/h/gu, ''],
-    [/^(v|m|tranK)ill/u, '$1il'], [/(?<=[aeou])il$/u, 'Y'], [/(?<=[aeou])ill/gu, 'Y'], [/ill/gu, 'iY'],
+    [/^(v|m|tranK)ill/u, '$1il'], [/(?<=[aeou])il$/u, '¥'], [/(?<=[aeou])ill/gu, '¥'], [/ill/gu, 'i¥'],
     [/eau|au/gu, 'O'], [/oin(?![aeiouy])/gu, 'UẼ'], [/ien(?![aeiouyn])/gu, 'IẼ'],
     [new RegExp(`(ain|ein|aim|in|im|un|um|yn)(?!${Vx}|n|m)`, 'gu'), 'Ẽ'], [new RegExp(`(an|am|en|em)(?!${Vx}|n|m)`, 'gu'), 'Ã'], [new RegExp(`(on|om)(?!${Vx}|n|m)`, 'gu'), 'Õ'],
     [/oi/gu, 'UA'], [/ou|où|oû/gu, 'U'], [/œu|eu|œ/gu, 'Ö'], [/ai|ei|[éèêë]/gu, 'E'],
@@ -144,14 +144,191 @@ function transcribeFrenchWord(input: string): string {
   return finish(s)
 }
 
-const transcribers: Partial<Record<LanguageId, (word: string) => string>> = { de: transcribeGermanWord, it: transcribeItalianWord, 'pt-BR': transcribePortugueseWord, fr: transcribeFrenchWord }
+// ───────────── Español rioplatense (para quien no lo habla) ─────────────
+const spanishStrong = /[aeoáéíóú]/u
+/** Núcleos vocálicos: dos vocales fuertes (a, e, o, o una débil con tilde) van en sílabas distintas. */
+function spanishNuclei(word: string): [number, number][] {
+  const nuclei: [number, number][] = []
+  for (const match of word.matchAll(/[aeiouáéíóúü]+/gu)) {
+    let start = match.index
+    const group = match[0]
+    for (let index = 1; index < group.length; index += 1) {
+      if (spanishStrong.test(group[index - 1]!) && spanishStrong.test(group[index]!)) { nuclei.push([start, match.index + index]); start = match.index + index }
+    }
+    nuclei.push([start, match.index + group.length])
+  }
+  return nuclei
+}
+function transcribeSpanishWord(input: string): string {
+  // «qu» y «gu» delante de e/i: la u no suena.
+  const word = input.toLocaleLowerCase('es')
+  const nuclei = spanishNuclei(word)
+  let s = word
+  if (nuclei.length > 1 && !/[áéíóú]/u.test(word)) {
+    const index = /[aeiouns]$/u.test(word) ? nuclei.length - 2 : nuclei.length - 1
+    const [start, end] = nuclei[index]!
+    const group = word.slice(start, end)
+    // La tilde va en la vocal fuerte del núcleo; si las dos son débiles («ui»), en la segunda.
+    const at = /[aeo]/u.test(group) ? group.search(/[aeo]/u) : group.length - 1
+    const vowel = group[at]!
+    s = word.slice(0, start + at) + (accentMap[vowel] ?? vowel) + word.slice(start + at + 1)
+  }
+  if (nuclei.length < 2) s = s.replace(/[áéíóú]/gu, (vowel) => vowel.normalize('NFD')[0]!)
+  const rules: [RegExp, string][] = [
+    [/qu(?=[eiéí])/gu, 'k'], [/gü/gu, 'gw'], [/ch/gu, '¢'], [/ll/gu, '§'], [/y(?=[aeiouáéíóú])/gu, '§'], [/y/gu, 'i'],
+    [/c(?=[eiéí])/gu, 's'], [/z/gu, 's'], [/c/gu, 'k'], [/g(?=[eiéí])/gu, 'ǰ'], [/j/gu, 'ǰ'], [/h/gu, ''],
+    [/v/gu, 'b'], [/x/gu, 'ks'], [/rr/gu, 'r'],
+  ]
+  for (const [pattern, replacement] of rules) s = s.replace(pattern, replacement)
+  return finish(s)
+}
+
+/**
+ * Cada idioma se transcribe primero con la ortografía rioplatense (que es casi fonética).
+ * Para quien habla otro idioma, esa transcripción se pasa a sonidos y se vuelve a escribir con la ortografía de su idioma.
+ */
+const transcribers: Partial<Record<LanguageId, (word: string) => string>> = { de: transcribeGermanWord, it: transcribeItalianWord, 'pt-BR': transcribePortugueseWord, fr: transcribeFrenchWord, 'es-AR': transcribeSpanishWord }
+
+// ───────────── De la transcripción rioplatense a sonidos ─────────────
+type Item = { kind: 'C'; sound: string } | { kind: 'V'; vowels: string[]; stressed: boolean }
+const plainOf: Readonly<Record<string, string>> = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' }
+
+function toSounds(spelling: string, language: LanguageId): Item[] {
+  const items: Item[] = []
+  const consonant = (sound: string) => items.push({ kind: 'C', sound })
+  for (let index = 0; index < spelling.length;) {
+    const char = spelling[index]!
+    const pair = spelling.slice(index, index + 2)
+    if (/[aeiouöüáéíóú]/u.test(char)) {
+      const last = items.at(-1)
+      const vowel = plainOf[char] ?? char
+      if (last?.kind === 'V') { last.vowels.push(vowel); last.stressed ||= vowel !== char } else items.push({ kind: 'V', vowels: [vowel], stressed: vowel !== char })
+      index += 1; continue
+    }
+    if (pair === 'ch') { consonant('tʃ'); index += 2; continue }
+    if (pair === 'sh') { consonant('ʃ'); index += 2; continue }
+    if (pair === 'ts') { consonant('ts'); index += 2; continue }
+    if (pair === 'gu' && /[eiéí]/u.test(spelling[index + 2] ?? '')) { consonant('g'); index += 2; continue }
+    const single: Readonly<Record<string, string[]>> = { y: [language === 'it' ? 'dʒ' : 'ʒ'], '¥': ['j'], j: ['x'], ñ: ['ɲ'], c: ['k'], q: ['k'], x: ['k', 's'], h: [] }
+    for (const sound of single[char] ?? [char]) consonant(sound)
+    index += 1
+  }
+  return items
+}
+
+// ───────────── De sonidos a la ortografía de quien lee ─────────────
+type Reader = Exclude<LanguageId, 'es-AR'>
+type Context = { next?: Item; previous?: Item; first: boolean; last: boolean }
+const frontNext = (context: Context) => context.next?.kind === 'V' && /^[eiöü]/u.test(context.next.vowels[0]!)
+const vowelNext = (context: Context) => context.next?.kind === 'V'
+const betweenVowels = (context: Context) => context.previous?.kind === 'V' && context.next?.kind === 'V'
+
+const consonantSpelling: Readonly<Record<Reader, (sound: string, context: Context) => string>> = {
+  en: (sound, context) => ({ tʃ: 'ch', ʃ: 'sh', ʒ: 'zh', dʒ: 'j', x: 'kh', ɲ: 'ny', j: 'y', g: frontNext(context) ? 'gh' : 'g' } as Record<string, string>)[sound] ?? sound,
+  de: (sound, context) => ({ tʃ: 'tsch', ʃ: 'sch', ʒ: 'sch', dʒ: 'dsch', x: 'ch', ɲ: 'nj', ts: 'z', j: 'j', v: 'w', w: 'u', z: 's', s: vowelNext(context) ? 'ss' : 's' } as Record<string, string>)[sound] ?? sound,
+  it: (sound, context) => ({
+    // Sin vocal después, «c», «g» y «sc» se leerían k, g y sk: van «c'», «g'» y «sh».
+    tʃ: frontNext(context) ? 'c' : vowelNext(context) ? 'ci' : "c'", dʒ: frontNext(context) ? 'g' : vowelNext(context) ? 'gi' : "g'",
+    ʃ: frontNext(context) ? 'sc' : vowelNext(context) ? 'sci' : 'sh', ʒ: 'j', x: 'kh', ɲ: 'gn', ts: 'z', j: 'i', w: 'u',
+    k: frontNext(context) ? 'ch' : 'c', g: frontNext(context) ? 'gh' : 'g',
+  } as Record<string, string>)[sound] ?? sound,
+  'pt-BR': (sound, context) => ({
+    tʃ: 'tch', ʃ: 'ch', ʒ: 'j', dʒ: 'dj', x: context.first ? 'r' : 'rr', ɲ: 'nh', j: 'i', w: 'u',
+    k: frontNext(context) ? 'qu' : 'c', g: frontNext(context) ? 'gu' : 'g', s: betweenVowels(context) ? 'ss' : 's',
+  } as Record<string, string>)[sound] ?? sound,
+  fr: (sound, context) => {
+    const spelled = ({ tʃ: 'tch', ʃ: 'ch', ʒ: 'j', dʒ: 'dj', x: 'kh', ɲ: 'gn', j: 'y', w: 'ou', g: frontNext(context) ? 'gu' : 'g', s: betweenVowels(context) ? 'ss' : 's' } as Record<string, string>)[sound] ?? sound
+    // En francés, la consonante final no suena y la n o la m nasalizan la vocal: se escriben de modo que se lean.
+    if (context.last && context.previous?.kind === 'V' && !/^[rlfʃ]$/u.test(sound)) return sound === 's' ? 'sse' : spelled + 'e'
+    if (/^[nm]$/u.test(sound) && context.previous?.kind === 'V' && !vowelNext(context) && !(context.next?.kind === 'C' && /^[gk]$/u.test(context.next.sound))) return spelled + spelled
+    return spelled
+  },
+}
+
+/** Vocales y diptongos, según cómo los escribiría alguien que habla ese idioma. */
+const vowelSpelling: Readonly<Record<Reader, Readonly<{ single: Record<string, string>; pairs: Record<string, string>; glide?: Record<string, string> }>>> = {
+  en: { single: { a: 'ah', e: 'eh', i: 'ee', o: 'oh', u: 'oo', ö: 'ur', ü: 'ew' }, pairs: { ai: 'eye', ei: 'ay', oi: 'oy', au: 'ow', ao: 'ow' }, glide: { i: 'y', u: 'w' } },
+  de: { single: { a: 'a', e: 'e', i: 'i', o: 'o', u: 'u', ö: 'ö', ü: 'ü' }, pairs: { ai: 'ai', ei: 'ej', oi: 'eu', au: 'au' }, glide: { i: 'j', u: 'u' } },
+  it: { single: { a: 'a', e: 'e', i: 'i', o: 'o', u: 'u', ö: 'ö', ü: 'ü' }, pairs: {} },
+  'pt-BR': { single: { a: 'a', e: 'e', i: 'i', o: 'o', u: 'u', ö: 'ö', ü: 'ü' }, pairs: {} },
+  fr: { single: { a: 'a', e: 'é', i: 'i', o: 'o', u: 'ou', ö: 'eu', ü: 'u' }, pairs: { ai: 'aï', ei: 'eï', oi: 'oï', au: 'aou', ui: 'oui' }, glide: { i: 'y', u: 'ou' } },
+}
+
+function spellNucleus(vowels: readonly string[], reader: Reader, place: Readonly<{ wordFinal: boolean; closed: boolean; stressed: boolean }>): string {
+  const table = vowelSpelling[reader]
+  let out = ''
+  for (let index = 0; index < vowels.length;) {
+    const pair = vowels[index]! + (vowels[index + 1] ?? '')
+    if (table.pairs[pair]) { out += table.pairs[pair]; index += 2; continue }
+    const vowel = vowels[index]!
+    if (table.glide && index + 1 < vowels.length && table.glide[vowel]) { out += table.glide[vowel]; index += 1; continue }
+    out += table.single[vowel] ?? vowel
+    index += 1
+  }
+  if (vowels.length === 1 && place.wordFinal && !place.stressed) {
+    // «e» y «o» finales: en alemán la «e» se diría muda y en Brasil se leerían «i» y «u».
+    if (reader === 'de' && vowels[0] === 'e') return 'eh'
+    if (reader === 'pt-BR' && vowels[0] === 'e') return 'ê'
+    if (reader === 'pt-BR' && vowels[0] === 'o') return 'ô'
+  }
+  if (reader === 'fr' && place.closed && out === 'é') return 'è'
+  return out
+}
+
+const onsetPair = /^[pbtdkgf][rl]$/u
+/** Sílabas separadas con guiones y la tónica en mayúsculas: así se marca en guías de pronunciación de inglés, alemán, italiano, portugués y francés. */
+function spellWord(spelling: string, language: LanguageId, reader: Reader): string {
+  const items = toSounds(spelling, language)
+  const spelled = items.map((item, index) => {
+    const context: Context = { next: items[index + 1], previous: items[index - 1], first: index === 0, last: index === items.length - 1 }
+    if (item.kind === 'C') return consonantSpelling[reader](item.sound, context)
+    const after = items.slice(index + 1)
+    const closed = after.length > 0 && after[0]!.kind === 'C' && (after.length === 1 || after[1]!.kind === 'C')
+    return spellNucleus(item.vowels, reader, { wordFinal: index === items.length - 1, closed, stressed: item.stressed })
+  })
+  const nuclei = items.flatMap((item, index) => item.kind === 'V' ? [index] : [])
+  if (nuclei.length < 2) return spelled.join('')
+  // Corte de sílaba: una consonante entre vocales va con la siguiente; de un grupo, la última (o «pr», «bl»…).
+  const cuts: number[] = []
+  for (let k = 1; k < nuclei.length; k += 1) {
+    const from = nuclei[k - 1]! + 1
+    const to = nuclei[k]!
+    const cluster = items.slice(from, to).map((item) => item.kind === 'C' ? item.sound : '')
+    const take = cluster.length >= 2 && onsetPair.test(cluster.slice(-2).join('')) ? 2 : Math.min(1, cluster.length)
+    cuts.push(to - take)
+  }
+  const syllables: { text: string; stressed: boolean }[] = []
+  let start = 0
+  for (const cut of [...cuts, items.length]) {
+    const range = items.slice(start, cut)
+    syllables.push({ text: spelled.slice(start, cut).join(''), stressed: range.some((item) => item.kind === 'V' && item.stressed) })
+    start = cut
+  }
+  return syllables.map((syllable) => syllable.stressed ? syllable.text.toLocaleUpperCase() : syllable.text).join('-')
+}
+
+/** ¿Hay transcripción de este idioma para quien lee en ese otro? */
+export function hasPhonetics(languageId: LanguageId, reader: LanguageId): boolean {
+  return languageId !== reader && Boolean(transcribers[languageId])
+}
+
+/** Cómo se lee un texto, escrito con la ortografía del idioma de quien lee. Signos y espacios se conservan. */
+export function phonetics(languageId: LanguageId, text: string, reader: LanguageId): string | undefined {
+  if (!hasPhonetics(languageId, reader)) return undefined
+  const transcribe = transcribers[languageId]!
+  return text.replace(/[\p{L}]+/gu, (word) => {
+    const spelling = transcribe(word)
+    return reader === 'es-AR' ? spelling.replace(/¥/gu, 'y') : spellWord(spelling, languageId, reader)
+  })
+}
+
+/** Texto de ayuda para el título de la transcripción (la capa de interfaz lo traduce). */
+export function phoneticsHint(reader: LanguageId): string {
+  return reader === 'es-AR' ? 'Cómo se lee, con la ortografía del español rioplatense (la tilde marca la sílaba tónica)' : 'Cómo se lee, escrito como en tu idioma (la sílaba tónica va en mayúsculas)'
+}
 
 /** ¿Hay transcripción rioplatense para palabras de este idioma? */
-export function hasRioplatensePhonetics(languageId: LanguageId): boolean { return Boolean(transcribers[languageId]) }
+export function hasRioplatensePhonetics(languageId: LanguageId): boolean { return hasPhonetics(languageId, 'es-AR') }
 
-/** Transcribe palabra por palabra; signos y espacios se conservan. */
-export function rioplatensePhonetics(languageId: LanguageId, text: string): string | undefined {
-  const transcribe = transcribers[languageId]
-  if (!transcribe) return undefined
-  return text.replace(/[\p{L}]+/gu, (word) => transcribe(word))
-}
+/** Transcribe palabra por palabra con la ortografía rioplatense; signos y espacios se conservan. */
+export function rioplatensePhonetics(languageId: LanguageId, text: string): string | undefined { return phonetics(languageId, text, 'es-AR') }

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
-import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
+import { hasPhonetics, phonetics as spell } from '../languages/phonetics.ts'
+import { getBaseLanguage } from '../onboarding/baseLanguage.ts'
 import { expressionKinds, expressionsFor, type ExpressionKind } from './expressions.ts'
 
 type Props = {
@@ -38,7 +39,8 @@ export function ExpressionsView({ workspace, onUpdateVocabulary }: Props) {
     const ids = progress.savedWordIds
     onUpdateVocabulary(workspace.id, { ...progress, savedWordIds: ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id] })
   }
-  const phonetics = hasRioplatensePhonetics(workspace.id)
+  const reader = getBaseLanguage() ?? 'es-AR'
+  const phonetics = hasPhonetics(workspace.id, reader)
   const savedCount = all.filter((item) => saved.has(item.id)).length
 
   return <>
@@ -56,7 +58,7 @@ export function ExpressionsView({ workspace, onUpdateVocabulary }: Props) {
             <div className="word-card-top"><span className={'word-level kind-' + item.kind}>{kindLabel[item.kind]}</span></div>
             <div className="word-main">
               <h2 lang={workspace.variantId}>{item.text}</h2>
-              {phonetics && item.text.split(/\s+/u).length <= 7 && <p className="word-phonetics">[{rioplatensePhonetics(workspace.id, item.text)}]</p>}
+              {phonetics && item.text.split(/\s+/u).length <= 7 && <p className="word-phonetics">[{spell(workspace.id, item.text, reader)}]</p>}
               <button type="button" className="word-listen" onClick={() => speak(item.text)}>♫ Escuchar</button>
               <button type="button" className={'word-translation' + (open ? ' is-open' : '')} aria-expanded={open} onClick={() => setRevealed((previous) => new Set(previous).add(item.id))}>
                 {open ? <span>{item.equivalent}</span> : <span>Tocá para ver qué significa</span>}
