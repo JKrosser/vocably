@@ -13,3 +13,24 @@ test('expressions are complete for Spanish, Italian, German, Portuguese, French 
     }
   }
 })
+
+test('every expression has a situation, and the situation lists point at real expressions', async () => {
+  const { situationOverrides, expressionSituations } = await import('../../src/features/words/expressionSituations.ts')
+  for (const [id, overrides] of Object.entries(situationOverrides)) {
+    const list = expressionsFor(id)
+    const seen = new Set()
+    for (const [situation, positions] of Object.entries(overrides)) {
+      assert.ok(expressionSituations.includes(situation), situation)
+      for (const position of positions) {
+        assert.ok(position >= 1 && position <= list.length, `${id} ${situation} ${position}`)
+        assert.ok(!seen.has(position), `${id} ${position} is in two situations`)
+        seen.add(position)
+      }
+    }
+    for (const situation of expressionSituations) assert.ok(list.some((item) => item.situation === situation), `${id} has no ${situation}`)
+    for (const item of list) {
+      if (item.kind === 'refrán') assert.equal(item.situation, 'refranes', item.text)
+      if (item.kind === 'flirt') assert.equal(item.situation, 'amor', item.text)
+    }
+  }
+})

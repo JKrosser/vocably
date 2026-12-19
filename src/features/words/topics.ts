@@ -90,7 +90,15 @@ const raw: Record<string, { emoji: string; names: string; rows: string }> = {
 🫀|3|el corazón|heart|das Herz|il cuore|o coração|le cœur
 🧠|3|el cerebro|brain|das Gehirn|il cervello|o cérebro|le cerveau
 🫁|3|los pulmones|lungs|die Lunge|i polmoni|os pulmões|les poumons
-🦴|3|el hueso|bone|der Knochen|l'osso|o osso|l'os` },
+🦴|3|el hueso|bone|der Knochen|l'osso|o osso|l'os
+🗣️|1|la cabeza|head|der Kopf|la testa|a cabeça|la tête
+🧍|1|el cuerpo|body|der Körper|il corpo|o corpo|le corps
+🦒|3|el cuello|neck|der Hals|il collo|o pescoço|le cou
+🤚|3|la piel|skin|die Haut|la pelle|a pele|la peau
+👕|3|el pecho|chest|die Brust|il petto|o peito|la poitrine
+🤷|2|el hombro|shoulder|die Schulter|la spalla|o ombro|l'épaule
+🤦|3|la frente|forehead|die Stirn|la fronte|a testa|le front
+🎙️|2|la voz|voice|die Stimme|la voce|a voz|la voix` },
   ropa: { emoji: '👕', names: 'Ropa|Clothes|Kleidung|Vestiti|Roupa|Vêtements', rows: `
 👕|1|la remera|T-shirt|das T-Shirt|la maglietta|a camiseta|le tee-shirt
 👖|1|el pantalón|trousers|die Hose|i pantaloni|a calça|le pantalon
@@ -307,7 +315,23 @@ const raw: Record<string, { emoji: string; names: string; rows: string }> = {
 😭|2|llorando|crying|weinend|in lacrime|chorando|en pleurs
 🤯|3|alucinado|mind-blown|fassungslos|sbalordito|chocado|bluffé
 😋|2|con hambre|hungry|hungrig|affamato|com fome|affamé
-🥶|2|con frío|freezing|eiskalt|congelato|congelado|gelé` },
+🥶|2|con frío|freezing|eiskalt|congelato|congelado|gelé
+😱|1|el miedo|fear|die Angst|la paura|o medo|la peur
+🥳|2|la diversión|fun|der Spaß|il divertimento|a diversão|le plaisir
+💓|2|el sentimiento|feeling|das Gefühl|la sensazione|o sentimento|le sentiment
+🤤|2|las ganas|desire|die Lust|la voglia|a vontade|l'envie
+🤬|2|el odio|hatred|der Hass|l'odio|o ódio|la haine
+😡|2|la rabia|anger|die Wut|la rabbia|a raiva|la colère
+🫣|3|la vergüenza|shame|die Scham|la vergogna|a vergonha|la honte
+🤢|2|el asco|disgust|der Ekel|lo schifo|o nojo|le dégoût
+😀|2|alegrarse|be glad|sich freuen|rallegrarsi|alegrar-se|se réjouir
+🦚|2|orgulloso|proud|stolz|orgoglioso|orgulhoso|fier
+😟|3|molesto|upset|verärgert|turbato|chateado|contrarié
+😧|3|preocupado|worried|besorgt|preoccupato|preocupado|inquiet
+🥺|3|la piedad|pity|das Mitleid|la pietà|a piedade|la pitié
+🥴|3|borracho|drunk|betrunken|ubriaco|bêbado|ivre
+🍋|3|ácido|sour|sauer|acido|azedo|acide
+☺️|1|con gusto|gladly|gern|volentieri|com prazer|volontiers` },
   salud: { emoji: '🩺', names: 'Salud|Health|Gesundheit|Salute|Saúde|Santé', rows: `
 🤧|2|el resfrío|cold|die Erkältung|il raffreddore|o resfriado|le rhume
 🤕|2|el dolor de cabeza|headache|die Kopfschmerzen|il mal di testa|a dor de cabeça|le mal de tête
@@ -398,11 +422,13 @@ const raw: Record<string, { emoji: string; names: string; rows: string }> = {
 8️⃣|1|ocho|eight|acht|otto|oito|huit
 9️⃣|1|nueve|nine|neun|nove|nove|neuf
 🔟|1|diez|ten|zehn|dieci|dez|dix
-💯|2|cien|one hundred|hundert|cento|cem|cent` },
+💯|2|cien|one hundred|hundert|cento|cem|cent
+🔢|2|mil|thousand|tausend|mille|mil|mille
+💰|2|el millón|million|die Million|il milione|o milhão|le million
+½|2|medio|half|halb|mezzo|meio|demi` },
   tiempo: { emoji: '⏰', names: 'El tiempo y el calendario|Time and calendar|Zeit und Kalender|Tempo e calendario|Tempo e calendário|Temps et calendrier', rows: `
 ⏰|1|el despertador|alarm clock|der Wecker|la sveglia|o despertador|le réveil
 ⌚|1|el reloj|watch|die Uhr|l'orologio|o relógio|la montre
-⏳|3|el reloj de arena|hourglass|die Sanduhr|la clessidra|a ampulheta|le sablier
 📆|2|el calendario|calendar|der Kalender|il calendario|o calendário|le calendrier
 🌅|1|la mañana|morning|der Morgen|la mattina|a manhã|le matin
 🌇|1|la tarde|evening|der Abend|la sera|a tarde|le soir
@@ -411,7 +437,30 @@ const raw: Record<string, { emoji: string; names: string; rows: string }> = {
 😎|2|el verano|summer|der Sommer|l'estate|o verão|l'été
 🍂|2|el otoño|autumn|der Herbst|l'autunno|o outono|l'automne
 ⛄|2|el invierno|winter|der Winter|l'inverno|o inverno|l'hiver
-🗓️|3|el fin de semana|weekend|das Wochenende|il fine settimana|o fim de semana|le week-end` },
+🗓️|3|el fin de semana|weekend|das Wochenende|il fine settimana|o fim de semana|le week-end
+⏲️|1|el tiempo|time|die Zeit|il tempo|o tempo|le temps
+☀️|1|el día|day|der Tag|il giorno|o dia|le jour
+📅|1|el año|year|das Jahr|l'anno|o ano|l'année
+🈷️|1|el mes|month|der Monat|il mese|o mês|le mois
+7️⃣|1|la semana|week|die Woche|la settimana|a semana|la semaine
+🕐|1|la hora|hour|die Stunde|l'ora|a hora|l'heure
+⏱️|1|el minuto|minute|die Minute|il minuto|o minuto|la minute
+⌛|1|el momento|moment|der Moment|il momento|o momento|le moment
+👇|1|hoy|today|heute|oggi|hoje|aujourd'hui
+🌙|1|esta noche|tonight|heute Abend|stasera|hoje à noite|ce soir
+🌌|2|anoche|last night|gestern Abend|ieri sera|ontem à noite|hier soir
+⏪|2|ayer|yesterday|gestern|ieri|ontem|hier
+⏩|1|pronto|soon|bald|presto|logo|bientôt
+🐢|3|atrasado|late|verspätet|in ritardo|atrasado|en retard
+🌄|3|esta mañana|this morning|heute Morgen|stamattina|hoje de manhã|ce matin
+🕰️|2|en aquel entonces|back then|damals|allora|naquela época|à l'époque
+🌦️|3|la temporada|season|die Jahreszeit|la stagione|a estação|la saison
+🏺|3|la época|era|die Epoche|l'epoca|a época|l'époque
+⏮️|1|el pasado|past|die Vergangenheit|il passato|o passado|le passé
+🔮|2|el futuro|future|die Zukunft|il futuro|o futuro|l'avenir
+🎂|2|el cumpleaños|birthday|der Geburtstag|il compleanno|o aniversário|l'anniversaire
+🎄|2|la Navidad|christmas|das Weihnachten|il Natale|o Natal|le Noël
+🐌|2|el retraso|delay|die Verspätung|il ritardo|o atraso|le retard` },
   mar: { emoji: '🌊', names: 'El mar y la playa|Sea and beach|Meer und Strand|Mare e spiaggia|Mar e praia|Mer et plage', rows: `
 🐚|2|el caracol de mar|seashell|die Muschel|la conchiglia|a concha|le coquillage
 🦀|2|el cangrejo|crab|die Krabbe|il granchio|o caranguejo|le crabe
@@ -506,7 +555,37 @@ const raw: Record<string, { emoji: string; names: string; rows: string }> = {
 🗽|3|la estatua|statue|die Statue|la statua|a estátua|la statue
 🏘️|2|el barrio|neighbourhood|das Viertel|il quartiere|o bairro|le quartier
 🏗️|3|la obra en construcción|building site|die Baustelle|il cantiere|a obra|le chantier
-🎡|2|la vuelta al mundo|Ferris wheel|das Riesenrad|la ruota panoramica|a roda-gigante|la grande roue` },
+🎡|2|la vuelta al mundo|Ferris wheel|das Riesenrad|la ruota panoramica|a roda-gigante|la grande roue
+🏠|1|la casa|house|das Haus|la casa|a casa|la maison
+📍|1|el lugar|place|der Ort|il posto|o lugar|l'endroit
+🏙️|1|la ciudad|city|die Stadt|la città|a cidade|la ville
+🛖|3|el pueblo|village|das Dorf|il villaggio|a aldeia|le village
+🖨️|2|la oficina|office|das Büro|l'ufficio|o escritório|le bureau
+🏛️|2|la sala|room|der Saal|la sala|a sala|la salle
+🗺️|2|el país|country|das Land|il paese|o país|le pays
+🎓|2|la universidad|college|die Universität|l'università|a faculdade|la fac
+🏫|3|el secundario|high school|das Gymnasium|il liceo|o ensino médio|le lycée
+🎯|2|el centro|center|das Zentrum|il centro|o centro|le centre
+🏬|2|el departamento|apartment|die Wohnung|l'appartamento|o apartamento|l'appartement
+🧪|3|el laboratorio|laboratory|das Labor|il laboratorio|o laboratório|le laboratoire
+🌾|2|el campo|field|das Feld|il campo|o campo|le champ
+🟫|3|el terreno|ground|das Gelände|il terreno|o terreno|le terrain
+🪩|2|el club|club|der Club|il club|o clube|le club
+🛒|2|el mercado|market|der Markt|il mercato|o mercado|le marché
+🌊|3|el mar|sea|das Meer|il mare|o mar|la mer
+🌳|2|el parque|park|der Park|il parco|o parque|le parc
+🪜|2|el piso|floor|der Boden|il pavimento|o chão|le sol
+🧱|2|la pared|wall|die Wand|il muro|a parede|le mur
+🔝|3|el techo|roof|das Dach|il tetto|o telhado|le toit
+🍳|3|la cocina|kitchen|die Küche|la cucina|a cozinha|la cuisine
+💨|1|el aire|air|die Luft|l'aria|o ar|l'air
+☁️|2|el cielo|sky|der Himmel|il cielo|o céu|le ciel
+🔥|1|el infierno|hell|die Hölle|l'inferno|o inferno|l'enfer
+😈|1|el diablo|devil|der Teufel|il diavolo|o diabo|le diable
+👹|2|el demonio|demon|der Dämon|il demonio|o demônio|le démon
+👼|3|el ángel|angel|der Engel|l'angelo|o anjo|l'ange
+👻|3|el fantasma|ghost|das Gespenst|il fantasma|o fantasma|le fantôme
+🍽️|3|el restaurante|restaurant|das Restaurant|il ristorante|o restaurante|le restaurant` },
   deportes: { emoji: '🏐', names: 'Más deportes|More sports|Mehr Sportarten|Altri sport|Mais esportes|Autres sports', rows: `
 🏐|1|el vóley|volleyball|der Volleyball|la pallavolo|o vôlei|le volley
 🏈|3|el fútbol americano|American football|der Football|il football americano|o futebol americano|le football américain
@@ -775,6 +854,400 @@ const raw: Record<string, { emoji: string; names: string; rows: string }> = {
 😓|2|el sudor|sweat|der Schweiß|il sudore|o suor|la sueur
 🤧|2|el estornudo|sneeze|das Niesen|lo starnuto|o espirro|l'éternuement
 🤲|3|las palmas de las manos|palms|die Handflächen|i palmi|as palmas das mãos|les paumes des mains` },
+  saludos: { emoji: '👋', names: 'Saludos y cortesía|Greetings and courtesy|Grüße und Höflichkeit|Saluti e cortesia|Saudações e cortesia|Salutations et politesse', rows: `
+👋|1|hola|hello|hallo|ciao|olá|bonjour
+🫡|1|adiós|goodbye|auf Wiedersehen|arrivederci|adeus|au revoir
+🙏|1|gracias|thanks|danke|grazie|obrigado|merci
+🥺|1|por favor|please|bitte|per favore|por favor|s'il te plaît
+😔|1|perdón|sorry|Entschuldigung|scusa|desculpa|désolé
+🤗|2|bienvenido|welcome|willkommen|benvenuto|bem-vindo|bienvenue
+🌙|3|buenas noches|good night|gute Nacht|buonanotte|boa noite|bonne nuit
+🥂|2|salud|cheers|prost|salute|saúde|santé
+🎉|2|felicitaciones|congratulation|der Glückwunsch|congratulazioni|parabéns|félicitations
+🙇|1|disculpar|excuse|entschuldigen|scusare|desculpar|excuser
+🤝|3|encantado|nice to meet you|freut mich|piacere|prazer|enchanté
+✅|1|sí|yes|ja|sì|sim|oui
+❌|1|no|no|nein|no|não|non
+👌|1|de acuerdo|okay|okay|va bene|tudo bem|d'accord
+👏|3|¡bravo!|well done!|bravo!|bravo!|parabéns!|bravo !
+🆘|3|¡socorro!|help!|Hilfe!|aiuto!|socorro!|au secours !
+💂|3|¡sí, señor!|yes, sir|jawohl|sissignore|sim, senhor|oui, chef` },
+  mente: { emoji: '🧠', names: 'Pensar y decir (verbos)|Thinking and saying (verbs)|Denken und sagen (Verben)|Pensare e dire (verbi)|Pensar e dizer (verbos)|Penser et dire (verbes)', rows: `
+🧠|1|saber|know|wissen|sapere|saber|savoir
+🤔|1|pensar|think|denken|pensare|pensar|penser
+🙏|1|creer|believe|glauben|credere|acreditar|croire
+🗣️|1|decir|say|sagen|dire|dizer|dire
+💬|1|contar|tell|erzählen|raccontare|contar|raconter
+❓|1|significar|mean|bedeuten|significare|significar|signifier
+💡|1|entender|understand|verstehen|capire|entender|comprendre
+📝|1|recordar|remember|sich erinnern|ricordare|lembrar|se souvenir
+🫥|1|olvidar|forget|vergessen|dimenticare|esquecer|oublier
+🙋|1|preguntar|ask|fragen|chiedere|perguntar|demander
+↩️|2|la respuesta|answer|die Antwort|la risposta|a resposta|la réponse
+🧑‍🏫|2|explicar|explain|erklären|spiegare|explicar|expliquer
+🎲|1|adivinar|guess|raten|indovinare|adivinhar|deviner
+🤞|1|esperar|hope|hoffen|sperare|esperar|espérer
+🌠|2|desear|wish|wünschen|desiderare|desejar|souhaiter
+⚖️|2|decidir|decide|entscheiden|decidere|decidir|décider
+📚|1|aprender|learn|lernen|imparare|aprender|apprendre
+💭|2|imaginar|imagine|sich vorstellen|immaginare|imaginar|imaginer
+🤷|2|suponer|suppose|annehmen|supporre|supor|supposer
+😮|2|darse cuenta|realize|merken|rendersi conto|perceber|se rendre compte
+🤥|1|mentir|lie|lügen|mentire|mentir|mentir
+🫱|2|prometer|promise|versprechen|promettere|prometer|promettre
+✋|2|jurar|swear|schwören|giurare|jurar|jurer
+🧐|2|preguntarse|wonder|sich fragen|chiedersi|perguntar-se|se demander
+🤨|2|la duda|doubt|der Zweifel|il dubbio|a dúvida|le doute
+👀|2|notar|notice|bemerken|notare|notar|remarquer
+🔍|2|descubrir|discover|entdecken|scoprire|descobrir|découvrir
+👍|2|preferir|prefer|bevorzugen|preferire|preferir|préférer
+🫂|2|confiar|trust|vertrauen|fidarsi|confiar|faire confiance
+📞|1|llamar|call|anrufen|chiamare|ligar|appeler
+👁️|2|reconocer|recognize|erkennen|riconoscere|reconhecer|reconnaître
+👋|2|conocer|get to know|kennenlernen|conoscere|conhecer|faire connaissance
+📣|2|convencer|convince|überzeugen|convincere|convencer|convaincre
+👩‍🏫|2|enseñar|teach|unterrichten|insegnare|ensinar|enseigner
+🙅|2|equivocarse|be wrong|sich irren|sbagliarsi|enganar-se|se tromper
+🤓|2|considerar|consider|bedenken|considerare|considerar|considérer
+🙈|2|ignorar|ignore|ignorieren|ignorare|ignorar|ignorer
+✔️|1|ser cierto|be right|stimmen|essere vero|ser verdade|être vrai
+🔔|2|sonar|sound|klingen|suonare|soar|sonner` },
+  movimiento: { emoji: '🚶', names: 'Ir y venir (verbos)|Coming and going (verbs)|Kommen und gehen (Verben)|Andare e venire (verbi)|Ir e vir (verbos)|Aller et venir (verbes)', rows: `
+🚶|1|venir|come|kommen|venire|vir|venir
+🚪|1|irse|leave|verlassen|andarsene|sair|partir
+🏁|1|llegar|arrive|ankommen|arrivare|chegar|arriver
+🔙|1|volver|return|zurückkehren|tornare|voltar|revenir
+🧍|1|quedarse|stay|bleiben|restare|ficar|rester
+🚶‍➡️|1|entrar|enter|eintreten|entrare|entrar|entrer
+👣|1|seguir|follow|folgen|seguire|seguir|suivre
+🚗|1|manejar|drive|fahren|guidare|dirigir|conduire
+↔️|1|mover|move|bewegen|muovere|mover|bouger
+🪑|1|sentarse|sit|sitzen|sedersi|sentar|s'asseoir
+🧍‍♂️|1|estar de pie|stand|stehen|stare in piedi|ficar de pé|être debout
+🔄|1|girar|turn|drehen|girare|virar|tourner
+⬆️|2|subir|go up|hinaufgehen|salire|subir|monter
+⬇️|2|bajar|go down|hinuntergehen|scendere|descer|descendre
+⏩|2|apurarse|hurry|sich beeilen|sbrigarsi|apressar-se|se dépêcher
+✈️|2|viajar|travel|reisen|viaggiare|viajar|voyager
+✖️|3|cruzar|cross|überqueren|attraversare|atravessar|traverser
+➡️|2|acercarse|come closer|sich nähern|avvicinarsi|aproximar-se|s'approcher
+👉|3|venir acá|come here|herkommen|venire qui|vir aqui|venir ici
+🏃‍♀️|3|huir|run away|weglaufen|fuggire|fugir|s'enfuir
+🏠|1|volver a casa|go home|heimgehen|rientrare|voltar para casa|rentrer
+🛌|3|acostarse|go to bed|ins Bett gehen|andare a letto|deitar-se|se coucher
+⏰|2|despertarse|wake|aufwachen|svegliarsi|acordar|se réveiller
+💨|1|desaparecer|disappear|verschwinden|scomparire|desaparecer|disparaître
+✨|2|aparecer|appear|erscheinen|apparire|aparecer|apparaître
+🦘|2|saltar|jump|springen|saltare|pular|sauter` },
+  verbos: { emoji: '✋', names: 'Verbos más usados|Most used verbs|Häufigste Verben|Verbi più usati|Verbos mais usados|Verbes les plus utilisés', rows: `
+✋|1|tener|have|haben|avere|ter|avoir
+🛠️|1|hacer|do|tun|fare|fazer|faire
+📥|1|conseguir|get|bekommen|ottenere|conseguir|obtenir
+🎁|1|dar|give|geben|dare|dar|donner
+📍|1|poner|put|stellen|mettere|pôr|mettre
+🧺|1|traer|bring|bringen|portare|trazer|apporter
+🧰|1|usar|use|benutzen|usare|usar|utiliser
+🔍|1|encontrar|find|finden|trovare|encontrar|trouver
+😞|1|perder|lose|verlieren|perdere|perder|perdre
+👀|1|ver|see|sehen|vedere|ver|voir
+👂|1|oír|hear|hören|sentire|ouvir|entendre
+🙏|1|querer|want|wollen|volere|querer|vouloir
+❗|1|necesitar|need|brauchen|avere bisogno|precisar|avoir besoin
+👍|1|como|like|wie|come|como|comme
+❤️|1|el amor|love|die Liebe|l'amore|o amor|l'amour
+😠|2|odiar|hate|hassen|odiare|odiar|détester
+🆘|1|ayudar|help|helfen|aiutare|ajudar|aider
+💪|1|intentar|try|versuchen|provare|tentar|essayer
+▶️|1|empezar|start|anfangen|iniziare|começar|commencer
+🏁|1|terminar|finish|beenden|finire|terminar|finir
+🛑|1|parar|stop|anhalten|fermare|parar|arrêter
+🔓|1|abrir|open|öffnen|aprire|abrir|ouvrir
+🔒|1|cerrar|close|schließen|chiudere|fechar|fermer
+🔄|1|cambiar|change|ändern|cambiare|mudar|changer
+💳|1|pagar|pay|bezahlen|pagare|pagar|payer
+🛒|1|comprar|buy|kaufen|comprare|comprar|acheter
+🏷️|2|vender|sell|verkaufen|vendere|vender|vendre
+💼|1|trabajar|work|arbeiten|lavorare|trabalhar|travailler
+🎮|1|jugar|play|spielen|giocare|jogar|jouer
+🏡|1|vivir|live|leben|vivere|viver|vivre
+🪦|1|morir|die|sterben|morire|morrer|mourir
+🔪|1|matar|kill|töten|uccidere|matar|tuer
+👉|1|mostrar|show|zeigen|mostrare|mostrar|montrer
+🎧|1|escuchar|listen|zuhören|ascoltare|escutar|écouter
+👊|1|golpear|hit|schlagen|colpire|bater|frapper
+🤕|2|doler|hurt|wehtun|far male|machucar|faire mal
+🦹|2|robar|steal|stehlen|rubare|roubar|voler
+🫸|1|tirar|pull|ziehen|tirare|puxar|tirer
+🛟|1|salvar|save|retten|salvare|salvar|sauver
+🧤|2|atrapar|catch|fangen|prendere|pegar|attraper
+📤|1|enviar|send|schicken|mandare|enviar|envoyer
+😂|1|reírse|laugh|lachen|ridere|rir|rire
+😢|2|llorar|cry|weinen|piangere|chorar|pleurer
+😱|2|gritar|scream|schreien|urlare|gritar|crier
+💍|1|casarse|marry|heiraten|sposare|casar|épouser
+✂️|2|cortar|cut|schneiden|tagliare|cortar|couper
+☝️|2|elegir|pick|auswählen|scegliere|escolher|choisir
+☑️|1|revisar|check|prüfen|controllare|verificar|vérifier
+🥊|1|pelear|fight|kämpfen|combattere|lutar|se battre
+🔫|2|matar a tiros|shoot dead|erschießen|uccidere a colpi di pistola|matar a tiros|abattre
+⬇️|2|dejar caer|drop|fallen lassen|lasciar cadere|deixar cair|laisser tomber
+👻|2|asustar|scare|erschrecken|spaventare|assustar|effrayer
+🙈|2|esconder|hide|verstecken|nascondere|esconder|cacher
+🪝|2|colgar|hang|hängen|appendere|pendurar|accrocher
+🪵|2|pegar|stick|kleben|attaccare|grudar|coller
+⏭️|1|continuar|continue|fortsetzen|continuare|continuar|continuer
+🛡️|2|cubrir|cover|bedecken|coprire|cobrir|couvrir
+🫴|2|ofrecer|offer|anbieten|offrire|oferecer|offrir
+🌱|2|crecer|grow|wachsen|crescere|crescer|grandir
+➕|2|unirse|join|beitreten|unirsi|juntar-se|rejoindre
+😋|2|disfrutar|enjoy|genießen|godersi|aproveitar|profiter
+🗝️|2|cerrar con llave|lock|abschließen|chiudere a chiave|trancar|fermer à clé` },
+  verbos2: { emoji: '🛠️', names: 'Más verbos útiles|More useful verbs|Weitere nützliche Verben|Altri verbi utili|Mais verbos úteis|Autres verbes utiles', rows: `
+✔️|2|marcar|mark|markieren|segnare|marcar|marquer
+👐|2|empujar|push|drücken|spingere|empurrar|pousser
+👃|2|el olor|smell|der Geruch|l'odore|o cheiro|l'odeur
+🎯|2|alcanzar|reach|erreichen|raggiungere|alcançar|atteindre
+🔥|2|quemar|burn|brennen|bruciare|queimar|brûler
+🏛️|2|visitar|visit|besuchen|visitare|visitar|visiter
+🦵|2|patear|kick|treten|calciare|chutar|donner un coup de pied
+✨|2|crear|create|erschaffen|creare|criar|créer
+🧑‍🍳|2|preparar|prepare|vorbereiten|preparare|preparar|préparer
+⬆️|2|levantar|raise|heben|alzare|levantar|lever
+😤|2|molestar|bother|stören|disturbare|incomodar|déranger
+🎨|3|pintar|paint|malen|dipingere|pintar|peindre
+🔧|2|arreglar|fix|reparieren|aggiustare|consertar|réparer
+💸|3|deber|owe|schulden|dovere|dever|devoir
+🎀|3|la corbata|tie|die Krawatte|la cravatta|a gravata|la cravate
+🫗|3|llenar|fill|füllen|riempire|encher|remplir
+🙏|3|rogar|beg|betteln|implorare|implorar|supplier
+🗳️|3|votar|vote|wählen|votare|votar|voter
+✏️|3|dibujar|draw|zeichnen|disegnare|desenhar|dessiner
+❌|3|fallar|fail|scheitern|fallire|falhar|échouer
+🎒|3|empacar|pack|packen|fare le valigie|fazer as malas|faire ses bagages
+📬|2|recibir|receive|erhalten|ricevere|receber|recevoir
+💲|2|costar|cost|kosten|costare|custar|coûter
+🔓|3|liberar|release|freilassen|liberare|libertar|libérer
+🚬|3|el humo|smoke|der Rauch|il fumo|a fumaça|la fumée
+🍼|3|alimentar|feed|füttern|nutrire|alimentar|nourrir
+🏝️|3|sobrevivir|survive|überleben|sopravvivere|sobreviver|survivre
+🧼|3|lavar|wash|waschen|lavare|lavar|laver
+⛏️|3|cavar|dig|graben|scavare|cavar|creuser
+🤝|3|contratar|hire|einstellen|assumere|contratar|embaucher
+📄|3|copiar|copy|kopieren|copiare|copiar|copier
+🔁|2|recuperar|recover|zurückbekommen|recuperare|recuperar|récupérer
+↪️|2|evitar|avoid|vermeiden|evitare|evitar|éviter
+🫂|3|reunir|gather|versammeln|riunire|reunir|réunir
+📦|2|entregar|deliver|übergeben|consegnare|entregar|livrer
+🍽️|3|cenar|have dinner|zu Abend essen|cenare|jantar|dîner
+👶|2|nacer|be born|geboren werden|nascere|nascer|naître
+🕵️|3|investigar|investigate|ermitteln|indagare|investigar|enquêter
+📝|3|el registro|record|das Register|il registro|o registro|le registre
+💁|2|prestar|lend|leihen|prestare|emprestar|prêter
+🥳|2|festejar|celebrate|feiern|festeggiare|comemorar|fêter
+🏳️|3|rendirse|give up|aufgeben|arrendersi|desistir|abandonner
+🧩|2|resolver|solve|lösen|risolvere|resolver|résoudre
+🛡️|3|proteger|protect|beschützen|proteggere|proteger|protéger
+🔌|3|conectar|connect|verbinden|collegare|conectar|relier
+📋|3|organizar|organize|organisieren|organizzare|organizar|organiser
+💰|3|ganar|earn|verdienen|guadagnare|ganhar|gagner
+🗑️|3|borrar|delete|löschen|cancellare|apagar|effacer
+🧹|2|ordenar|tidy|aufräumen|sistemare|arrumar|ranger
+🫳|3|soltar|let go|loslassen|mollare|largar|lâcher
+☝️|3|amenazar|threaten|drohen|minacciare|ameaçar|menacer
+🧨|3|explotar|explode|explodieren|esplodere|explodir|exploser
+🦋|3|transformar|transform|verwandeln|trasformare|transformar|transformer
+🚫|2|impedir|prevent|verhindern|impedire|impedir|empêcher
+👁️|3|vigilar|watch over|überwachen|sorvegliare|vigiar|surveiller
+🏧|3|retirar|withdraw|zurückziehen|ritirare|retirar|retirer
+🙋|3|proponer|propose|vorschlagen|proporre|propor|proposer
+📢|2|exigir|demand|verlangen|esigere|exigir|exiger
+🙅|2|rechazar|refuse|ablehnen|rifiutare|recusar|refuser
+😔|2|lamentar|regret|bedauern|dispiacersi|lamentar|regretter` },
+  personas: { emoji: '🧑', names: 'Personas|People|Menschen|Persone|Pessoas|Personnes', rows: `
+👨|1|el hombre|man|der Mann|l'uomo|o homem|l'homme
+👩|1|la mujer|woman|die Frau|la donna|a mulher|la femme
+👥|1|la gente|people|die Leute|la gente|as pessoas|les gens
+🧔|1|el tipo|guy|der Typ|il tipo|o cara|le type
+🧑‍🤝‍🧑|1|el amigo|friend|der Freund|l'amico|o amigo|l'ami
+👦|1|el chico|boy|der Junge|il ragazzo|o menino|le garçon
+🧒|1|el niño|kid|das Kind|il bambino|a criança|l'enfant
+🧑|1|la persona|person|die Person|la persona|a pessoa|la personne
+🙂|1|alguien|someone|jemand|qualcuno|alguém|quelqu'un
+🎩|1|señor|sir|mein Herr|signore|senhor|monsieur
+👒|1|la señora|lady|die Dame|la signora|a senhora|la dame
+👔|1|el jefe|boss|der Chef|il capo|o chefe|le patron
+👧|2|la niña|girl|das Mädchen|la bambina|a menina|la fillette
+👱|3|el muchacho|young man|der junge Mann|il giovanotto|o moço|le jeune homme
+🤝|2|el compañero|partner|der Partner|il partner|o parceiro|le partenaire
+😈|2|el enemigo|enemy|der Feind|il nemico|o inimigo|l'ennemi
+🛎️|2|el invitado|guest|der Gast|l'ospite|o convidado|l'invité
+🪪|3|el miembro|member|das Mitglied|il membro|o membro|le membre
+🔑|3|el dueño|owner|der Besitzer|il proprietario|o dono|le propriétaire
+🦸|3|el héroe|hero|der Held|l'eroe|o herói|le héros
+🩹|2|la víctima|victim|das Opfer|la vittima|a vítima|la victime
+⛪|3|el cura|priest|der Priester|il prete|o padre|le prêtre
+🧑‍🎓|3|el estudiante|student|der Student|lo studente|o estudante|l'étudiant
+🧾|2|el cliente|client|der Kunde|il cliente|o cliente|le client
+💕|2|querida|darling|Liebling|tesoro|querida|chérie
+💌|1|querido|dear|lieb|caro|querido|cher
+👬|1|el hermano|brother|der Bruder|il fratello|o irmão|le frère
+👸|3|la reina|queen|die Königin|la regina|a rainha|la reine` },
+  justicia: { emoji: '🚓', names: 'Policía y justicia|Police and justice|Polizei und Justiz|Polizia e giustizia|Polícia e justiça|Police et justice', rows: `
+🕵️|2|el inspector|inspector|der Inspektor|l'ispettore|o inspetor|l'inspecteur
+👮|1|el oficial|officer|der Offizier|l'agente|o oficial|l'officier
+👨‍✈️|2|el capitán|captain|der Kapitän|il capitano|o capitão|le capitaine
+🗡️|1|el arma|weapon|die Waffe|l'arma|a arma|l'arme
+💥|2|el disparo|shot|der Schuss|lo sparo|o tiro|le coup de feu
+🚨|2|el crimen|crime|das Verbrechen|il crimine|o crime|le crime
+⛓️|2|la cárcel|prison|das Gefängnis|la prigione|a prisão|la prison
+🏛️|2|el tribunal|court|das Gericht|il tribunale|o tribunal|le tribunal
+👨‍⚖️|3|el juicio|trial|der Prozess|il processo|o julgamento|le procès
+📜|2|la ley|law|das Gesetz|la legge|a lei|la loi
+👁️|2|el testigo|witness|der Zeuge|il testimone|a testemunha|le témoin
+🧐|2|sospechar|suspect|verdächtigen|sospettare|suspeitar|soupçonner
+🔎|2|la investigación|investigation|die Untersuchung|l'indagine|a investigação|l'enquête
+💰|3|el ladrón|thief|der Dieb|il ladro|o ladrão|le voleur
+🩸|2|el asesino|killer|der Mörder|l'assassino|o assassino|le tueur
+⚰️|2|el cadáver|corpse|die Leiche|il cadavere|o cadáver|le cadavre
+🔫|3|la pistola|pistol|die Pistole|la pistola|a pistola|le pistolet
+🧾|3|la evidencia|evidence|der Beweis|la prova|a evidência|la preuve
+☝️|3|la acusación|accusation|die Anklage|l'accusa|a acusação|l'accusation
+🤨|3|la sospecha|suspicion|der Verdacht|il sospetto|a suspeita|le soupçon
+🪖|3|el sargento|sergeant|der Feldwebel|il sergente|o sargento|le sergent
+⭐|3|el coronel|colonel|der Oberst|il colonnello|o coronel|le colonel
+🫡|3|el comandante|commander|der Kommandant|il comandante|o comandante|le commandant
+🚩|2|el ejército|army|die Armee|l'esercito|o exército|l'armée
+💣|3|la bomba|bomb|die Bombe|la bomba|a bomba|la bombe
+🏹|3|la batalla|battle|die Schlacht|la battaglia|a batalha|la bataille
+🛡️|3|la defensa|defense|die Verteidigung|la difesa|a defesa|la défense` },
+  adjetivos: { emoji: '✨', names: '¿Cómo es? (adjetivos)|What is it like? (adjectives)|Wie ist es? (Adjektive)|Com’è? (aggettivi)|Como é? (adjetivos)|C’est comment ? (adjectifs)', rows: `
+👍|1|bueno|good|gut|buono|bom|bon
+👎|1|malo|bad|schlecht|cattivo|mau|mauvais
+🐘|1|grande|big|groß|grande|grande|grand
+🐜|2|pequeño|small|klein|piccolo|pequeno|petit
+🆕|1|nuevo|new|neu|nuovo|novo|nouveau
+👴|1|viejo|old|alt|vecchio|velho|vieux
+🧒|1|joven|young|jung|giovane|jovem|jeune
+🌸|1|hermoso|beautiful|schön|bello|bonito|beau
+💐|1|bastante|pretty|ziemlich|abbastanza|bastante|assez
+🌷|2|hermosísimo|very beautiful|wunderschön|bellissimo|lindíssimo|magnifique
+👹|2|feo|ugly|hässlich|brutto|feio|laid
+🍰|2|fácil|easy|leicht|facile|fácil|facile
+🪨|1|difícil|hard|schwer|difficile|difícil|difficile
+⚡|1|rápido|fast|schnell|veloce|rápido|rapide
+🐢|2|lento|slow|langsam|lento|lento|lent
+🔥|2|caliente|hot|heiß|caldo|quente|chaud
+💪|1|fuerte|strong|stark|forte|forte|fort
+🥀|3|débil|weak|schwach|debole|fraco|faible
+💰|2|rico|rich|reich|ricco|rico|riche
+💀|1|muerto|dead|tot|morto|morto|mort
+🌱|1|vivo|alive|lebendig|vivo|vivo|vivant
+✅|1|real|real|echt|vero|real|vrai
+❌|3|falso|false|falsch|falso|falso|faux
+🏁|1|listo|ready|bereit|pronto|pronto|prêt
+🕊️|2|libre|free|frei|libero|livre|libre
+📅|2|ocupado|busy|beschäftigt|occupato|ocupado|occupé
+🤪|1|loco|crazy|verrückt|pazzo|louco|fou
+🙃|2|estúpido|stupid|dumm|stupido|estúpido|stupide
+😂|2|gracioso|funny|lustig|divertente|engraçado|drôle
+👽|2|raro|weird|komisch|strano|esquisito|bizarre
+😖|2|terrible|terrible|schrecklich|terribile|terrível|terrible
+🟢|1|simple|simple|einfach|semplice|simples|simple
+🫗|1|lleno|full|voll|pieno|cheio|plein
+🫙|3|vacío|empty|leer|vuoto|vazio|vide
+🧽|2|sucio|dirty|schmutzig|sporco|sujo|sale
+🧼|2|limpio|clean|sauber|pulito|limpo|propre
+🌑|2|oscuro|dark|dunkel|buio|escuro|sombre
+🕳️|2|profundo|deep|tief|profondo|profundo|profond
+⬇️|1|bajo|low|niedrig|basso|baixo|bas
+⬆️|1|alto|high|hoch|alto|alto|haut
+📏|1|largo|long|lang|lungo|longo|long
+✂️|1|corto|short|kurz|corto|curto|court
+🐋|3|enorme|huge|riesig|enorme|enorme|énorme
+👌|2|perfecto|perfect|perfekt|perfetto|perfeito|parfait
+🤞|2|posible|possible|möglich|possibile|possível|possible
+🚫|2|imposible|impossible|unmöglich|impossibile|impossível|impossible
+⭐|2|especial|special|besonders|speciale|especial|spécial
+☠️|2|peligroso|dangerous|gefährlich|pericoloso|perigoso|dangereux
+😊|2|simpático|nice|nett|simpatico|simpático|sympa
+😌|3|agradable|pleasant|angenehm|piacevole|agradável|agréable
+🤩|1|estupendo|great|toll|stupendo|ótimo|super
+🤯|2|increíble|amazing|erstaunlich|incredibile|incrível|incroyable
+🎆|3|fantástico|fantastic|fantastisch|fantastico|fantástico|fantastique
+🌈|2|maravilloso|wonderful|wunderbar|meraviglioso|maravilhoso|merveilleux
+🥰|3|encantador|lovely|reizend|delizioso|adorável|charmant
+🥹|3|lindo|cute|süß|carino|fofo|mignon
+💎|2|precioso|precious|kostbar|prezioso|precioso|précieux
+🧠|2|inteligente|smart|klug|intelligente|inteligente|intelligent
+🦉|3|sabio|wise|weise|saggio|sábio|sage
+💡|3|brillante|brilliant|brillant|brillante|brilhante|brillant
+🤡|3|ridículo|ridiculous|lächerlich|ridicolo|ridículo|ridicule
+🏅|3|excelente|excellent|ausgezeichnet|eccellente|excelente|excellent
+👼|3|inocente|innocent|unschuldig|innocente|inocente|innocent
+😬|3|culpable|guilty|schuldig|colpevole|culpado|coupable
+🦾|3|poderoso|powerful|mächtig|potente|poderoso|puissant
+💔|3|roto|broken|kaputt|rotto|quebrado|cassé
+🐺|3|salvaje|wild|wild|selvaggio|selvagem|sauvage
+🍃|3|fresco|fresh|frisch|fresco|fresco|frais
+🌍|3|extraño|foreign|fremd|estraneo|estranho|étranger` },
+  ideas: { emoji: '💡', names: 'Ideas y cosas|Ideas and things|Ideen und Dinge|Idee e cose|Ideias e coisas|Idées et choses', rows: `
+📦|1|la cosa|thing|das Ding|la cosa|a coisa|la chose
+🕯️|1|la verdad|truth|die Wahrheit|la verità|a verdade|la vérité
+💡|1|la idea|idea|die Idee|l'idea|a ideia|l'idée
+🧩|1|el problema|problem|das Problem|il problema|o problema|le problème
+🤔|1|la razón|reason|der Grund|la ragione|a razão|la raison
+🎲|1|la oportunidad|chance|die Chance|la possibilità|a chance|la chance
+📌|1|el hecho|fact|die Tatsache|il fatto|o fato|le fait
+🛤️|1|el camino|way|der Weg|la strada|o caminho|le chemin
+🏷️|1|el nombre|name|der Name|il nome|o nome|le nom
+🔤|1|la palabra|word|das Wort|la parola|a palavra|le mot
+🗺️|1|el plan|plan|der Plan|il piano|o plano|le plan
+❌|2|el error|mistake|der Fehler|l'errore|o erro|l'erreur
+🤫|2|el secreto|secret|das Geheimnis|il segreto|o segredo|le secret
+⚡|2|el poder|power|die Macht|il potere|o poder|le pouvoir
+🧠|1|la memoria|memory|die Erinnerung|il ricordo|a memória|le souvenir
+📁|2|el asunto|matter|die Angelegenheit|la faccenda|o assunto|l'affaire
+🧳|2|las cosas|stuff|das Zeug|la roba|as coisas|les trucs
+🗒️|2|el tema|topic|das Thema|il tema|o tema|le sujet
+❓|3|la cuestión|question|die Frage|la questione|a questão|la question
+🔀|2|la elección|choice|die Wahl|la scelta|a escolha|le choix
+🚪|3|la ocasión|opportunity|die Gelegenheit|l'occasione|a oportunidade|l'occasion
+🧭|3|el destino|destiny|das Schicksal|il destino|o destino|le destin
+🥅|3|el objetivo|goal|das Ziel|l'obiettivo|o objetivo|l'objectif
+🏹|2|la intención|intention|die Absicht|l'intenzione|a intenção|l'intention
+🦁|3|el valor|value|der Wert|il valore|o valor|la valeur
+🗽|3|la libertad|freedom|die Freiheit|la libertà|a liberdade|la liberté
+🎉|3|la alegría|joy|die Freude|la gioia|a alegria|la joie
+💗|3|la bondad|goodness|die Güte|la bontà|a bondade|la bonté
+🌍|2|la realidad|reality|die Wirklichkeit|la realtà|a realidade|la réalité
+💬|2|el pensamiento|thought|der Gedanke|il pensiero|o pensamento|la pensée
+🧪|3|el ejemplo|example|das Beispiel|l'esempio|o exemplo|l'exemple
+🪞|2|el aspecto|appearance|das Aussehen|l'aspetto|o aspecto|l'aspect
+🖼️|2|la impresión|impression|der Eindruck|l'impressione|a impressão|l'impression
+🌄|2|la vista|view|die Aussicht|la vista|a vista|la vue
+🔚|1|el final|end|das Ende|la fine|o fim|la fin
+🌱|2|el principio|beginning|der Anfang|l'inizio|o começo|le début
+🏆|3|el resultado|result|das Ergebnis|il risultato|o resultado|le résultat
+✨|2|el efecto|effect|die Wirkung|l'effetto|o efeito|l'effet
+📋|2|el informe|report|der Bericht|il rapporto|o relatório|le rapport
+🗂️|2|el expediente|file|die Akte|il fascicolo|o arquivo|le dossier
+📢|3|la declaración|statement|die Aussage|la dichiarazione|o depoimento|la déposition
+🏃|2|el movimiento|movement|die Bewegung|il movimento|o movimento|le mouvement
+🏥|3|la operación|operation|die Operation|l'operazione|a operação|l'opération
+📚|3|la lección|lesson|die Lektion|la lezione|a lição|la leçon
+📝|3|la tarea|task|die Aufgabe|il compito|a tarefa|la tâche
+🎤|3|el discurso|speech|die Rede|il discorso|o discurso|le discours
+🔗|3|la conexión|connection|die Verbindung|il collegamento|a conexão|la connexion
+👁️|3|la visión|vision|die Vision|la visione|a visão|la vision
+🙄|3|la tontería|nonsense|der Unsinn|la sciocchezza|a bobagem|la bêtise
+🌀|3|la locura|madness|der Wahnsinn|la follia|a loucura|la folie
+⚠️|3|el peligro|danger|die Gefahr|il pericolo|o perigo|le danger
+🏅|3|el mérito|merit|der Verdienst|il merito|o mérito|le mérite
+📶|3|el nivel|level|das Niveau|il livello|o nível|le niveau
+🌡️|2|el grado|degree|der Grad|il grado|o grau|le degré
+🔝|3|máximo|maximum|maximal|massimo|máximo|maximum
+📐|3|el tamaño|size|die Größe|la taglia|o tamanho|la taille
+📃|3|el término|term|der Begriff|il termine|o termo|le terme` },
 }
 
 const order: LanguageId[] = ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr']

@@ -57,6 +57,18 @@ Refrán || Proverb || Sprichwort || Proverbio || Provérbio || Proverbe
 ≋ Deslizar || ≋ Swipe || ≋ Wischen || ≋ Scorri || ≋ Deslizar || ≋ Faire défiler
 ▦ Temas || ▦ Topics || ▦ Themen || ▦ Temi || ▦ Temas || ▦ Thèmes
 💬 Expresiones || 💬 Expressions || 💬 Ausdrücke || 💬 Espressioni || 💬 Expressões || 💬 Expressions
+Situación || Situation || Situation || Situazione || Situação || Situation
+Cualquier situación || Any situation || Jede Situation || Qualsiasi situazione || Qualquer situação || Toutes les situations
+☀️ Día a día || ☀️ Everyday || ☀️ Alltag || ☀️ Tutti i giorni || ☀️ Dia a dia || ☀️ Au quotidien
+👋 Saludos y charla || 👋 Greetings & small talk || 👋 Begrüßen & Plaudern || 👋 Saluti e chiacchiere || 👋 Cumprimentos e papo || 👋 Salutations et bavardage
+😮 Emociones || 😮 Feelings || 😮 Gefühle || 😮 Emozioni || 😮 Emoções || 😮 Émotions
+🍻 Comida y salidas || 🍻 Food & going out || 🍻 Essen & Ausgehen || 🍻 Cibo e uscite || 🍻 Comida e saídas || 🍻 Repas et sorties
+🧳 Viajes y compras || 🧳 Travel & shopping || 🧳 Reisen & Einkaufen || 🧳 Viaggi e acquisti || 🧳 Viagens e compras || 🧳 Voyages et achats
+💼 Trabajo y plata || 💼 Work & money || 💼 Arbeit & Geld || 💼 Lavoro e soldi || 💼 Trabalho e dinheiro || 💼 Travail et argent
+💘 Amor y flirt || 💘 Love & flirting || 💘 Liebe & Flirten || 💘 Amore e flirt || 💘 Amor e paquera || 💘 Amour et drague
+📜 Refranes || 📜 Sayings || 📜 Sprichwörter || 📜 Proverbi || 📜 Provérbios || 📜 Proverbes
+No hay expresiones con estos filtros. || No expressions match these filters. || Keine Ausdrücke mit diesen Filtern. || Nessuna espressione con questi filtri. || Nenhuma expressão com esses filtros. || Aucune expression avec ces filtres.
+Probá con otra situación u otro tipo. || Try another situation or kind. || Probier eine andere Situation oder Art. || Prova un’altra situazione o un altro tipo. || Tente outra situação ou outro tipo. || Essaie une autre situation ou un autre type.
 🔝 Top 1000 || 🔝 Top 1000 || 🔝 Top 1000 || 🔝 Top 1000 || 🔝 Top 1000 || 🔝 Top 1000
 Las 1000 más usadas || The 1000 most used || Die 1000 häufigsten || Le 1000 più usate || As 1000 mais usadas || Les 1000 plus utilisés
 Ordenadas por cuánto aparecen en los subtítulos de películas y series: son las que más vas a escuchar, así que conviene aprenderlas primero. || Ranked by how often they appear in film and TV subtitles: they’re the ones you’ll hear most, so they’re worth learning first. || Sortiert danach, wie oft sie in Film- und Serienuntertiteln vorkommen: Du wirst sie am häufigsten hören, also lohnt es sich, sie zuerst zu lernen. || Ordinate per quanto compaiono nei sottotitoli di film e serie: sono quelle che sentirai di più, quindi conviene impararle per prime. || Ordenadas por quanto aparecem nas legendas de filmes e séries: são as que você mais vai ouvir, então vale aprendê-las primeiro. || Classés selon leur fréquence dans les sous-titres de films et de séries : ce sont ceux que tu entendras le plus, alors autant les apprendre d’abord.

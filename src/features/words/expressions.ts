@@ -1,11 +1,12 @@
 import type { LanguageId } from '../languages/types.ts'
+import { situationOf, type ExpressionSituation } from './expressionSituations.ts'
 
 /**
  * Expresiones de todos los días: frases hechas, modismos, refranes y slang.
  * Cada una con su significado y su equivalente rioplatense, más un ejemplo traducido.
  */
 export type ExpressionKind = 'coloquial' | 'slang' | 'modismo' | 'refrán' | 'flirt'
-export type Expression = Readonly<{ id: string; text: string; kind: ExpressionKind; meaning: string; example: string; exampleEs: string; equivalent: string; note?: string }>
+export type Expression = Readonly<{ id: string; text: string; kind: ExpressionKind; situation: ExpressionSituation; meaning: string; example: string; exampleEs: string; equivalent: string; note?: string }>
 
 // expresión | tipo | significado | ejemplo | traducción del ejemplo | equivalente rioplatense | nota (opcional)
 // En 'es-AR' (para quien no habla español) significado, traducción, equivalente y nota van en inglés.
@@ -805,6 +806,6 @@ export function expressionsFor(languageId: LanguageId): readonly Expression[] {
   if (!source) return []
   return source.trim().split('\n').map((line, index) => {
     const [text = '', kind = 'coloquial', meaning = '', example = '', exampleEs = '', equivalent = '', note] = line.split('|')
-    return Object.freeze({ id: `x-${languageId}-${index + 1}`, text, kind: kind as ExpressionKind, meaning, example, exampleEs, equivalent, ...(note ? { note } : {}) })
+    return Object.freeze({ id: `x-${languageId}-${index + 1}`, text, kind: kind as ExpressionKind, situation: situationOf(languageId, index + 1, kind), meaning, example, exampleEs, equivalent, ...(note ? { note } : {}) })
   })
 }
