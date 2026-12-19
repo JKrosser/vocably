@@ -2,7 +2,7 @@
 
 **A language-practice app for Spanish speakers learning Italian, English, German, Portuguese or French, built with Claude Code.**
 
-**Try it:** https://jkrosser.github.io/vocably/ (no sign-up; pick *English* on the first screen)
+**Try it:** https://jkrosser.github.io/vocably/ (no sign-up; pick *English* on the first screen). This page, interactive and inside the app: https://jkrosser.github.io/vocably/#about
 
 > Status, stated plainly: this is a **prototype**, tested by **5 testers** besides me. It is not a product with users.
 

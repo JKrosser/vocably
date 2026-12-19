@@ -1,3 +1,3 @@
 .demo-link { margin: 1.5rem 0 0.5rem; text-align: center; font-size: 0.875rem; }
-.demo-link a { display: inline-block; padding: 12px 8px; line-height: 1.4; color: var(--muted, #9aa0a6); text-decoration: underline; text-underline-offset: 3px; }
-.demo-link a:hover, .demo-link a:focus-visible { color: var(--accent, #b9f26b); }
+.demo-link button { min-height: 44px; padding: 12px 8px; border: 0; background: none; color: var(--accent, #b9f26b); font: inherit; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.demo-link button:hover, .demo-link button:focus-visible { color: var(--text, #fff); }
