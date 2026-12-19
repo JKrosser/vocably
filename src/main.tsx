@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { startUiTranslation } from './i18n/dom.ts'
+import { startUiSounds } from './lib/sound.ts'
 
 startUiTranslation()
+startUiSounds()
 
 // App instalable (pantalla completa desde el ícono). Solo en la web publicada: no dentro de Claude, del APK ni en desarrollo.
 const inFrame = (() => { try { return window.self !== window.top } catch { return true } })()

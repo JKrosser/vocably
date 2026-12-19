@@ -7,6 +7,7 @@ import { FeedbackButton } from '../features/feedback/FeedbackButton'
 import { IS_PUBLIC_DEMO } from '../features/languages/services/claudeAssist.ts'
 import { ClaudeConnectionButton } from '../features/claude/ClaudeConnectionButton'
 import { VocablyLogo } from './VocablyLogo'
+import { SoundToggle } from '../features/sound/SoundToggle'
 
 type Props = {
   activeView: ViewId
@@ -110,6 +111,7 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
       <div className="vb-top-tools">
         <span className={'vb-save ' + (saveStatus === 'error' ? 'is-error' : '')} role="status"><i aria-hidden="true" />{saveStatus === 'saving' ? 'Guardando…' : saveStatus === 'saved' ? 'Guardado' : 'No se pudo guardar'}</span>
         <ClaudeConnectionButton />
+        <SoundToggle />
         {!IS_PUBLIC_DEMO && <FeedbackButton viewLabel={navigation.find((item) => item.id === activeView)?.label ?? 'Inicio'} languageLabel={displayLanguageName(workspaces.find((workspace) => workspace.id === activeLanguageId) ?? workspaces[0])} />}
       </div>
     </div>

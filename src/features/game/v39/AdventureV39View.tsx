@@ -12,6 +12,7 @@ import { characterDetails, characterIds, cosmeticLabels, GameCharacter } from '.
 import { buildV39Question, questionModeLabel } from './questions.ts'
 import { gameUi } from './ui.ts'
 import './v39.css'
+import { playSound, setSoundsMuted, useSoundsMuted } from '../../../lib/sound.ts'
 
 type Props = {
   workspace: LanguageWorkspace
@@ -106,17 +107,10 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     void active.context.close()
     musicRef.current = null
   }
-  function playTone(correct: boolean) {
-    if (!progress.soundEnabled || typeof window === 'undefined' || !window.AudioContext) return
-    try {
-      const context = new AudioContext(), oscillator = context.createOscillator(), gain = context.createGain()
-      oscillator.type = 'sine'; oscillator.frequency.value = correct ? 620 : 250
-      gain.gain.setValueAtTime(0.03, context.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.16)
-      oscillator.connect(gain); gain.connect(context.destination); oscillator.start(); oscillator.stop(context.currentTime + 0.16)
-      oscillator.onended = () => { void context.close() }
-    } catch {}
-  }
-  function toggleSound() { onUpdateVocabulary(workspace.id, { ...progress, soundEnabled: !progress.soundEnabled }) }
+  // Los efectos de la Aventura siguen el mismo interruptor de sonidos que el resto de la app.
+  const soundsOn = !useSoundsMuted()
+  function playTone(correct: boolean) { playSound(correct ? 'correct' : 'wrong') }
+  function toggleSound() { setSoundsMuted(soundsOn) }
   function toggleMusic() {
     const turnOn = !progress.musicEnabled
     if (!turnOn) stopMusic()
@@ -283,7 +277,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     <header className="v39-game-header">
       <div className="v39-brand-line"><span className="v39-game-mark">✦</span><div><span className="v39-eyebrow">VOCABLY · AVENTURA</span><h2>{ui.adventure}</h2></div></div>
       <div className="v39-audio-controls">
-        <button type="button" aria-pressed={progress.soundEnabled} onClick={toggleSound}>{progress.soundEnabled ? '♫' : '♪'} {ui.sound}</button>
+        <button type="button" aria-pressed={soundsOn} onClick={toggleSound} data-no-sound>{soundsOn ? '♫' : '♪'} {ui.sound}</button>
         <button type="button" aria-pressed={progress.musicEnabled} onClick={toggleMusic}>{progress.musicEnabled ? '♫' : '♪'} {ui.music}</button>
       </div>
     </header>
