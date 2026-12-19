@@ -11,13 +11,15 @@ type Props = {
   progress: VocabularyGameProgress
   cosmetics: CharacterCosmetics
   onStart: (level: number) => void
+  /** Solo en la vista previa: todas las casillas se pueden jugar. */
+  unlockAll?: boolean
 }
 
 /** Dónde quedó parado el personaje la última vez que se vio el mapa, por idioma. `pit`: cayó en la casilla de un jefe. */
 const stand = new Map<string, { level: number; pit: boolean }>()
 const HOP_MS = 420, CLIMB_MS = 560, SHAKE_MS = 340, FALL_MS = 520
 
-export function V39Board({ languageId, progress, cosmetics, onStart }: Props) {
+export function V39Board({ languageId, progress, cosmetics, onStart, unlockAll = false }: Props) {
   const ui = gameUi(languageId)
   const unlocked = Math.min(V39_LEVEL_COUNT, progress.highestCompletedLevel + 1)
   const activeLevel = progress.activeRun?.status === 'in-progress' && progress.activeRun.level ? progress.activeRun.level : unlocked
@@ -102,7 +104,7 @@ export function V39Board({ languageId, progress, cosmetics, onStart }: Props) {
           {levelNumbers.map((level, index) => {
             const complete = progress.completedLevels.includes(level)
             const current = level === activeLevel && !complete
-            const open = level <= unlocked || complete || current
+            const open = unlockAll || level <= unlocked || complete || current
             const boss = isBossLevel(level)
             const starCount = progress.bestStarsByLevel[String(level)] ?? 0
             const row = Math.floor(index / 3), col = index % 3
