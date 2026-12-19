@@ -121,3 +121,7 @@
 .words-tabs.has-four button{font-size:14px;padding:0 4px}
 .words-selects.is-single{grid-template-columns:1fr}
 @media (max-width:520px){.words-tabs.has-four{grid-template-columns:1fr 1fr}.words-tabs.has-four button{font-size:14px}}
+.words-filters.is-situations{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.words-filters.is-situations::-webkit-scrollbar{display:none}
+.words-filters.is-situations button{flex:0 0 auto}
+.expression-situation{color:#8b919c;font-size:13px;font-weight:700}

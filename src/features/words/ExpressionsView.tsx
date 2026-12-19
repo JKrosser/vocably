@@ -3,6 +3,7 @@ import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
 import { hasPhonetics, phonetics as spell } from '../languages/phonetics.ts'
 import { getBaseLanguage } from '../onboarding/baseLanguage.ts'
 import { expressionKinds, expressionsFor, type ExpressionKind } from './expressions.ts'
+import { expressionSituations, situationLabel, type ExpressionSituation } from './expressionSituations.ts'
 
 type Props = {
   workspace: LanguageWorkspace
@@ -14,17 +15,18 @@ export function ExpressionsView({ workspace, onUpdateVocabulary }: Props) {
   const progress = workspace.gameProgress.vocabulary
   const all = useMemo(() => expressionsFor(workspace.id), [workspace.id])
   const [kind, setKind] = useState<ExpressionKind | 'all' | 'saved'>('all')
+  const [situation, setSituation] = useState<ExpressionSituation | 'all'>('all')
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set())
   const saved = new Set(progress.savedWordIds)
   const [seed] = useState(() => Math.random())
   const savedIds = progress.savedWordIds
   const savedKey = kind === 'saved' ? savedIds : null
   const list = useMemo(() => {
-    const pool = all.filter((item) => kind === 'all' || (kind === 'saved' ? (savedKey ?? []).includes(item.id) : item.kind === kind))
+    const pool = all.filter((item) => (situation === 'all' || item.situation === situation) && (kind === 'all' || (kind === 'saved' ? (savedKey ?? []).includes(item.id) : item.kind === kind)))
     // Orden mezclado pero estable durante la sesión; guardar una expresión no reordena la lista.
     const rank = (id: string) => { let hash = Math.floor(seed * 1e9); for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) % 1_000_003; return hash }
     return [...pool].sort((a, b) => rank(a.id) - rank(b.id))
-  }, [all, kind, seed, savedKey])
+  }, [all, kind, situation, seed, savedKey])
 
   if (!all.length) return <div className="words-empty"><strong>Todavía no hay expresiones para este idioma.</strong><p>Hay en italiano, alemán, portugués, francés e inglés.</p></div>
 
@@ -44,18 +46,25 @@ export function ExpressionsView({ workspace, onUpdateVocabulary }: Props) {
   const savedCount = all.filter((item) => saved.has(item.id)).length
 
   return <>
+    <div className="words-filters is-situations" role="group" aria-label="Situación">
+      <button type="button" aria-pressed={situation === 'all'} onClick={() => setSituation('all')}>Cualquier situación</button>
+      {expressionSituations.filter((value) => all.some((item) => item.situation === value)).map((value) =>
+        <button type="button" key={value} aria-pressed={situation === value} onClick={() => setSituation(value)}>{situationLabel[value]}</button>)}
+    </div>
     <div className="words-filters" role="group" aria-label="Tipo de expresión">
       <button type="button" aria-pressed={kind === 'all'} onClick={() => setKind('all')}>Todas · {all.length}</button>
-      {expressionKinds.filter((value) => all.some((item) => item.kind === value)).map((value) =>
+      {expressionKinds.filter((value) => value !== 'flirt' && value !== 'refrán' && all.some((item) => item.kind === value)).map((value) =>
         <button type="button" key={value} aria-pressed={kind === value} onClick={() => setKind(value)}>{kindLabel[value]}</button>)}
       <button type="button" aria-pressed={kind === 'saved'} onClick={() => setKind('saved')}>Guardadas · {savedCount}</button>
     </div>
-    {list.length === 0 ? <div className="words-empty"><strong>Todavía no guardaste expresiones.</strong><p>Tocá ☆ Guardar en una para repasarla después.</p></div>
+    {list.length === 0 ? (kind === 'saved' && situation === 'all'
+      ? <div className="words-empty"><strong>Todavía no guardaste expresiones.</strong><p>Tocá ☆ Guardar en una para repasarla después.</p></div>
+      : <div className="words-empty"><strong>No hay expresiones con estos filtros.</strong><p>Probá con otra situación u otro tipo.</p></div>)
       : <div className="words-feed" tabIndex={0} aria-label="Expresiones para deslizar">
         {list.map((item) => {
           const open = revealed.has(item.id)
           return <article className="word-card expression-card" key={item.id}>
-            <div className="word-card-top"><span className={'word-level kind-' + item.kind}>{kindLabel[item.kind]}</span></div>
+            <div className="word-card-top"><span className={'word-level kind-' + item.kind}>{kindLabel[item.kind]}</span><span className="expression-situation">{situationLabel[item.situation]}</span></div>
             <div className="word-main">
               <h2 lang={workspace.variantId}>{item.text}</h2>
               {phonetics && item.text.split(/\s+/u).length <= 7 && <p className="word-phonetics">[{spell(workspace.id, item.text, reader)}]</p>}
