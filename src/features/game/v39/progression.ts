@@ -14,7 +14,7 @@ const record = (value: unknown): value is Record<string, unknown> => Boolean(val
 const nonNegative = (value: unknown, fallback = 0) => typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : fallback
 const stringIds = (value: unknown, limit = 20_000): string[] => Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === 'string').slice(0, limit))] : []
 const integerIds = (value: unknown, max: number): number[] => Array.isArray(value) ? [...new Set(value.filter((item): item is number => typeof item === 'number' && Number.isInteger(item) && item >= 1 && item <= max))] : []
-const modes: readonly VocabularyGameMode[] = ['immersion', 'meaning', 'synonym', 'antonym', 'complete', 'scramble', 'memory', 'intruder', 'order', 'grammar', 'listening', 'conjugation']
+const modes: readonly VocabularyGameMode[] = ['immersion', 'meaning', 'synonym', 'antonym', 'complete', 'scramble', 'memory', 'intruder', 'order', 'grammar', 'listening', 'conjugation', 'conversation']
 const answerStatuses: readonly VocabularyAnswerStatus[] = ['correct', 'incorrect', 'ambiguous', 'not-evaluable']
 
 function normalizeRun(value: unknown, languageId: LanguageId): VocabularyRun | undefined {
@@ -121,7 +121,7 @@ export function recordVocabularyActivity(progress: VocabularyGameProgress, mode:
     ...progress, recordedActivityIds: [...progress.recordedActivityIds, key],
     totalCorrect: progress.totalCorrect + (status === 'correct' ? 1 : 0),
     totalIncorrect: progress.totalIncorrect + (status === 'incorrect' ? 1 : 0),
-    knownWordIds: status === 'correct' && !progress.knownWordIds.includes(itemId) ? [...progress.knownWordIds, itemId] : progress.knownWordIds,
+    knownWordIds: status === 'correct' && !itemId.startsWith('conv:') && !progress.knownWordIds.includes(itemId) ? [...progress.knownWordIds, itemId] : progress.knownWordIds,
   }
 }
 
@@ -176,14 +176,15 @@ export function useCharacterSkill(progress: VocabularyGameProgress, run: Vocabul
   const used = { ...run, perkUsed: true }
   switch (progress.selectedCharacterId) {
     case 'medic': return { progress, run: { ...used, medicShield: true }, effect: 'shield', usable: true }
-    case 'merchant': return { progress: saveForReview(progress, run.questionIds[run.questionIndex] ?? ''), run: used, effect: 'notebook', usable: true }
+    case 'merchant': if ((run.questionIds[run.questionIndex] ?? '').startsWith('conv:')) return { progress, run, effect: '', usable: false }
+      return { progress: saveForReview(progress, run.questionIds[run.questionIndex] ?? ''), run: used, effect: 'notebook', usable: true }
     case 'mage': return { progress, run: used, effect: 'echo', usable: true }
     default: return { progress, run: used, effect: 'first-letter', usable: true }
   }
 }
 
 export function saveForReview(progress: VocabularyGameProgress, itemId: string): VocabularyGameProgress {
-  if (!itemId) return progress
+  if (!itemId || itemId.startsWith('conv:')) return progress
   const rest = progress.reviewWordIds.filter((id) => id !== itemId)
   return { ...progress, reviewWordIds: [...rest, itemId].slice(-REVIEW_LIMIT) }
 }

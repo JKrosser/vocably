@@ -33,7 +33,9 @@ export const basicModes: readonly VocabularyGameMode[] = ['meaning', 'memory', '
 /** El primer mundo (niveles 1 a 12) es de vocabulario básico; después empieza el vocabulario avanzado. */
 export const BASIC_LEVELS = 12
 
+/** Los jefes (cada 6 niveles) son conversaciones de varios turnos (conversations.ts). */
 export function modeForLevel(level: number): VocabularyGameMode {
+  if (isBossLevel(level)) return 'conversation'
   return level <= BASIC_LEVELS ? basicModes[(level - 1) % basicModes.length] : modeSequence[(level - 1) % modeSequence.length]
 }
 export function difficultyForLevel(level: number): number { return level <= 18 ? 1 : level <= 24 ? 2 : level <= 32 ? 3 : level <= 40 ? 4 : 5 }

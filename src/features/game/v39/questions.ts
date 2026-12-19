@@ -4,6 +4,7 @@ import { conjugatePresent, irregularVerbs, personLabels, regularVerbs } from '..
 import { expandAlternatives } from '../../languages/italianTenses.ts'
 import { tenseSystem } from '../../languages/tenses.ts'
 import { splitArticle } from '../../languages/articles.ts'
+import { conversationForLevel, conversationTurn, parseConversationId } from './conversations.ts'
 
 export type QuestionOption = Readonly<{ id: string; text: string }>
 export type MemoryPair = Readonly<{ id: string; word: string; synonym: string }>
@@ -27,6 +28,9 @@ export type V39Question = Readonly<{
   explanation: string
   /** Artículo que tiene que llevar la respuesta escrita («der», «l'»…); vacío si no lleva. */
   article: string
+  /** Solo en conversación: quién habla y lo que ya se dijo (guardián y respuestas de Vira). */
+  speaker?: string
+  transcript?: readonly Readonly<{ npc: string; you: string }>[]
 }>
 
 const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> = Object.freeze({
@@ -40,7 +44,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     definitionType: 'INMERSIÓN', meaningType: 'SIGNIFICADO', synonymType: 'SINÓNIMO', antonymType: 'ANTÓNIMO',
     completeType: 'COMPLETÁ LA PALABRA', scrambleType: 'ORDENÁ LAS LETRAS', memoryType: 'MEMORIA DE PALABRAS',
     intruderType: 'ENCONTRÁ EL INTRUSO', orderType: 'ORDENÁ LA FRASE', grammarType: 'GRAMÁTICA Y USO', listeningType: 'ESCUCHÁ Y ESCRIBÍ',
-    conjugation: 'Escribí el verbo en presente para esa persona.', conjugationType: 'CONJUGÁ EL VERBO',
+    conjugation: 'Escribí el verbo en presente para esa persona.', conjugationType: 'CONJUGÁ EL VERBO', conversation: 'Elegí la respuesta que sigue mejor la conversación.', conversationType: 'CONVERSACIÓN',
   },
   en: {
     definition: 'Which word matches this definition?', meaning: 'What does this word mean?', synonym: 'Choose a word with a similar meaning.',
@@ -52,7 +56,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     definitionType: 'IMMERSION', meaningType: 'MEANING', synonymType: 'SYNONYM', antonymType: 'ANTONYM',
     completeType: 'COMPLETE THE WORD', scrambleType: 'UNSCRAMBLE', memoryType: 'WORD MEMORY',
     intruderType: 'FIND THE INTRUDER', orderType: 'ORDER THE SENTENCE', grammarType: 'GRAMMAR AND USE', listeningType: 'LISTEN AND WRITE',
-    conjugation: 'Write the present-tense form for that person.', conjugationType: 'CONJUGATE THE VERB',
+    conjugation: 'Write the present-tense form for that person.', conjugationType: 'CONJUGATE THE VERB', conversation: 'Choose the reply that best continues the conversation.', conversationType: 'CONVERSATION',
   },
   de: {
     definition: 'Welches Wort passt zu dieser Definition?', meaning: 'Was bedeutet dieses Wort?', synonym: 'Wähle ein Wort mit ähnlicher Bedeutung.',
@@ -64,7 +68,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     definitionType: 'IMMERSION', meaningType: 'BEDEUTUNG', synonymType: 'SYNONYM', antonymType: 'ANTONYM',
     completeType: 'WORT ERGÄNZEN', scrambleType: 'BUCHSTABEN ORDNEN', memoryType: 'WORTPAARE',
     intruderType: 'FINDEN DEN FREMDEINTRAG', orderType: 'SATZ ORDNEN', grammarType: 'GRAMMATIK UND GEBRAUCH', listeningType: 'HÖREN UND SCHREIBEN',
-    conjugation: 'Schreibe die Präsensform für diese Person.', conjugationType: 'VERB KONJUGIEREN',
+    conjugation: 'Schreibe die Präsensform für diese Person.', conjugationType: 'VERB KONJUGIEREN', conversation: 'Wähle die Antwort, die das Gespräch am besten fortsetzt.', conversationType: 'GESPRÄCH',
   },
   it: {
     definition: 'Quale parola corrisponde a questa definizione?', meaning: 'Che cosa significa questa parola?', synonym: 'Scegli una parola con un significato simile.',
@@ -76,7 +80,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     definitionType: 'IMMERSIONE', meaningType: 'SIGNIFICATO', synonymType: 'SINONIMO', antonymType: 'CONTRARIO',
     completeType: 'COMPLETA LA PAROLA', scrambleType: 'RIORDINA LE LETTERE', memoryType: 'MEMORIA DI PAROLE',
     intruderType: 'TROVA L’INTRUSO', orderType: 'ORDINA LA FRASE', grammarType: 'GRAMMATICA E USO', listeningType: 'ASCOLTA E SCRIVI',
-    conjugation: 'Scrivi il verbo nel tempo indicato per quella persona.', conjugationType: 'CONIUGA IL VERBO',
+    conjugation: 'Scrivi il verbo nel tempo indicato per quella persona.', conjugationType: 'CONIUGA IL VERBO', conversation: 'Scegli la risposta che continua meglio la conversazione.', conversationType: 'CONVERSAZIONE',
   },
   pt: {
     definition: 'Qual palavra corresponde a esta definição?', meaning: 'O que esta palavra significa?', synonym: 'Escolha uma palavra com significado parecido.',
@@ -88,7 +92,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     definitionType: 'IMERSÃO', meaningType: 'SIGNIFICADO', synonymType: 'SINÔNIMO', antonymType: 'ANTÔNIMO',
     completeType: 'COMPLETE A PALAVRA', scrambleType: 'ORDENE AS LETRAS', memoryType: 'MEMÓRIA DE PALAVRAS',
     intruderType: 'ENCONTRE O INTRUSO', orderType: 'ORDENE A FRASE', grammarType: 'GRAMÁTICA E USO', listeningType: 'OUÇA E ESCREVA',
-    conjugation: 'Escreva o verbo no presente para essa pessoa.', conjugationType: 'CONJUGUE O VERBO',
+    conjugation: 'Escreva o verbo no presente para essa pessoa.', conjugationType: 'CONJUGUE O VERBO', conversation: 'Escolha a resposta que melhor continua a conversa.', conversationType: 'CONVERSA',
   },
   fr: {
     definition: 'Quel mot correspond à cette définition ?', meaning: 'Que veut dire ce mot ?', synonym: 'Choisis un mot de sens proche.',
@@ -100,7 +104,7 @@ const copy: Readonly<Record<V39LanguageKey, Readonly<Record<string, string>>>> =
     definitionType: 'IMMERSION', meaningType: 'SENS', synonymType: 'SYNONYME', antonymType: 'CONTRAIRE',
     completeType: 'COMPLÈTE LE MOT', scrambleType: 'REMETS LES LETTRES', memoryType: 'MÉMOIRE DES MOTS',
     intruderType: 'TROUVE L’INTRUS', orderType: 'REMETS LA PHRASE', grammarType: 'GRAMMAIRE ET USAGE', listeningType: 'ÉCOUTE ET ÉCRIS',
-    conjugation: 'Écris le verbe au temps indiqué pour cette personne.', conjugationType: 'CONJUGUE LE VERBE',
+    conjugation: 'Écris le verbe au temps indiqué pour cette personne.', conjugationType: 'CONJUGUE LE VERBE', conversation: 'Choisis la réponse qui poursuit le mieux la conversation.', conversationType: 'CONVERSATION',
   },
 })
 
@@ -177,6 +181,23 @@ const grammarSets: Readonly<Record<V39LanguageKey, readonly (readonly string[])[
     ['Je n’ai vu personne au bureau.', 'Je n’ai pas vu personne au bureau.', 'Je ai vu personne au bureau.', 'Je n’ai vu personne à le bureau.'],
   ],
 })
+/**
+ * Un turno de un jefe-conversación: el guardián dice algo y hay que elegir la respuesta adecuada entre tres.
+ * Arriba se ve lo que ya se dijo, con las respuestas correctas de Vira.
+ */
+export function buildConversationQuestion(itemId: string, languageId: LanguageId, random: () => number = Math.random): V39Question | undefined {
+  const at = parseConversationId(itemId), key = languageKey[languageId]
+  const conversation = at && conversationForLevel(at.level), turn = at && conversationTurn(at.level, at.turn, key)
+  if (!at || !conversation || !turn) return undefined
+  const transcript = Array.from({ length: at.turn }, (_, index) => conversationTurn(at.level, index, key)).flatMap((previous) => previous ? [{ npc: previous.npc, you: previous.correct }] : [])
+  return {
+    id: 'conversation-' + itemId, itemId, mode: 'conversation', prompt: turn.npc, hint: copy[key].conversation + ' ' + conversation.setting[key],
+    expected: turn.correct, options: shuffled([turn.correct, ...turn.wrong], random).map((text, index) => ({ id: 'reply-' + index, text })),
+    fragments: [], pairs: [], correctFeedback: turn.correct, paradigm: [], alternatives: [], person: -1, explanation: turn.correct, article: '',
+    speaker: conversation.emoji + ' ' + conversation.npc, transcript,
+  }
+}
+
 /** Elige siempre la misma frase para la misma palabra, repartiendo las ocho entre todo el vocabulario. */
 function grammarFor(key: V39LanguageKey, id: string): readonly string[] {
   let hash = 0
@@ -298,6 +319,7 @@ export function buildV39Question(item: V39Lexeme, mode: VocabularyGameMode, lang
       return { ...base, prompt: shuffled(sentence, random).join('  /  '), hint: text.order, expected: sentence.join(' '), fragments: sentence }
     case 'grammar':
       return { ...base, prompt: ({ es: 'Elegí la oración que mantiene la concordancia y la relación lógica entre sus partes.', en: 'Choose the sentence with correct agreement and logical clause structure.', de: 'Wähle den Satz mit korrekter Übereinstimmung und stimmigem Satzbau.', it: 'Scegli la frase con concordanze e collegamenti logici corretti.', pt: 'Escolha a frase com concordância e articulação lógica adequadas.', fr: 'Choisis la phrase avec les bons accords et une structure logique.' } as const)[key], hint: text.grammar, expected: grammar[0], options: shuffled(grammar, random).map((value, index) => ({ id: 'grammar-' + index, text: value })) }
+    case 'conversation':
     case 'listening':
       return { ...base, prompt: entry.word, hint: text.listening + withArticle, expected: entry.word, article }
     case 'conjugation': {
@@ -326,7 +348,7 @@ export function questionModeLabel(mode: VocabularyGameMode, languageId: Language
   const key = languageKey[languageId], name = mode === 'immersion' ? 'definitionType' : mode === 'meaning' ? 'meaningType' : mode === 'synonym' ? 'synonymType'
     : mode === 'antonym' ? 'antonymType' : mode === 'complete' ? 'completeType' : mode === 'scramble' ? 'scrambleType'
       : mode === 'memory' ? 'memoryType' : mode === 'intruder' ? 'intruderType' : mode === 'order' ? 'orderType'
-        : mode === 'grammar' ? 'grammarType' : mode === 'conjugation' ? 'conjugationType' : 'listeningType'
+        : mode === 'grammar' ? 'grammarType' : mode === 'conjugation' ? 'conjugationType' : mode === 'conversation' ? 'conversationType' : 'listeningType'
   return copy[key][name]
 }
 
