@@ -25,7 +25,7 @@ export function ExpressionsView({ workspace, onUpdateVocabulary }: Props) {
     return [...pool].sort((a, b) => rank(a.id) - rank(b.id))
   }, [all, kind, seed, savedKey])
 
-  if (!all.length) return <div className="words-empty"><strong>Todavía no hay expresiones para este idioma.</strong><p>Hay en italiano, alemán, portugués e inglés.</p></div>
+  if (!all.length) return <div className="words-empty"><strong>Todavía no hay expresiones para este idioma.</strong><p>Hay en italiano, alemán, portugués, francés e inglés.</p></div>
 
   function speak(text: string) {
     if (!('speechSynthesis' in window)) return
@@ -63,9 +63,9 @@ export function ExpressionsView({ workspace, onUpdateVocabulary }: Props) {
               </button>
             </div>
             <div className="word-details">
-              {open && <p className="word-definition">{item.meaning}</p>}
+              {open && <p className="word-definition" lang={workspace.id === 'es-AR' ? 'en' : undefined}>{item.meaning}</p>}
               <p className="word-example" lang={workspace.variantId}>«{item.example}»<button type="button" onClick={() => speak(item.example)} aria-label="Escuchar el ejemplo">♫</button></p>
-              {open && <p className="word-example-translation"><small>En rioplatense:</small> {item.exampleEs}</p>}
+              {open && <p className="word-example-translation"><small>{workspace.id === 'es-AR' ? 'En inglés:' : 'En rioplatense:'}</small> {item.exampleEs}</p>}
               {open && item.note && <p className="expression-note">ⓘ {item.note}</p>}
             </div>
             <div className="word-actions is-single">

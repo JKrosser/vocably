@@ -117,8 +117,10 @@ export function conjugateItalian(lemmaInput: string, tense: ItalianTense): reado
   }
 }
 
-/** «sono andato/a» → ["sono andato", "sono andata"]. */
+/** «sono andato/a» → ["sono andato", "sono andata"]; en francés, «suis allé(e)» → ["suis allé", "suis allée"]. */
 export function expandAlternatives(form: string): readonly string[] {
+  const optional = /^(.*?)\((\p{L}+)\)(\p{L}*)$/u.exec(form)
+  if (optional) return [optional[1]! + optional[3]!, optional[1]! + optional[2]! + optional[3]!]
   const match = /^(.*?)(\p{L}+)\/(\p{L})$/u.exec(form)
   if (!match) return [form]
   const [, prefix, word, alternative] = match

@@ -22,8 +22,9 @@ const languageBrief: Record<LanguageId, string> = {
   en: 'inglés británico, con contracciones naturales (formal: cortesía profesional)',
   de: 'alemán estándar, con construcciones naturales y accesibles (informal: «du»; formal: «Sie»)',
   'pt-BR': 'portugués de Brasil, con el habla informal del sur (Paraná), sin regionalismos forzados (formal: «o senhor / a senhora» cuando corresponda)',
+  fr: 'francés de Francia, natural y contemporáneo (informal: «tu»; formal: «vous»)',
 }
-const tag: Record<LanguageId, string> = { 'es-AR': 'es', it: 'it', en: 'en', de: 'de', 'pt-BR': 'pt' }
+const tag: Record<LanguageId, string> = { 'es-AR': 'es', it: 'it', en: 'en', de: 'de', 'pt-BR': 'pt', fr: 'fr' }
 const fromTag = Object.fromEntries(Object.entries(tag).map(([id, value]) => [value, id])) as Record<string, LanguageId>
 
 export function buildMultiPrompt(input: Readonly<{ text: string; source: LanguageId; targets: readonly LanguageId[]; context?: readonly string[]; phonetics?: boolean }>): string {

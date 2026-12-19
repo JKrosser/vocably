@@ -1,7 +1,7 @@
 import type { LanguageId } from './types.ts'
 
 /**
- * Presente de indicativo para los cinco idiomas.
+ * Presente de indicativo para los seis idiomas.
  * Los verbos regulares se conjugan con reglas explícitas por idioma; los irregulares
  * (y los que cambian la raíz) están escritos a mano, celda por celda.
  * Solo se conjugan los verbos listados: un infinitivo desconocido devuelve undefined.
@@ -13,6 +13,7 @@ export const personLabels: Readonly<Record<LanguageId, readonly string[]>> = Obj
   de: ['ich', 'du', 'er / sie / es', 'wir', 'ihr', 'sie / Sie'],
   it: ['io', 'tu', 'lui / lei', 'noi', 'voi', 'loro'],
   'pt-BR': ['eu', 'você', 'ele / ela', 'nós', 'eles / elas'],
+  fr: ['je', 'tu', 'il / elle / on', 'nous', 'vous', 'ils / elles'],
 })
 
 /** Pronombres que el jugador puede escribir delante de la forma (se aceptan y se ignoran). */
@@ -22,6 +23,7 @@ export const pronounVariants: Readonly<Record<LanguageId, readonly (readonly str
   de: [['ich'], ['du'], ['er', 'sie', 'es'], ['wir'], ['ihr'], ['sie']],
   it: [['io'], ['tu'], ['lui', 'lei'], ['noi'], ['voi'], ['loro']],
   'pt-BR': [['eu'], ['você', 'voce'], ['ele', 'ela'], ['nós', 'nos'], ['eles', 'elas']],
+  fr: [['je', "j'"], ['tu'], ['il', 'elle', 'on'], ['nous'], ['vous'], ['ils', 'elles']],
 })
 
 const irregular: Readonly<Record<LanguageId, Readonly<Record<string, readonly string[]>>>> = Object.freeze({
@@ -70,6 +72,25 @@ const irregular: Readonly<Record<LanguageId, Readonly<Record<string, readonly st
     subir: ['subo', 'sobe', 'sobe', 'subimos', 'sobem'], esquecer: ['esqueço', 'esquece', 'esquece', 'esquecemos', 'esquecem'], parecer: ['pareço', 'parece', 'parece', 'parecemos', 'parecem'],
     cair: ['caio', 'cai', 'cai', 'caímos', 'caem'], descobrir: ['descubro', 'descobre', 'descobre', 'descobrimos', 'descobrem'], mentir: ['minto', 'mente', 'mente', 'mentimos', 'mentem'],
   },
+  fr: {
+    être: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'], avoir: ['ai', 'as', 'a', 'avons', 'avez', 'ont'], aller: ['vais', 'vas', 'va', 'allons', 'allez', 'vont'],
+    faire: ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'], dire: ['dis', 'dis', 'dit', 'disons', 'dites', 'disent'], venir: ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
+    devenir: ['deviens', 'deviens', 'devient', 'devenons', 'devenez', 'deviennent'], revenir: ['reviens', 'reviens', 'revient', 'revenons', 'revenez', 'reviennent'], tenir: ['tiens', 'tiens', 'tient', 'tenons', 'tenez', 'tiennent'],
+    pouvoir: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'], vouloir: ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'], devoir: ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent'],
+    savoir: ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'], prendre: ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'], comprendre: ['comprends', 'comprends', 'comprend', 'comprenons', 'comprenez', 'comprennent'],
+    apprendre: ['apprends', 'apprends', 'apprend', 'apprenons', 'apprenez', 'apprennent'], mettre: ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'], voir: ['vois', 'vois', 'voit', 'voyons', 'voyez', 'voient'],
+    croire: ['crois', 'crois', 'croit', 'croyons', 'croyez', 'croient'], boire: ['bois', 'bois', 'boit', 'buvons', 'buvez', 'boivent'], écrire: ['écris', 'écris', 'écrit', 'écrivons', 'écrivez', 'écrivent'],
+    lire: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'], conduire: ['conduis', 'conduis', 'conduit', 'conduisons', 'conduisez', 'conduisent'], dormir: ['dors', 'dors', 'dort', 'dormons', 'dormez', 'dorment'],
+    partir: ['pars', 'pars', 'part', 'partons', 'partez', 'partent'], sortir: ['sors', 'sors', 'sort', 'sortons', 'sortez', 'sortent'], sentir: ['sens', 'sens', 'sent', 'sentons', 'sentez', 'sentent'],
+    servir: ['sers', 'sers', 'sert', 'servons', 'servez', 'servent'], ouvrir: ['ouvre', 'ouvres', 'ouvre', 'ouvrons', 'ouvrez', 'ouvrent'], offrir: ['offre', 'offres', 'offre', 'offrons', 'offrez', 'offrent'],
+    connaître: ['connais', 'connais', 'connaît', 'connaissons', 'connaissez', 'connaissent'], naître: ['nais', 'nais', 'naît', 'naissons', 'naissez', 'naissent'], recevoir: ['reçois', 'reçois', 'reçoit', 'recevons', 'recevez', 'reçoivent'],
+    vivre: ['vis', 'vis', 'vit', 'vivons', 'vivez', 'vivent'], suivre: ['suis', 'suis', 'suit', 'suivons', 'suivez', 'suivent'], courir: ['cours', 'cours', 'court', 'courons', 'courez', 'courent'],
+    mourir: ['meurs', 'meurs', 'meurt', 'mourons', 'mourez', 'meurent'], rire: ['ris', 'ris', 'rit', 'rions', 'riez', 'rient'], payer: ['paie', 'paies', 'paie', 'payons', 'payez', 'paient'],
+    essayer: ['essaie', 'essaies', 'essaie', 'essayons', 'essayez', 'essaient'], envoyer: ['envoie', 'envoies', 'envoie', 'envoyons', 'envoyez', 'envoient'], nettoyer: ['nettoie', 'nettoies', 'nettoie', 'nettoyons', 'nettoyez', 'nettoient'],
+    acheter: ['achète', 'achètes', 'achète', 'achetons', 'achetez', 'achètent'], lever: ['lève', 'lèves', 'lève', 'levons', 'levez', 'lèvent'], appeler: ['appelle', 'appelles', 'appelle', 'appelons', 'appelez', 'appellent'],
+    jeter: ['jette', 'jettes', 'jette', 'jetons', 'jetez', 'jettent'], préférer: ['préfère', 'préfères', 'préfère', 'préférons', 'préférez', 'préfèrent'], espérer: ['espère', 'espères', 'espère', 'espérons', 'espérez', 'espèrent'],
+    répéter: ['répète', 'répètes', 'répète', 'répétons', 'répétez', 'répètent'],
+  },
 })
 
 const regular: Readonly<Record<LanguageId, readonly string[]>> = Object.freeze({
@@ -83,6 +104,12 @@ const regular: Readonly<Record<LanguageId, readonly string[]>> = Object.freeze({
     'gostar', 'precisar', 'pensar', 'achar', 'ficar', 'começar', 'terminar', 'acabar', 'voltar', 'entrar', 'levar', 'tomar', 'usar', 'pagar', 'jogar', 'brincar', 'ligar', 'mandar',
     'perguntar', 'esperar', 'encontrar', 'procurar', 'lembrar', 'passar', 'deixar', 'tentar', 'mudar', 'acordar', 'almoçar', 'jantar', 'lavar', 'limpar', 'fechar', 'ganhar', 'gastar',
     'chamar', 'contar', 'mostrar', 'parar', 'tirar', 'tocar', 'trocar', 'entender', 'responder', 'receber', 'bater', 'resolver', 'escolher', 'existir', 'permitir', 'discutir', 'insistir', 'desistir'],
+  fr: ['parler', 'travailler', 'chanter', 'danser', 'étudier', 'aimer', 'regarder', 'écouter', 'habiter', 'jouer', 'marcher', 'cuisiner', 'aider', 'visiter', 'voyager', 'manger', 'nager', 'ranger', 'changer', 'commencer',
+    'arriver', 'entrer', 'rester', 'rentrer', 'tomber', 'monter', 'passer', 'penser', 'trouver', 'donner', 'porter', 'montrer', 'demander', 'chercher', 'laisser', 'oublier', 'utiliser', 'préparer', 'raconter', 'expliquer',
+    'fermer', 'gagner', 'garder', 'dessiner', 'inviter', 'laver', 'quitter', 'rêver', 'retourner', 'téléphoner', 'toucher', 'tourner', 'accepter', 'adorer', 'apporter', 'continuer', 'décider', 'discuter', 'dîner', 'déjeuner',
+    'fumer', 'goûter', 'louer', 'pleurer', 'réveiller', 'sauter', 'compter', 'coûter', 'crier', 'remercier', 'emprunter', 'prêter', 'rencontrer',
+    'finir', 'choisir', 'réussir', 'grandir', 'grossir', 'maigrir', 'remplir', 'réfléchir', 'obéir', 'rougir', 'vieillir', 'applaudir', 'atterrir', 'bâtir', 'nourrir', 'ralentir', 'guérir', 'agir',
+    'vendre', 'attendre', 'entendre', 'répondre', 'perdre', 'descendre', 'rendre', 'défendre', 'mordre', 'tendre'],
 })
 
 /** Verbos italianos en -ire que agregan -isc- (finire → finisco). */
@@ -140,6 +167,18 @@ function portugueseRegular(lemma: string): string[] | undefined {
   return undefined
 }
 
+/** Francés: -er (parler), -ir con -iss- (finir) y -re (vendre). Ajustes: nous mangeons, nous commençons. */
+function frenchRegular(lemma: string): string[] | undefined {
+  const ending = lemma.slice(-2), stem = lemma.slice(0, -2)
+  if (ending === 'er') {
+    const nous = stem.endsWith('g') ? stem + 'e' : stem.endsWith('c') ? stem.slice(0, -1) + 'ç' : stem
+    return [stem + 'e', stem + 'es', stem + 'e', nous + 'ons', stem + 'ez', stem + 'ent']
+  }
+  if (ending === 'ir') return [stem + 'is', stem + 'is', stem + 'it', stem + 'issons', stem + 'issez', stem + 'issent']
+  if (ending === 're') return [stem + 's', stem + 's', stem, stem + 'ons', stem + 'ez', stem + 'ent']
+  return undefined
+}
+
 const normalizeLemma = (value: string) => value.trim().normalize('NFC').toLocaleLowerCase().replace(/^(to|zu)\s+/u, '')
 
 /** Devuelve las formas de presente (una por persona de personLabels) o undefined si el verbo no está listado. */
@@ -154,6 +193,7 @@ export function conjugatePresent(languageId: LanguageId, lemmaInput: string): re
     case 'de': return germanRegular(lemma)
     case 'it': return italianRegular(lemma)
     case 'pt-BR': return portugueseRegular(lemma)
+    case 'fr': return frenchRegular(lemma)
   }
 }
 

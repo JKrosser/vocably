@@ -13,10 +13,10 @@ import { dictationLanguageName, joinSpeech } from '../dictation/speech.ts'
 
 type Props = { workspaces: LanguageWorkspace[] }
 
-const order: LanguageId[] = ['it', 'en', 'de', 'pt-BR', 'es-AR']
-const code: Record<LanguageId, string> = { 'es-AR': 'ES', it: 'IT', en: 'EN', de: 'DE', 'pt-BR': 'PT' }
-const names: Record<LanguageId, string> = { 'es-AR': 'Español', it: 'Italiano', en: 'English', de: 'Deutsch', 'pt-BR': 'Português (Brasil)' }
-const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR' }
+const order: LanguageId[] = ['it', 'en', 'de', 'pt-BR', 'fr', 'es-AR']
+const code: Record<LanguageId, string> = { 'es-AR': 'ES', it: 'IT', en: 'EN', de: 'DE', 'pt-BR': 'PT', fr: 'FR' }
+const names: Record<LanguageId, string> = { 'es-AR': 'Español', it: 'Italiano', en: 'English', de: 'Deutsch', 'pt-BR': 'Português (Brasil)', fr: 'Français' }
+const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR', fr: 'fr-FR' }
 const TAB_KEY = 'vocably.translator.tab'
 const CONTEXT_LIMIT = 3
 
@@ -84,7 +84,8 @@ export function MultiTranslator({ workspaces }: Props) {
       if (force) delete known[id]
       if (isComplete(known, [id])) { setTranslations(known); setOrigin('memory'); setElapsed(Date.now() - started); return true }
       // En la demo pública, si no hay Claude, una frase de ejemplo muestra su respuesta grabada.
-      const recorded = IS_PUBLIC_DEMO ? recordedTranslation(source) : undefined
+      const recordedAll = IS_PUBLIC_DEMO ? recordedTranslation(source) : undefined
+      const recorded = recordedAll?.[id] ? recordedAll : undefined
       if (recorded && claudeReady === false) { setTranslations(recorded); setOrigin('recorded'); setElapsed(Date.now() - started); return true }
       // 2. Claude: una consulta corta, solo para este idioma, mostrada mientras llega.
       const result = await translateMulti({ text: source, source: sourceId, targets: [id], context: thread }, { signal: controller.signal, onPartial: (partial) => { if (!controller.signal.aborted) { setTranslations({ ...known, ...partial }); setOrigin('claude') } } })

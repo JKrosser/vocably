@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { learningCourses, getLearningCourse } from '../../src/features/learning/content/catalog.ts'
 import { esArA1Lesson } from '../../src/features/learning/content/es-ar-a1.ts'
 
-test('the reviewed es-AR A1 and the Italian, German and Portuguese A1–B2 courses are advertised as available', () => {
-  assert.equal(learningCourses.length, 21)
+test('the reviewed es-AR A1 and the Italian, German, Portuguese, English and French A1–B2 courses are advertised as available', () => {
+  assert.equal(learningCourses.length, 25)
   assert.equal(getLearningCourse('es-AR', 'es-AR', 'A1')?.id, 'es-ar-a1')
   for (const [language, variant] of [['en','en-US'], ['en','en-GB']]) {
     for (const level of ['A1', 'A2', 'B1', 'B2']) assert.equal(getLearningCourse(language, variant, level)?.lessons.length, 4)

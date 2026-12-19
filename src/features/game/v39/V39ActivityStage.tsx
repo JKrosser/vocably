@@ -5,10 +5,10 @@ import type { V39Question } from './questions.ts'
 import { dontKnowLabel, explainUnknownAnswer, gameUi } from './ui.ts'
 import { languageOfAnswer, localizeTranslation, memoryRetryCopy, questionModeLabel } from './questions.ts'
 import { getBaseLanguage } from '../../onboarding/baseLanguage.ts'
-import { toleranceNote } from './evaluation.ts'
+import { articleNote, toleranceNote } from './evaluation.ts'
 import { translateSnippet } from '../../languages/services/snippetTranslation.ts'
 
-const exampleLabel = { es: 'Ejemplo', en: 'Example', de: 'Beispiel', it: 'Esempio', pt: 'Exemplo' } as const
+const exampleLabel = { es: 'Ejemplo', en: 'Example', de: 'Beispiel', it: 'Esempio', pt: 'Exemplo', fr: 'Exemple' } as const
 
 type Props = {
   question: V39Question
@@ -39,7 +39,7 @@ function ClickableText({ text, languageId, onLookup, allWords = false, uniform =
   })}</>
 }
 
-const nativeName: Record<string, string> = { 'es-AR': 'Español', en: 'English', de: 'Deutsch', it: 'Italiano', 'pt-BR': 'Português' }
+const nativeName: Record<string, string> = { 'es-AR': 'Español', en: 'English', de: 'Deutsch', it: 'Italiano', 'pt-BR': 'Português', fr: 'Français' }
 
 export function V39ActivityStage({ question, run, languageId, variantId, translateTo, skillHint, onDraft, onSubmit, onMemoryPair, onNext, onGiveUp, onUseSkill }: Props) {
   const ui = gameUi(languageId)
@@ -236,6 +236,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
   }
 
   const typoNote = lastAnswer?.status === 'correct' ? toleranceNote(question, lastAnswer.response, languageId) : ''
+  const missingArticle = lastAnswer?.status === 'incorrect' ? articleNote(question, lastAnswer.response, languageId) : ''
   const exampleSentence = question.mode === 'memory' || question.mode === 'conjugation' ? '' : wordById(question.itemId)?.[languageKey[languageId]].example ?? ''
   return <article ref={articleRef} className={'v39-question mode-' + question.mode + (typing ? ' is-typing' : '')}>
     <div className="v39-question-top"><span>{questionModeLabel(question.mode, languageId)}</span><button type="button" className="v39-skill-button" onClick={() => { onUseSkill(); setUsedSkill(true) }} disabled={run.perkUsed || usedSkill || question.mode === 'memory'}>{run.perkUsed || usedSkill ? ui.skillUsed : ui.useSkill}</button></div>
@@ -278,6 +279,7 @@ const canAdvance = lastAnswer?.status === 'correct' || (lastAnswer?.status === '
     {statusCopy && <div className={'v39-feedback ' + (lastAnswer?.status === 'correct' ? 'correct' : lastAnswer?.status === 'incorrect' ? 'incorrect' : 'note')} role="status">
       <strong>{statusCopy}</strong>
       {lastAnswer?.status === 'correct' && typoNote && <p className="v39-typo-note">{typoNote}</p>}
+      {missingArticle && <p className="v39-typo-note">{missingArticle}</p>}
       {lastAnswer?.status === 'incorrect' && question.mode !== 'memory' && <p>{ui.explanation}: <span>{question.expected}</span></p>}
       {(lastAnswer?.status === 'correct' || lastAnswer?.status === 'incorrect') && <p>{question.mode === 'memory' && lastAnswer.status === 'incorrect' ? memoryRetryCopy(languageId) : question.explanation}</p>}
       {(lastAnswer?.status === 'correct' || lastAnswer?.status === 'incorrect') && exampleSentence && <p className="v39-example"><span>{exampleLabel[languageKey[languageId]]}:</span> {exampleSentence}</p>}

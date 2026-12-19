@@ -175,4 +175,4 @@ export function startDictation(locale: string, callbacks: DictationCallbacks): (
 }
 
 /** Nombre del idioma para los textos del dictado («Dictar en italiano»). */
-export const dictationLanguageName: Readonly<Record<string, string>> = { 'es-AR': 'español', it: 'italiano', en: 'inglés', de: 'alemán', 'pt-BR': 'portugués' }
+export const dictationLanguageName: Readonly<Record<string, string>> = { 'es-AR': 'español', it: 'italiano', en: 'inglés', de: 'alemán', 'pt-BR': 'portugués', fr: 'francés' }

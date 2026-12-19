@@ -3,6 +3,7 @@ import { pronounVariants } from '../../languages/conjugation.ts'
 import type { V39Question } from './questions.ts'
 import { expandAlternatives } from '../../languages/italianTenses.ts'
 import { answerIsKnownWord } from './questions.ts'
+import { splitArticle } from '../../languages/articles.ts'
 
 export type V39Evaluation = Readonly<{ status: VocabularyAnswerStatus; explanation: string }>
 
@@ -56,6 +57,8 @@ function matchKind(actual: string, expected: string, languageId: LanguageId): Ma
 function withoutPronoun(question: V39Question, actual: string, languageId: LanguageId): string {
   if (question.mode !== 'conjugation' || question.person < 0) return actual
   for (const pronoun of pronounVariants[languageId][question.person] ?? []) {
+    // Francés: «j'ai parlé» se escribe sin espacio después del pronombre.
+    if (pronoun.endsWith("'") && actual.startsWith(pronoun)) return actual.slice(pronoun.length).trim()
     if (actual.startsWith(pronoun + ' ')) return actual.slice(pronoun.length + 1).trim()
   }
   return actual
@@ -86,6 +89,8 @@ export function evaluateV39Response(question: V39Question, response: string, lan
   const actual = normalize(response), expected = normalize(question.expected)
   if (!actual) return { status: 'not-evaluable', explanation: 'Respondé antes de comprobar.' }
   if (accepted(question).includes(actual)) return { status: 'correct', explanation: question.explanation }
+  // La palabra bien escrita pero sin artículo, o con otro, no cuenta: el artículo es parte de la respuesta.
+  if (articleProblem(question, response, languageId)) return { status: 'incorrect', explanation: question.explanation }
   if (typedModes.has(question.mode)) {
     const kind = typedMatch(question, response, languageId)
     if (kind !== 'none') return { status: 'correct', explanation: question.explanation }
@@ -111,7 +116,32 @@ const toleranceCopy: Readonly<Record<LanguageId, Readonly<{ accents: string; typ
   de: { accents: 'Achte auf Umlaute und Akzente: „{w}“.', typo: 'Fast: Es heißt „{w}“.' },
   it: { accents: 'Attenzione agli accenti: si scrive «{w}».', typo: 'Quasi: si scrive «{w}».' },
   'pt-BR': { accents: 'Atenção aos acentos: escreve-se “{w}”.', typo: 'Quase: escreve-se “{w}”.' },
+  fr: { accents: 'Attention aux accents : on écrit « {w} ».', typo: 'Presque : on écrit « {w} ».' },
 })
+
+/** Si el sustantivo está bien pero falta el artículo o es otro. Solo en las preguntas que piden artículo. */
+function articleProblem(question: V39Question, response: string, languageId: LanguageId): 'missing' | 'wrong' | '' {
+  if (!question.article || !typedModes.has(question.mode)) return ''
+  const given = splitArticle(languageId, normalize(response)), wanted = splitArticle(languageId, normalize(question.expected))
+  if (given.article === wanted.article) return ''
+  if (matchKind(given.noun, wanted.noun, languageId) === 'none') return ''
+  return given.article ? 'wrong' : 'missing'
+}
+
+const articleCopy: Readonly<Record<LanguageId, Readonly<{ missing: string; wrong: string }>>> = Object.freeze({
+  'es-AR': { missing: 'Falta el artículo: es «{w}».', wrong: 'La palabra está bien, pero el artículo es otro: «{w}».' },
+  en: { missing: 'The article is missing: “{w}”.', wrong: 'Right word, wrong article: “{w}”.' },
+  de: { missing: 'Der Artikel fehlt: „{w}“.', wrong: 'Das Wort stimmt, aber der Artikel nicht: „{w}“.' },
+  it: { missing: 'Manca l’articolo: «{w}».', wrong: 'La parola è giusta, ma l’articolo no: «{w}».' },
+  'pt-BR': { missing: 'Falta o artigo: “{w}”.', wrong: 'A palavra está certa, mas o artigo não: “{w}”.' },
+  fr: { missing: 'Il manque l’article : « {w} ».', wrong: 'Le mot est juste, mais pas l’article : « {w} ».' },
+})
+
+/** Aviso cuando la respuesta falló solo por el artículo; vacío en el resto de los casos. */
+export function articleNote(question: V39Question, response: string, languageId: LanguageId): string {
+  const problem = articleProblem(question, response, languageId)
+  return problem ? articleCopy[languageId][problem].replace('{w}', question.expected) : ''
+}
 
 /** Aviso que acompaña una respuesta aceptada con tolerancia; vacío si se escribió exacta. */
 export function toleranceNote(question: V39Question, response: string, languageId: LanguageId): string {

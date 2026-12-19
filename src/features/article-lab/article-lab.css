@@ -1,0 +1,27 @@
+.article-table-title { margin: 5px 0 0; color: var(--text); font-size: 20px; }
+.article-table tbody th { width: auto; }
+.article-table td { white-space: nowrap; }
+.article-prompt { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; background: var(--panel2); }
+.article-prompt > span { font-size: 52px; line-height: 1; }
+.article-prompt strong { display: block; color: var(--text); font-size: clamp(24px, 6vw, 30px); letter-spacing: -.02em; }
+.article-prompt small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+.article-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; margin: 14px 0; }
+.article-option { min-height: 56px; border: 1px solid var(--line); border-radius: 14px; background: #101216; color: var(--text); font-size: 20px; font-weight: 750; touch-action: manipulation; transition: transform var(--dur-move, .18s) ease, border-color .18s ease, background .18s ease; }
+.article-option:not(:disabled):active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .article-option:not(:disabled):hover { border-color: var(--accent); } }
+.article-option.is-right { border-color: var(--accent); background: #22291e; }
+.article-option.is-wrong { border-color: #c9605a; background: #2a1c1c; }
+.article-option:disabled:not(.is-right):not(.is-wrong) { opacity: .45; }
+.article-quiz .topic-feedback { margin-bottom: 12px; }
+.article-noun { display: flex; gap: 14px; align-items: flex-start; margin-top: 16px; padding: 16px; border-radius: 14px; background: var(--panel2); }
+.article-noun-emoji { font-size: 40px; line-height: 1; }
+.article-noun strong { display: block; color: var(--text); font-size: 22px; }
+.article-noun small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.article-cases { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; color: var(--text); font-size: 15px; }
+.article-cases b { color: var(--muted); font-size: 12px; font-weight: 700; }
+.article-reason { margin: 10px 0 0; color: var(--text); font-size: 14px; line-height: 1.5; }
+.article-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+.article-rule { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); }
+.article-rule strong { color: var(--text); font-size: 15px; }
+.article-rule p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.article-rule .article-examples { color: var(--accent); font-weight: 650; }

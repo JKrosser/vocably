@@ -10,6 +10,7 @@ export const characterDetails: Readonly<Record<GameCharacterId, Readonly<Record<
     de: { name: 'Der Reisende', ability: 'Orientierung', description: 'Zeigt einmal pro Runde den ersten Buchstaben und die Wortlänge.' },
     it: { name: 'Il viaggiatore', ability: 'Orientamento', description: 'Mostra la prima lettera e la lunghezza della risposta una volta per partita.' },
     'pt-BR': { name: 'O viajante', ability: 'Orientação', description: 'Revela a primeira letra e o tamanho da resposta uma vez por partida.' },
+    fr: { name: 'Le voyageur', ability: 'Orientation', description: 'Révèle la première lettre et la longueur de la réponse une fois par partie.' },
   },
   mage: {
     'es-AR': { name: 'El mago', ability: 'Clarividencia', description: 'Revela una letra del centro de la respuesta una vez por partida.' },
@@ -17,6 +18,7 @@ export const characterDetails: Readonly<Record<GameCharacterId, Readonly<Record<
     de: { name: 'Der Magier', ability: 'Hellsehen', description: 'Zeigt einmal pro Runde einen mittleren Buchstaben der Antwort.' },
     it: { name: 'Il mago', ability: 'Chiaroveggenza', description: 'Mostra una lettera centrale della risposta una volta per partita.' },
     'pt-BR': { name: 'O mago', ability: 'Clarividência', description: 'Revela uma letra do meio da resposta uma vez por partida.' },
+    fr: { name: 'Le mage', ability: 'Clairvoyance', description: 'Révèle une lettre du milieu de la réponse une fois par partie.' },
   },
   merchant: {
     'es-AR': { name: 'El comerciante', ability: 'Buen negocio', description: 'Obtiene 5 monedas al usar su habilidad, una vez por nivel de aventura.' },
@@ -24,6 +26,7 @@ export const characterDetails: Readonly<Record<GameCharacterId, Readonly<Record<
     de: { name: 'Der Händler', ability: 'Gutes Geschäft', description: 'Erhält beim Einsatz 5 Münzen, einmal pro Abenteuerlevel.' },
     it: { name: 'Il mercante', ability: 'Buon affare', description: 'Ottiene 5 monete usando l’abilità, una volta per livello avventura.' },
     'pt-BR': { name: 'O comerciante', ability: 'Bom negócio', description: 'Ganha 5 moedas ao usar a habilidade, uma vez por nível da aventura.' },
+    fr: { name: 'Le marchand', ability: 'Bonne affaire', description: 'Gagne 5 pièces en utilisant sa capacité, une fois par niveau d’aventure.' },
   },
   medic: {
     'es-AR': { name: 'El médico viajero', ability: 'Primeros auxilios', description: 'El botiquín protege de la próxima pérdida de vida.' },
@@ -31,6 +34,7 @@ export const characterDetails: Readonly<Record<GameCharacterId, Readonly<Record<
     de: { name: 'Der reisende Arzt', ability: 'Erste Hilfe', description: 'Der Erste-Hilfe-Kasten verhindert den nächsten Lebensverlust.' },
     it: { name: 'Il medico viaggiatore', ability: 'Primo soccorso', description: 'La valigetta evita la prossima perdita di una vita.' },
     'pt-BR': { name: 'O médico viajante', ability: 'Primeiros socorros', description: 'O kit evita a próxima perda de uma vida.' },
+    fr: { name: 'Le médecin voyageur', ability: 'Premiers secours', description: 'La trousse évite la prochaine perte de vie.' },
   },
 })
 

@@ -23,6 +23,7 @@ const variantNotes: Partial<Record<RegionalVariantId, string>> = {
   'es-AR': 'español rioplatense de Argentina, con voseo («vos tenés») y léxico argentino',
   'pt-BR': 'portugués de Brasil, registro informal del sur (cercano a Paraná)',
   'it-IT': 'italiano estándar de Italia',
+  'fr-FR': 'francés estándar de Francia; «tu» o «vous» según el registro del original',
   'en-US': 'inglés de Estados Unidos', 'en-GB': 'inglés británico', 'de-DE': 'alemán estándar de Alemania (Hochdeutsch); usá «du» o «Sie» según el registro del original',
 }
 

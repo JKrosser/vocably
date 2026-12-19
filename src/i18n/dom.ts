@@ -9,19 +9,19 @@ import { PATTERNS } from './patterns.ts'
  * por su traducción cuando aparece en pantalla (nodos de texto y atributos), sin tocar los componentes.
  * Un texto que no está en el diccionario queda en español.
  */
-export type UiLang = 'es' | 'en' | 'de' | 'it' | 'pt'
-const COLS: UiLang[] = ['es', 'en', 'de', 'it', 'pt']
+export type UiLang = 'es' | 'en' | 'de' | 'it' | 'pt' | 'fr'
+const COLS: UiLang[] = ['es', 'en', 'de', 'it', 'pt', 'fr']
 const norm = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 const dict = new Map<string, string[]>()
 for (const line of (ROWS_A + '\n' + ROWS_B + '\n' + ROWS_C).split('\n')) {
   const cells = line.split(' || ').map((cell) => cell.trim())
-  if (cells.length === 5 && cells[0]) dict.set(norm(cells[0]), cells)
+  if (cells.length === 6 && cells[0]) dict.set(norm(cells[0]), cells)
 }
 
 export function uiLang(): UiLang {
   const base = getBaseLanguage()
-  return base === 'en' ? 'en' : base === 'de' ? 'de' : base === 'it' ? 'it' : base === 'pt-BR' ? 'pt' : 'es'
+  return base === 'en' ? 'en' : base === 'de' ? 'de' : base === 'it' ? 'it' : base === 'pt-BR' ? 'pt' : base === 'fr' ? 'fr' : 'es'
 }
 
 /** Traduce un texto de la interfaz. Devuelve el mismo texto si no hay traducción. */

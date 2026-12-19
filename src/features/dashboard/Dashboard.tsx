@@ -4,6 +4,7 @@ import { displayLanguageName } from '../languages/storage'
 import { getLearningCourse } from '../learning/content/catalog.ts'
 import { IS_PUBLIC_DEMO } from '../languages/services/claudeAssist.ts'
 import { DemoIntro } from './DemoIntro'
+import { hasArticles } from '../languages/articles.ts'
 import './home.css'
 type Props = { workspaces: LanguageWorkspace[]; activeLanguageId: LanguageId; onSelectLanguage: (id: LanguageId) => void; onConfigureLanguage: (id: LanguageId) => void }
 type FullProps = Props & { onNavigate: (view: ViewId) => void; onResumeLearning: (languageId: LanguageWorkspace['id']) => void }
@@ -11,6 +12,7 @@ type FullProps = Props & { onNavigate: (view: ViewId) => void; onResumeLearning:
 const practice: { view: ViewId; icon: string; title: string; text: string }[] = [
   { view: 'words', icon: '≋', title: 'Repasar palabras', text: 'Deslizá, escuchá y repetí.' },
   { view: 'tense-lab', icon: '↗', title: 'Conjugar verbos', text: 'Cada tiempo verbal, con ejemplos.' },
+  { view: 'article-lab', icon: 'Aa', title: 'Taller de artículos', text: 'Der, die, das; il, lo, la… con práctica.' },
   { view: 'library', icon: '▣', title: 'Mis recursos', text: 'Links y apuntes guardados.' },
 ]
 
@@ -35,7 +37,7 @@ export function Dashboard({ workspaces, activeLanguageId, onConfigureLanguage, o
         <button type="button" className="home-tool is-main" onClick={() => onNavigate('translator')}>
           <span className="home-tool-icon" aria-hidden="true">⇄</span>
           <strong>Traducir una frase</strong>
-          <span>Escribila o dictala y te la doy en 4 idiomas.</span>
+          <span>Escribila o dictala y te la doy en 5 idiomas.</span>
         </button>
         <button type="button" className="home-tool" onClick={() => onNavigate('corrector')}>
           <span className="home-tool-icon" aria-hidden="true">✎</span>
@@ -54,7 +56,7 @@ export function Dashboard({ workspaces, activeLanguageId, onConfigureLanguage, o
     </section>
     <section className="home-more" aria-labelledby="home-more-title">
       <h2 id="home-more-title">Practicar</h2>
-      <div className="home-list">{practice.map((item) => <button key={item.view} type="button" className="home-row" onClick={() => onNavigate(item.view)}><span className="home-row-icon" aria-hidden="true">{item.icon}</span><span><strong>{item.title}</strong><small>{item.text}</small></span><span className="home-row-go" aria-hidden="true">›</span></button>)}</div>
+      <div className="home-list">{practice.filter((item) => item.view !== 'article-lab' || hasArticles(active.id)).map((item) => <button key={item.view} type="button" className="home-row" onClick={() => onNavigate(item.view)}><span className="home-row-icon" aria-hidden="true">{item.icon}</span><span><strong>{item.title}</strong><small>{item.text}</small></span><span className="home-row-go" aria-hidden="true">›</span></button>)}</div>
     </section>
     {base && <p className="base-language-line">Tu idioma base: <strong>{baseLanguageCopy[base].name}</strong><button type="button" onClick={() => window.dispatchEvent(new Event(BASE_LANGUAGE_OPEN))}>Cambiar</button></p>}
   </div>

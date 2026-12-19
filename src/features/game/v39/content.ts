@@ -1,16 +1,16 @@
-import { topics, withoutArticle } from '../../words/topics.ts'
+import { topics } from '../../words/topics.ts'
 import { getBaseLanguage } from '../../onboarding/baseLanguage.ts'
 import rawVocabulary from '../content/vocabulary-v39.json' with { type: 'json' }
 import type { LanguageId, RegionalVariantId, VocabularyGameMode } from '../../languages/types.ts'
 
-export type V39LanguageKey = 'es' | 'en' | 'de' | 'it' | 'pt'
+export type V39LanguageKey = 'es' | 'en' | 'de' | 'it' | 'pt' | 'fr'
 export type V39Lexeme = Readonly<{
   id: string
   difficulty: 1 | 2 | 3 | 4 | 5
 } & Record<V39LanguageKey, Readonly<{ word: string; definition: string; example: string; synonym: string; antonym: string }>>>
 
 export const vocabularyV39 = rawVocabulary as readonly V39Lexeme[]
-export const languageKey: Readonly<Record<LanguageId, V39LanguageKey>> = Object.freeze({ 'es-AR': 'es', en: 'en', de: 'de', it: 'it', 'pt-BR': 'pt' })
+export const languageKey: Readonly<Record<LanguageId, V39LanguageKey>> = Object.freeze({ 'es-AR': 'es', en: 'en', de: 'de', it: 'it', 'pt-BR': 'pt', fr: 'fr' })
 
 export const worldNames = Object.freeze([
   { id: 'forest', title: 'Bosque inicial', levelStart: 1, levelEnd: 12, icon: '🌲' },
@@ -54,10 +54,11 @@ export function basicLexemes(base: LanguageId = getBaseLanguage() ?? 'es-AR'): r
     for (const id of languageIds) {
       // Si se estudia el propio idioma base, la pista va en otro idioma para que no sea la respuesta.
       const hintId: LanguageId = base !== id ? base : id === 'en' ? 'es-AR' : 'en'
-      entries[languageKey[id]] = { word: withoutArticle(word.words[id]), definition: word.emoji + ' ' + word.words[hintId], example: '', synonym: withoutArticle(word.words[hintId]), antonym: '' }
+      // La palabra va con su artículo (der Apfel, la mela): si el idioma lo marca, la respuesta también lo lleva.
+      entries[languageKey[id]] = { word: word.words[id], definition: word.emoji + ' ' + word.words[hintId], example: '', synonym: word.words[hintId], antonym: '' }
     }
     // Una misma palabra puede estar en dos temas: se usa una sola vez.
-    const key = entries.es.word.toLocaleLowerCase()
+    const key = entries.es.word.toLocaleLowerCase()  // con artículo: «la banana» y «el banana» no se confunden
     if (seen.has(key)) continue
     seen.add(key)
     list.push({ id: BASIC_PREFIX + word.id, difficulty: word.level as 1 | 2 | 3, ...entries } as V39Lexeme)

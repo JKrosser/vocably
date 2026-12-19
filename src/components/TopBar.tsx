@@ -20,6 +20,9 @@ type Props = {
 /** Nombres cortos para la fila del menú: siete recuadros angostos en un celular. */
 const shortLabel: Partial<Record<ViewId, string>> = { learning: 'Cursos', 'tense-lab': 'Tiempos', translator: 'Traducir', corrector: 'Corregir', library: 'Recursos' }
 
+/** Secciones que se abren desde el inicio y no ocupan un recuadro del menú (son siete columnas). */
+const offMenu: ReadonlySet<ViewId> = new Set(['article-lab'])
+
 const languageCode = (id: LanguageId) => id.slice(0, 2).toUpperCase()
 
 /** Cabecera al estilo Vocabulary Personal v3.9: marca, selector de idioma y navegación en una sola columna. */
@@ -97,7 +100,7 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
 
   return <header className="vb-top">
     <div className="vb-top-row">
-      <button type="button" className="vb-brand" onClick={() => onNavigate('dashboard')} aria-label="Vocably, ir al inicio"><VocablyLogo /></button>
+      <button type="button" className="vb-brand" onClick={() => onNavigate('dashboard')} aria-label="Vocably, ir al inicio"><VocablyLogo autoplay={false} /></button>
       <div className="vb-lang-switch" role="group" aria-label="Idioma para practicar">
         {workspaces.map((workspace) => {
           const active = workspace.id === activeLanguageId
@@ -111,7 +114,7 @@ export function TopBar({ activeView, activeLanguageId, workspaces, saveStatus, o
       </div>
     </div>
     <nav ref={navRef} className={'vb-nav' + (labels ? '' : ' is-compact')} aria-label="Navegación principal">
-      {navigation.filter((item) => item.id !== 'dashboard').map((item) => <button type="button" key={item.id} className={activeView === item.id ? 'active' : ''} aria-current={activeView === item.id ? 'page' : undefined} aria-label={item.label} title={item.label}
+      {navigation.filter((item) => item.id !== 'dashboard' && !offMenu.has(item.id)).map((item) => <button type="button" key={item.id} className={activeView === item.id ? 'active' : ''} aria-current={activeView === item.id ? 'page' : undefined} aria-label={item.label} title={item.label}
         onPointerDown={() => startPress(item.id)} onPointerUp={endPress} onPointerLeave={endPress} onPointerCancel={endPress} onContextMenu={(event) => event.preventDefault()}
         onClick={() => { if (longPressed.current) { longPressed.current = false; return } onNavigate(item.id) }}>
         <span className="vb-nav-in" aria-hidden="true"><span>{item.id === 'tense-lab' ? clockIcon : item.icon}</span><b>{shortLabel[item.id] ?? item.label}</b></span>

@@ -7,12 +7,12 @@ import { baseLanguageCopy, baseLanguageOrder } from './baseLanguage.ts'
 import './onboarding.css'
 
 /** Texto del botón mientras todavía no se eligió idioma: acompaña la rotación de la pregunta. */
-const waiting: Record<LanguageId, string> = { 'es-AR': 'Elegí un idioma', en: 'Choose a language', de: 'Wähle eine Sprache', it: 'Scegli una lingua', 'pt-BR': 'Escolha um idioma' }
+const waiting: Record<LanguageId, string> = { 'es-AR': 'Elegí un idioma', en: 'Choose a language', de: 'Wähle eine Sprache', it: 'Scegli una lingua', 'pt-BR': 'Escolha um idioma', fr: 'Choisis une langue' }
 
 type Props = { initial: LanguageId | null; canClose: boolean; onConfirm: (id: LanguageId) => void; onClose: () => void }
 
 /**
- * Pantalla para elegir el idioma base. Mientras no hay ninguno elegido, la pregunta va rotando por los cinco idiomas;
+ * Pantalla para elegir el idioma base. Mientras no hay ninguno elegido, la pregunta va rotando por los seis idiomas;
  * al elegir uno, la pregunta, la ayuda y el botón quedan en ese idioma.
  */
 export function BaseLanguagePicker({ initial, canClose, onConfirm, onClose }: Props) {
@@ -38,7 +38,7 @@ export function BaseLanguagePicker({ initial, canClose, onConfirm, onClose }: Pr
   return <div className="ob-screen">
     <div className="ob-card" role="dialog" aria-modal="true" aria-labelledby="ob-title">
       {canClose && <button type="button" className="modal-close" onClick={onClose} aria-label="Cerrar">×</button>}
-      <div className="ob-brand"><VocablyLogo center /></div>
+      <div className="ob-brand"><VocablyLogo center autoplay={false} /></div>
       {/* Con movimiento reducido no se rota: se muestran las cinco preguntas juntas hasta que se elige. */}
       {selected === null && reduced
         ? <div className="ob-all" id="ob-title">{baseLanguageOrder.map((id) => <p key={id} lang={id}>{baseLanguageCopy[id].title}</p>)}</div>

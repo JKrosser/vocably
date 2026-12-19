@@ -6,7 +6,7 @@ import type { LanguageId } from '../languages/types.ts'
  */
 const STORE = 'vocably.baseLanguage'
 export const BASE_LANGUAGE_OPEN = 'vocably:base-language-open'
-export const baseLanguageOrder: readonly LanguageId[] = ['es-AR', 'en', 'de', 'it', 'pt-BR']
+export const baseLanguageOrder: readonly LanguageId[] = ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr']
 
 export function getBaseLanguage(): LanguageId | null {
   try {
@@ -27,7 +27,7 @@ export function translationTargetFor(studied: LanguageId, base: LanguageId): Lan
 /** Si el idioma activo es el base, se pasa al primero distinto: no tiene sentido estudiar el propio. */
 export function studyLanguageFor(active: LanguageId, base: LanguageId): LanguageId {
   if (active !== base) return active
-  return (['it', 'en', 'de', 'pt-BR', 'es-AR'] as LanguageId[]).find((id) => id !== base)!
+  return (['it', 'en', 'de', 'pt-BR', 'fr', 'es-AR'] as LanguageId[]).find((id) => id !== base)!
 }
 
 export const baseLanguageCopy: Readonly<Record<LanguageId, Readonly<{ name: string; code: string; title: string; hint: string; confirm: string; later: string }>>> = {
@@ -36,4 +36,5 @@ export const baseLanguageCopy: Readonly<Record<LanguageId, Readonly<{ name: stri
   de: { name: 'Deutsch', code: 'DE', title: 'Was ist deine Sprache?', hint: 'Übersetzungen und Hilfen erscheinen auf Deutsch.', confirm: 'Auf Deutsch starten', later: 'Du kannst das später auf der Startseite ändern.' },
   it: { name: 'Italiano', code: 'IT', title: 'Qual è la tua lingua?', hint: 'Le traduzioni e gli aiuti appariranno in italiano.', confirm: 'Inizia in italiano', later: 'Puoi cambiarla dopo dalla schermata iniziale.' },
   'pt-BR': { name: 'Português', code: 'PT', title: 'Qual é o seu idioma?', hint: 'As traduções e as dicas vão aparecer em português.', confirm: 'Começar em português', later: 'Dá pra mudar depois na tela inicial.' },
+  fr: { name: 'Français', code: 'FR', title: 'Quelle est ta langue ?', hint: 'Les traductions et les aides apparaîtront en français.', confirm: 'Commencer en français', later: 'Tu pourras la changer plus tard depuis l’accueil.' },
 }
