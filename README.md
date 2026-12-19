@@ -46,7 +46,7 @@ I started the project with OpenAI Codex and continued it with Claude Code. The s
 
 - **Me:** concrete instructions, the approach and the product decisions, a small part of the code, and testing every change.
 - **Claude:** the heavy code, everything behind the interface (data, language engines, the API proxy, the deploy), and development advice on things I didn't know.
-- Recent changes go through pull requests that I review and merge myself. Examples from this repo: the GitHub Pages deploy workflow, the Cloudflare Worker proxy in [`worker/`](worker/), the demo mode with recorded fallback, and the interface translation layer (Spanish, English, German, Italian, Portuguese).
+- Recent changes go through pull requests that I review and merge myself. Examples from this repo: the GitHub Pages deploy workflow, the Cloudflare Worker proxy in [`worker/`](worker/), the demo mode with recorded fallback, and the interface translation layer (Spanish, English, German, Italian, Portuguese, French).
 
 ## Tech, briefly
 
