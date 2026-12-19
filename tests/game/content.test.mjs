@@ -55,7 +55,7 @@ test('los primeros 12 niveles usan vocabulario básico con la consigna en el idi
   const { wordsForLevel, modeForLevel, basicModes, isBasicId, wordById, basicLexemes } = await import('../../src/features/game/v39/content.ts')
   const { buildV39Question } = await import('../../src/features/game/v39/questions.ts')
   for (let level = 1; level <= 12; level++) {
-    assert.ok(basicModes.includes(modeForLevel(level)), 'nivel ' + level)
+    assert.ok(level % 6 === 0 ? modeForLevel(level) === 'conversation' : basicModes.includes(modeForLevel(level)), 'nivel ' + level)
     const words = wordsForLevel(level)
     assert.ok(words.length >= 40 && words.every((word) => isBasicId(word.id)), 'nivel ' + level)
   }
@@ -107,4 +107,30 @@ test('«Significado»: las opciones equivocadas son de la misma clase de palabra
   const fruits = new Set(basicLexemes('es-AR').filter((word) => word.topic === apple.topic).map((word) => word.de.definition))
   const meaning = buildV39Question(apple, 'meaning', 'de')
   assert.ok(meaning.options.every((option) => fruits.has(option.text)), 'otras frutas')
+})
+
+test('jefes: cada uno es una conversación de 5 turnos en los 6 idiomas, con una sola respuesta adecuada', async () => {
+  const { conversations, conversationTurnId } = await import('../../src/features/game/v39/conversations.ts')
+  const { buildConversationQuestion } = await import('../../src/features/game/v39/questions.ts')
+  const { modeForLevel, isBossLevel } = await import('../../src/features/game/v39/content.ts')
+  const bosses = Array.from({ length: 48 }, (_, i) => i + 1).filter(isBossLevel)
+  assert.deepEqual(conversations.map((item) => item.level), bosses)
+  for (const level of bosses) assert.equal(modeForLevel(level), 'conversation')
+  const languages = { es: 'es-AR', en: 'en', de: 'de', it: 'it', pt: 'pt-BR', fr: 'fr' }
+  for (const conversation of conversations) {
+    for (const [key, languageId] of Object.entries(languages)) {
+      assert.ok(conversation.setting[key], conversation.level + ' ' + key)
+      const turns = conversation.turns[key]
+      assert.equal(turns.length, 5, conversation.level + ' ' + key)
+      turns.forEach((line, turn) => {
+        const parts = line.split('|')
+        assert.equal(parts.length, 4, line)
+        assert.equal(new Set(parts.map((part) => part.trim().toLocaleLowerCase())).size, 4, 'opciones repetidas: ' + line)
+        const question = buildConversationQuestion(conversationTurnId(conversation.level, turn), languageId, () => 0.3)
+        assert.equal(question.options.length, 3)
+        assert.equal(question.options.filter((option) => option.text === question.expected).length, 1)
+        assert.equal(question.transcript.length, turn)
+      })
+    }
+  }
 })

@@ -334,3 +334,12 @@ body.vb-dungeon .vb-top{background:#131019;border-color:#2c2634}
 .v39-wardrobe-open{min-height:44px;font-size:14px;white-space:nowrap}
 .v39-hero-skill{color:var(--muted);font-size:12.5px;text-align:center}
 @media(max-width:560px){.v39-hero-panel{flex-direction:column;align-items:stretch}.v39-hero-side{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;align-items:center}.v39-wardrobe-open{white-space:normal}.v39-hero-skill{text-align:left}.v39-hero-side .v39-hero-duo{grid-row:span 2}}
+/* Jefes: conversación en tarjetas, turno por turno */
+.v39-talk{display:grid;gap:8px;margin:6px 0 4px}
+.v39-talk-last{font-size:13px;line-height:1.4;color:var(--muted);padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#17191e}
+.v39-talk-last span,.v39-talk-last b{color:#d9c7ea;font-weight:700}
+.v39-talk-card{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #5b4a68;border-radius:18px;background:linear-gradient(135deg,#2a2132,#1d1823)}
+.v39-talk-avatar{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#4a3a56,#2a2132);border:2px solid #5b4a68;font-size:34px;line-height:1}
+.v39-talk-card strong{display:block;font-size:13px;color:#d9c7ea;margin-bottom:2px}
+.v39-question.mode-conversation .v39-talk-card .v39-prompt{text-align:left;font-size:clamp(18px,4.4vw,23px);line-height:1.35;margin:0}
+.v39-question.mode-conversation .v39-option{text-align:left}
