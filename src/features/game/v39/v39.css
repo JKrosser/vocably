@@ -56,7 +56,9 @@
 .v39-level-position.pos-r2-c0{grid-row:3;grid-column:1}.v39-level-position.pos-r2-c1{grid-row:3;grid-column:2}.v39-level-position.pos-r2-c2{grid-row:3;grid-column:3}
 .v39-level-position.pos-r3-c0{grid-row:4;grid-column:1}.v39-level-position.pos-r3-c1{grid-row:4;grid-column:2}.v39-level-position.pos-r3-c2{grid-row:4;grid-column:3}
 .v39-map-player{position:absolute;z-index:3;top:-14px;left:50%;margin-left:14px;pointer-events:none;animation:v39-bob 1.8s ease-in-out infinite}
-.v39-map-player svg{width:32px;height:48px;filter:drop-shadow(0 4px 3px #0009)}
+.v39-map-player svg{width:40px;height:60px;filter:drop-shadow(0 4px 3px #0009)}
+.v39-map-hop{display:flex;align-items:flex-end}
+.v39-map-player svg.v39-map-punto{width:20px;height:20px;margin-left:-4px}
 .v39-level-tile{position:relative;width:76px;height:76px;border-radius:22px;border:3px solid #71815e;background:linear-gradient(145deg,#354331,#202a24);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 5px 0 #111a16,0 8px 16px #0005;transition:transform var(--dur-press) var(--ease-out)}
 .v39-level-tile:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 #111a16}
 .v39-level-tile strong{font-size:17px;line-height:1}
@@ -154,7 +156,7 @@
 .v39-tile{min-width:46px;min-height:50px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);box-shadow:0 3px 0 #101216;font-weight:800;font-size:19px;padding:8px}
 .v39-game .v39-tile:disabled{opacity:.22}
 .v39-tile.fragment{max-width:100%;font-size:15px;font-weight:650;line-height:1.4;text-align:left;padding:11px 13px}
-.v39-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.v39-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px}
 .v39-memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 .v39-memory-card{min-height:86px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:9px 7px;font-size:15px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
 .v39-memory-card.selected{border-color:var(--accent);background:#22291e}
@@ -259,3 +261,76 @@ body.vb-dungeon .vb-top{background:#131019;border-color:#2c2634}
 @keyframes v39-boss-hurt{0%{transform:translateX(0);filter:brightness(2.2)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}100%{transform:translateX(0);filter:none}}
 @keyframes v39-dungeon-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.v39-torch:before,.v39-boss-figure,.v39-boss-figure.is-hurt{animation:none}}
+
+/* Vira y Punto */
+.v39-hero-panel h1 span{display:block;font-size:.62em;color:var(--accent);letter-spacing:-.01em;font-weight:700}
+.v39-hero-panel p.v39-hero-hint{margin-top:8px;font-size:14px}
+.v39-hero-duo{display:flex;align-items:flex-end;gap:2px;flex:none}
+.v39-hero-duo svg:first-child{width:76px;height:114px;filter:drop-shadow(0 6px 6px #000b)}
+.v39-hero-duo .v39-punto{width:52px;height:52px}
+.v39-punto{overflow:visible}
+.v39-punto .v39-punto-body{transform-box:fill-box;transform-origin:50% 100%}
+.v39-punto.is-idle .v39-punto-body{animation:v39-punto-idle 2.6s ease-in-out infinite}
+.v39-punto.is-listening .v39-punto-body{animation:v39-punto-lean 1.2s ease-in-out infinite}
+.v39-punto.is-listening .v39-punto-waves{animation:v39-punto-waves 1.2s ease-out infinite}
+.v39-punto.is-correct .v39-punto-body{animation:v39-punto-jump .55s cubic-bezier(.2,.8,.3,1.2) 2}
+.v39-punto.is-correct .v39-punto-sparks{animation:v39-punto-waves .9s ease-out 2}
+.v39-punto.is-wrong .v39-punto-body{animation:v39-punto-tilt .6s ease-in-out 1 both}
+@keyframes v39-punto-idle{50%{transform:translateY(-3px) scale(1.02,.98)}}
+@keyframes v39-punto-lean{50%{transform:rotate(-8deg) translateY(-1px)}}
+@keyframes v39-punto-waves{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+@keyframes v39-punto-jump{40%{transform:translateY(-12px) scale(.94,1.08)}80%{transform:translateY(0) scale(1.08,.92)}}
+@keyframes v39-punto-tilt{30%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}100%{transform:rotate(-4deg) translateY(2px)}}
+.v39-duo{display:flex;align-items:flex-end;gap:6px;margin:12px 0 10px}
+.v39-duo>svg:first-child{width:42px;height:63px;flex:none;filter:drop-shadow(0 4px 4px #0009)}
+.v39-duo .v39-punto{width:40px;height:40px;flex:none}
+.v39-punto-bubble{position:relative;margin:0 0 14px 6px;padding:10px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;font-size:15px;line-height:1.4;color:var(--text)}
+.v39-duo.is-correct .v39-punto-bubble{border-color:#596c45;background:#22291e}
+.v39-duo.is-wrong .v39-punto-bubble{border-color:#5a4a3f;background:#2a2420}
+.v39-duo.is-result{justify-content:center;margin:0 auto 6px;max-width:480px}
+.v39-duo.is-result>svg:first-child{width:62px;height:93px}
+.v39-duo.is-result .v39-punto{width:44px;height:44px}
+.v39-duo.is-result .v39-punto-bubble{text-align:left}
+.v39-notebook{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.v39-notebook h2{margin:0 0 4px;font-size:18px}
+.v39-notebook p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;max-width:560px}
+@media (prefers-reduced-motion:reduce){.v39-punto *{animation:none!important}}
+
+/* Ropero y tienda de Vira */
+.v39-wardrobe{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start;margin-top:13px}
+.v39-wardrobe-preview{position:sticky;top:12px;display:grid;justify-items:center;gap:6px;padding:14px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at top,#252c20,#14161b 70%);color:var(--muted);font-size:13px;text-align:center}
+.v39-wardrobe-preview svg{height:150px;width:auto;filter:drop-shadow(0 6px 6px #000b)}
+.v39-wardrobe-preview strong{color:var(--text);font-size:14px}
+.v39-wardrobe-preview p{margin:0;font-size:13px;line-height:1.4}.v39-wardrobe-trying{color:#ffe9a8}
+.v39-wardrobe-body{display:grid;gap:14px;min-width:0}
+.v39-wardrobe-sets>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.v39-wardrobe-sets button{min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:14px;font-weight:650}
+.v39-wardrobe-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px}
+.v39-wardrobe-item{display:grid;justify-items:center;gap:4px;width:100%;min-height:132px;padding:8px 6px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);text-align:center;cursor:pointer}
+.v39-wardrobe-item svg{width:64px;height:64px}
+.v39-wardrobe-item strong{font-size:13px;line-height:1.2}
+.v39-wardrobe-item small{font-size:12px;line-height:1.25;color:var(--muted)}
+.v39-wardrobe-item.is-worn{border-color:var(--accent);background:#22291e}
+.v39-wardrobe-item.is-worn small{color:var(--accent);font-weight:700}
+.v39-wardrobe-item.is-locked svg{opacity:.55;filter:grayscale(.6)}
+.v39-wardrobe-item.is-trying{border-color:#e8c25a;border-style:dashed}
+.v39-wardrobe-shop{padding:12px;border:1px solid #5c5333;border-radius:16px;background:#1f1d16}
+.v39-wardrobe-shop-head{display:flex;justify-content:space-between;align-items:center}
+.v39-wardrobe-shop-head strong{font-size:18px;color:#ffe17a}
+.v39-wardrobe-shop>p{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.v39-shop-item{display:grid;gap:6px}
+.v39-shop-item .v39-button{min-height:40px;padding:6px 8px;font-size:13px}
+@media(max-width:620px){.v39-wardrobe{grid-template-columns:1fr}.v39-wardrobe-preview{position:static}}
+.v39-preview-note{margin:12px 0;padding:10px 14px;border:1px dashed #e8c25a;border-radius:14px;background:#2a2616;color:#ffe9a8;font-size:14px;line-height:1.4}
+/* Ventana del ropero y la tienda */
+.v39-wardrobe-backdrop{z-index:50;overflow-y:auto;align-items:start;padding:max(18px,env(safe-area-inset-top)) 12px 24px}
+.modal.v39-wardrobe-modal{position:relative;width:min(900px,100%);padding:22px 18px 18px}
+.modal.v39-wardrobe-modal h2{margin:0 40px 4px 0;font-size:clamp(22px,4vw,28px)}
+.v39-wardrobe-modal .modal-close{position:absolute;right:10px;top:10px}
+.v39-wardrobe-effects{color:var(--muted)!important}
+.v39-wardrobe-effects b{color:var(--accent)}
+.v39-wardrobe-gives{font-style:normal;font-size:11.5px;font-weight:700;color:#cfe9a8;line-height:1.2}
+.v39-hero-side{display:grid;justify-items:center;gap:8px;flex:none}
+.v39-wardrobe-open{min-height:44px;font-size:14px;white-space:nowrap}
+.v39-hero-skill{color:var(--muted);font-size:12.5px;text-align:center}
+@media(max-width:560px){.v39-hero-panel{flex-direction:column;align-items:stretch}.v39-hero-side{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;align-items:center}.v39-wardrobe-open{white-space:normal}.v39-hero-skill{text-align:left}.v39-hero-side .v39-hero-duo{grid-row:span 2}}

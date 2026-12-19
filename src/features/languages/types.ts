@@ -31,7 +31,8 @@ export type LearningSession = {
 export type GameAnswerStatus = 'correct' | 'incorrect' | 'ambiguous' | 'not-evaluable'
 export type GameAnswer = { id: string; activityId: string; response: string; status: GameAnswerStatus; attempt: number; feedback: string; answeredAt: string }
 export type GameCharacterId = 'traveler' | 'mage' | 'merchant' | 'medic'
-export type CharacterCosmetics = { head: GameCharacterId; outfit: GameCharacterId; accessory: GameCharacterId }
+/** Piezas puestas, por id del ropero de Vira (wardrobe.tsx). */
+export type CharacterCosmetics = { head: string; outfit: string; accessory: string }
 export type VocabularyGameMode = 'immersion' | 'meaning' | 'synonym' | 'antonym' | 'complete' | 'scramble' | 'memory' | 'intruder' | 'order' | 'grammar' | 'listening' | 'conjugation'
 export type VocabularyAnswerStatus = 'correct' | 'incorrect' | 'ambiguous' | 'not-evaluable'
 export type VocabularyRun = {
@@ -48,6 +49,10 @@ export type VocabularyGameProgress = {
   currentStreak: number; longestStreak: number; lastActiveDay?: string
   totalCorrect: number; totalIncorrect: number; recordedActivityIds: string[]; knownWordIds: string[]; savedWordIds: string[]
   selectedCharacterId: GameCharacterId; cosmetics: CharacterCosmetics; skillClaimedLevels: number[]; translationTargetLanguageId: LanguageId
+  /** Libreta de Vira: palabras guardadas con la habilidad «Libreta» para repasarlas después. */
+  reviewWordIds: string[]
+  /** Objetos comprados en la tienda de Vira. */
+  ownedCosmetics: string[]
   activeRun?: VocabularyRun; soundEnabled: boolean; musicEnabled: boolean
 }
 export type GameSession = {
