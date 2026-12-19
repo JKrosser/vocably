@@ -38,7 +38,7 @@ export function BaseLanguagePicker({ initial, canClose, onConfirm, onClose }: Pr
   return <div className="ob-screen">
     <div className="ob-card" role="dialog" aria-modal="true" aria-labelledby="ob-title">
       {canClose && <button type="button" className="modal-close" onClick={onClose} aria-label="Cerrar">×</button>}
-      <div className="ob-brand"><VocablyLogo center autoplay={false} /></div>
+      <div className="ob-brand"><VocablyLogo autoplay={false} /></div>
       {/* Con movimiento reducido no se rota: se muestran las cinco preguntas juntas hasta que se elige. */}
       {selected === null && reduced
         ? <div className="ob-all" id="ob-title">{baseLanguageOrder.map((id) => <p key={id} lang={id}>{baseLanguageCopy[id].title}</p>)}</div>

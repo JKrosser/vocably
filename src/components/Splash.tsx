@@ -14,6 +14,6 @@ export function Splash({ onDone }: { onDone: () => void }) {
   }, [onDone])
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), [])
   return <div className={'vb-splash' + (leaving ? ' is-leaving' : '')} role="img" aria-label="Vocably" onPointerDown={leave}>
-    <VocablyLogo center onDone={() => timers.current.push(window.setTimeout(leave, STAY))} />
+    <VocablyLogo onDone={() => timers.current.push(window.setTimeout(leave, STAY))} />
   </div>
 }

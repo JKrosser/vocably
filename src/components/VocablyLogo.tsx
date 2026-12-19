@@ -62,12 +62,11 @@ function armFrames(sign: 1 | -1): Keyframe[] {
   return frames
 }
 
-/** `center`: el logo está centrado en su contenedor, así que la marca corta se vuelve a centrar al achicarse. */
 /** `autoplay`: corre el guion al aparecer; si no, muestra la marca corta y solo se anima al tocarla. `onDone`: avisa cuando terminó. */
-type Props = { className?: string; center?: boolean; autoplay?: boolean; onDone?: () => void }
+type Props = { className?: string; autoplay?: boolean; onDone?: () => void }
 const COLLAPSE = 480 // igual que --vl-collapse en theme.css
 
-export function VocablyLogo({ className = '', center = false, autoplay = true, onDone }: Props) {
+export function VocablyLogo({ className = '', autoplay = true, onDone }: Props) {
   const done = useRef(onDone)
   useEffect(() => { done.current = onDone })
   const root = useRef<HTMLSpanElement>(null)
@@ -90,25 +89,8 @@ export function VocablyLogo({ className = '', center = false, autoplay = true, o
     const word = el.querySelector<HTMLElement>('.vl-word')!, dot = el.querySelector<HTMLElement>('.vl-dot')!
     const letters = [...el.querySelectorAll<HTMLElement>('.vl-l')]
 
-    // Se mide con todo en su lugar final (el estado «pre» solo oculta, no mueve).
-    el.dataset.state = 'pre'
-    const em = parseFloat(getComputedStyle(el).fontSize) || 16
-    const box = svg.getBoundingClientRect(), wordBox = word.getBoundingClientRect(), dotBox = dot.getBoundingClientRect()
-    const u = box.width / VIEW.w // un punto del viewBox, en px
-    const sx = (x: number) => box.left + x * u, sy = (y: number) => box.top + (y * box.height) / VIEW.h
-
-    // Marca corta: cuánto se corren las letras y el punto, y por dónde se esconden (bajo el trazo derecho de la v).
-    const shift = wordBox.width / em
-    el.style.setProperty('--vl-shift', shift + 'em')
-    el.style.setProperty('--vl-center', center ? shift / 2 + 'em' : '0em')
-    const armX = (y: number) => 51 - ((y - 9) * 21) / 38 // el eje del trazo derecho, prolongado
-    const clipAt = (y: number) => `${(sx(armX(y)) - wordBox.left) / em}em ${(sy(y) - wordBox.top) / em}em`
-    const floor = 54 // por debajo de la v no hay trazo que tape: ahí el corte es el borde derecho de la v
-    const rowAt = (y: number) => `${(sy(y) - wordBox.top) / em}em`
-    el.style.setProperty('--vl-clip', `polygon(${clipAt(-40)}, 200em ${rowAt(-40)}, 200em ${rowAt(110)}, ${(sx(62) - wordBox.left) / em}em ${rowAt(110)}, ${(sx(62) - wordBox.left) / em}em ${rowAt(floor)}, ${clipAt(floor)})`)
-
     if (!animated || prefersReducedMotion() || typeof el.animate !== 'function') {
-      // Directo a la marca corta, sin deslizar nada.
+      // Directo a la marca corta: la acomoda el propio layout, sin medir ni deslizar nada.
       el.dataset.instant = ''
       el.dataset.state = 'mark'
       timers.current.push(window.setTimeout(() => { delete el.dataset.instant }, 60))
@@ -116,8 +98,27 @@ export function VocablyLogo({ className = '', center = false, autoplay = true, o
       return
     }
 
+    // La palabra vuelve a ocupar su lugar (invisible todavía). Si eso corre la v, llega deslizándose y no de un salto.
+    const before = svg.getBoundingClientRect().left
+    el.dataset.state = 'pre'
+    const jump = before - svg.getBoundingClientRect().left
+    const animations: Animation[] = []
+    if (Math.abs(jump) > .5) animations.push(el.animate([{ transform: `translateX(${jump}px)` }, { transform: 'translateX(0)' }], { duration: 300, easing: EASE_OUT }))
+    // Se mide con todo en su lugar final (el estado «pre» solo oculta, no mueve).
+    const em = parseFloat(getComputedStyle(el).fontSize) || 16
+    const box = svg.getBoundingClientRect(), wordBox = word.getBoundingClientRect(), dotBox = dot.getBoundingClientRect()
+    const u = box.width / VIEW.w // un punto del viewBox, en px
+    const sx = (x: number) => box.left + x * u, sy = (y: number) => box.top + (y * box.height) / VIEW.h
+
+    // Por dónde se esconden las letras al final: bajo el trazo derecho de la v.
+    const armX = (y: number) => 51 - ((y - 9) * 21) / 38 // el eje del trazo derecho, prolongado
+    const clipAt = (y: number) => `${(sx(armX(y)) - wordBox.left) / em}em ${(sy(y) - wordBox.top) / em}em`
+    const floor = 54 // por debajo de la v no hay trazo que tape: ahí el corte es el borde derecho de la v
+    const rowAt = (y: number) => `${(sy(y) - wordBox.top) / em}em`
+    el.style.setProperty('--vl-clip', `polygon(${clipAt(-40)}, 200em ${rowAt(-40)}, 200em ${rowAt(110)}, ${(sx(62) - wordBox.left) / em}em ${rowAt(110)}, ${(sx(62) - wordBox.left) / em}em ${rowAt(floor)}, ${clipAt(floor)})`)
+
     const whole = { duration: TOTAL, fill: 'backwards' as const }
-    const animations: Animation[] = [
+    animations.push(
       left.animate(armFrames(1), whole),
       right.animate(armFrames(-1), whole),
       turn.animate([
@@ -126,7 +127,7 @@ export function VocablyLogo({ className = '', center = false, autoplay = true, o
         { transform: 'rotate(0deg)', offset: T.turn[1] / TOTAL },
         { transform: 'rotate(0deg)', offset: 1 },
       ], whole),
-    ]
+    )
 
     // ---- Letras: salen por el eje de la boca en «<», desde la unión, y crecen según el lugar que tienen ----
     const mouthX = sx(CENTER.x - (VERTEX.y - CENTER.y)) // la unión, con la v girada
@@ -179,9 +180,18 @@ export function VocablyLogo({ className = '', center = false, autoplay = true, o
     running.current = animations
     el.dataset.state = 'play'
     // Con la palabra completa a la vista un momento, pasa a la marca corta (transición de CSS).
-    timers.current.push(window.setTimeout(() => { el.dataset.state = 'mark' }, TOTAL + T.hold))
+    timers.current.push(window.setTimeout(() => {
+      // La palabra deja de ocupar lugar y el layout pone el punto junto a la v. El recorrido se anima desde donde
+      // estaba cada cosa hasta donde quedó, así el final nunca depende de una medida vieja.
+      const vFrom = svg.getBoundingClientRect().left, dotFrom = dot.getBoundingClientRect().left
+      el.dataset.state = 'mark'
+      const move = vFrom - svg.getBoundingClientRect().left, dotMove = dotFrom - dot.getBoundingClientRect().left - move
+      const glide = { duration: COLLAPSE, easing: EASE_IN_OUT }
+      if (Math.abs(move) > .5) running.current.push(el.animate([{ transform: `translateX(${move}px)` }, { transform: 'translateX(0)' }], glide))
+      running.current.push(dot.animate([{ transform: `translateX(${dotMove}px)` }, { transform: 'translateX(0)' }], glide))
+    }, TOTAL + T.hold))
     timers.current.push(window.setTimeout(() => done.current?.(), TOTAL + T.hold + COLLAPSE))
-  }, [stop, center])
+  }, [stop])
 
   useEffect(() => {
     // Si la app se abre en segundo plano (o detrás de la pantalla de carga del sistema), espera a estar a la vista.
