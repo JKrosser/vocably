@@ -12,6 +12,7 @@ import { characterDetails, characterIds, cosmeticLabels, GameCharacter, notebook
 import { companionCopy, Punto, puntoLine, type PuntoMood } from './companion.tsx'
 import { buildV39Question, questionModeLabel } from './questions.ts'
 import { gameUi } from './ui.ts'
+import { PREVIEW_COINS, PREVIEW_MODE } from './preview.ts'
 import './v39.css'
 
 type Props = {
@@ -74,7 +75,9 @@ function BossFigure({ hurt }: { hurt: number }) {
 }
 
 export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLanguage, onSelectVariant, onUpdateVocabulary, onNavigate }: Props) {
-  const progress = workspace.gameProgress.vocabulary
+  const saved = workspace.gameProgress.vocabulary
+  // Vista previa: monedas de sobra para probar la tienda.
+  const progress = PREVIEW_MODE ? { ...saved, coins: Math.max(saved.coins, PREVIEW_COINS) } : saved
   const ui = gameUi(workspace.id)
   const [screen, setScreen] = useState<Screen>(progress.activeRun?.status === 'in-progress' ? 'play' : 'map')
   const [selectedMode, setSelectedMode] = useState<VocabularyGameMode>('immersion')
@@ -179,7 +182,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     setScreen('play')
   }
   function startLevel(level: number) {
-    if (level > progress.highestCompletedLevel + 1) return
+    if (!PREVIEW_MODE && level > progress.highestCompletedLevel + 1) return
     startRun('board', level, modeForLevel(level))
   }
   function abandonRun() {
@@ -346,7 +349,8 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
       </section>
       {activeRun?.status === 'in-progress' && <div className="v39-resume-banner"><GameCharacter cosmetics={progress.cosmetics}/><div><strong>{ui.resume} · {questionModeLabel(activeRun.mode, workspace.id)}</strong><span>{activeRun.kind === 'board' ? ui.level + ' ' + activeRun.level : ui.freePractice} · {activeRun.lives}/{activeRun.maxLives} {ui.lives}</span></div><div className="v39-resume-actions"><button type="button" className="v39-button secondary" onClick={abandonRun}>{ui.abandon}</button><button type="button" className="v39-button primary" onClick={() => setScreen('play')}>{ui.resume} →</button></div></div>}
       {message && <p className="v39-inline-message" role="status">{message}</p>}
-      <V39Board languageId={workspace.id} progress={progress} cosmetics={progress.cosmetics} onStart={startLevel}/>
+      {PREVIEW_MODE && <p className="v39-preview-note" role="note">Vista previa: todos los niveles abiertos y monedas de sobra. Esto no aparece en la demo pública.</p>}
+      <V39Board languageId={workspace.id} progress={progress} cosmetics={progress.cosmetics} onStart={startLevel} unlockAll={PREVIEW_MODE}/>
       <section className="v39-notebook" aria-labelledby="v39-notebook-title">
         <div><h2 id="v39-notebook-title">✎ {notebook.title}</h2>
           <p>{progress.reviewWordIds.length ? notebook.count.replace('{count}', String(progress.reviewWordIds.length)) + '. ' + notebook.note : notebook.empty}</p></div>

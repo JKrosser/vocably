@@ -295,3 +295,4 @@ body.vb-dungeon .vb-top{background:#131019;border-color:#2c2634}
 .v39-notebook h2{margin:0 0 4px;font-size:18px}
 .v39-notebook p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;max-width:560px}
 @media (prefers-reduced-motion:reduce){.v39-punto *{animation:none!important}}
+.v39-preview-note{margin:12px 0;padding:10px 14px;border:1px dashed #e8c25a;border-radius:14px;background:#2a2616;color:#ffe9a8;font-size:14px;line-height:1.4}
