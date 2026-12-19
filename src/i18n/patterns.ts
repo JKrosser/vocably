@@ -25,6 +25,8 @@ export const PATTERNS: [RegExp, [string, string, string, string, string]][] = [
   [/^Claude: (.+)$/, ['Claude: $1', 'Claude: $1', 'Claude: $1', 'Claude: $1', 'Claude : $1']],
   [/^Pregunta (\d+) de (\d+)$/, ['Question $1 of $2', 'Frage $1 von $2', 'Domanda $1 di $2', 'Pergunta $1 de $2', 'Question $1 sur $2']],
   [/^Nivel (A1|A2|B1|B2|C1|C2)$/, ['Level $1', 'Niveau $1', 'Livello $1', 'Nível $1', 'Niveau $1']],
+  [/^(\d+) de (\d+) ya las sabés$/, ['$1 of $2 known', '$1 von $2 kannst du schon', '$1 su $2 le sai già', '$1 de $2 você já sabe', '$1 sur $2 déjà connus']],
+  [/^(\d+) ya estaban en otras partes de Palabras$/, ['$1 were already elsewhere in Words', '$1 gab es schon an anderer Stelle in Wörter', '$1 c’erano già altrove in Parole', '$1 já estavam em outras partes de Palavras', '$1 étaient déjà ailleurs dans Mots']],
   // Genérico: «Sección · Idioma». Cada parte se traduce por separado.
   [/^([^·]+) · ([^·]+)$/, ['$1 · $2', '$1 · $2', '$1 · $2', '$1 · $2', '$1 · $2']],
 ]

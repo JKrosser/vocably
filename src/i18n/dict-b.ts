@@ -57,6 +57,20 @@ Refrán || Proverb || Sprichwort || Proverbio || Provérbio || Proverbe
 ≋ Deslizar || ≋ Swipe || ≋ Wischen || ≋ Scorri || ≋ Deslizar || ≋ Faire défiler
 ▦ Temas || ▦ Topics || ▦ Themen || ▦ Temi || ▦ Temas || ▦ Thèmes
 💬 Expresiones || 💬 Expressions || 💬 Ausdrücke || 💬 Espressioni || 💬 Expressões || 💬 Expressions
+🔝 Top 1000 || 🔝 Top 1000 || 🔝 Top 1000 || 🔝 Top 1000 || 🔝 Top 1000 || 🔝 Top 1000
+Las 1000 más usadas || The 1000 most used || Die 1000 häufigsten || Le 1000 più usate || As 1000 mais usadas || Les 1000 plus utilisés
+Ordenadas por cuánto aparecen en los subtítulos de películas y series: son las que más vas a escuchar, así que conviene aprenderlas primero. || Ranked by how often they appear in film and TV subtitles: they’re the ones you’ll hear most, so they’re worth learning first. || Sortiert danach, wie oft sie in Film- und Serienuntertiteln vorkommen: Du wirst sie am häufigsten hören, also lohnt es sich, sie zuerst zu lernen. || Ordinate per quanto compaiono nei sottotitoli di film e serie: sono quelle che sentirai di più, quindi conviene impararle per prime. || Ordenadas por quanto aparecem nas legendas de filmes e séries: são as que você mais vai ouvir, então vale aprendê-las primeiro. || Classés selon leur fréquence dans les sous-titres de films et de séries : ce sont ceux que tu entendras le plus, alors autant les apprendre d’abord.
+Por aprender || To learn || Noch zu lernen || Da imparare || Para aprender || À apprendre
+Ya las sé || I know them || Kann ich schon || Le so già || Já sei || Je les connais
+Ocultar traducciones || Hide translations || Übersetzungen ausblenden || Nascondi traduzioni || Ocultar traduções || Masquer les traductions
+Ver traducción || See translation || Übersetzung zeigen || Vedi traduzione || Ver tradução || Voir la traduction
+Tramo del ranking || Ranking range || Abschnitt der Rangliste || Fascia della classifica || Faixa do ranking || Tranche du classement
+Palabras que ya sabés || Words you know || Wörter, die du kannst || Parole che sai già || Palavras que você já sabe || Mots que tu connais
+Todavía no marcaste palabras de este tramo. || You haven’t marked any words in this range yet. || Du hast in diesem Abschnitt noch keine Wörter markiert. || Non hai ancora segnato parole in questa fascia. || Você ainda não marcou palavras desta faixa. || Tu n’as encore marqué aucun mot de cette tranche.
+Tocá ✓ en las que ya sepas. || Tap ✓ on the ones you know. || Tippe bei denen, die du kannst, auf ✓. || Tocca ✓ su quelle che sai già. || Toque em ✓ nas que você já sabe. || Touche ✓ sur ceux que tu connais.
+¡Ya sabés todas las palabras de este tramo! || You know every word in this range! || Du kannst alle Wörter dieses Abschnitts! || Sai già tutte le parole di questa fascia! || Você já sabe todas as palavras desta faixa! || Tu connais tous les mots de cette tranche !
+Pasá al tramo siguiente. || Move on to the next range. || Weiter zum nächsten Abschnitt. || Passa alla fascia successiva. || Passe para a próxima faixa. || Passe à la tranche suivante.
+Todavía no hay ranking para este idioma. || There’s no ranking for this language yet. || Für diese Sprache gibt es noch keine Rangliste. || Non c’è ancora una classifica per questa lingua. || Ainda não há ranking para este idioma. || Il n’y a pas encore de classement pour cette langue.
 ✓ La sabés || ✓ You know it || ✓ Kannst du || ✓ La sai || ✓ Você sabe || ✓ Tu la connais
 ✓ La sé || ✓ I know it || ✓ Kann ich || ✓ La so || ✓ Eu sei || ✓ Je la connais
 Ya la sé || I know it already || Kann ich schon || La so già || Já sei || Je la connais déjà

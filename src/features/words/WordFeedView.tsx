@@ -7,6 +7,7 @@ import { germanArticle } from '../languages/engines/de/correction.ts'
 import { hasPhonetics, phonetics, phoneticsHint } from '../languages/phonetics.ts'
 import { TopicsView } from './TopicsView.tsx'
 import { ExpressionsView } from './ExpressionsView.tsx'
+import { FrequentWordsView } from './FrequentWordsView.tsx'
 import './words.css'
 
 type Props = {
@@ -35,7 +36,7 @@ export function WordFeedView({ workspace, workspaces, onUpdateVocabulary }: Prop
   const key = languageKey[workspace.id]
   const fallbackTarget = workspace.id === 'es-AR' ? 'en' : 'es-AR'
   const [targetId, setTargetId] = useState<LanguageId>(progress.translationTargetLanguageId !== workspace.id ? progress.translationTargetLanguageId : fallbackTarget)
-  const [tab, setTab] = useState<'feed' | 'topics' | 'expressions'>('feed')
+  const [tab, setTab] = useState<'feed' | 'frequent' | 'topics' | 'expressions'>('feed')
   const [filter, setFilter] = useState<Filter>('new')
   // Nivel inicial según el nivel de estudio del espacio (A1 → básico … C1/C2 → experto).
   const [level, setLevel] = useState(() => ({ A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 5 } as Record<string, number>)[workspace.studyLevel] ?? 0)
@@ -94,12 +95,14 @@ export function WordFeedView({ workspace, workspaces, onUpdateVocabulary }: Prop
   const targetKey = languageKey[targetId]
   const target = workspaces.find((item) => item.id === targetId)
   const learnedCount = progress.knownWordIds.length
-  const tabs = <div className="words-tabs" role="tablist" aria-label="Forma de aprender">
+  const tabs = <div className="words-tabs has-four" role="tablist" aria-label="Forma de aprender">
     <button type="button" role="tab" aria-selected={tab === 'feed'} onClick={() => setTab('feed')}>≋ Deslizar</button>
+    <button type="button" role="tab" aria-selected={tab === 'frequent'} onClick={() => setTab('frequent')}>🔝 Top 1000</button>
     <button type="button" role="tab" aria-selected={tab === 'topics'} onClick={() => setTab('topics')}>▦ Temas</button>
     <button type="button" role="tab" aria-selected={tab === 'expressions'} onClick={() => setTab('expressions')}>💬 Expresiones</button>
   </div>
   if (tab === 'expressions') return <div className="content-view words-view">{tabs}<ExpressionsView workspace={workspace} onUpdateVocabulary={onUpdateVocabulary} /></div>
+  if (tab === 'frequent') return <div className="content-view words-view">{tabs}<FrequentWordsView workspace={workspace} workspaces={workspaces} translateTo={targetId} onTranslateTo={setTargetId} onUpdateVocabulary={onUpdateVocabulary} /></div>
   if (tab === 'topics') return <div className="content-view words-view">{tabs}<TopicsView workspace={workspace} translateTo={targetId} /></div>
   return <div className="content-view words-view">
     {tabs}
