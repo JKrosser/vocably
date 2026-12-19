@@ -6,7 +6,8 @@ import { defaultVariantForLanguage, getLanguageProfile } from '../languages/cata
 import { CLAUDE_CHANGED, getSampler, openClaudeConnection } from '../languages/services/claudeAssist.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
 import { translateWithItalian, type TranslationResult } from '../languages/services/italianTranslation.ts'
-import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
+import { hasPhonetics, phonetics as spell, phoneticsHint } from '../languages/phonetics.ts'
+import { getBaseLanguage } from '../onboarding/baseLanguage.ts'
 import { MultiTranslator } from './MultiTranslator.tsx'
 import { useDictation } from '../dictation/useDictation.ts'
 import { DictationControls } from '../dictation/DictationControls.tsx'
@@ -116,7 +117,8 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
 
   const ready = result?.status === 'ready' ? result : null
   const shownTranslation = ready?.text ?? partial
-  const phonetics = shownTranslation && hasRioplatensePhonetics(targetId) && shownTranslation.split(/\s+/u).length <= 14 ? rioplatensePhonetics(targetId, shownTranslation) : undefined
+  const reader = getBaseLanguage() ?? 'es-AR'
+  const phonetics = shownTranslation && hasPhonetics(targetId, reader) && shownTranslation.split(/\s+/u).length <= 14 ? spell(targetId, shownTranslation, reader) : undefined
   const showPhonetics = Boolean(phonetics) && phonetics!.toLocaleLowerCase() !== shownTranslation.toLocaleLowerCase()
   const status = claudeReady === null ? 'Conectando…' : claudeReady ? 'Traducción con Claude' : 'Sin Claude: solo palabras del vocabulario.'
 
@@ -156,7 +158,7 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
       <div className="tr-output" aria-live="polite">
         {shownTranslation ? <>
           <p className="tr-result" lang={variantOf(targetId)}>{shownTranslation}{busy && <span className="tr-caret is-working" aria-hidden="true">▍</span>}</p>
-          {showPhonetics && <p className="tr-phonetics" title="Cómo se lee, con la ortografía del español rioplatense">[{phonetics}]</p>}
+          {showPhonetics && <p className="tr-phonetics" title={phoneticsHint(reader)}>[{phonetics}]</p>}
           {ready && <div className="tr-actions">
             <button type="button" onClick={() => void copy(ready.text)}>{copied === ready.text ? '✓ Copiado' : '⎘ Copiar'}</button>
             <button type="button" onClick={() => speak(ready.text, targetId)}>♫ Escuchar</button>

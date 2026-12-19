@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
-import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
+import { hasPhonetics, phonetics as spell } from '../languages/phonetics.ts'
 import { bareWord, topics, withoutArticle, type Topic, type TopicWord } from './topics.ts'
 
 type Props = { workspace: LanguageWorkspace; translateTo: LanguageId }
@@ -48,7 +48,8 @@ export function TopicsView({ workspace, translateTo }: Props) {
   const [level, setLevel] = useState(0)
   const [selected, setSelected] = useState<TopicWord | null>(null)
   const Recognizer = speechRecognition()
-  const phonetics = translateTo === 'es-AR' && hasRioplatensePhonetics(lang)
+  // La pronunciación se escribe con la ortografía del idioma en el que se lee la traducción.
+  const phonetics = hasPhonetics(lang, translateTo)
 
   const speak = useCallback((text: string) => {
     if (!('speechSynthesis' in window)) return
@@ -85,7 +86,7 @@ export function TopicsView({ workspace, translateTo }: Props) {
       {selected && <div className="topic-detail" aria-live="polite">
         <span className="topic-detail-emoji" aria-hidden="true">{selected.emoji}</span>
         <div><strong lang={workspace.variantId}>{selected.words[lang]}</strong>
-          {phonetics && <span className="word-phonetics">[{rioplatensePhonetics(lang, selected.words[lang])}]</span>}
+          {phonetics && <span className="word-phonetics">[{spell(lang, selected.words[lang], translateTo)}]</span>}
           <small>{selected.words[translateTo]}</small></div>
         <button type="button" className="word-listen" onClick={() => speak(selected.words[lang])} aria-label="Escuchar de nuevo">♫</button>
       </div>}
