@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useModalFocus } from '../../../lib/motion'
 import type { CharacterCosmetics, LanguageId, VocabularyGameProgress } from '../../languages/types.ts'
-import { GameCharacter } from './characters.tsx'
-import { buyCosmetic, equipCosmetic, isUnlocked, itemById, wardrobe, wardrobeCopy, type WardrobeItem, type WardrobeSet, type WardrobeSlot } from './wardrobe.ts'
+import { characterDetails, GameCharacter } from './characters.tsx'
+import { buyCosmetic, equipCosmetic, isUnlocked, itemById, perksOf, skillOf, wardrobe, wardrobeCopy, type WardrobeItem, type WardrobeSet, type WardrobeSlot } from './wardrobe.ts'
 import { thumbnailViewBox } from './wardrobePieces.tsx'
 
 type Props = { languageId: LanguageId; progress: VocabularyGameProgress; disabled: boolean; onChange: (progress: VocabularyGameProgress) => void }
@@ -50,12 +51,17 @@ export function WardrobePanel({ languageId, progress, disabled, onChange }: Prop
     if (item.price !== undefined) return progress.coins >= item.price ? '◈ ' + item.price : text.missing.replace('{coins}', String(item.price - progress.coins))
     return text.unlockAt.replace('{level}', String(item.unlockLevel))
   }
+  function gives(item: WardrobeItem) {
+    if (item.skill) return characterDetails[item.skill][languageId].ability
+    return item.perk ? text.perks[item.perk] : ''
+  }
   function card(item: WardrobeItem) {
     const unlocked = isUnlocked(item, progress), worn = progress.cosmetics[item.slot] === item.id, tried = trying[item.slot] === item.id
     return <button type="button" key={item.id} disabled={disabled} aria-pressed={worn}
       className={'v39-wardrobe-item' + (worn ? ' is-worn' : '') + (unlocked ? '' : ' is-locked') + (tried ? ' is-trying' : '')} onClick={() => choose(item)}>
       <GameCharacter cosmetics={{ ...progress.cosmetics, [item.slot]: item.id }} viewBox={thumbnailViewBox[item.slot]} label={label(item)}/>
       <strong>{label(item)}</strong>
+      {gives(item) && <em className="v39-wardrobe-gives">{gives(item)}</em>}
       <small>{unlocked ? '' : '🔒 '}{status(item)}</small>
     </button>
   }
@@ -66,7 +72,8 @@ export function WardrobePanel({ languageId, progress, disabled, onChange }: Prop
     <div className="v39-wardrobe-preview">
       <GameCharacter cosmetics={look}/>
       <strong>{text.preview}</strong>
-      {tryingSomething && <p>{text.trying} {triedItems.map(label).join(', ')}. {[...new Set(triedItems.map(status))].join(' · ')}.</p>}
+      <p className="v39-wardrobe-effects">{text.skillNow}: <b>{characterDetails[skillOf(look)][languageId].ability}</b>{[...perksOf(look)].map((perk) => <span key={perk}> · {text.perks[perk]}</span>)}</p>
+      {tryingSomething && <p className="v39-wardrobe-trying">{text.trying} {triedItems.map(label).join(', ')}. {[...new Set(triedItems.map(status))].join(' · ')}.</p>}
       {tryingSomething && <button type="button" className="v39-text-button" onClick={() => setTrying({})}>×</button>}
     </div>
     <div className="v39-wardrobe-body">
@@ -90,5 +97,19 @@ export function WardrobePanel({ languageId, progress, disabled, onChange }: Prop
         })}</div>
       </section>
     </div>
+  </div>
+}
+
+/** El ropero y la tienda, en una ventana aparte (como el selector de idioma del principio). */
+export function WardrobeModal({ onClose, ...props }: Props & { onClose: () => void }) {
+  const text = wardrobeCopy(props.languageId)
+  const modalRef = useRef<HTMLElement>(null)
+  useModalFocus(modalRef, true, onClose)
+  return <div className="modal-backdrop v39-wardrobe-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+    <section ref={modalRef} tabIndex={-1} className="modal v39-wardrobe-modal" role="dialog" aria-modal="true" aria-labelledby="v39-wardrobe-title">
+      <button type="button" className="modal-close icon-button" onClick={onClose} aria-label={text.close}>×</button>
+      <h2 id="v39-wardrobe-title">{text.open}</h2>
+      <WardrobePanel {...props}/>
+    </section>
   </div>
 }

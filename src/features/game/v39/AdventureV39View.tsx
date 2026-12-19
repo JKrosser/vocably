@@ -4,12 +4,12 @@ import { languageProfiles } from '../../languages/catalog.ts'
 import { displayLanguageName } from '../../languages/storage.ts'
 import { getLanguageEngine } from '../../languages/engines/registry.ts'
 import { vocabularyV39, languageKey, wordById, wordsForLevel, modeForLevel, questionCountForLevel, difficultyForLevel, isBossLevel, basicModes, isBasicId, BASIC_LEVELS } from './content.ts'
-import { absorbWithShield, advanceVocabularyQuestion, answerVocabularyQuestion, clearFromReview, finishVocabularyRun, recordVocabularyActivity, startVocabularyRun, useCharacterSkill, V39_LEVEL_COUNT } from './progression.ts'
+import { absorbWithShield, bonusLives, levelCoins, advanceVocabularyQuestion, answerVocabularyQuestion, clearFromReview, finishVocabularyRun, recordVocabularyActivity, startVocabularyRun, useCharacterSkill, V39_LEVEL_COUNT } from './progression.ts'
 import { evaluateV39MemoryPair, evaluateV39Response } from './evaluation.ts'
 import { V39ActivityStage } from './V39ActivityStage.tsx'
 import { V39Board } from './V39Board.tsx'
-import { characterDetails, characterIds, GameCharacter, notebookCopy, skillEffectText } from './characters.tsx'
-import { WardrobePanel } from './WardrobePanel.tsx'
+import { characterDetails, GameCharacter, notebookCopy, skillEffectText } from './characters.tsx'
+import { WardrobeModal } from './WardrobePanel.tsx'
 import { wardrobeCopy } from './wardrobe.ts'
 import { companionCopy, Punto, puntoLine, type PuntoMood } from './companion.tsx'
 import { buildV39Question, questionModeLabel } from './questions.ts'
@@ -85,7 +85,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
   const [selectedMode, setSelectedMode] = useState<VocabularyGameMode>('immersion')
   const [skillMessage, setSkillMessage] = useState('')
   const [message, setMessage] = useState('')
-  const [showCharacters, setShowCharacters] = useState(true)
+  const [wardrobeOpen, setWardrobeOpen] = useState(false)
   // Punto escucha mientras suena el «Eco».
   const [echoing, setEchoing] = useState(false)
   const musicRef = useRef<{ context: AudioContext; nodes: OscillatorNode[]; gain: GainNode } | null>(null)
@@ -143,10 +143,6 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     }
     onUpdateVocabulary(workspace.id, { ...progress, musicEnabled: turnOn })
   }
-  function selectPerk(id: typeof equippedPerk) {
-    if (activeRun?.status === 'in-progress') return
-    onUpdateVocabulary(workspace.id, { ...progress, selectedCharacterId: id })
-  }
   function setTranslationTarget(languageId: LanguageId) {
     if (languageId === workspace.id) return
     onUpdateVocabulary(workspace.id, { ...progress, translationTargetLanguageId: languageId })
@@ -172,7 +168,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     const selected = randomize(available).slice(0, count)
     const run = startVocabularyRun({
       id: randomId(), languageId: workspace.id, variantId: workspace.variantId, kind, level, mode, difficulty,
-      questionIds: selected.map((item) => item.id), now: now(),
+      questionIds: selected.map((item) => item.id), now: now(), bonusLives: bonusLives(progress),
     }, stale ? undefined : activeRun)
     persistRun(progress, run)
     setMessage('')
@@ -274,7 +270,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     if (!ids.length) return
     const run = startVocabularyRun({
       id: REVIEW_PREFIX + randomId(), languageId: workspace.id, variantId: workspace.variantId, kind: 'practice', level: null, mode: 'meaning', difficulty: 5,
-      questionIds: randomize(ids), now: now(),
+      questionIds: randomize(ids), now: now(), bonusLives: bonusLives(progress),
     }, undefined)
     persistRun(progress, run)
     setMessage(''); setSkillMessage(''); setScreen('play')
@@ -289,7 +285,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     const allowed = startVocabularyRun({
       id: randomId(), languageId: workspace.id, variantId: workspace.variantId, kind: 'board',
       level: activeRun.level, mode: activeRun.mode, difficulty: activeRun.difficulty,
-      questionIds: activeRun.questionIds, now: now(),
+      questionIds: activeRun.questionIds, now: now(), bonusLives: bonusLives(progress),
     }, undefined)
     onUpdateVocabulary(workspace.id, { ...prior, activeRun: allowed })
     setScreen('play')
@@ -337,7 +333,9 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
     {screen === 'map' && <>
       <section className="v39-hero-panel">
         <div><span className="v39-eyebrow">{workspace.variantId.toUpperCase()} · {ui.level} {workspace.studyLevel}</span><h1>{companion.heroName}, <span>{companion.heroTitle}</span></h1><p>{companion.heroLine}</p><p className="v39-hero-hint">{ui.mapHint}</p></div>
-        <div className="v39-hero-duo"><GameCharacter cosmetics={progress.cosmetics}/><Punto/></div>
+        <div className="v39-hero-side"><div className="v39-hero-duo"><GameCharacter cosmetics={progress.cosmetics}/><Punto/></div>
+          <button type="button" className="v39-button secondary v39-wardrobe-open" onClick={() => setWardrobeOpen(true)}>✦ {wardrobeCopy(workspace.id).open} · ◈ {progress.coins}</button>
+          <small className="v39-hero-skill">{wardrobeCopy(workspace.id).skillNow}: {characterDetails[equippedPerk][workspace.id].ability}</small></div>
       </section>
       <section className="v39-stats-strip" aria-label={ui.practiceStats}>
         <div><small>{ui.level}</small><strong>{playerLevel}</strong><span>{progress.experience} XP</span></div>
@@ -354,16 +352,6 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
           <p>{progress.reviewWordIds.length ? notebook.count.replace('{count}', String(progress.reviewWordIds.length)) + '. ' + notebook.note : notebook.empty}</p></div>
         {progress.reviewWordIds.length > 0 && <button type="button" className="v39-button primary" onClick={startReview} disabled={activeRun?.status === 'in-progress'}>{notebook.review} →</button>}
       </section>
-      <section className="v39-character-section">
-        <header><div><span className="v39-eyebrow">VIRA</span><h2>{wardrobeCopy(workspace.id).title}</h2></div><button type="button" className="v39-text-button" aria-expanded={showCharacters} onClick={() => setShowCharacters(!showCharacters)}>{showCharacters ? '−' : '+'}</button></header>
-        {showCharacters && <WardrobePanel languageId={workspace.id} progress={progress} disabled={activeRun?.status === 'in-progress'} onChange={(next) => onUpdateVocabulary(workspace.id, next)}/>}
-        <div className="v39-perk-section"><span className="v39-eyebrow">HABILIDAD EQUIPADA</span><p>La habilidad se guarda por separado de la apariencia.</p><div className="v39-character-grid">{characterIds.map((id) => {
-          const detail = characterDetails[id][workspace.id], selected = equippedPerk === id
-          return <button type="button" key={id} className={'v39-character-card ' + (selected ? 'selected' : '')} aria-pressed={selected} disabled={activeRun?.status === 'in-progress'} onClick={() => selectPerk(id)}>
-            <strong>{detail.ability}</strong><small>{detail.description}</small>{selected && <em>{ui.selected}</em>}
-          </button>
-        })}</div></div>
-      </section>
       <section className="v39-practice-panel">
         <div><span className="v39-eyebrow">{ui.freePractice}</span><h2>{ui.chooseMode}</h2><p>10 actividades · sin recompensas de nivel · datos del espacio {workspace.id}</p></div>
         <label className="v39-mode-select">{ui.chooseMode}<select value={selectedMode} onChange={(event) => setSelectedMode(event.target.value as VocabularyGameMode)} disabled={activeRun?.status === 'in-progress'}>
@@ -378,6 +366,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
       </section>}
     </>}
 
+    {wardrobeOpen && <WardrobeModal languageId={workspace.id} progress={progress} disabled={activeRun?.status === 'in-progress'} onChange={(next) => onUpdateVocabulary(workspace.id, next)} onClose={() => setWardrobeOpen(false)}/>}
     {screen === 'play' && activeRun?.status === 'in-progress' && currentQuestion && <section className={'v39-play-screen' + (inDungeon ? ' is-dungeon' : '')}>
       <div className="v39-play-heading"><button className="v39-text-button" type="button" onClick={leaveRun}>← {ui.returnMap}</button><div><span className="v39-eyebrow">{activeRun.kind === 'board' ? (isBossLevel(activeRun.level ?? 0) ? ui.boss : ui.level + ' ' + activeRun.level) : ui.freePractice}</span><strong>{questionModeLabel(activeRun.mode, workspace.id)}</strong></div><div className="v39-lives" aria-label={activeRun.lives + ' ' + ui.lives}>{'♥'.repeat(activeRun.lives)}<i>{'♡'.repeat(activeRun.maxLives - activeRun.lives)}</i></div></div>
       <div className="v39-progress-track"><span style={{ transform: `translateX(${Math.round((activeRun.questionIndex / activeRun.questionIds.length) * 100) - 100}%)` }}/></div>
@@ -399,7 +388,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
       <h1>{completedRun.kind === 'practice' ? ui.practiceStats : completedRun.passed ? ui.pass : ui.fail}</h1>
       <p>{completedRun.correct + completedRun.incorrect ? ui.accuracy + ': ' + Math.round((completedRun.accuracy ?? 0) * 100) + '%' : ui.noGamesYet} · ✓ {completedRun.correct} · ✗ {completedRun.incorrect}</p>
       {completedRun.kind === 'board' && completedRun.passed && <div className="v39-result-rewards">
-        <div><strong>+20 XP</strong><span>{ui.experience}</span></div><div><strong>+20 ◈</strong><span>{ui.coins}</span></div><div><strong>+{(completedRun.level ?? 0) % 6 === 0 ? 3 : 1} ★</strong><span>{ui.stars}</span></div>
+        <div><strong>+20 XP</strong><span>{ui.experience}</span></div><div><strong>+{levelCoins(progress)} ◈</strong><span>{ui.coins}</span></div><div><strong>+{(completedRun.level ?? 0) % 6 === 0 ? 3 : 1} ★</strong><span>{ui.stars}</span></div>
       </div>}
       {completedRun.kind === 'board' && !completedRun.passed && <p>{ui.required}</p>}
       {completedRun.kind === 'practice' && <p>{ui.firstWinOnly}</p>}
