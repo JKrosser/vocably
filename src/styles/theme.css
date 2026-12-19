@@ -202,11 +202,11 @@
 .vl-logo[data-state=pre] .vl-arm-l{transform:rotate(22deg)}
 .vl-logo[data-state=pre] .vl-arm-r{transform:rotate(-22deg)}
 .vl-logo[data-state=pre] .vl-l,.vl-logo[data-state=pre] .vl-dot{opacity:0}
-/* Marca corta: las letras se van por detrás de la v y el punto la acompaña. */
-.vl-logo[data-state=mark]{transform:translateX(var(--vl-center,0));transition:transform var(--vl-collapse) var(--vl-ease)}
-.vl-logo[data-state=mark] .vl-word{clip-path:var(--vl-clip);visibility:hidden;transition:visibility 0s var(--vl-collapse)}
-.vl-logo[data-state=mark] .vl-slide{transform:translateX(calc(var(--vl-shift,3.4em) * -1 - .6em));transition:transform var(--vl-collapse) var(--vl-ease)}
-.vl-logo[data-state=mark] .vl-dot{transform:translateX(calc(var(--vl-shift,3.4em) * -1 - .04em));transition:transform var(--vl-collapse) var(--vl-ease)}
+/* Marca corta: la palabra deja de ocupar lugar (el punto queda junto a la v por layout, sin medidas) y las letras se van por detrás de la v. */
+.vl-logo[data-state=mark] .vl-word{width:0;clip-path:var(--vl-clip);visibility:hidden;transition:visibility 0s var(--vl-collapse)}
+.vl-logo[data-state=mark] .vl-slide{transform:translateX(-4.4em);transition:transform var(--vl-collapse) var(--vl-ease)}
+/* En la cabecera se reserva el ancho de la palabra completa, así nada se corre cuando el logo vuelve a hablar. */
+.vb-brand .vl-logo{min-width:4.3em}
 @media (prefers-reduced-motion:reduce){.vl-logo[data-state=mark],.vl-logo[data-state=mark] *{transition:none}}
 .vl-logo[data-instant],.vl-logo[data-instant] *{transition:none!important}
 /* Pantalla de apertura: el logo en grande sobre el fondo de la app. */
