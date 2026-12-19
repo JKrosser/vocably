@@ -295,3 +295,29 @@ body.vb-dungeon .vb-top{background:#131019;border-color:#2c2634}
 .v39-notebook h2{margin:0 0 4px;font-size:18px}
 .v39-notebook p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;max-width:560px}
 @media (prefers-reduced-motion:reduce){.v39-punto *{animation:none!important}}
+
+/* Ropero y tienda de Vira */
+.v39-wardrobe{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start;margin-top:13px}
+.v39-wardrobe-preview{position:sticky;top:12px;display:grid;justify-items:center;gap:6px;padding:14px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at top,#252c20,#14161b 70%);color:var(--muted);font-size:13px;text-align:center}
+.v39-wardrobe-preview svg{height:150px;width:auto;filter:drop-shadow(0 6px 6px #000b)}
+.v39-wardrobe-preview strong{color:var(--text);font-size:14px}
+.v39-wardrobe-preview p{margin:0;font-size:13px;line-height:1.4;color:#ffe9a8}
+.v39-wardrobe-body{display:grid;gap:14px;min-width:0}
+.v39-wardrobe-sets>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.v39-wardrobe-sets button{min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:14px;font-weight:650}
+.v39-wardrobe-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px}
+.v39-wardrobe-item{display:grid;justify-items:center;gap:4px;width:100%;min-height:132px;padding:8px 6px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);text-align:center;cursor:pointer}
+.v39-wardrobe-item svg{width:64px;height:64px}
+.v39-wardrobe-item strong{font-size:13px;line-height:1.2}
+.v39-wardrobe-item small{font-size:12px;line-height:1.25;color:var(--muted)}
+.v39-wardrobe-item.is-worn{border-color:var(--accent);background:#22291e}
+.v39-wardrobe-item.is-worn small{color:var(--accent);font-weight:700}
+.v39-wardrobe-item.is-locked svg{opacity:.55;filter:grayscale(.6)}
+.v39-wardrobe-item.is-trying{border-color:#e8c25a;border-style:dashed}
+.v39-wardrobe-shop{padding:12px;border:1px solid #5c5333;border-radius:16px;background:#1f1d16}
+.v39-wardrobe-shop-head{display:flex;justify-content:space-between;align-items:center}
+.v39-wardrobe-shop-head strong{font-size:18px;color:#ffe17a}
+.v39-wardrobe-shop>p{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.v39-shop-item{display:grid;gap:6px}
+.v39-shop-item .v39-button{min-height:40px;padding:6px 8px;font-size:13px}
+@media(max-width:620px){.v39-wardrobe{grid-template-columns:1fr}.v39-wardrobe-preview{position:static}}

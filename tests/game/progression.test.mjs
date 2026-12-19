@@ -158,3 +158,29 @@ test('habilidades de Vira: primera letra, eco, libreta y reintento amable', asyn
   assert.equal(answerVocabularyQuestion(absorbed, 'x', 'incorrect', 't3').lives, shield.lives - 1)
   assert.equal(absorbWithShield(shield, 'correct', 't2'), undefined)
 })
+
+test('ropero de Vira: piezas por mundo, tienda con precio fijo y conjuntos viejos', async () => {
+  const { createVocabularyProgress, normalizeVocabularyProgress } = await import('../../src/features/game/v39/progression.ts')
+  const { buyCosmetic, equipCosmetic, isUnlocked, itemById, wardrobe } = await import('../../src/features/game/v39/wardrobe.ts')
+  const base = createVocabularyProgress('de')
+  assert.deepEqual(base.cosmetics, { head: 'cap', outfit: 'jacket', accessory: 'satchel' })
+  // Cada mundo tiene un conjunto completo (sombrero, ropa, accesorio) y todas las piezas tienen nombre en los 6 idiomas.
+  for (const set of ['starter', 'forest', 'mountain', 'city', 'castle']) assert.deepEqual(wardrobe.filter((item) => item.set === set).map((item) => item.slot).sort(), ['accessory', 'head', 'outfit'])
+  assert.ok(wardrobe.every((item) => Object.values(item.names).length === 6 && Object.values(item.names).every(Boolean)))
+  // Las piezas de mundo se ganan con el jefe; no se pueden poner antes.
+  assert.equal(equipCosmetic(base, 'leaf-hat'), base)
+  const forest = { ...base, completedLevels: [12] }
+  assert.ok(isUnlocked(itemById('leaf-hat'), forest))
+  assert.equal(equipCosmetic(forest, 'leaf-hat').cosmetics.head, 'leaf-hat')
+  // Tienda: sin monedas no compra; con monedas descuenta el precio exacto y equipa.
+  assert.equal(buyCosmetic(base, 'spyglass'), base)
+  const bought = buyCosmetic({ ...base, coins: 160 }, 'spyglass')
+  assert.equal(bought.coins, 10)
+  assert.deepEqual(bought.ownedCosmetics, ['spyglass'])
+  assert.equal(bought.cosmetics.accessory, 'spyglass')
+  assert.equal(buyCosmetic(bought, 'spyglass'), bought)
+  // Un guardado viejo (traveler, mage…) vuelve al conjunto inicial; lo comprado se conserva.
+  const old = normalizeVocabularyProgress({ ...JSON.parse(JSON.stringify(bought)), cosmetics: { head: 'mage', outfit: 'medic', accessory: 'spyglass' } }, 'de')
+  assert.deepEqual(old.cosmetics, { head: 'cap', outfit: 'jacket', accessory: 'spyglass' })
+  assert.deepEqual(old.ownedCosmetics, ['spyglass'])
+})

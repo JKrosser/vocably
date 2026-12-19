@@ -8,7 +8,9 @@ import { absorbWithShield, advanceVocabularyQuestion, answerVocabularyQuestion, 
 import { evaluateV39MemoryPair, evaluateV39Response } from './evaluation.ts'
 import { V39ActivityStage } from './V39ActivityStage.tsx'
 import { V39Board } from './V39Board.tsx'
-import { characterDetails, characterIds, cosmeticLabels, GameCharacter, notebookCopy, skillEffectText } from './characters.tsx'
+import { characterDetails, characterIds, GameCharacter, notebookCopy, skillEffectText } from './characters.tsx'
+import { WardrobePanel } from './WardrobePanel.tsx'
+import { wardrobeCopy } from './wardrobe.ts'
 import { companionCopy, Punto, puntoLine, type PuntoMood } from './companion.tsx'
 import { buildV39Question, questionModeLabel } from './questions.ts'
 import { gameUi } from './ui.ts'
@@ -141,10 +143,6 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
   function selectPerk(id: typeof equippedPerk) {
     if (activeRun?.status === 'in-progress') return
     onUpdateVocabulary(workspace.id, { ...progress, selectedCharacterId: id })
-  }
-  function selectCosmetic(slot: keyof typeof progress.cosmetics, value: typeof equippedPerk) {
-    if (activeRun?.status === 'in-progress') return
-    onUpdateVocabulary(workspace.id, { ...progress, cosmetics: { ...progress.cosmetics, [slot]: value } })
   }
   function setTranslationTarget(languageId: LanguageId) {
     if (languageId === workspace.id) return
@@ -353,8 +351,8 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
         {progress.reviewWordIds.length > 0 && <button type="button" className="v39-button primary" onClick={startReview} disabled={activeRun?.status === 'in-progress'}>{notebook.review} →</button>}
       </section>
       <section className="v39-character-section">
-        <header><div><span className="v39-eyebrow">VIRA</span><h2>Personalizá tu apariencia</h2></div><button type="button" className="v39-text-button" aria-expanded={showCharacters} onClick={() => setShowCharacters(!showCharacters)}>{showCharacters ? '−' : '+'}</button></header>
-        {showCharacters && <div className="v39-customizer"><div className="v39-character-preview"><GameCharacter cosmetics={progress.cosmetics}/><strong>Vira</strong></div><div className="v39-cosmetic-controls">{(['head', 'outfit', 'accessory'] as const).map((slot) => <label key={slot}><span>{slot === 'head' ? 'Sombrero' : slot === 'outfit' ? 'Ropa' : 'Accesorio'}</span><select value={progress.cosmetics[slot]} disabled={activeRun?.status === 'in-progress'} onChange={(event) => selectCosmetic(slot, event.target.value as typeof equippedPerk)}>{characterIds.map((id) => <option key={id} value={id}>{cosmeticLabels[id]}</option>)}</select></label>)}</div></div>}
+        <header><div><span className="v39-eyebrow">VIRA</span><h2>{wardrobeCopy(workspace.id).title}</h2></div><button type="button" className="v39-text-button" aria-expanded={showCharacters} onClick={() => setShowCharacters(!showCharacters)}>{showCharacters ? '−' : '+'}</button></header>
+        {showCharacters && <WardrobePanel languageId={workspace.id} progress={progress} disabled={activeRun?.status === 'in-progress'} onChange={(next) => onUpdateVocabulary(workspace.id, next)}/>}
         <div className="v39-perk-section"><span className="v39-eyebrow">HABILIDAD EQUIPADA</span><p>La habilidad se guarda por separado de la apariencia.</p><div className="v39-character-grid">{characterIds.map((id) => {
           const detail = characterDetails[id][workspace.id], selected = equippedPerk === id
           return <button type="button" key={id} className={'v39-character-card ' + (selected ? 'selected' : '')} aria-pressed={selected} disabled={activeRun?.status === 'in-progress'} onClick={() => selectPerk(id)}>

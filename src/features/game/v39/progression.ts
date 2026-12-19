@@ -1,12 +1,13 @@
 import { isVariantForLanguage } from '../../languages/catalog.ts'
-import type { CharacterCosmetics, GameCharacterId, LanguageId, RegionalVariantId, VocabularyAnswerStatus, VocabularyGameMode, VocabularyGameProgress, VocabularyRun } from '../../languages/types.ts'
+import { itemById, normalizeLook, STARTER_LOOK } from './wardrobe.ts'
+import type { GameCharacterId, LanguageId, RegionalVariantId, VocabularyAnswerStatus, VocabularyGameMode, VocabularyGameProgress, VocabularyRun } from '../../languages/types.ts'
 
 export const V39_LEVEL_COUNT = 48
 export const V39_LEVEL_MODES: readonly VocabularyGameMode[] = ['immersion', 'meaning', 'complete', 'synonym', 'memory', 'antonym', 'intruder', 'order', 'grammar', 'listening', 'scramble', 'meaning', 'conjugation']
 export const createVocabularyProgress = (languageId: LanguageId): VocabularyGameProgress => ({
   languageId, highestCompletedLevel: 0, completedLevels: [], bestStarsByLevel: {}, rewardedLevels: [],
   experience: 0, coins: 0, stars: 0, currentStreak: 0, longestStreak: 0, totalCorrect: 0, totalIncorrect: 0,
-  recordedActivityIds: [], knownWordIds: [], savedWordIds: [], selectedCharacterId: 'traveler', cosmetics: { head: 'traveler', outfit: 'traveler', accessory: 'traveler' }, skillClaimedLevels: [], reviewWordIds: [], translationTargetLanguageId: languageId === 'es-AR' ? 'en' : 'es-AR', soundEnabled: false, musicEnabled: false,
+  recordedActivityIds: [], knownWordIds: [], savedWordIds: [], selectedCharacterId: 'traveler', cosmetics: { ...STARTER_LOOK }, skillClaimedLevels: [], reviewWordIds: [], ownedCosmetics: [], translationTargetLanguageId: languageId === 'es-AR' ? 'en' : 'es-AR', soundEnabled: false, musicEnabled: false,
 })
 
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
@@ -14,11 +15,6 @@ const nonNegative = (value: unknown, fallback = 0) => typeof value === 'number' 
 const stringIds = (value: unknown, limit = 20_000): string[] => Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === 'string').slice(0, limit))] : []
 const integerIds = (value: unknown, max: number): number[] => Array.isArray(value) ? [...new Set(value.filter((item): item is number => typeof item === 'number' && Number.isInteger(item) && item >= 1 && item <= max))] : []
 const characters: readonly GameCharacterId[] = ['traveler', 'mage', 'merchant', 'medic']
-const cosmetics = (value: unknown, fallback: GameCharacterId): CharacterCosmetics => {
-  if (!record(value)) return { head: fallback, outfit: fallback, accessory: fallback }
-  const pick = (key: keyof CharacterCosmetics) => characters.includes(value[key] as GameCharacterId) ? value[key] as GameCharacterId : fallback
-  return { head: pick('head'), outfit: pick('outfit'), accessory: pick('accessory') }
-}
 const modes: readonly VocabularyGameMode[] = ['immersion', 'meaning', 'synonym', 'antonym', 'complete', 'scramble', 'memory', 'intruder', 'order', 'grammar', 'listening', 'conjugation']
 const answerStatuses: readonly VocabularyAnswerStatus[] = ['correct', 'incorrect', 'ambiguous', 'not-evaluable']
 
@@ -60,7 +56,7 @@ export function normalizeVocabularyProgress(value: unknown, languageId: Language
     .map(([level, count]) => [level, Math.max(0, Math.min(3, Math.floor(count as number)))])) : {}
   const session = normalizeRun(value.activeRun, languageId)
   return {
-    ...empty, selectedCharacterId: character, cosmetics: cosmetics(value.cosmetics, character),
+    ...empty, selectedCharacterId: character, cosmetics: normalizeLook(value.cosmetics),
     highestCompletedLevel: Math.min(V39_LEVEL_COUNT, nonNegative(value.highestCompletedLevel)),
     completedLevels: integerIds(value.completedLevels, V39_LEVEL_COUNT), bestStarsByLevel: stars,
     rewardedLevels: integerIds(value.rewardedLevels, V39_LEVEL_COUNT),
@@ -69,7 +65,7 @@ export function normalizeVocabularyProgress(value: unknown, languageId: Language
     ...(typeof value.lastActiveDay === 'string' ? { lastActiveDay: value.lastActiveDay } : {}),
     totalCorrect: nonNegative(value.totalCorrect), totalIncorrect: nonNegative(value.totalIncorrect),
     recordedActivityIds: stringIds(value.recordedActivityIds), knownWordIds: stringIds(value.knownWordIds), savedWordIds: stringIds(value.savedWordIds),
-    skillClaimedLevels: integerIds(value.skillClaimedLevels, V39_LEVEL_COUNT), reviewWordIds: stringIds(value.reviewWordIds, REVIEW_LIMIT),
+    skillClaimedLevels: integerIds(value.skillClaimedLevels, V39_LEVEL_COUNT), reviewWordIds: stringIds(value.reviewWordIds, REVIEW_LIMIT), ownedCosmetics: stringIds(value.ownedCosmetics, 100).filter((id) => itemById(id)?.price !== undefined),
     translationTargetLanguageId: ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr'].includes(String(value.translationTargetLanguageId)) && value.translationTargetLanguageId !== languageId ? value.translationTargetLanguageId as LanguageId : empty.translationTargetLanguageId,
     ...(session ? { activeRun: session } : {}),
     soundEnabled: value.soundEnabled === true, musicEnabled: value.musicEnabled === true,
