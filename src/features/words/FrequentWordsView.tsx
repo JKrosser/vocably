@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { LanguageId, LanguageWorkspace } from '../languages/types.ts'
 import { displayLanguageName } from '../languages/storage.ts'
-import { hasRioplatensePhonetics, rioplatensePhonetics } from '../languages/phonetics.ts'
+import { hasPhonetics, phonetics, phoneticsHint } from '../languages/phonetics.ts'
 import { frequentWordsFor } from './frequentWords.ts'
 
 type Props = {
@@ -23,7 +23,7 @@ export function FrequentWordsView({ workspace, workspaces, translateTo, onTransl
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set())
   const known = useMemo(() => new Set(progress.knownWordIds), [progress.knownWordIds])
   const target = workspaces.find((item) => item.id === translateTo)
-  const phonetics = translateTo === 'es-AR' && hasRioplatensePhonetics(workspace.id)
+  const showPhonetics = hasPhonetics(workspace.id, translateTo)
   const knownCount = all.filter((item) => known.has(item.id)).length
   const alreadyInApp = all.filter((item) => item.inApp).length
   const blocks = Math.ceil(all.length / BLOCK)
@@ -90,7 +90,7 @@ export function FrequentWordsView({ workspace, workspaces, translateTo, onTransl
             <span className="frequent-rank" aria-hidden="true">{item.rank}</span>
             <div className="frequent-word">
               <strong lang={workspace.variantId}>{item.word}</strong>
-              {phonetics && <small className="frequent-phonetics">[{rioplatensePhonetics(workspace.id, item.word.replace(/\s*\(.*?\)/gu, '').split(' / ')[0] ?? item.word)}]</small>}
+              {showPhonetics && <small className="frequent-phonetics" title={phoneticsHint(translateTo)}>[{phonetics(workspace.id, item.word.replace(/\s*\(.*?\)/gu, '').split(' / ')[0] ?? item.word, translateTo)}]</small>}
               {open
                 ? <span className="frequent-translation" lang={target?.variantId}>{item.translations[translateTo]}</span>
                 : <button type="button" className="frequent-reveal" onClick={() => setRevealed((previous) => new Set(previous).add(item.id))}>Ver traducción</button>}
