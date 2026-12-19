@@ -129,3 +129,32 @@ test('the next button works after a revealed wrong answer, but not after a memor
   const mismatch = { ...base, answers: [{ itemId: 'a', status: 'incorrect', response: 'memory-mismatch:x:y', answeredAt: '' }] }
   assert.equal(advanceVocabularyQuestion(mismatch, 'now').questionIndex, 0)
 })
+
+test('habilidades de Vira: primera letra, eco, libreta y reintento amable', async () => {
+  const { createVocabularyProgress, startVocabularyRun, useCharacterSkill, absorbWithShield, answerVocabularyQuestion, normalizeVocabularyProgress, clearFromReview, REVIEW_LIMIT, saveForReview } = await import('../../src/features/game/v39/progression.ts')
+  const base = createVocabularyProgress('it')
+  const run = startVocabularyRun({ id: 'r', languageId: 'it', variantId: 'it-IT', kind: 'board', level: 13, mode: 'meaning', difficulty: 1, questionIds: ['v39-001', 'v39-002'], now: 't' })
+  assert.equal(useCharacterSkill({ ...base, selectedCharacterId: 'traveler' }, run).effect, 'first-letter')
+  assert.equal(useCharacterSkill({ ...base, selectedCharacterId: 'mage' }, run).effect, 'echo')
+  // Libreta: guarda la palabra actual y sobrevive a guardar/cargar.
+  const notebook = useCharacterSkill({ ...base, selectedCharacterId: 'merchant' }, run)
+  assert.deepEqual(notebook.progress.reviewWordIds, ['v39-001'])
+  assert.equal(notebook.run.perkUsed, true)
+  assert.deepEqual(normalizeVocabularyProgress(JSON.parse(JSON.stringify(notebook.progress)), 'it').reviewWordIds, ['v39-001'])
+  assert.deepEqual(clearFromReview(notebook.progress, 'v39-001').reviewWordIds, [])
+  let full = base
+  for (let i = 0; i < REVIEW_LIMIT + 5; i++) full = saveForReview(full, 'w' + i)
+  assert.equal(full.reviewWordIds.length, REVIEW_LIMIT)
+  // Una vez por partida.
+  assert.equal(useCharacterSkill(base, notebook.run).usable, false)
+  // Reintento amable: el error no cuenta, no cuesta vida y la pregunta sigue abierta.
+  const shield = useCharacterSkill({ ...base, selectedCharacterId: 'medic' }, run).run
+  const absorbed = absorbWithShield(shield, 'incorrect', 't2')
+  assert.ok(absorbed)
+  assert.equal(absorbed.lives, shield.lives)
+  assert.equal(absorbed.answers.length, 0)
+  assert.equal(absorbed.medicShield, false)
+  assert.equal(absorbWithShield(absorbed, 'incorrect', 't3'), undefined)
+  assert.equal(answerVocabularyQuestion(absorbed, 'x', 'incorrect', 't3').lives, shield.lives - 1)
+  assert.equal(absorbWithShield(shield, 'correct', 't2'), undefined)
+})

@@ -4,6 +4,7 @@ import type { CharacterCosmetics, LanguageId, VocabularyGameProgress } from '../
 import { isBossLevel, worldNames } from './content.ts'
 import { V39_LEVEL_COUNT } from './progression.ts'
 import { GameCharacter } from './characters.tsx'
+import { Punto, worldCopyFor } from './companion.tsx'
 import { gameUi } from './ui.ts'
 
 type Props = {
@@ -92,7 +93,7 @@ export function V39Board({ languageId, progress, cosmetics, onStart }: Props) {
       const levelNumbers = Array.from({ length: world.levelEnd - world.levelStart + 1 }, (_, i) => world.levelStart + i)
       return <section className={'v39-world world-' + world.id} key={world.id} aria-labelledby={'world-' + world.id}>
         <header className="v39-world-heading">
-          <div><span className="v39-eyebrow">{ui.world} {String(Math.floor((world.levelStart - 1) / 12) + 1).padStart(2, '0')}</span><h2 id={'world-' + world.id}>{world.title}</h2><p>{ui.level} {world.levelStart}—{world.levelEnd}</p></div>
+          <div><span className="v39-eyebrow">{ui.world} {String(Math.floor((world.levelStart - 1) / 12) + 1).padStart(2, '0')}</span><h2 id={'world-' + world.id}>{worldCopyFor(languageId, world.id)?.[0] ?? world.title}</h2><p>{worldCopyFor(languageId, world.id)?.[1]} · {ui.level} {world.levelStart}—{world.levelEnd}</p></div>
           <span className="v39-world-icon" aria-hidden="true">{world.icon}</span>
         </header>
         <div className="v39-level-path" aria-label={world.title}>
@@ -108,7 +109,7 @@ export function V39Board({ languageId, progress, cosmetics, onStart }: Props) {
             const row = Math.floor(index / 3), col = index % 3
             const directionCol = row % 2 === 0 ? col : 2 - col
             return <div key={level} data-level={level} className={'v39-level-position pos-r' + row + '-c' + directionCol}>
-              {current && <div className="v39-map-player" aria-label="Tu protagonista está acá"><div className="v39-map-hop" ref={hopRef}><GameCharacter cosmetics={cosmetics} /></div></div>}
+              {current && <div className="v39-map-player" aria-label="Vira"><div className="v39-map-hop" ref={hopRef}><GameCharacter cosmetics={cosmetics} /><Punto className="v39-map-punto" /></div></div>}
               <button type="button" className={'v39-level-tile ' + (complete ? 'is-complete ' : current ? 'is-current ' : open ? 'is-open ' : 'is-locked ') + (boss ? 'is-boss' : '') + (breaking === level ? ' is-breaking' : '')} disabled={!open} onClick={() => enter(level, boss, current)} aria-label={ui.level + ' ' + level + ', ' + (complete ? ui.completed : open ? ui.available : ui.locked)}>
                 <span className="v39-tile-glyph">{complete ? '★' : boss ? '♜' : open ? '◆' : '▣'}</span><strong>{level}</strong>{boss && <span className="v39-shards" aria-hidden="true"><i /><i /><i /><i /></span>}
               </button>

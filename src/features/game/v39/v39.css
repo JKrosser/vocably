@@ -56,7 +56,9 @@
 .v39-level-position.pos-r2-c0{grid-row:3;grid-column:1}.v39-level-position.pos-r2-c1{grid-row:3;grid-column:2}.v39-level-position.pos-r2-c2{grid-row:3;grid-column:3}
 .v39-level-position.pos-r3-c0{grid-row:4;grid-column:1}.v39-level-position.pos-r3-c1{grid-row:4;grid-column:2}.v39-level-position.pos-r3-c2{grid-row:4;grid-column:3}
 .v39-map-player{position:absolute;z-index:3;top:-14px;left:50%;margin-left:14px;pointer-events:none;animation:v39-bob 1.8s ease-in-out infinite}
-.v39-map-player svg{width:32px;height:48px;filter:drop-shadow(0 4px 3px #0009)}
+.v39-map-player svg{width:40px;height:60px;filter:drop-shadow(0 4px 3px #0009)}
+.v39-map-hop{display:flex;align-items:flex-end}
+.v39-map-player svg.v39-map-punto{width:20px;height:20px;margin-left:-4px}
 .v39-level-tile{position:relative;width:76px;height:76px;border-radius:22px;border:3px solid #71815e;background:linear-gradient(145deg,#354331,#202a24);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 5px 0 #111a16,0 8px 16px #0005;transition:transform var(--dur-press) var(--ease-out)}
 .v39-level-tile:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 #111a16}
 .v39-level-tile strong{font-size:17px;line-height:1}
@@ -259,3 +261,37 @@ body.vb-dungeon .vb-top{background:#131019;border-color:#2c2634}
 @keyframes v39-boss-hurt{0%{transform:translateX(0);filter:brightness(2.2)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}100%{transform:translateX(0);filter:none}}
 @keyframes v39-dungeon-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.v39-torch:before,.v39-boss-figure,.v39-boss-figure.is-hurt{animation:none}}
+
+/* Vira y Punto */
+.v39-hero-panel h1 span{display:block;font-size:.62em;color:var(--accent);letter-spacing:-.01em;font-weight:700}
+.v39-hero-panel p.v39-hero-hint{margin-top:8px;font-size:14px}
+.v39-hero-duo{display:flex;align-items:flex-end;gap:2px;flex:none}
+.v39-hero-duo svg:first-child{width:76px;height:114px;filter:drop-shadow(0 6px 6px #000b)}
+.v39-hero-duo .v39-punto{width:52px;height:52px}
+.v39-punto{overflow:visible}
+.v39-punto .v39-punto-body{transform-box:fill-box;transform-origin:50% 100%}
+.v39-punto.is-idle .v39-punto-body{animation:v39-punto-idle 2.6s ease-in-out infinite}
+.v39-punto.is-listening .v39-punto-body{animation:v39-punto-lean 1.2s ease-in-out infinite}
+.v39-punto.is-listening .v39-punto-waves{animation:v39-punto-waves 1.2s ease-out infinite}
+.v39-punto.is-correct .v39-punto-body{animation:v39-punto-jump .55s cubic-bezier(.2,.8,.3,1.2) 2}
+.v39-punto.is-correct .v39-punto-sparks{animation:v39-punto-waves .9s ease-out 2}
+.v39-punto.is-wrong .v39-punto-body{animation:v39-punto-tilt .6s ease-in-out 1 both}
+@keyframes v39-punto-idle{50%{transform:translateY(-3px) scale(1.02,.98)}}
+@keyframes v39-punto-lean{50%{transform:rotate(-8deg) translateY(-1px)}}
+@keyframes v39-punto-waves{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+@keyframes v39-punto-jump{40%{transform:translateY(-12px) scale(.94,1.08)}80%{transform:translateY(0) scale(1.08,.92)}}
+@keyframes v39-punto-tilt{30%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}100%{transform:rotate(-4deg) translateY(2px)}}
+.v39-duo{display:flex;align-items:flex-end;gap:6px;margin:12px 0 10px}
+.v39-duo>svg:first-child{width:42px;height:63px;flex:none;filter:drop-shadow(0 4px 4px #0009)}
+.v39-duo .v39-punto{width:40px;height:40px;flex:none}
+.v39-punto-bubble{position:relative;margin:0 0 14px 6px;padding:10px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;font-size:15px;line-height:1.4;color:var(--text)}
+.v39-duo.is-correct .v39-punto-bubble{border-color:#596c45;background:#22291e}
+.v39-duo.is-wrong .v39-punto-bubble{border-color:#5a4a3f;background:#2a2420}
+.v39-duo.is-result{justify-content:center;margin:0 auto 6px;max-width:480px}
+.v39-duo.is-result>svg:first-child{width:62px;height:93px}
+.v39-duo.is-result .v39-punto{width:44px;height:44px}
+.v39-duo.is-result .v39-punto-bubble{text-align:left}
+.v39-notebook{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.v39-notebook h2{margin:0 0 4px;font-size:18px}
+.v39-notebook p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;max-width:560px}
+@media (prefers-reduced-motion:reduce){.v39-punto *{animation:none!important}}

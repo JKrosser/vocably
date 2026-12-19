@@ -6,7 +6,7 @@ export const V39_LEVEL_MODES: readonly VocabularyGameMode[] = ['immersion', 'mea
 export const createVocabularyProgress = (languageId: LanguageId): VocabularyGameProgress => ({
   languageId, highestCompletedLevel: 0, completedLevels: [], bestStarsByLevel: {}, rewardedLevels: [],
   experience: 0, coins: 0, stars: 0, currentStreak: 0, longestStreak: 0, totalCorrect: 0, totalIncorrect: 0,
-  recordedActivityIds: [], knownWordIds: [], savedWordIds: [], selectedCharacterId: 'traveler', cosmetics: { head: 'traveler', outfit: 'traveler', accessory: 'traveler' }, skillClaimedLevels: [], translationTargetLanguageId: languageId === 'es-AR' ? 'en' : 'es-AR', soundEnabled: false, musicEnabled: false,
+  recordedActivityIds: [], knownWordIds: [], savedWordIds: [], selectedCharacterId: 'traveler', cosmetics: { head: 'traveler', outfit: 'traveler', accessory: 'traveler' }, skillClaimedLevels: [], reviewWordIds: [], translationTargetLanguageId: languageId === 'es-AR' ? 'en' : 'es-AR', soundEnabled: false, musicEnabled: false,
 })
 
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value))
@@ -69,7 +69,7 @@ export function normalizeVocabularyProgress(value: unknown, languageId: Language
     ...(typeof value.lastActiveDay === 'string' ? { lastActiveDay: value.lastActiveDay } : {}),
     totalCorrect: nonNegative(value.totalCorrect), totalIncorrect: nonNegative(value.totalIncorrect),
     recordedActivityIds: stringIds(value.recordedActivityIds), knownWordIds: stringIds(value.knownWordIds), savedWordIds: stringIds(value.savedWordIds),
-    skillClaimedLevels: integerIds(value.skillClaimedLevels, V39_LEVEL_COUNT),
+    skillClaimedLevels: integerIds(value.skillClaimedLevels, V39_LEVEL_COUNT), reviewWordIds: stringIds(value.reviewWordIds, REVIEW_LIMIT),
     translationTargetLanguageId: ['es-AR', 'en', 'de', 'it', 'pt-BR', 'fr'].includes(String(value.translationTargetLanguageId)) && value.translationTargetLanguageId !== languageId ? value.translationTargetLanguageId as LanguageId : empty.translationTargetLanguageId,
     ...(session ? { activeRun: session } : {}),
     soundEnabled: value.soundEnabled === true, musicEnabled: value.musicEnabled === true,
@@ -155,16 +155,45 @@ export function finishVocabularyRun(progress: VocabularyGameProgress, run: Vocab
   }
 }
 
-export function useCharacterSkill(progress: VocabularyGameProgress, run: VocabularyRun): Readonly<{ progress: VocabularyGameProgress; run: VocabularyRun; effect: string; usable: boolean }> {
+/** Cuántas palabras entran en la Libreta de Vira; al llenarse, sale la más vieja. */
+export const REVIEW_LIMIT = 40
+
+/**
+ * Habilidades (una por partida):
+ * - traveler «Primera letra»: muestra la primera letra y la longitud de la respuesta.
+ * - mage «Eco»: se escucha la respuesta despacio, sin verla escrita.
+ * - merchant «Libreta»: guarda la palabra de la pregunta para repasarla después desde el mapa.
+ * - medic «Reintento amable»: si te equivocás, no perdés vida, no se revela la respuesta y podés volver a intentar.
+ * `effect` es un código; el texto lo pone la pantalla en el idioma que corresponde.
+ */
+export type SkillEffect = 'first-letter' | 'echo' | 'notebook' | 'shield' | ''
+export function useCharacterSkill(progress: VocabularyGameProgress, run: VocabularyRun): Readonly<{ progress: VocabularyGameProgress; run: VocabularyRun; effect: SkillEffect; usable: boolean }> {
   if (run.status !== 'in-progress' || run.perkUsed) return { progress, run, effect: '', usable: false }
-  const character = progress.selectedCharacterId
-  if (character === 'merchant' && (run.kind !== 'board' || run.level === null || progress.skillClaimedLevels.includes(run.level))) {
-    return { progress, run, effect: 'El bonus del comerciante ya se usó en este nivel, o está disponible solo en aventura.', usable: false }
+  const used = { ...run, perkUsed: true }
+  switch (progress.selectedCharacterId) {
+    case 'medic': return { progress, run: { ...used, medicShield: true }, effect: 'shield', usable: true }
+    case 'merchant': return { progress: saveForReview(progress, run.questionIds[run.questionIndex] ?? ''), run: used, effect: 'notebook', usable: true }
+    case 'mage': return { progress, run: used, effect: 'echo', usable: true }
+    default: return { progress, run: used, effect: 'first-letter', usable: true }
   }
-  if (character === 'medic') return { progress, run: { ...run, perkUsed: true, medicShield: true }, effect: 'Botiquín listo: va a protegerte del próximo error.', usable: true }
-  if (character === 'merchant' && run.level !== null) return {
-    progress: { ...progress, coins: progress.coins + 5, skillClaimedLevels: [...progress.skillClaimedLevels, run.level] },
-    run: { ...run, perkUsed: true }, effect: 'Buen negocio: sumaste 5 monedas. Este bonus se puede usar una vez por nivel.', usable: true,
-  }
-  return { progress, run: { ...run, perkUsed: true }, effect: character === 'traveler' ? 'Orientación: mirá la primera letra y la longitud de la respuesta.' : 'Clarividencia: mirá una letra del centro de la respuesta.', usable: true }
+}
+
+export function saveForReview(progress: VocabularyGameProgress, itemId: string): VocabularyGameProgress {
+  if (!itemId) return progress
+  const rest = progress.reviewWordIds.filter((id) => id !== itemId)
+  return { ...progress, reviewWordIds: [...rest, itemId].slice(-REVIEW_LIMIT) }
+}
+
+/** Al acertar una palabra de la Libreta en un repaso, sale de la lista. */
+export function clearFromReview(progress: VocabularyGameProgress, itemId: string): VocabularyGameProgress {
+  return progress.reviewWordIds.includes(itemId) ? { ...progress, reviewWordIds: progress.reviewWordIds.filter((id) => id !== itemId) } : progress
+}
+
+/**
+ * «Reintento amable»: con el escudo activo, un error no se registra, no cuesta vida ni muestra la solución.
+ * Se gasta el escudo y la pregunta queda abierta para otro intento. Devuelve `undefined` si no corresponde.
+ */
+export function absorbWithShield(run: VocabularyRun, status: VocabularyAnswerStatus, now: string): VocabularyRun | undefined {
+  if (run.status !== 'in-progress' || !run.medicShield || status !== 'incorrect' || run.mode === 'memory') return undefined
+  return { ...run, medicShield: false, draft: [], updatedAt: now }
 }

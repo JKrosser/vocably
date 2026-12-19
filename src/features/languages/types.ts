@@ -48,6 +48,8 @@ export type VocabularyGameProgress = {
   currentStreak: number; longestStreak: number; lastActiveDay?: string
   totalCorrect: number; totalIncorrect: number; recordedActivityIds: string[]; knownWordIds: string[]; savedWordIds: string[]
   selectedCharacterId: GameCharacterId; cosmetics: CharacterCosmetics; skillClaimedLevels: number[]; translationTargetLanguageId: LanguageId
+  /** Libreta de Vira: palabras guardadas con la habilidad «Libreta» para repasarlas después. */
+  reviewWordIds: string[]
   activeRun?: VocabularyRun; soundEnabled: boolean; musicEnabled: boolean
 }
 export type GameSession = {
