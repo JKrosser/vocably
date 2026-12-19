@@ -310,7 +310,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
         <div><small>{ui.level}</small><strong>{playerLevel}</strong><span>{progress.experience} XP</span></div>
         <div><small>{ui.coins}</small><strong>◈ {progress.coins}</strong><span>{ui.firstWinOnly}</span></div>
         <div><small>{ui.stars}</small><strong>★ {progress.stars}</strong><span>{latestLevel}/{V39_LEVEL_COUNT}</span></div>
-        <div><small>{ui.streak}</small><strong>✦ {progress.currentStreak}</strong><span>{ui.accuracy}: {practiceTotal ? Math.round(progress.totalCorrect / practiceTotal * 100) : '—'}%</span></div>
+        <div><small>{ui.streak}</small><strong>✦ {progress.currentStreak}</strong><span>{practiceTotal ? ui.accuracy + ': ' + Math.round(progress.totalCorrect / practiceTotal * 100) + '%' : ui.noGamesYet}</span></div>
       </section>
       {activeRun?.status === 'in-progress' && <div className="v39-resume-banner"><GameCharacter cosmetics={progress.cosmetics}/><div><strong>{ui.resume} · {questionModeLabel(activeRun.mode, workspace.id)}</strong><span>{activeRun.kind === 'board' ? ui.level + ' ' + activeRun.level : ui.freePractice} · {activeRun.lives}/{activeRun.maxLives} {ui.lives}</span></div><div className="v39-resume-actions"><button type="button" className="v39-button secondary" onClick={abandonRun}>{ui.abandon}</button><button type="button" className="v39-button primary" onClick={() => setScreen('play')}>{ui.resume} →</button></div></div>}
       {message && <p className="v39-inline-message" role="status">{message}</p>}
@@ -356,7 +356,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
       <GameCharacter cosmetics={progress.cosmetics}/>
       <span className="v39-eyebrow">{completedRun.kind === 'practice' ? ui.freePractice : isBossLevel(completedRun.level ?? 0) ? ui.boss : ui.level + ' ' + completedRun.level}</span>
       <h1>{completedRun.kind === 'practice' ? ui.practiceStats : completedRun.passed ? ui.pass : ui.fail}</h1>
-      <p>{ui.accuracy}: {Math.round((completedRun.accuracy ?? 0) * 100)}% · ✓ {completedRun.correct} · ✗ {completedRun.incorrect}</p>
+      <p>{completedRun.correct + completedRun.incorrect ? ui.accuracy + ': ' + Math.round((completedRun.accuracy ?? 0) * 100) + '%' : ui.noGamesYet} · ✓ {completedRun.correct} · ✗ {completedRun.incorrect}</p>
       {completedRun.kind === 'board' && completedRun.passed && <div className="v39-result-rewards">
         <div><strong>+20 XP</strong><span>{ui.experience}</span></div><div><strong>+20 ◈</strong><span>{ui.coins}</span></div><div><strong>+{(completedRun.level ?? 0) % 6 === 0 ? 3 : 1} ★</strong><span>{ui.stars}</span></div>
       </div>}

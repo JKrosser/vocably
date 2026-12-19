@@ -2,6 +2,7 @@
  {
   "id": "v39-001",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "abundante",
    "definition": "Que existe en gran cantidad.",
@@ -48,6 +49,7 @@
  {
   "id": "v39-002",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "efímero",
    "definition": "Que dura muy poco tiempo.",
@@ -94,6 +96,7 @@
  {
   "id": "v39-003",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "perspicaz",
    "definition": "Que comprende las cosas con rapidez y claridad.",
@@ -140,6 +143,7 @@
  {
   "id": "v39-004",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "sereno",
    "definition": "Que está tranquilo y libre de agitación.",
@@ -186,6 +190,7 @@
  {
   "id": "v39-005",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "diligente",
    "definition": "Que trabaja con esfuerzo, cuidado y rapidez.",
@@ -232,6 +237,7 @@
  {
   "id": "v39-006",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "ambiguo",
    "definition": "Que puede interpretarse de más de una manera.",
@@ -278,6 +284,7 @@
  {
   "id": "v39-007",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "prudente",
    "definition": "Que actúa con cuidado para evitar riesgos.",
@@ -324,6 +331,7 @@
  {
   "id": "v39-008",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "íntimo",
    "definition": "Que pertenece a la esfera más personal o privada.",
@@ -370,6 +378,7 @@
  {
   "id": "v39-009",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "inminente",
    "definition": "Que está a punto de suceder.",
@@ -416,6 +425,7 @@
  {
   "id": "v39-010",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "alivio",
    "definition": "Sensación agradable cuando desaparece una preocupación o un dolor.",
@@ -462,6 +472,7 @@
  {
   "id": "v39-011",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "desafío",
    "definition": "Situación difícil que exige esfuerzo o habilidad.",
@@ -508,6 +519,7 @@
  {
   "id": "v39-012",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "meticuloso",
    "definition": "Que presta mucha atención a los detalles.",
@@ -554,6 +566,7 @@
  {
   "id": "v39-013",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "escaso",
    "definition": "Que existe en poca cantidad.",
@@ -600,6 +613,7 @@
  {
   "id": "v39-014",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "contemplar",
    "definition": "Observar algo con atención y calma.",
@@ -646,6 +660,7 @@
  {
   "id": "v39-015",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "frágil",
    "definition": "Que puede romperse o dañarse con facilidad.",
@@ -692,6 +707,7 @@
  {
   "id": "v39-016",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "generoso",
    "definition": "Que da o comparte con los demás de buena voluntad.",
@@ -738,6 +754,7 @@
  {
   "id": "v39-017",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "escéptico",
    "definition": "Que duda y exige pruebas antes de creer algo.",
@@ -784,6 +801,7 @@
  {
   "id": "v39-018",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "coherente",
    "definition": "Que mantiene una relación lógica entre sus partes.",
@@ -830,6 +848,7 @@
  {
   "id": "v39-019",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "eventual",
    "definition": "Que ocurre algunas veces, pero no habitualmente.",
@@ -876,6 +895,7 @@
  {
   "id": "v39-020",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "obstinado",
    "definition": "Que mantiene firmemente una idea o decisión.",
@@ -922,6 +942,7 @@
  {
   "id": "v39-021",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "sutil",
    "definition": "Que es delicado o difícil de percibir.",
@@ -968,6 +989,7 @@
  {
   "id": "v39-022",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "elocuente",
    "definition": "Que se expresa con claridad y eficacia.",
@@ -1014,6 +1036,7 @@
  {
   "id": "v39-023",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "hostil",
    "definition": "Que muestra oposición o actitud agresiva.",
@@ -1060,6 +1083,7 @@
  {
   "id": "v39-024",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "benevolente",
    "definition": "Que desea el bien de otras personas.",
@@ -1106,6 +1130,7 @@
  {
   "id": "v39-025",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "precario",
    "definition": "Inestable o que carece de seguridad y medios suficientes.",
@@ -1152,6 +1177,7 @@
  {
   "id": "v39-026",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "resiliente",
    "definition": "Que puede recuperarse después de una dificultad.",
@@ -1198,6 +1224,7 @@
  {
   "id": "v39-027",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "ambigüedad",
    "definition": "Cualidad de algo que admite más de una interpretación.",
@@ -1244,6 +1271,7 @@
  {
   "id": "v39-028",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "innovar",
    "definition": "Introducir cambios o ideas nuevas para mejorar algo.",
@@ -1290,6 +1318,7 @@
  {
   "id": "v39-029",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "afable",
    "definition": "Que es agradable y fácil de tratar.",
@@ -1336,6 +1365,7 @@
  {
   "id": "v39-030",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "tedioso",
    "definition": "Que resulta aburrido por ser largo o repetitivo.",
@@ -1382,6 +1412,7 @@
  {
   "id": "v39-031",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "plausible",
    "definition": "Que parece razonable o posible según los hechos.",
@@ -1428,6 +1459,7 @@
  {
   "id": "v39-032",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "cauteloso",
    "definition": "Que actúa con precaución para evitar problemas.",
@@ -1474,6 +1506,7 @@
  {
   "id": "v39-033",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "fructífero",
    "definition": "Que produce buenos resultados.",
@@ -1520,6 +1553,7 @@
  {
   "id": "v39-034",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "reacio",
    "definition": "Que muestra resistencia o falta de voluntad para hacer algo.",
@@ -1566,6 +1600,7 @@
  {
   "id": "v39-035",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "exhaustivo",
    "definition": "Que examina un asunto de manera completa y detallada.",
@@ -1612,6 +1647,7 @@
  {
   "id": "v39-036",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "eficaz",
    "definition": "Que consigue el resultado que se busca.",
@@ -1658,6 +1694,7 @@
  {
   "id": "v39-037",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "inevitable",
    "definition": "Que no puede evitarse o impedirse.",
@@ -1704,6 +1741,7 @@
  {
   "id": "v39-038",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "transitorio",
    "definition": "Que dura solo un tiempo limitado.",
@@ -1750,6 +1788,7 @@
  {
   "id": "v39-039",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "minucioso",
    "definition": "Que presta atención a cada detalle.",
@@ -1796,6 +1835,7 @@
  {
   "id": "v39-041",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "altruista",
    "definition": "Que procura el bienestar de los demás sin buscar beneficio propio.",
@@ -1842,6 +1882,7 @@
  {
   "id": "v39-042",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "provisional",
    "definition": "Que se establece por un tiempo hasta una solución definitiva.",
@@ -1888,6 +1929,7 @@
  {
   "id": "v39-043",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "constante",
    "definition": "Que se mantiene sin interrupciones o cambios importantes.",
@@ -1934,6 +1976,7 @@
  {
   "id": "v39-044",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "discreto",
    "definition": "Que actúa con prudencia y evita llamar la atención.",
@@ -1980,6 +2023,7 @@
  {
   "id": "v39-045",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "optimista",
    "definition": "Que tiende a esperar resultados favorables.",
@@ -2026,6 +2070,7 @@
  {
   "id": "v39-047",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "tajante",
    "definition": "Que se expresa de manera terminante y sin dejar lugar a dudas.",
@@ -2072,6 +2117,7 @@
  {
   "id": "v39-048",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "escueto",
    "definition": "Que utiliza pocas palabras y omite lo secundario.",
@@ -2118,6 +2164,7 @@
  {
   "id": "v39-049",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "verosímil",
    "definition": "Que resulta creíble porque parece ajustarse a la realidad.",
@@ -2164,6 +2211,7 @@
  {
   "id": "v39-050",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "inexorable",
    "definition": "Que no se puede evitar, detener ni ablandar.",
@@ -2210,6 +2258,7 @@
  {
   "id": "v39-051",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "ecuánime",
    "definition": "Que mantiene la serenidad y juzga sin favoritismos.",
@@ -2256,6 +2305,7 @@
  {
   "id": "v39-052",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "vehemente",
    "definition": "Que se manifiesta con intensidad, pasión o energía.",
@@ -2302,6 +2352,7 @@
  {
   "id": "v39-053",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "superfluo",
    "definition": "Que no es necesario y puede eliminarse.",
@@ -2348,6 +2399,7 @@
  {
   "id": "v39-054",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "inherente",
    "definition": "Que forma parte esencial de algo y no puede separarse de ello.",
@@ -2394,6 +2446,7 @@
  {
   "id": "v39-055",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "suscitar",
    "definition": "Provocar o despertar una reacción, sentimiento o debate.",
@@ -2440,6 +2493,7 @@
  {
   "id": "v39-056",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "mitigar",
    "definition": "Disminuir la intensidad o las consecuencias de algo negativo.",
@@ -2486,6 +2540,7 @@
  {
   "id": "v39-057",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "dilucidar",
    "definition": "Explicar o aclarar algo que resultaba confuso.",
@@ -2532,6 +2587,7 @@
  {
   "id": "v39-058",
   "difficulty": 5,
+  "pos": "verb",
   "es": {
    "word": "soslayar",
    "definition": "Evitar tratar directamente un asunto o una dificultad.",
@@ -2578,6 +2634,7 @@
  {
   "id": "v39-059",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "conjetura",
    "definition": "Conclusión provisional basada en indicios, no en pruebas definitivas.",
@@ -2624,6 +2681,7 @@
  {
   "id": "v39-060",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "detrimento",
    "definition": "Daño o perjuicio que afecta a algo o alguien.",
@@ -2670,6 +2728,7 @@
  {
   "id": "v39-061",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "reticente",
    "definition": "Que no expresa abiertamente lo que piensa o siente, o muestra reservas.",
@@ -2716,6 +2775,7 @@
  {
   "id": "v39-062",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "lúcido",
    "definition": "Que piensa o se expresa con claridad y precisión.",
@@ -2762,6 +2822,7 @@
  {
   "id": "v39-063",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "volátil",
    "definition": "Que cambia con facilidad o puede desaparecer rápidamente.",
@@ -2808,6 +2869,7 @@
  {
   "id": "v39-064",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "austero",
    "definition": "Sencillo y sin adornos ni gastos innecesarios.",
@@ -2854,6 +2916,7 @@
  {
   "id": "v39-065",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "pragmático",
    "definition": "Que prioriza soluciones prácticas y resultados concretos.",
@@ -2900,6 +2963,7 @@
  {
   "id": "v39-066",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "análogo",
    "definition": "Que guarda semejanza o correspondencia con otra cosa.",
@@ -2946,6 +3010,7 @@
  {
   "id": "v39-067",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "conspicuo",
    "definition": "Que destaca o puede verse con facilidad.",
@@ -2992,6 +3057,7 @@
  {
   "id": "v39-068",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "lacónico",
    "definition": "Que se expresa con muy pocas palabras.",
@@ -3038,6 +3104,7 @@
  {
   "id": "v39-069",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "obsoleto",
    "definition": "Que ha quedado anticuado y ya no resulta útil o vigente.",
@@ -3084,6 +3151,7 @@
  {
   "id": "v39-070",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "fidedigno",
    "definition": "Que merece confianza porque es exacto o veraz.",
@@ -3130,6 +3198,7 @@
  {
   "id": "v39-071",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "falaz",
    "definition": "Que parece verdadero, pero se basa en un razonamiento engañoso.",
@@ -3176,6 +3245,7 @@
  {
   "id": "v39-072",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "paradójico",
    "definition": "Que contiene una contradicción aparente o desafía la lógica común.",
@@ -3222,6 +3292,7 @@
  {
   "id": "v39-073",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "prolífico",
    "definition": "Que produce obras, ideas o resultados en gran cantidad.",
@@ -3268,6 +3339,7 @@
  {
   "id": "v39-074",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "nimio",
    "definition": "Que tiene una importancia o magnitud muy pequeña.",
@@ -3314,6 +3386,7 @@
  {
   "id": "v39-075",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "apremiante",
    "definition": "Que exige atención o solución inmediata.",
@@ -3360,6 +3433,7 @@
  {
   "id": "v39-076",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "incongruente",
    "definition": "Que no concuerda con el contexto o con otras ideas.",
@@ -3406,6 +3480,7 @@
  {
   "id": "v39-077",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "exiguo",
    "definition": "Que es muy escaso o insuficiente en cantidad.",
@@ -3452,6 +3527,7 @@
  {
   "id": "v39-078",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "sórdido",
    "definition": "Que resulta moralmente degradante, miserable o repugnante.",
@@ -3498,6 +3574,7 @@
  {
   "id": "v39-079",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "afín",
    "definition": "Que comparte características, intereses o una relación cercana.",
@@ -3544,6 +3621,7 @@
  {
   "id": "v39-080",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "relevante",
    "definition": "Que tiene importancia o relación directa con el asunto.",
@@ -3590,6 +3668,7 @@
  {
   "id": "v39-081",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "escuálido",
    "definition": "Que es muy delgado, pobre o insuficiente en cantidad.",
@@ -3636,6 +3715,7 @@
  {
   "id": "v39-082",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "exacerbar",
    "definition": "Volver más intenso o grave un problema o sentimiento.",
@@ -3682,6 +3762,7 @@
  {
   "id": "v39-083",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "coaccionar",
    "definition": "Obligar a alguien a actuar mediante presión o amenazas.",
@@ -3728,6 +3809,7 @@
  {
   "id": "v39-084",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "corroborar",
    "definition": "Confirmar una idea o afirmación mediante pruebas adicionales.",
@@ -3774,6 +3856,7 @@
  {
   "id": "v39-085",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "refutar",
    "definition": "Demostrar con argumentos o pruebas que una afirmación es falsa.",
@@ -3820,6 +3903,7 @@
  {
   "id": "v39-086",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "discernir",
    "definition": "Distinguir una cosa de otra mediante la observación o el juicio.",
@@ -3866,6 +3950,7 @@
  {
   "id": "v39-087",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "prescindir",
    "definition": "Dejar de utilizar o considerar algo porque no es indispensable.",
@@ -3912,6 +3997,7 @@
  {
   "id": "v39-088",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "converger",
    "definition": "Acercarse diferentes ideas, caminos o elementos a un mismo punto.",
@@ -3958,6 +4044,7 @@
  {
   "id": "v39-089",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "divergir",
    "definition": "Separarse o diferir en opiniones, direcciones o resultados.",
@@ -4004,6 +4091,7 @@
  {
   "id": "v39-090",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "subyacente",
    "definition": "Que está por debajo de lo evidente y sirve de fundamento.",
@@ -4050,6 +4138,7 @@
  {
   "id": "v39-091",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "intrincado",
    "definition": "Que presenta muchas partes relacionadas y resulta difícil de comprender.",
@@ -4096,6 +4185,7 @@
  {
   "id": "v39-092",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "sucinto",
    "definition": "Que expresa lo esencial de manera breve y clara.",
@@ -4142,6 +4232,7 @@
  {
   "id": "v39-093",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "perenne",
    "definition": "Que permanece o se repite durante un tiempo muy prolongado.",
@@ -4188,6 +4279,7 @@
  {
   "id": "v39-094",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "irrisorio",
    "definition": "Que es tan pequeño que resulta casi insignificante.",
@@ -4234,6 +4326,7 @@
  {
   "id": "v39-095",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "apócrifo",
    "definition": "Que no es auténtico, aunque se presenta como verdadero.",
@@ -4280,6 +4373,7 @@
  {
   "id": "v39-096",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "fútil",
    "definition": "Que carece de importancia o utilidad real.",
@@ -4326,6 +4420,7 @@
  {
   "id": "v39-097",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "loable",
    "definition": "Que merece reconocimiento o elogio por su valor.",
@@ -4372,6 +4467,7 @@
  {
   "id": "v39-098",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "adverso",
    "definition": "Que es desfavorable o contrario a lo que se desea.",
@@ -4418,6 +4514,7 @@
  {
   "id": "v39-099",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "proclive",
    "definition": "Que tiene tendencia o disposición natural a algo.",
@@ -4464,6 +4561,7 @@
  {
   "id": "v39-100",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "remiso",
    "definition": "Que muestra poca disposición o demora en actuar.",
@@ -4510,6 +4608,7 @@
  {
   "id": "v39-101",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "inocuo",
    "definition": "Que no causa daño ni tiene efectos perjudiciales.",
@@ -4556,6 +4655,7 @@
  {
   "id": "v39-102",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "pernicioso",
    "definition": "Que causa un daño grave o tiene consecuencias muy negativas.",
@@ -4602,6 +4702,7 @@
  {
   "id": "v39-103",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "insólito",
    "definition": "Que resulta extraño porque ocurre pocas veces o se aparta de lo habitual.",
@@ -4648,6 +4749,7 @@
  {
   "id": "v39-104",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "apacible",
    "definition": "Que transmite calma y no presenta conflictos ni agitación.",
@@ -4694,6 +4796,7 @@
  {
   "id": "v39-105",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "beligerante",
    "definition": "Que muestra una actitud agresiva o dispuesta al enfrentamiento.",
@@ -4740,6 +4843,7 @@
  {
   "id": "v39-106",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "conciliador",
    "definition": "Que intenta acercar posturas y resolver desacuerdos.",
@@ -4786,6 +4890,7 @@
  {
   "id": "v39-107",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "insidioso",
    "definition": "Que actúa de manera engañosa o causa daño de forma gradual y difícil de detectar.",
@@ -4832,6 +4937,7 @@
  {
   "id": "v39-108",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "diáfano",
    "definition": "Que es muy claro, transparente o fácil de comprender.",
@@ -4878,6 +4984,7 @@
  {
   "id": "v39-109",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "farragoso",
    "definition": "Que resulta difícil de entender por ser complicado o desordenado.",
@@ -4924,6 +5031,7 @@
  {
   "id": "v39-110",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "prolijo",
    "definition": "Que está realizado con cuidado, orden y atención a los detalles.",
@@ -4970,6 +5078,7 @@
  {
   "id": "v39-111",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "desidia",
    "definition": "Falta de interés o esfuerzo al cumplir una obligación.",
@@ -5016,6 +5125,7 @@
  {
   "id": "v39-112",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "templanza",
    "definition": "Capacidad de moderar impulsos y mantener el equilibrio emocional.",
@@ -5062,6 +5172,7 @@
  {
   "id": "v39-113",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "desenlace",
    "definition": "Resultado o resolución final de una situación o historia.",
@@ -5108,6 +5219,7 @@
  {
   "id": "v39-114",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "premisa",
    "definition": "Idea o afirmación que sirve de base para un razonamiento.",
@@ -5154,6 +5266,7 @@
  {
   "id": "v39-115",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "corolario",
    "definition": "Consecuencia que se deriva de algo ya demostrado o establecido.",
@@ -5200,6 +5313,7 @@
  {
   "id": "v39-116",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "dicotomía",
    "definition": "División de un concepto en dos partes opuestas o excluyentes.",
@@ -5246,6 +5360,7 @@
  {
   "id": "v39-117",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "sinergia",
    "definition": "Cooperación de elementos cuyo efecto conjunto supera la suma individual.",
@@ -5292,6 +5407,7 @@
  {
   "id": "v39-118",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "resquicio",
    "definition": "Abertura pequeña o posibilidad mínima por la que algo puede pasar.",
@@ -5338,6 +5454,7 @@
  {
   "id": "v39-119",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "vicisitud",
    "definition": "Alternancia de circunstancias, generalmente difíciles o inesperadas.",
@@ -5384,6 +5501,7 @@
  {
   "id": "v39-120",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "cabal",
    "definition": "Que es exacto, completo o se ajusta plenamente a lo esperado.",
@@ -5430,6 +5548,7 @@
  {
   "id": "v39-121",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "deferencia",
    "definition": "Respeto o consideración especial hacia otra persona.",
@@ -5476,6 +5595,7 @@
  {
   "id": "v39-122",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "desdén",
    "definition": "Actitud de desprecio o indiferencia hacia alguien o algo.",
@@ -5522,6 +5642,7 @@
  {
   "id": "v39-123",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "beneplácito",
    "definition": "Aprobación o consentimiento que se concede a una propuesta.",
@@ -5568,6 +5689,7 @@
  {
   "id": "v39-124",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "disyuntiva",
    "definition": "Situación en la que hay que elegir entre dos opciones difíciles.",
@@ -5614,6 +5736,7 @@
  {
   "id": "v39-125",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "contingente",
    "definition": "Que puede suceder o no, según las circunstancias.",
@@ -5660,6 +5783,7 @@
  {
   "id": "v39-126",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "taxativo",
    "definition": "Que no admite discusión, excepción ni interpretaciones alternativas.",
@@ -5706,6 +5830,7 @@
  {
   "id": "v39-128",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "sagaz",
    "definition": "Que muestra inteligencia práctica para comprender o resolver situaciones.",
@@ -5752,6 +5877,7 @@
  {
   "id": "v39-129",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "parsimonioso",
    "definition": "Que gasta o utiliza los recursos con moderación.",
@@ -5798,6 +5924,7 @@
  {
   "id": "v39-130",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "derrochar",
    "definition": "Gastar o utilizar algo valioso sin cuidado ni necesidad.",
@@ -5844,6 +5971,7 @@
  {
   "id": "v39-131",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "afianzar",
    "definition": "Hacer que algo se vuelva más firme, seguro o estable.",
@@ -5890,6 +6018,7 @@
  {
   "id": "v39-132",
   "difficulty": 5,
+  "pos": "verb",
   "es": {
    "word": "menoscabar",
    "definition": "Dañar o disminuir el valor, la importancia o la reputación de algo.",
@@ -5936,6 +6065,7 @@
  {
   "id": "v39-133",
   "difficulty": 5,
+  "pos": "verb",
   "es": {
    "word": "esgrimir",
    "definition": "Presentar argumentos, razones o pruebas para defender una postura.",
@@ -5982,6 +6112,7 @@
  {
   "id": "v39-134",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "sopesar",
    "definition": "Examinar con atención las ventajas y desventajas antes de decidir.",
@@ -6028,6 +6159,7 @@
  {
   "id": "v39-135",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "desestimar",
    "definition": "Rechazar una propuesta o considerar que algo no merece atención.",
@@ -6074,6 +6206,7 @@
  {
   "id": "v39-136",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "acuciante",
    "definition": "Que preocupa o exige una solución con urgencia.",
@@ -6120,6 +6253,7 @@
  {
   "id": "v39-137",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "inmutable",
    "definition": "Que no cambia ni puede ser cambiado.",
@@ -6166,6 +6300,7 @@
  {
   "id": "v39-138",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "insustancial",
    "definition": "Que tiene poca importancia, consistencia o contenido.",
@@ -6212,6 +6347,7 @@
  {
   "id": "v39-139",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "remoto",
    "definition": "Muy lejano en el tiempo, el espacio o la posibilidad.",
@@ -6258,6 +6394,7 @@
  {
   "id": "v39-140",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "eventualidad",
    "definition": "Hecho posible o circunstancia que podría ocurrir.",
@@ -6304,6 +6441,7 @@
  {
   "id": "v39-141",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "desconcertar",
    "definition": "Confundir o dejar a alguien sin saber cómo reaccionar.",
@@ -6350,6 +6488,7 @@
  {
   "id": "v39-142",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "huraño",
    "definition": "Que evita el trato con otras personas y suele mostrarse poco amable.",
@@ -6396,6 +6535,7 @@
  {
   "id": "v39-143",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "cándido",
    "definition": "Que es ingenuo, sincero o carece de malicia.",
@@ -6442,6 +6582,7 @@
  {
   "id": "v39-144",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "persuadir",
    "definition": "Convencer a alguien para que piense o actúe de determinada manera.",
@@ -6488,6 +6629,7 @@
  {
   "id": "v39-145",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "disuadir",
    "definition": "Convencer a alguien para que abandone una intención o decisión.",
@@ -6534,6 +6676,7 @@
  {
   "id": "v39-146",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "imprevisto",
    "definition": "Suceso que ocurre sin haber sido previsto.",
@@ -6580,6 +6723,7 @@
  {
   "id": "v39-147",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "conveniente",
    "definition": "Que resulta adecuado o beneficioso para una situación.",
@@ -6626,6 +6770,7 @@
  {
   "id": "v39-148",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "perjudicial",
    "definition": "Que provoca daño o tiene efectos negativos.",
@@ -6672,6 +6817,7 @@
  {
   "id": "v39-149",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "robusto",
    "definition": "Que tiene fuerza, solidez o capacidad para resistir.",
@@ -6718,6 +6864,7 @@
  {
   "id": "v39-150",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "desafiante",
    "definition": "Que exige esfuerzo, habilidad o determinación para superarse.",
@@ -6764,6 +6911,7 @@
  {
   "id": "v39-151",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "asequible",
    "definition": "Que puede conseguirse, pagarse o comprenderse sin gran dificultad.",
@@ -6810,6 +6958,7 @@
  {
   "id": "v39-152",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "inalcanzable",
    "definition": "Que no se puede alcanzar, conseguir o lograr.",
@@ -6856,6 +7005,7 @@
  {
   "id": "v39-153",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "impecable",
    "definition": "Que no presenta errores, defectos ni manchas.",
@@ -6902,6 +7052,7 @@
  {
   "id": "v39-154",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "deficiente",
    "definition": "Que presenta una falta o insuficiencia importante.",
@@ -6948,6 +7099,7 @@
  {
   "id": "v39-155",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "sobresaliente",
    "definition": "Que destaca claramente por su calidad o rendimiento.",
@@ -6994,6 +7146,7 @@
  {
   "id": "v39-156",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "mediocre",
    "definition": "Que tiene una calidad media o inferior y no destaca.",
@@ -7040,6 +7193,7 @@
  {
   "id": "v39-157",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "contundente",
    "definition": "Que resulta convincente o difícil de rebatir.",
@@ -7086,6 +7240,7 @@
  {
   "id": "v39-158",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "endeble",
    "definition": "Que tiene poca fuerza, solidez o fundamento.",
@@ -7132,6 +7287,7 @@
  {
   "id": "v39-159",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "sólido",
    "definition": "Que está bien fundamentado o tiene gran consistencia.",
@@ -7178,6 +7334,7 @@
  {
   "id": "v39-160",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "apático",
    "definition": "Que muestra falta de interés, energía o emoción.",
@@ -7224,6 +7381,7 @@
  {
   "id": "v39-161",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "efusivo",
    "definition": "Que expresa sentimientos de manera muy abierta e intensa.",
@@ -7270,6 +7428,7 @@
  {
   "id": "v39-162",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "reservado",
    "definition": "Que no suele expresar sus pensamientos o emociones fácilmente.",
@@ -7316,6 +7475,7 @@
  {
   "id": "v39-163",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "arbitrario",
    "definition": "Que depende del capricho o la voluntad sin una razón objetiva.",
@@ -7362,6 +7522,7 @@
  {
   "id": "v39-164",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "objetivo",
    "definition": "Que se basa en hechos y no en opiniones personales.",
@@ -7408,6 +7569,7 @@
  {
   "id": "v39-165",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "subjetivo",
    "definition": "Que depende de opiniones, percepciones o sentimientos personales.",
@@ -7454,6 +7616,7 @@
  {
   "id": "v39-166",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "parcial",
    "definition": "Que solo abarca una parte del conjunto o favorece a una de las partes.",
@@ -7500,6 +7663,7 @@
  {
   "id": "v39-167",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "integral",
    "definition": "Que considera todos los elementos de un conjunto.",
@@ -7546,6 +7710,7 @@
  {
   "id": "v39-168",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "accesible",
    "definition": "Que puede alcanzarse, comprenderse o utilizarse con facilidad.",
@@ -7592,6 +7757,7 @@
  {
   "id": "v39-169",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "agotar",
    "definition": "Consumir por completo un recurso o dejar sin energía.",
@@ -7638,6 +7804,7 @@
  {
   "id": "v39-170",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "aislado",
    "definition": "Separado de otros o con poco contacto con ellos.",
@@ -7684,6 +7851,7 @@
  {
   "id": "v39-171",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "alentador",
    "definition": "Que da motivos para mantener la esperanza o el esfuerzo.",
@@ -7730,6 +7898,7 @@
  {
   "id": "v39-172",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "anhelo",
    "definition": "Deseo intenso de conseguir o vivir algo.",
@@ -7776,6 +7945,7 @@
  {
   "id": "v39-173",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "apaciguar",
    "definition": "Reducir la intensidad de un conflicto, emoción o agitación.",
@@ -7822,6 +7992,7 @@
  {
   "id": "v39-174",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "asumir",
    "definition": "Aceptar una responsabilidad, tarea o consecuencia.",
@@ -7868,6 +8039,7 @@
  {
   "id": "v39-175",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "atinado",
    "definition": "Que resulta adecuado o oportuno para una situación.",
@@ -7914,6 +8086,7 @@
  {
   "id": "v39-176",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "benéfico",
    "definition": "Que produce un efecto favorable o útil.",
@@ -7960,6 +8133,7 @@
  {
   "id": "v39-177",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "cerciorarse",
    "definition": "Comprobar que algo es cierto o seguro.",
@@ -8006,6 +8180,7 @@
  {
   "id": "v39-178",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "colateral",
    "definition": "Que acompaña a algo principal, sin ser lo central.",
@@ -8052,6 +8227,7 @@
  {
   "id": "v39-179",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "conservar",
    "definition": "Mantener algo en su estado o evitar que se pierda.",
@@ -8098,6 +8274,7 @@
  {
   "id": "v39-180",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "cuestionar",
    "definition": "Poner en duda una idea, afirmación o decisión.",
@@ -8144,6 +8321,7 @@
  {
   "id": "v39-181",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "decaer",
    "definition": "Perder fuerza, intensidad, calidad o importancia.",
@@ -8190,6 +8368,7 @@
  {
   "id": "v39-182",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "deliberado",
    "definition": "Hecho de manera intencional y no por accidente.",
@@ -8236,6 +8415,7 @@
  {
   "id": "v39-183",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "desafiar",
    "definition": "Invitar a alguien a competir o poner a prueba algo.",
@@ -8282,6 +8462,7 @@
  {
   "id": "v39-184",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "desglosar",
    "definition": "Separar un conjunto en sus partes o elementos.",
@@ -8328,6 +8509,7 @@
  {
   "id": "v39-185",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "despejar",
    "definition": "Quitar lo que estorba o impide el paso o la claridad.",
@@ -8374,6 +8556,7 @@
  {
   "id": "v39-186",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "discrepancia",
    "definition": "Diferencia o desacuerdo entre dos datos, opiniones o resultados.",
@@ -8420,6 +8603,7 @@
  {
   "id": "v39-187",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "disperso",
    "definition": "Distribuido en distintos lugares o con la atención poco concentrada.",
@@ -8466,6 +8650,7 @@
  {
   "id": "v39-188",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "distorsionar",
    "definition": "Alterar algo de modo que deje de representar fielmente la realidad.",
@@ -8512,6 +8697,7 @@
  {
   "id": "v39-189",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "elaborar",
    "definition": "Preparar algo con cuidado y cierto grado de detalle.",
@@ -8558,6 +8744,7 @@
  {
   "id": "v39-190",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "esencial",
    "definition": "Que es indispensable o constituye la parte más importante.",
@@ -8604,6 +8791,7 @@
  {
   "id": "v39-191",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "estimar",
    "definition": "Calcular aproximadamente o valorar positivamente.",
@@ -8650,6 +8838,7 @@
  {
   "id": "v39-192",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "evidenciar",
    "definition": "Hacer que algo resulte claro o quede demostrado.",
@@ -8696,6 +8885,7 @@
  {
   "id": "v39-193",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "flexible",
    "definition": "Que puede adaptarse a distintas circunstancias.",
@@ -8742,6 +8932,7 @@
  {
   "id": "v39-194",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "frecuente",
    "definition": "Que sucede o aparece muchas veces.",
@@ -8788,6 +8979,7 @@
  {
   "id": "v39-195",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "gradual",
    "definition": "Que ocurre por etapas y no de manera repentina.",
@@ -8834,6 +9026,7 @@
  {
   "id": "v39-196",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "implícito",
    "definition": "Que está incluido o se entiende sin expresarse directamente.",
@@ -8880,6 +9073,7 @@
  {
   "id": "v39-197",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "insuficiente",
    "definition": "Que no alcanza la cantidad o calidad necesaria.",
@@ -8926,6 +9120,7 @@
  {
   "id": "v39-198",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "intacto",
    "definition": "Que permanece entero, sin daño ni alteración.",
@@ -8972,6 +9167,7 @@
  {
   "id": "v39-199",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "manifiesto",
    "definition": "Que se percibe o reconoce con claridad.",
@@ -9018,6 +9214,7 @@
  {
   "id": "v39-200",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "moderado",
    "definition": "Que evita los excesos y mantiene una intensidad media.",
@@ -9064,6 +9261,7 @@
  {
   "id": "v39-201",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "notorio",
    "definition": "Que es conocido por muchas personas o resulta evidente.",
@@ -9110,6 +9308,7 @@
  {
   "id": "v39-203",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "persistente",
    "definition": "Que continúa durante mucho tiempo o pese a las dificultades.",
@@ -9156,6 +9355,7 @@
  {
   "id": "v39-204",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "precisar",
    "definition": "Expresar o determinar algo con exactitud.",
@@ -9202,6 +9402,7 @@
  {
   "id": "v39-205",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "restringir",
    "definition": "Reducir el alcance, la cantidad o la libertad de algo.",
@@ -9248,6 +9449,7 @@
  {
   "id": "v39-206",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "sustancial",
    "definition": "Que tiene importancia, valor o cantidad considerable.",
@@ -9294,6 +9496,7 @@
  {
   "id": "v39-207",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "tangible",
    "definition": "Que puede percibirse por los sentidos o comprobarse concretamente.",
@@ -9340,6 +9543,7 @@
  {
   "id": "v39-208",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "transparente",
    "definition": "Que permite ver a través o actúa con claridad y honestidad.",
@@ -9386,6 +9590,7 @@
  {
   "id": "v39-209",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "unánime",
    "definition": "Que cuenta con el acuerdo de todos los integrantes.",
@@ -9432,6 +9637,7 @@
  {
   "id": "v39-210",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "viable",
    "definition": "Que puede realizarse o desarrollarse con posibilidades razonables de éxito.",
@@ -9478,6 +9684,7 @@
  {
   "id": "v39-211",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "grande",
    "definition": "De tamaño mayor que lo normal.",
@@ -9524,6 +9731,7 @@
  {
   "id": "v39-212",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "rápido",
    "definition": "Que se mueve o actúa con mucha velocidad.",
@@ -9570,6 +9778,7 @@
  {
   "id": "v39-213",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "fácil",
    "definition": "Que no requiere mucho esfuerzo.",
@@ -9616,6 +9825,7 @@
  {
   "id": "v39-214",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "caliente",
    "definition": "Que tiene una temperatura alta.",
@@ -9662,6 +9872,7 @@
  {
   "id": "v39-215",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "limpio",
    "definition": "Sin manchas ni suciedad.",
@@ -9708,6 +9919,7 @@
  {
   "id": "v39-216",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "lleno",
    "definition": "Que no tiene espacio libre.",
@@ -9754,6 +9966,7 @@
  {
   "id": "v39-217",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "barato",
    "definition": "Que cuesta poco dinero.",
@@ -9800,6 +10013,7 @@
  {
   "id": "v39-218",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "alegre",
    "definition": "Que siente o muestra felicidad.",
@@ -9846,6 +10060,7 @@
  {
   "id": "v39-219",
   "difficulty": 1,
+  "pos": "adv",
   "es": {
    "word": "cerca",
    "definition": "A poca distancia.",
@@ -9892,6 +10107,7 @@
  {
   "id": "v39-220",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "abrir",
    "definition": "Hacer que algo deje de estar cerrado.",
@@ -9938,6 +10154,7 @@
  {
   "id": "v39-221",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "empezar",
    "definition": "Dar principio a algo.",
@@ -9984,6 +10201,7 @@
  {
   "id": "v39-222",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "comprar",
    "definition": "Conseguir algo pagando dinero.",
@@ -10030,6 +10248,7 @@
  {
   "id": "v39-223",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "ganar",
    "definition": "Obtener la victoria en una competencia.",
@@ -10076,6 +10295,7 @@
  {
   "id": "v39-224",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "subir",
    "definition": "Ir hacia un lugar más alto.",
@@ -10122,6 +10342,7 @@
  {
   "id": "v39-225",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "recordar",
    "definition": "Traer algo a la memoria.",
@@ -10168,6 +10389,7 @@
  {
   "id": "v39-226",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "enviar",
    "definition": "Hacer que algo llegue a otra persona o lugar.",
@@ -10214,6 +10436,7 @@
  {
   "id": "v39-227",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "aceptar",
    "definition": "Recibir algo voluntariamente o dar el sí.",
@@ -10260,6 +10483,7 @@
  {
   "id": "v39-228",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "seguro",
    "definition": "Libre de peligro.",
@@ -10306,6 +10530,7 @@
  {
   "id": "v39-229",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "fuerte",
    "definition": "Que tiene mucha fuerza.",
@@ -10352,6 +10577,7 @@
  {
   "id": "v39-230",
   "difficulty": 1,
+  "pos": "adv",
   "es": {
    "word": "temprano",
    "definition": "Antes de la hora habitual.",
@@ -10398,6 +10624,7 @@
  {
   "id": "v39-231",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "nuevo",
    "definition": "Recién hecho o poco usado.",
@@ -10444,6 +10671,7 @@
  {
   "id": "v39-232",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "ruidoso",
    "definition": "Que hace mucho ruido.",
@@ -10490,6 +10718,7 @@
  {
   "id": "v39-233",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "oscuro",
    "definition": "Con poca o ninguna luz.",
@@ -10536,6 +10765,7 @@
  {
   "id": "v39-234",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "mojado",
    "definition": "Cubierto o empapado de agua.",
@@ -10582,6 +10812,7 @@
  {
   "id": "v39-235",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "rico",
    "definition": "Que tiene mucho dinero.",
@@ -10628,6 +10859,7 @@
  {
   "id": "v39-236",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "joven",
    "definition": "De poca edad.",
@@ -10674,6 +10906,7 @@
  {
   "id": "v39-237",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "ancho",
    "definition": "Que tiene mucha extensión de lado a lado.",
@@ -10720,6 +10953,7 @@
  {
   "id": "v39-238",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "cansado",
    "definition": "Que necesita descansar.",
@@ -10766,6 +11000,7 @@
  {
   "id": "v39-239",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "hablar",
    "definition": "Expresarse con palabras.",
@@ -10812,6 +11047,7 @@
  {
   "id": "v39-240",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "entrar",
    "definition": "Pasar de afuera hacia adentro.",
@@ -10858,6 +11094,7 @@
  {
   "id": "v39-241",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "encender",
    "definition": "Hacer que funcione una luz o aparato.",
@@ -10904,6 +11141,7 @@
  {
   "id": "v39-242",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "dulce",
    "definition": "Que tiene sabor a azúcar.",
@@ -10950,6 +11188,7 @@
  {
   "id": "v39-243",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "duro",
    "definition": "Que no se deforma fácilmente al tocarlo.",
@@ -10996,6 +11235,7 @@
  {
   "id": "v39-244",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "alto",
    "definition": "Que tiene mucha altura.",
@@ -11042,6 +11282,7 @@
  {
   "id": "v39-245",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "enfermo",
    "definition": "Que padece una enfermedad.",
@@ -11088,6 +11329,7 @@
  {
   "id": "v39-246",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "ocupado",
    "definition": "Que tiene muchas cosas que hacer.",
@@ -11134,6 +11376,7 @@
  {
   "id": "v39-247",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "valiente",
    "definition": "Que enfrenta el peligro sin miedo.",
@@ -11180,6 +11423,7 @@
  {
   "id": "v39-248",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "lindo",
    "definition": "Agradable a la vista.",
@@ -11226,6 +11470,7 @@
  {
   "id": "v39-249",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "ayudar",
    "definition": "Colaborar con alguien para que logre algo.",
@@ -11272,6 +11517,7 @@
  {
   "id": "v39-250",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "reír",
    "definition": "Mostrar alegría con la voz y la cara.",
@@ -11318,6 +11564,7 @@
  {
   "id": "v39-251",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "aprender",
    "definition": "Adquirir un conocimiento o una habilidad.",
@@ -11364,6 +11611,7 @@
  {
   "id": "v39-252",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "juntar",
    "definition": "Poner cosas o personas en el mismo lugar.",
@@ -11410,6 +11658,7 @@
  {
   "id": "v39-253",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "permitir",
    "definition": "Dar autorización para algo.",
@@ -11456,6 +11705,7 @@
  {
   "id": "v39-254",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "suave",
    "definition": "Liso y agradable al tacto.",
@@ -11502,6 +11752,7 @@
  {
   "id": "v39-255",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "pesado",
    "definition": "Que tiene mucho peso.",
@@ -11548,6 +11799,7 @@
  {
   "id": "v39-256",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "corto",
    "definition": "De poca longitud.",
@@ -11594,6 +11846,7 @@
  {
   "id": "v39-257",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "dormir",
    "definition": "Descansar con los ojos cerrados y sin conciencia.",
@@ -11640,6 +11893,7 @@
  {
   "id": "v39-258",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "llegar",
    "definition": "Alcanzar el lugar de destino.",
@@ -11686,6 +11940,7 @@
  {
   "id": "v39-259",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "interesante",
    "definition": "Que despierta atención y curiosidad.",
@@ -11732,6 +11987,7 @@
  {
   "id": "v39-260",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "fino",
    "definition": "De poco grosor.",
@@ -11778,6 +12034,7 @@
  {
   "id": "v39-261",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "correcto",
    "definition": "Que no tiene errores.",
@@ -11824,6 +12081,7 @@
  {
   "id": "v39-262",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "verdadero",
    "definition": "Que corresponde a la realidad.",
@@ -11870,6 +12128,7 @@
  {
   "id": "v39-263",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "posible",
    "definition": "Que puede ocurrir o hacerse.",
@@ -11916,6 +12175,7 @@
  {
   "id": "v39-264",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "importante",
    "definition": "Que tiene mucho valor o interés.",
@@ -11962,6 +12222,7 @@
  {
   "id": "v39-265",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "sabroso",
    "definition": "Que tiene buen gusto al comerlo.",
@@ -12008,6 +12269,7 @@
  {
   "id": "v39-266",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "simpático",
    "definition": "Agradable en el trato con los demás.",
@@ -12054,6 +12316,7 @@
  {
   "id": "v39-267",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "puntual",
    "definition": "Que llega a la hora acordada.",
@@ -12100,6 +12363,7 @@
  {
   "id": "v39-268",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "cómodo",
    "definition": "Que da bienestar y descanso.",
@@ -12146,6 +12410,7 @@
  {
   "id": "v39-269",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "moderno",
    "definition": "De la época actual o reciente.",
@@ -12192,6 +12457,7 @@
  {
   "id": "v39-270",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "famoso",
    "definition": "Conocido por mucha gente.",
@@ -12238,6 +12504,7 @@
  {
   "id": "v39-271",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "tímido",
    "definition": "Que siente vergüenza al tratar con otros.",
@@ -12284,6 +12551,7 @@
  {
   "id": "v39-272",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "educado",
    "definition": "Que trata a los demás con respeto y cortesía.",
@@ -12330,6 +12598,7 @@
  {
   "id": "v39-273",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "honesto",
    "definition": "Que actúa con verdad y rectitud.",
@@ -12376,6 +12645,7 @@
  {
   "id": "v39-274",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "paciente",
    "definition": "Que sabe esperar sin enojarse.",
@@ -12422,6 +12692,7 @@
  {
   "id": "v39-275",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "perezoso",
    "definition": "Que no tiene ganas de trabajar o esforzarse.",
@@ -12468,6 +12739,7 @@
  {
   "id": "v39-276",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "encontrar",
    "definition": "Dar con algo que se buscaba.",
@@ -12514,6 +12786,7 @@
  {
   "id": "v39-277",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "llenar",
    "definition": "Ocupar por completo un espacio.",
@@ -12560,6 +12833,7 @@
  {
   "id": "v39-278",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "sumar",
    "definition": "Juntar cantidades para obtener un total.",
@@ -12606,6 +12880,7 @@
  {
   "id": "v39-279",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "aumentar",
    "definition": "Hacer que algo sea mayor.",
@@ -12652,6 +12927,7 @@
  {
   "id": "v39-280",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "empujar",
    "definition": "Hacer fuerza contra algo para moverlo.",
@@ -12698,6 +12974,7 @@
  {
   "id": "v39-281",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "preguntar",
    "definition": "Pedir información a alguien.",
@@ -12744,6 +13021,7 @@
  {
   "id": "v39-282",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "mostrar",
    "definition": "Hacer que alguien vea algo.",
@@ -12790,6 +13068,7 @@
  {
   "id": "v39-283",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "amar",
    "definition": "Sentir un afecto muy profundo.",
@@ -12836,6 +13115,7 @@
  {
   "id": "v39-284",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "construir",
    "definition": "Hacer una obra juntando materiales.",
@@ -12882,6 +13162,7 @@
  {
   "id": "v39-285",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "lavar",
    "definition": "Quitar la suciedad con agua.",
@@ -12928,6 +13209,7 @@
  {
   "id": "v39-286",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "amigo",
    "definition": "Persona con la que se tiene una relación de afecto y confianza.",
@@ -12974,6 +13256,7 @@
  {
   "id": "v39-287",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "paz",
    "definition": "Situación sin guerra ni conflictos.",
@@ -13020,6 +13303,7 @@
  {
   "id": "v39-288",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "verdad",
    "definition": "Lo que coincide con la realidad.",
@@ -13066,6 +13350,7 @@
  {
   "id": "v39-289",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "éxito",
    "definition": "Resultado bueno de algo que se intentó.",
@@ -13112,6 +13397,7 @@
  {
   "id": "v39-290",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "comienzo",
    "definition": "Primera parte de algo.",
@@ -13158,6 +13444,7 @@
  {
   "id": "v39-291",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "ventaja",
    "definition": "Condición que favorece a alguien.",
@@ -13204,6 +13491,7 @@
  {
   "id": "v39-292",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "alegría",
    "definition": "Sentimiento de placer y buen ánimo.",
@@ -13250,6 +13538,7 @@
  {
   "id": "v39-293",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "salud",
    "definition": "Estado en que el cuerpo funciona bien.",
@@ -13296,6 +13585,7 @@
  {
   "id": "v39-294",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "primero",
    "definition": "Que está antes que todos los demás.",
@@ -13342,6 +13632,7 @@
  {
   "id": "v39-295",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "gratuito",
    "definition": "Que no cuesta dinero.",
@@ -13388,6 +13679,7 @@
  {
   "id": "v39-296",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "mejorar",
    "definition": "Hacer que algo sea mejor.",
@@ -13434,6 +13726,7 @@
  {
   "id": "v39-297",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "ordenar",
    "definition": "Poner cada cosa en su lugar.",
@@ -13480,6 +13773,7 @@
  {
   "id": "v39-298",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "confiar",
    "definition": "Creer que alguien no te va a fallar.",
@@ -13526,6 +13820,7 @@
  {
   "id": "v39-299",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "crecer",
    "definition": "Hacerse más grande con el tiempo.",
@@ -13572,6 +13867,7 @@
  {
   "id": "v39-300",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "obedecer",
    "definition": "Hacer lo que alguien manda.",
@@ -13618,6 +13914,7 @@
  {
   "id": "v39-301",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "solo",
    "definition": "Sin compañía.",
@@ -13664,6 +13961,7 @@
  {
   "id": "v39-302",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "cuidar",
    "definition": "Prestar atención para que algo o alguien esté bien.",
@@ -13710,6 +14008,7 @@
  {
   "id": "v39-303",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "divertido",
    "definition": "Que hace pasar un buen rato.",
@@ -13756,6 +14055,7 @@
  {
   "id": "v39-304",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "útil",
    "definition": "Que sirve para algo.",
@@ -13802,6 +14102,7 @@
  {
   "id": "v39-305",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "raro",
    "definition": "Distinto de lo común.",
@@ -13848,6 +14149,7 @@
  {
   "id": "v39-306",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "miedo",
    "definition": "Sensación de angustia ante un peligro.",
@@ -13894,6 +14196,7 @@
  {
   "id": "v39-307",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "entender",
    "definition": "Captar el sentido de algo.",
@@ -13940,6 +14243,7 @@
  {
   "id": "v39-308",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "aparecer",
    "definition": "Hacerse visible de repente.",
@@ -13986,6 +14290,7 @@
  {
   "id": "v39-309",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "obligatorio",
    "definition": "Que hay que hacer sí o sí.",
@@ -14032,6 +14337,7 @@
  {
   "id": "v39-310",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "público",
    "definition": "Que es de todos o está abierto a todos.",
@@ -14078,6 +14384,7 @@
  {
   "id": "v39-311",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "agradecido",
    "definition": "Que siente gratitud por algo recibido.",
@@ -14124,6 +14431,7 @@
  {
   "id": "v39-312",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "orgulloso",
    "definition": "Satisfecho de algo propio o de alguien cercano.",
@@ -14170,6 +14478,7 @@
  {
   "id": "v39-313",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "nervioso",
    "definition": "Que no puede estar tranquilo por ansiedad.",
@@ -14216,6 +14525,7 @@
  {
   "id": "v39-314",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "preocupado",
    "definition": "Que tiene la cabeza ocupada por un problema.",
@@ -14262,6 +14572,7 @@
  {
   "id": "v39-315",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "responsable",
    "definition": "Que cumple con sus obligaciones.",
@@ -14308,6 +14619,7 @@
  {
   "id": "v39-316",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "maduro",
    "definition": "Que actúa con juicio propio de un adulto.",
@@ -14354,6 +14666,7 @@
  {
   "id": "v39-317",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "ahorrar",
    "definition": "Guardar dinero para usarlo más adelante.",
@@ -14400,6 +14713,7 @@
  {
   "id": "v39-318",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "atraer",
    "definition": "Hacer que algo o alguien se acerque.",
@@ -14446,6 +14760,7 @@
  {
   "id": "v39-319",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "elegir",
    "definition": "Tomar una opción entre varias.",
@@ -14492,6 +14807,7 @@
  {
   "id": "v39-320",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "cumplir",
    "definition": "Hacer lo que se prometió o se debía.",
@@ -14538,6 +14854,7 @@
  {
   "id": "v39-321",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "avanzar",
    "definition": "Ir hacia adelante.",
@@ -14584,6 +14901,7 @@
  {
   "id": "v39-322",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "reducir",
    "definition": "Hacer que algo sea más pequeño o menor.",
@@ -14630,6 +14948,7 @@
  {
   "id": "v39-323",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "riesgo",
    "definition": "Posibilidad de que ocurra un daño.",
@@ -14676,6 +14995,7 @@
  {
   "id": "v39-324",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "ganancia",
    "definition": "Dinero que se obtiene en un negocio.",
@@ -14722,6 +15042,7 @@
  {
   "id": "v39-325",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "acuerdo",
    "definition": "Decisión que toman juntas dos o más partes.",
@@ -14768,6 +15089,7 @@
  {
   "id": "v39-326",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "orden",
    "definition": "Disposición correcta de las cosas.",
@@ -14814,6 +15136,7 @@
  {
   "id": "v39-327",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "esperanza",
    "definition": "Confianza en que algo bueno va a pasar.",
@@ -14860,6 +15183,7 @@
  {
   "id": "v39-328",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "duda",
    "definition": "Falta de seguridad sobre algo.",
@@ -14906,6 +15230,7 @@
  {
   "id": "v39-329",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "tradicional",
    "definition": "Que sigue costumbres antiguas.",
@@ -14952,6 +15277,7 @@
  {
   "id": "v39-330",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "complicado",
    "definition": "Difícil de entender o de resolver.",
@@ -14998,6 +15324,7 @@
  {
   "id": "v39-331",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "exacto",
    "definition": "Sin errores ni diferencias.",
@@ -15044,6 +15371,7 @@
  {
   "id": "v39-332",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "probable",
    "definition": "Que tiene buenas razones para ocurrir.",
@@ -15090,6 +15418,7 @@
  {
   "id": "v39-333",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "necesario",
    "definition": "Que hace falta.",
@@ -15136,6 +15465,7 @@
  {
   "id": "v39-334",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "disponible",
    "definition": "Que se puede usar o conseguir.",
@@ -15182,6 +15512,7 @@
  {
   "id": "v39-335",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "extranjero",
    "definition": "Que es de otro país.",
@@ -15228,6 +15559,7 @@
  {
   "id": "v39-336",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "sensible",
    "definition": "Que se emociona o se afecta con facilidad.",
@@ -15274,6 +15606,7 @@
  {
   "id": "v39-337",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "egoísta",
    "definition": "Que solo piensa en sí mismo.",
@@ -15320,6 +15653,7 @@
  {
   "id": "v39-338",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "callado",
    "definition": "Que habla poco.",
@@ -15366,6 +15700,7 @@
  {
   "id": "v39-339",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "conseguir",
    "definition": "Obtener lo que se buscaba.",
@@ -15412,6 +15747,7 @@
  {
   "id": "v39-340",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "evitar",
    "definition": "Hacer lo posible para que algo no ocurra.",
@@ -15458,6 +15794,7 @@
  {
   "id": "v39-341",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "proteger",
    "definition": "Cuidar a alguien de un daño o peligro.",
@@ -15504,6 +15841,7 @@
  {
   "id": "v39-342",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "negar",
    "definition": "Decir que algo no es verdad.",
@@ -15550,6 +15888,7 @@
  {
   "id": "v39-343",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "incluir",
    "definition": "Poner algo dentro de un conjunto.",
@@ -15596,6 +15935,7 @@
  {
   "id": "v39-344",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "postergar",
    "definition": "Dejar algo para más adelante.",
@@ -15642,6 +15982,7 @@
  {
   "id": "v39-345",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "calentar",
    "definition": "Hacer que algo tenga más temperatura.",
@@ -15688,6 +16029,7 @@
  {
   "id": "v39-346",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "conectar",
    "definition": "Unir dos cosas para que funcionen juntas.",
@@ -15734,6 +16076,7 @@
  {
   "id": "v39-347",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "reparar",
    "definition": "Hacer que algo roto vuelva a funcionar.",
@@ -15780,6 +16123,7 @@
  {
   "id": "v39-348",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "acelerar",
    "definition": "Hacer que algo vaya más rápido.",
@@ -15826,6 +16170,7 @@
  {
   "id": "v39-349",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "profundo",
    "definition": "Que tiene mucha distancia hacia abajo.",
@@ -15872,6 +16217,7 @@
  {
   "id": "v39-350",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "recto",
    "definition": "Que no se tuerce hacia ningún lado.",
@@ -15918,6 +16264,7 @@
  {
   "id": "v39-351",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "fresco",
    "definition": "Recién hecho o recogido.",
@@ -15964,6 +16311,7 @@
  {
   "id": "v39-352",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "crudo",
    "definition": "Que no está cocinado.",
@@ -16010,6 +16358,7 @@
  {
   "id": "v39-353",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "mayoría",
    "definition": "La parte más grande de un grupo.",
@@ -16056,6 +16405,7 @@
  {
   "id": "v39-354",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "entrada",
    "definition": "Lugar por donde se pasa hacia adentro.",
@@ -16102,6 +16452,7 @@
  {
   "id": "v39-355",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "igual",
    "definition": "Que no tiene diferencias con otra cosa.",
@@ -16148,6 +16499,7 @@
  {
   "id": "v39-356",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "general",
    "definition": "Que se refiere al conjunto y no a detalles.",
@@ -16194,6 +16546,7 @@
  {
   "id": "v39-357",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "enojado",
    "definition": "Que siente bronca o enfado.",
@@ -16240,6 +16593,7 @@
  {
   "id": "v39-358",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "casado",
    "definition": "Unido a otra persona en matrimonio.",
@@ -16286,6 +16640,7 @@
  {
   "id": "v39-359",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "presente",
    "definition": "Que está en el lugar del que se habla.",
@@ -16332,6 +16687,7 @@
  {
   "id": "v39-360",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "legal",
    "definition": "Que está permitido por la ley.",
@@ -16378,6 +16734,7 @@
  {
   "id": "v39-361",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "sorprendente",
    "definition": "Que causa asombro porque no se esperaba.",
@@ -16424,6 +16781,7 @@
  {
   "id": "v39-362",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "justo",
    "definition": "Que trata a todos con igualdad y razón.",
@@ -16470,6 +16828,7 @@
  {
   "id": "v39-363",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "urbano",
    "definition": "Propio de la ciudad.",
@@ -16516,6 +16875,7 @@
  {
   "id": "v39-364",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "hábil",
    "definition": "Que hace las cosas con destreza.",
@@ -16562,6 +16922,7 @@
  {
   "id": "v39-365",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "cruel",
    "definition": "Que disfruta o no le importa hacer sufrir.",
@@ -16608,6 +16969,7 @@
  {
   "id": "v39-366",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "curioso",
    "definition": "Que tiene ganas de saber o descubrir cosas.",
@@ -16654,6 +17016,7 @@
  {
   "id": "v39-367",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "leal",
    "definition": "Que no traiciona a quien confía en él.",
@@ -16700,6 +17063,7 @@
  {
   "id": "v39-368",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "exigente",
    "definition": "Que pide mucho esfuerzo o calidad.",
@@ -16746,6 +17110,7 @@
  {
   "id": "v39-369",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "aprobar",
    "definition": "Dar por bueno algo o autorizarlo.",
@@ -16792,6 +17157,7 @@
  {
   "id": "v39-370",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "simplificar",
    "definition": "Hacer algo más fácil o sencillo.",
@@ -16838,6 +17204,7 @@
  {
   "id": "v39-371",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "interrumpir",
    "definition": "Cortar algo que se estaba haciendo o diciendo.",
@@ -16884,6 +17251,7 @@
  {
   "id": "v39-372",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "exagerar",
    "definition": "Presentar algo como más grande o grave de lo que es.",
@@ -16930,6 +17298,7 @@
  {
   "id": "v39-373",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "castigar",
    "definition": "Imponer una pena por una falta.",
@@ -16976,6 +17345,7 @@
  {
   "id": "v39-374",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "revelar",
    "definition": "Dar a conocer algo que estaba oculto.",
@@ -17022,6 +17392,7 @@
  {
   "id": "v39-375",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "admirar",
    "definition": "Sentir gran respeto o aprecio por alguien.",
@@ -17068,6 +17439,7 @@
  {
   "id": "v39-376",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "apoyar",
    "definition": "Dar ayuda o respaldo a alguien o a una idea.",
@@ -17114,6 +17486,7 @@
  {
   "id": "v39-377",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "crecimiento",
    "definition": "Aumento de tamaño, cantidad o importancia.",
@@ -17160,6 +17533,7 @@
  {
   "id": "v39-378",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "libertad",
    "definition": "Posibilidad de actuar según la propia voluntad.",
@@ -17206,6 +17580,7 @@
  {
   "id": "v39-379",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "conocimiento",
    "definition": "Lo que se sabe sobre algo.",
@@ -17252,6 +17627,7 @@
  {
   "id": "v39-380",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "igualdad",
    "definition": "Situación en la que todos tienen los mismos derechos.",
@@ -17298,6 +17674,7 @@
  {
   "id": "v39-381",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "causa",
    "definition": "Lo que hace que algo ocurra.",
@@ -17344,6 +17721,7 @@
  {
   "id": "v39-382",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "caótico",
    "definition": "Sin orden ni organización.",
@@ -17390,6 +17768,7 @@
  {
   "id": "v39-383",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "creativo",
    "definition": "Que tiene ideas nuevas y originales.",
@@ -17436,6 +17815,7 @@
  {
   "id": "v39-384",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "distraído",
    "definition": "Que no presta atención a lo que pasa.",
@@ -17482,6 +17862,7 @@
  {
   "id": "v39-385",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "comprensible",
    "definition": "Que se puede entender.",
@@ -17528,6 +17909,7 @@
  {
   "id": "v39-386",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "abstracto",
    "definition": "Que no se refiere a algo físico o concreto.",
@@ -17574,6 +17956,7 @@
  {
   "id": "v39-387",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "activo",
    "definition": "Que hace muchas cosas y se mueve mucho.",
@@ -17620,6 +18003,7 @@
  {
   "id": "v39-388",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "independiente",
    "definition": "Que no necesita de otros para vivir o decidir.",
@@ -17666,6 +18050,7 @@
  {
   "id": "v39-389",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "positivo",
    "definition": "Que tiene un efecto bueno o favorable.",
@@ -17712,6 +18097,7 @@
  {
   "id": "v39-390",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "valioso",
    "definition": "Que tiene mucho valor.",
@@ -17758,6 +18144,7 @@
  {
   "id": "v39-391",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "típico",
    "definition": "Característico de un lugar o una persona.",
@@ -17804,6 +18191,7 @@
  {
   "id": "v39-392",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "disfrutar",
    "definition": "Pasarla bien con algo.",
@@ -17850,6 +18238,7 @@
  {
   "id": "v39-393",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "rendirse",
    "definition": "Dejar de intentar algo.",
@@ -17896,6 +18285,7 @@
  {
   "id": "v39-394",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "mezclar",
    "definition": "Juntar cosas distintas para que formen una sola.",
@@ -17942,6 +18332,7 @@
  {
   "id": "v39-395",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "diminuto",
    "definition": "Extremadamente pequeño.",
@@ -17988,6 +18379,7 @@
  {
   "id": "v39-396",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "perdonar",
    "definition": "Dejar de estar enojado con quien hizo algo mal.",
@@ -18034,6 +18426,7 @@
  {
   "id": "v39-397",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "elogiar",
    "definition": "Decir cosas buenas de alguien.",
@@ -18080,6 +18473,7 @@
  {
   "id": "v39-398",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "compartir",
    "definition": "Dar a otros parte de lo que uno tiene.",
@@ -18126,6 +18520,7 @@
  {
   "id": "v39-399",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "entusiasmo",
    "definition": "Gran interés y alegría por hacer algo.",
@@ -18172,6 +18567,7 @@
  {
   "id": "v39-400",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "prisa",
    "definition": "Necesidad de hacer algo rápido.",
@@ -18218,6 +18614,7 @@
  {
   "id": "v39-401",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "lógico",
    "definition": "Que sigue la razón y tiene sentido.",
@@ -18264,6 +18661,7 @@
  {
   "id": "v39-402",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "cotidiano",
    "definition": "Que pasa todos los días.",
@@ -18310,6 +18708,7 @@
  {
   "id": "v39-403",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "animado",
    "definition": "Lleno de vida, movimiento y alegría.",
@@ -18356,6 +18755,7 @@
  {
   "id": "v39-404",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "salvaje",
    "definition": "Que vive libre en la naturaleza.",
@@ -18402,6 +18802,7 @@
  {
   "id": "v39-405",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "natural",
    "definition": "Que viene de la naturaleza y no lo hizo el ser humano.",
@@ -18448,6 +18849,7 @@
  {
   "id": "v39-406",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "grave",
    "definition": "Que tiene consecuencias serias.",
@@ -18494,6 +18896,7 @@
  {
   "id": "v39-407",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "anterior",
    "definition": "Que está o pasó antes.",
@@ -18540,6 +18943,7 @@
  {
   "id": "v39-408",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "visible",
    "definition": "Que se puede ver.",
@@ -18586,6 +18990,7 @@
  {
   "id": "v39-409",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "formal",
    "definition": "Que sigue normas y protocolos.",
@@ -18632,6 +19037,7 @@
  {
   "id": "v39-410",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "motivar",
    "definition": "Dar razones o ganas para hacer algo.",
@@ -18678,6 +19084,7 @@
  {
   "id": "v39-411",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "eficiente",
    "definition": "Que logra buenos resultados sin desperdiciar tiempo ni recursos.",
@@ -18724,6 +19131,7 @@
  {
   "id": "v39-412",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "ambicioso",
    "definition": "Que tiene grandes metas y se esfuerza por lograrlas.",
@@ -18770,6 +19178,7 @@
  {
   "id": "v39-413",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "modesto",
    "definition": "Que no presume de sus méritos.",
@@ -18816,6 +19225,7 @@
  {
   "id": "v39-414",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "espontáneo",
    "definition": "Que surge sin haberse planeado.",
@@ -18862,6 +19272,7 @@
  {
   "id": "v39-415",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "insistir",
    "definition": "Repetir un pedido o una idea con firmeza.",
@@ -18908,6 +19319,7 @@
  {
   "id": "v39-416",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "prever",
    "definition": "Ver con anticipación lo que va a pasar.",
@@ -18954,6 +19366,7 @@
  {
   "id": "v39-417",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "reconocer",
    "definition": "Aceptar que algo es cierto, aunque cueste.",
@@ -19000,6 +19413,7 @@
  {
   "id": "v39-418",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "fortalecer",
    "definition": "Hacer más fuerte o resistente.",
@@ -19046,6 +19460,7 @@
  {
   "id": "v39-419",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "adaptarse",
    "definition": "Acostumbrarse a una situación nueva.",
@@ -19092,6 +19507,7 @@
  {
   "id": "v39-420",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "valorar",
    "definition": "Reconocer la importancia o el mérito de algo.",
@@ -19138,6 +19554,7 @@
  {
   "id": "v39-421",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "obstáculo",
    "definition": "Algo que impide o dificulta avanzar.",
@@ -19184,6 +19601,7 @@
  {
   "id": "v39-422",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "solución",
    "definition": "Forma de resolver un problema.",
@@ -19230,6 +19648,7 @@
  {
   "id": "v39-423",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "excepción",
    "definition": "Caso que no sigue la regla general.",
@@ -19276,6 +19695,7 @@
  {
   "id": "v39-424",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "lujo",
    "definition": "Abundancia de cosas caras y no necesarias.",
@@ -19322,6 +19742,7 @@
  {
   "id": "v39-425",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "satisfecho",
    "definition": "Contento con lo que logró o recibió.",
@@ -19368,6 +19789,7 @@
  {
   "id": "v39-426",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "consciente",
    "definition": "Que se da cuenta de algo.",
@@ -19414,6 +19836,7 @@
  {
   "id": "v39-427",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "capaz",
    "definition": "Que tiene la habilidad para hacer algo.",
@@ -19460,6 +19883,7 @@
  {
   "id": "v39-428",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "sostenible",
    "definition": "Que se puede mantener sin dañar el ambiente.",
@@ -19506,6 +19930,7 @@
  {
   "id": "v39-429",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "rentable",
    "definition": "Que da ganancias.",
@@ -19552,6 +19977,7 @@
  {
   "id": "v39-430",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "polémico",
    "definition": "Que provoca discusiones y opiniones opuestas.",
@@ -19598,6 +20024,7 @@
  {
   "id": "v39-431",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "auténtico",
    "definition": "Que es realmente lo que dice ser.",
@@ -19644,6 +20071,7 @@
  {
   "id": "v39-432",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "impreciso",
    "definition": "Que no es claro ni exacto.",
@@ -19690,6 +20118,7 @@
  {
   "id": "v39-433",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "obvio",
    "definition": "Muy fácil de ver o entender.",
@@ -19736,6 +20165,7 @@
  {
   "id": "v39-434",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "ignorar",
    "definition": "No prestar atención a algo o a alguien.",
@@ -19782,6 +20212,7 @@
  {
   "id": "v39-435",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "enriquecer",
    "definition": "Hacer que algo tenga más valor o calidad.",
@@ -19828,6 +20259,7 @@
  {
   "id": "v39-436",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "asistir",
    "definition": "Ir a un lugar o evento.",
@@ -19874,6 +20306,7 @@
  {
   "id": "v39-437",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "fortaleza",
    "definition": "Capacidad para resistir o soportar.",
@@ -19920,6 +20353,7 @@
  {
   "id": "v39-438",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "rutina",
    "definition": "Serie de actividades que se repiten cada día.",
@@ -19966,6 +20400,7 @@
  {
   "id": "v39-439",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "dificultad",
    "definition": "Problema que hace complicado algo.",
@@ -20012,6 +20447,7 @@
  {
   "id": "v39-440",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "cariñoso",
    "definition": "Que demuestra afecto.",
@@ -20058,6 +20494,7 @@
  {
   "id": "v39-441",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "desenvuelto",
    "definition": "Que actúa con soltura y seguridad.",
@@ -20104,6 +20541,7 @@
  {
   "id": "v39-442",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "considerado",
    "definition": "Que piensa en los demás y los respeta.",
@@ -20150,6 +20588,7 @@
  {
   "id": "v39-443",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "titubear",
    "definition": "Dudar antes de hacer o decir algo.",
@@ -20196,6 +20635,7 @@
  {
   "id": "v39-444",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "contaminar",
    "definition": "Ensuciar el aire, el agua o la tierra con sustancias dañinas.",
@@ -20242,6 +20682,7 @@
  {
   "id": "v39-445",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "lluvioso",
    "definition": "Con muchas lluvias.",
@@ -20288,6 +20729,7 @@
  {
   "id": "v39-446",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "nublado",
    "definition": "Cubierto de nubes.",
@@ -20334,6 +20776,7 @@
  {
   "id": "v39-447",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "contratar",
    "definition": "Dar trabajo a alguien a cambio de un sueldo.",
@@ -20380,6 +20823,7 @@
  {
   "id": "v39-448",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "experimentado",
    "definition": "Que sabe mucho por haberlo practicado durante años.",
@@ -20426,6 +20870,7 @@
  {
   "id": "v39-449",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "conflicto",
    "definition": "Enfrentamiento entre personas o grupos.",
@@ -20472,6 +20917,7 @@
  {
   "id": "v39-450",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "reservar",
    "definition": "Pedir que guarden algo para uno.",
@@ -20518,6 +20964,7 @@
  {
   "id": "v39-451",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "despegar",
    "definition": "Levantar vuelo un avión.",
@@ -20564,6 +21011,7 @@
  {
   "id": "v39-452",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "soledad",
    "definition": "Estado de quien está sin compañía.",
@@ -20610,6 +21058,7 @@
  {
   "id": "v39-453",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "elegante",
    "definition": "Que tiene buen gusto y distinción.",
@@ -20656,6 +21105,7 @@
  {
   "id": "v39-454",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "salado",
    "definition": "Que tiene sal o demasiada sal.",
@@ -20702,6 +21152,7 @@
  {
   "id": "v39-455",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "mencionar",
    "definition": "Nombrar algo al hablar o escribir.",
@@ -20748,6 +21199,7 @@
  {
   "id": "v39-456",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "recuperar",
    "definition": "Volver a tener algo que se había perdido.",
@@ -20794,6 +21246,7 @@
  {
   "id": "v39-457",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "acercarse",
    "definition": "Ponerse más cerca de algo o alguien.",
@@ -20840,6 +21293,7 @@
  {
   "id": "v39-458",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "exportar",
    "definition": "Vender productos a otro país.",
@@ -20886,6 +21340,7 @@
  {
   "id": "v39-459",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "relajarse",
    "definition": "Dejar de estar tenso o preocupado.",
@@ -20932,6 +21387,7 @@
  {
   "id": "v39-460",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "ganador",
    "definition": "Persona o equipo que gana.",
@@ -20978,6 +21434,7 @@
  {
   "id": "v39-461",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "arrogante",
    "definition": "Que se cree superior a los demás.",
@@ -21024,6 +21481,7 @@
  {
   "id": "v39-462",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "rebelde",
    "definition": "Que no acepta normas ni órdenes.",
@@ -21070,6 +21528,7 @@
  {
   "id": "v39-463",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "solidario",
    "definition": "Que ayuda y apoya a los demás.",
@@ -21116,6 +21575,7 @@
  {
   "id": "v39-464",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "erradicar",
    "definition": "Eliminar algo por completo.",
@@ -21162,6 +21622,7 @@
  {
   "id": "v39-465",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "otorgar",
    "definition": "Dar algo como premio o concesión.",
@@ -21208,6 +21669,7 @@
  {
   "id": "v39-466",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "propiciar",
    "definition": "Crear las condiciones para que algo ocurra.",
@@ -21254,6 +21716,7 @@
  {
   "id": "v39-467",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "prosperar",
    "definition": "Mejorar y crecer económicamente o en general.",
@@ -21300,6 +21763,7 @@
  {
   "id": "v39-468",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "ubicuo",
    "definition": "Que parece estar en todas partes.",
@@ -21346,6 +21810,7 @@
  {
   "id": "v39-469",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "idóneo",
    "definition": "Que es el más adecuado para algo.",
@@ -21392,6 +21857,7 @@
  {
   "id": "v39-470",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "novedoso",
    "definition": "Que es nuevo y original.",
@@ -21438,6 +21904,7 @@
  {
   "id": "v39-471",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "tenue",
    "definition": "Débil, poco intenso.",
@@ -21484,6 +21951,7 @@
  {
   "id": "v39-472",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "nítido",
    "definition": "Que se ve o se oye con total claridad.",
@@ -21530,6 +21998,7 @@
  {
   "id": "v39-473",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "comprimir",
    "definition": "Reducir el volumen de algo apretándolo.",
@@ -21576,6 +22045,7 @@
  {
   "id": "v39-474",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "hundirse",
    "definition": "Ir hacia el fondo del agua.",
@@ -21622,6 +22092,7 @@
  {
   "id": "v39-475",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "congelar",
    "definition": "Convertir algo en hielo o enfriarlo muchísimo.",
@@ -21668,6 +22139,7 @@
  {
   "id": "v39-476",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "apretar",
    "definition": "Hacer fuerza sobre algo para sujetarlo o ajustarlo.",
@@ -21714,6 +22186,7 @@
  {
   "id": "v39-477",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "atar",
    "definition": "Sujetar algo con una cuerda o cinta.",
@@ -21760,6 +22233,7 @@
  {
   "id": "v39-478",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "cargar",
    "definition": "Poner cosas en un vehículo o recipiente para llevarlas.",
@@ -21806,6 +22280,7 @@
  {
   "id": "v39-479",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "auge",
    "definition": "Momento de mayor desarrollo o éxito.",
@@ -21852,6 +22327,7 @@
  {
   "id": "v39-480",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "prejuicio",
    "definition": "Opinión negativa formada sin conocer bien algo.",
@@ -21898,6 +22374,7 @@
  {
   "id": "v39-481",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "hazaña",
    "definition": "Acción difícil y admirable.",
@@ -21944,6 +22421,7 @@
  {
   "id": "v39-482",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "clemencia",
    "definition": "Compasión que modera un castigo.",
@@ -21990,6 +22468,7 @@
  {
   "id": "v39-483",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "solemne",
    "definition": "Serio, formal e importante.",
@@ -22036,6 +22515,7 @@
  {
   "id": "v39-484",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "nefasto",
    "definition": "Que tiene consecuencias muy malas.",
@@ -22082,6 +22562,7 @@
  {
   "id": "v39-485",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "lúgubre",
    "definition": "Triste, oscuro y sombrío.",
@@ -22128,6 +22609,7 @@
  {
   "id": "v39-486",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "tenaz",
    "definition": "Que no abandona aunque haya dificultades.",
@@ -22174,6 +22656,7 @@
  {
   "id": "v39-487",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "ávido",
    "definition": "Que desea algo con mucha intensidad.",
@@ -22220,6 +22703,7 @@
  {
   "id": "v39-488",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "ilustre",
    "definition": "Famoso por sus méritos.",
@@ -22266,6 +22750,7 @@
  {
   "id": "v39-489",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "fortuito",
    "definition": "Que ocurre por casualidad.",
@@ -22312,6 +22797,7 @@
  {
   "id": "v39-490",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "vigente",
    "definition": "Que todavía es válido o está en uso.",
@@ -22358,6 +22844,7 @@
  {
   "id": "v39-491",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "legítimo",
    "definition": "Que es justo y tiene fundamento.",
@@ -22404,6 +22891,7 @@
  {
   "id": "v39-492",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "denigrar",
    "definition": "Hablar mal de alguien para quitarle prestigio.",
@@ -22450,6 +22938,7 @@
  {
   "id": "v39-493",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "subsanar",
    "definition": "Corregir un error o reparar un daño.",
@@ -22496,6 +22985,7 @@
  {
   "id": "v39-494",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "escatimar",
    "definition": "Dar o usar lo menos posible de algo.",
@@ -22542,6 +23032,7 @@
  {
   "id": "v39-495",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "menguar",
    "definition": "Ir disminuyendo poco a poco.",
@@ -22588,6 +23079,7 @@
  {
   "id": "v39-496",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "perdurar",
    "definition": "Mantenerse durante mucho tiempo.",
@@ -22634,6 +23126,7 @@
  {
   "id": "v39-497",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "discrepar",
    "definition": "No estar de acuerdo con alguien.",
@@ -22680,6 +23173,7 @@
  {
   "id": "v39-498",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "recalcar",
    "definition": "Decir algo con énfasis para que no se olvide.",
@@ -22726,6 +23220,7 @@
  {
   "id": "v39-499",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "sobrio",
    "definition": "Sin adornos ni excesos.",
@@ -22772,6 +23267,7 @@
  {
   "id": "v39-500",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "vulnerable",
    "definition": "Que puede ser dañado o herido con facilidad.",
@@ -22818,6 +23314,7 @@
  {
   "id": "v39-501",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "sedentario",
    "definition": "Que se mueve o hace poco ejercicio.",
@@ -22864,6 +23361,7 @@
  {
   "id": "v39-502",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "mutuo",
    "definition": "Que es compartido o recíproco entre dos o más.",
@@ -22910,6 +23408,7 @@
  {
   "id": "v39-503",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "vertiginoso",
    "definition": "Que ocurre a una velocidad enorme.",
@@ -22956,6 +23455,7 @@
  {
   "id": "v39-504",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "sigiloso",
    "definition": "Que actúa en silencio para no ser notado.",
@@ -23002,6 +23502,7 @@
  {
   "id": "v39-505",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "clandestino",
    "definition": "Que se hace en secreto, a escondidas de la autoridad.",
@@ -23048,6 +23549,7 @@
  {
   "id": "v39-506",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "ameno",
    "definition": "Agradable y entretenido.",
@@ -23094,6 +23596,7 @@
  {
   "id": "v39-507",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "acogedor",
    "definition": "Que hace sentir cómodo y bienvenido.",
@@ -23140,6 +23643,7 @@
  {
   "id": "v39-508",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "ofensivo",
    "definition": "Que hiere u ofende a alguien.",
@@ -23186,6 +23690,7 @@
  {
   "id": "v39-509",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "primordial",
    "definition": "Que es lo más importante.",
@@ -23232,6 +23737,7 @@
  {
   "id": "v39-510",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "árido",
    "definition": "Seco, con muy poca lluvia.",
@@ -23278,6 +23784,7 @@
  {
   "id": "v39-511",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "meter",
    "definition": "Poner algo dentro de otra cosa.",
@@ -23324,6 +23831,7 @@
  {
   "id": "v39-512",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "vestirse",
    "definition": "Ponerse la ropa.",
@@ -23370,6 +23878,7 @@
  {
   "id": "v39-513",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "quedarse",
    "definition": "Permanecer en un lugar.",
@@ -23416,6 +23925,7 @@
  {
   "id": "v39-514",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "atrapar",
    "definition": "Agarrar algo o a alguien que se mueve.",
@@ -23462,6 +23972,7 @@
  {
   "id": "v39-515",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "despertarse",
    "definition": "Dejar de dormir.",
@@ -23508,6 +24019,7 @@
  {
   "id": "v39-516",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "silencio",
    "definition": "Ausencia de ruido.",
@@ -23554,6 +24066,7 @@
  {
   "id": "v39-517",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "luz",
    "definition": "Lo que permite ver las cosas.",
@@ -23600,6 +24113,7 @@
  {
   "id": "v39-518",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "premio",
    "definition": "Lo que se da a alguien por un logro.",
@@ -23646,6 +24160,7 @@
  {
   "id": "v39-519",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "distancia",
    "definition": "Espacio que hay entre dos lugares o cosas.",
@@ -23692,6 +24207,7 @@
  {
   "id": "v39-520",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "roto",
    "definition": "Que se partió o no funciona.",
@@ -23738,6 +24254,7 @@
  {
   "id": "v39-521",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "brillante",
    "definition": "Que refleja mucha luz.",
@@ -23784,6 +24301,7 @@
  {
   "id": "v39-522",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "liso",
    "definition": "Sin arrugas, bultos ni asperezas.",
@@ -23830,6 +24348,7 @@
  {
   "id": "v39-523",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "sabio",
    "definition": "Que sabe mucho y actúa con prudencia.",
@@ -23876,6 +24395,7 @@
  {
   "id": "v39-524",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "superior",
    "definition": "Que es mejor o está más arriba.",
@@ -23922,6 +24442,7 @@
  {
   "id": "v39-525",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "máximo",
    "definition": "Lo más grande o alto posible.",
@@ -23968,6 +24489,7 @@
  {
   "id": "v39-526",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "interno",
    "definition": "Que está o pasa adentro.",
@@ -24014,6 +24536,7 @@
  {
   "id": "v39-527",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "simultáneo",
    "definition": "Que ocurre al mismo tiempo que otra cosa.",
@@ -24060,6 +24583,7 @@
  {
   "id": "v39-528",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "compatible",
    "definition": "Que puede funcionar o existir junto con otra cosa.",
@@ -24106,6 +24630,7 @@
  {
   "id": "v39-529",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "legible",
    "definition": "Que se puede leer con facilidad.",
@@ -24152,6 +24677,7 @@
  {
   "id": "v39-530",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "reversible",
    "definition": "Que se puede volver al estado anterior.",
@@ -24198,6 +24724,7 @@
  {
   "id": "v39-531",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "habilitar",
    "definition": "Permitir que algo funcione o se use.",
@@ -24244,6 +24771,7 @@
  {
   "id": "v39-532",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "unificar",
    "definition": "Juntar varias cosas en una sola.",
@@ -24290,6 +24818,7 @@
  {
   "id": "v39-533",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "suspender",
    "definition": "Detener algo por un tiempo.",
@@ -24336,6 +24865,7 @@
  {
   "id": "v39-534",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "demanda",
    "definition": "Cantidad de un producto que la gente quiere comprar.",
@@ -24382,6 +24912,7 @@
  {
   "id": "v39-535",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "ingreso",
    "definition": "Dinero que se recibe por un trabajo o actividad.",
@@ -24428,6 +24959,7 @@
  {
   "id": "v39-536",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "origen",
    "definition": "Lugar o momento donde empieza algo.",
@@ -24474,6 +25006,7 @@
  {
   "id": "v39-537",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "gritar",
    "definition": "Hablar en voz muy alta.",
@@ -24520,6 +25053,7 @@
  {
   "id": "v39-538",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "secar",
    "definition": "Quitar el agua o la humedad.",
@@ -24566,6 +25100,7 @@
  {
   "id": "v39-539",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "desagradable",
    "definition": "Que molesta o no gusta.",
@@ -24612,6 +25147,7 @@
  {
   "id": "v39-540",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "envejecer",
    "definition": "Hacerse viejo con el paso del tiempo.",
@@ -24658,6 +25194,7 @@
  {
   "id": "v39-541",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "ausencia",
    "definition": "Falta de algo o de alguien en un lugar.",
@@ -24704,6 +25241,7 @@
  {
   "id": "v39-542",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "acortar",
    "definition": "Hacer algo más corto.",
@@ -24750,6 +25288,7 @@
  {
   "id": "v39-543",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "ensanchar",
    "definition": "Hacer algo más ancho.",
@@ -24796,6 +25335,7 @@
  {
   "id": "v39-544",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "endurecer",
    "definition": "Poner algo más duro o firme.",
@@ -24842,6 +25382,7 @@
  {
   "id": "v39-545",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "oscurecer",
    "definition": "Hacer que algo tenga menos luz.",
@@ -24888,6 +25429,7 @@
  {
   "id": "v39-546",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "hipócrita",
    "definition": "Que finge sentimientos u opiniones que no tiene.",
@@ -24934,6 +25476,7 @@
  {
   "id": "v39-547",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "comprensivo",
    "definition": "Que entiende y acepta a los demás.",
@@ -24980,6 +25523,7 @@
  {
   "id": "v39-548",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "reflexivo",
    "definition": "Que piensa bien antes de actuar.",
@@ -25026,6 +25570,7 @@
  {
   "id": "v39-549",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "campo",
    "definition": "Zona fuera de la ciudad, con naturaleza y cultivos.",
@@ -25072,6 +25617,7 @@
  {
   "id": "v39-550",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "antiguo",
    "definition": "Que existe desde hace muchísimo tiempo.",
@@ -25118,6 +25664,7 @@
  {
   "id": "v39-551",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "volver",
    "definition": "Regresar al lugar de donde se salió.",
@@ -25164,6 +25711,7 @@
  {
   "id": "v39-552",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "equilibrio",
    "definition": "Estado en el que fuerzas o elementos están compensados.",
@@ -25210,6 +25758,7 @@
  {
   "id": "v39-553",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "absoluto",
    "definition": "Que es total, sin límites ni excepciones.",
@@ -25256,6 +25805,7 @@
  {
   "id": "v39-554",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "pésimo",
    "definition": "Muy malo.",
@@ -25302,6 +25852,7 @@
  {
   "id": "v39-555",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "agotador",
    "definition": "Que cansa muchísimo.",
@@ -25348,6 +25899,7 @@
  {
   "id": "v39-556",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "pobreza",
    "definition": "Falta de dinero y de lo necesario para vivir.",
@@ -25394,6 +25946,7 @@
  {
   "id": "v39-557",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "derrota",
    "definition": "Resultado de perder una competencia.",
@@ -25440,6 +25993,7 @@
  {
   "id": "v39-558",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "hambriento",
    "definition": "Que tiene mucha hambre.",
@@ -25486,6 +26040,7 @@
  {
   "id": "v39-559",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "atrasado",
    "definition": "Que llega o va después del tiempo previsto.",
@@ -25532,6 +26087,7 @@
  {
   "id": "v39-560",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "cooperar",
    "definition": "Trabajar junto con otros para un mismo fin.",
@@ -25578,6 +26134,7 @@
  {
   "id": "v39-561",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "acérrimo",
    "definition": "Muy firme y apasionado en una idea o afición.",
@@ -25624,6 +26181,7 @@
  {
   "id": "v39-562",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "exuberante",
    "definition": "Que crece con mucha abundancia y fuerza.",
@@ -25670,6 +26228,7 @@
  {
   "id": "v39-563",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "recóndito",
    "definition": "Escondido y difícil de alcanzar.",
@@ -25716,6 +26275,7 @@
  {
   "id": "v39-564",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "abrumador",
    "definition": "Tan grande o intenso que es difícil de manejar.",
@@ -25762,6 +26322,7 @@
  {
   "id": "v39-565",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "inmerecido",
    "definition": "Que no se ha ganado con méritos.",
@@ -25808,6 +26369,7 @@
  {
   "id": "v39-566",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "ecléctico",
    "definition": "Que combina elementos de estilos muy distintos.",
@@ -25854,6 +26416,7 @@
  {
   "id": "v39-567",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "espinoso",
    "definition": "Delicado y difícil de tratar.",
@@ -25900,6 +26463,7 @@
  {
   "id": "v39-568",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "inequívoco",
    "definition": "Que no deja lugar a dudas.",
@@ -25946,6 +26510,7 @@
  {
   "id": "v39-569",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "desmesurado",
    "definition": "Mucho más grande de lo normal o razonable.",
@@ -25992,6 +26557,7 @@
  {
   "id": "v39-570",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "pusilánime",
    "definition": "Que no tiene valor para afrontar riesgos.",
@@ -26038,6 +26604,7 @@
  {
   "id": "v39-571",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "magnánimo",
    "definition": "Generoso y noble, incluso con quien lo perjudicó.",
@@ -26084,6 +26651,7 @@
  {
   "id": "v39-572",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "pródigo",
    "definition": "Que gasta sin medida.",
@@ -26130,6 +26698,7 @@
  {
   "id": "v39-573",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "avaro",
    "definition": "Que no quiere gastar ni compartir su dinero.",
@@ -26176,6 +26745,7 @@
  {
   "id": "v39-574",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "ambivalente",
    "definition": "Que tiene sentimientos o valores opuestos a la vez.",
@@ -26222,6 +26792,7 @@
  {
   "id": "v39-575",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "incipiente",
    "definition": "Que está empezando a existir o desarrollarse.",
@@ -26268,6 +26839,7 @@
  {
   "id": "v39-576",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "amedrentar",
    "definition": "Causar miedo para que alguien no actúe.",
@@ -26314,6 +26886,7 @@
  {
   "id": "v39-577",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "exhortar",
    "definition": "Animar con fuerza a alguien a hacer algo.",
@@ -26360,6 +26933,7 @@
  {
   "id": "v39-578",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "eximir",
    "definition": "Liberar a alguien de una obligación.",
@@ -26406,6 +26980,7 @@
  {
   "id": "v39-579",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "abolir",
    "definition": "Dejar sin efecto una ley o costumbre.",
@@ -26452,6 +27027,7 @@
  {
   "id": "v39-580",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "ratificar",
    "definition": "Confirmar oficialmente algo ya dicho o firmado.",
@@ -26498,6 +27074,7 @@
  {
   "id": "v39-581",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "penumbra",
    "definition": "Sombra débil, entre la luz y la oscuridad.",
@@ -26544,6 +27121,7 @@
  {
   "id": "v39-582",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "algarabía",
    "definition": "Ruido de muchas voces juntas.",
@@ -26590,6 +27168,7 @@
  {
   "id": "v39-583",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "ímpetu",
    "definition": "Fuerza o energía con que se empieza algo.",
@@ -26636,6 +27215,7 @@
  {
   "id": "v39-584",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "desazón",
    "definition": "Inquietud o malestar difícil de explicar.",
@@ -26682,6 +27262,7 @@
  {
   "id": "v39-585",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "regocijo",
    "definition": "Alegría muy intensa que se demuestra.",
@@ -26728,6 +27309,7 @@
  {
   "id": "v39-586",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "quimera",
    "definition": "Ilusión o proyecto imposible de realizar.",
@@ -26774,6 +27356,7 @@
  {
   "id": "v39-587",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "inefable",
    "definition": "Tan intenso que no se puede expresar con palabras.",
@@ -26820,6 +27403,7 @@
  {
   "id": "v39-588",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "prístino",
    "definition": "Puro y sin alterar, como en su origen.",
@@ -26866,6 +27450,7 @@
  {
   "id": "v39-589",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "recalcitrante",
    "definition": "Que se resiste con obstinación.",
@@ -26912,6 +27497,7 @@
  {
   "id": "v39-590",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "críptico",
    "definition": "Difícil de entender porque oculta su sentido.",
@@ -26958,6 +27544,7 @@
  {
   "id": "v39-591",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "pueril",
    "definition": "Propio de un niño, poco maduro.",
@@ -27004,6 +27591,7 @@
  {
   "id": "v39-592",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "ominoso",
    "definition": "Que anuncia algo malo.",
@@ -27050,6 +27638,7 @@
  {
   "id": "v39-593",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "vetusto",
    "definition": "Muy viejo y deteriorado por el tiempo.",
@@ -27096,6 +27685,7 @@
  {
   "id": "v39-594",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "inexpugnable",
    "definition": "Que no se puede conquistar ni vencer.",
@@ -27142,6 +27732,7 @@
  {
   "id": "v39-595",
   "difficulty": 4,
+  "pos": "verb",
   "es": {
    "word": "encauzar",
    "definition": "Dirigir algo por el camino adecuado.",
@@ -27188,6 +27779,7 @@
  {
   "id": "v39-596",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "vasto",
    "definition": "De gran extensión.",
@@ -27234,6 +27826,7 @@
  {
   "id": "v39-597",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "arduo",
    "definition": "Que requiere mucho esfuerzo.",
@@ -27280,6 +27873,7 @@
  {
   "id": "v39-598",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "impertérrito",
    "definition": "Que no se altera ni se asusta ante nada.",
@@ -27326,6 +27920,7 @@
  {
   "id": "v39-599",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "jovial",
    "definition": "Alegre y de buen humor.",
@@ -27372,6 +27967,7 @@
  {
   "id": "v39-600",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "fehaciente",
    "definition": "Que prueba algo de forma indudable.",
@@ -27418,6 +28014,7 @@
  {
   "id": "v39-601",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "versátil",
    "definition": "Que se adapta a muchas funciones o actividades.",
@@ -27464,6 +28061,7 @@
  {
   "id": "v39-602",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "monótono",
    "definition": "Siempre igual, sin cambios ni variedad.",
@@ -27510,6 +28108,7 @@
  {
   "id": "v39-603",
   "difficulty": 5,
+  "pos": "adj",
   "es": {
    "word": "mordaz",
    "definition": "Que critica con ironía hiriente.",
@@ -27556,6 +28155,7 @@
  {
   "id": "v39-604",
   "difficulty": 5,
+  "pos": "noun",
   "es": {
    "word": "letargo",
    "definition": "Estado de cansancio y falta de energía prolongado.",
@@ -27602,6 +28202,7 @@
  {
   "id": "v39-605",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "cordura",
    "definition": "Capacidad de pensar y actuar con juicio.",
@@ -27648,6 +28249,7 @@
  {
   "id": "v39-606",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "excéntrico",
    "definition": "Raro y original en su forma de ser.",
@@ -27694,6 +28296,7 @@
  {
   "id": "v39-607",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "frívolo",
    "definition": "Que no le da importancia a las cosas serias.",
@@ -27740,6 +28343,7 @@
  {
   "id": "v39-608",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "sumiso",
    "definition": "Que obedece sin protestar.",
@@ -27786,6 +28390,7 @@
  {
   "id": "v39-609",
   "difficulty": 4,
+  "pos": "noun",
   "es": {
    "word": "calamidad",
    "definition": "Desgracia que afecta a muchas personas.",
@@ -27832,6 +28437,7 @@
  {
   "id": "v39-610",
   "difficulty": 4,
+  "pos": "adj",
   "es": {
    "word": "sobrecogedor",
    "definition": "Que impresiona o asombra profundamente.",
@@ -27878,6 +28484,7 @@
  {
   "id": "v39-611",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "alquilar",
    "definition": "Pagar por usar algo que es de otra persona.",
@@ -27924,6 +28531,7 @@
  {
   "id": "v39-612",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "mudarse",
    "definition": "Ir a vivir a otra casa o ciudad.",
@@ -27970,6 +28578,7 @@
  {
   "id": "v39-613",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "equipaje",
    "definition": "Valijas y bolsos que se llevan en un viaje.",
@@ -28016,6 +28625,7 @@
  {
   "id": "v39-614",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "vuelo",
    "definition": "Viaje en avión.",
@@ -28062,6 +28672,7 @@
  {
   "id": "v39-615",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "demora",
    "definition": "Tiempo de más que tarda algo en ocurrir.",
@@ -28108,6 +28719,7 @@
  {
   "id": "v39-616",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "reunión",
    "definition": "Encuentro de varias personas para hablar de algo.",
@@ -28154,6 +28766,7 @@
  {
   "id": "v39-617",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "sueldo",
    "definition": "Dinero que se recibe por trabajar.",
@@ -28200,6 +28813,7 @@
  {
   "id": "v39-618",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "despedir",
    "definition": "Echar a alguien de su trabajo.",
@@ -28246,6 +28860,7 @@
  {
   "id": "v39-619",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "jefe",
    "definition": "Persona que dirige a otras en un trabajo.",
@@ -28292,6 +28907,7 @@
  {
   "id": "v39-620",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "cita",
    "definition": "Encuentro acordado con alguien para un día y una hora.",
@@ -28338,6 +28954,7 @@
  {
   "id": "v39-621",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "vecino",
    "definition": "Persona que vive cerca de uno.",
@@ -28384,6 +29001,7 @@
  {
   "id": "v39-622",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "factura",
    "definition": "Papel que indica cuánto hay que pagar por algo.",
@@ -28430,6 +29048,7 @@
  {
   "id": "v39-623",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "deuda",
    "definition": "Dinero que se debe a alguien.",
@@ -28476,6 +29095,7 @@
  {
   "id": "v39-624",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "receta",
    "definition": "Instrucciones para preparar una comida.",
@@ -28522,6 +29142,7 @@
  {
   "id": "v39-625",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "hervir",
    "definition": "Calentar un líquido hasta que hace burbujas.",
@@ -28568,6 +29189,7 @@
  {
   "id": "v39-626",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "hornear",
    "definition": "Cocinar algo dentro del horno.",
@@ -28614,6 +29236,7 @@
  {
   "id": "v39-627",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "cubierto",
    "definition": "Tapado por algo.",
@@ -28660,6 +29283,7 @@
  {
   "id": "v39-628",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "soleado",
    "definition": "Con mucho sol.",
@@ -28706,6 +29330,7 @@
  {
   "id": "v39-629",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "ventoso",
    "definition": "Con mucho viento.",
@@ -28752,6 +29377,7 @@
  {
   "id": "v39-630",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "dolor",
    "definition": "Sensación física o emocional que hace sufrir.",
@@ -28798,6 +29424,7 @@
  {
   "id": "v39-631",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "curar",
    "definition": "Hacer que alguien o algo recupere la salud.",
@@ -28844,6 +29471,7 @@
  {
   "id": "v39-632",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "pastilla",
    "definition": "Medicamento pequeño y sólido que se traga.",
@@ -28890,6 +29518,7 @@
  {
   "id": "v39-633",
   "difficulty": 2,
+  "pos": "verb",
   "es": {
    "word": "ducharse",
    "definition": "Lavarse el cuerpo bajo el agua que cae.",
@@ -28936,6 +29565,7 @@
  {
   "id": "v39-634",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "desayuno",
    "definition": "Primera comida del día.",
@@ -28982,6 +29612,7 @@
  {
   "id": "v39-635",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "hambre",
    "definition": "Ganas o necesidad de comer.",
@@ -29028,6 +29659,7 @@
  {
   "id": "v39-636",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "cansancio",
    "definition": "Falta de fuerzas después de un esfuerzo.",
@@ -29074,6 +29706,7 @@
  {
   "id": "v39-637",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "vergüenza",
    "definition": "Sentimiento de incomodidad por algo que hicimos o nos pasó.",
@@ -29120,6 +29753,7 @@
  {
   "id": "v39-638",
   "difficulty": 2,
+  "pos": "noun",
   "es": {
    "word": "enojo",
    "definition": "Sentimiento de molestia fuerte contra algo o alguien.",
@@ -29166,6 +29800,7 @@
  {
   "id": "v39-639",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "aburrido",
    "definition": "Que no tiene interés o no divierte.",
@@ -29212,6 +29847,7 @@
  {
   "id": "v39-640",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "olvidadizo",
    "definition": "Que se olvida de las cosas con facilidad.",
@@ -29258,6 +29894,7 @@
  {
   "id": "v39-641",
   "difficulty": 2,
+  "pos": "adj",
   "es": {
    "word": "sano",
    "definition": "Que tiene buena salud o es bueno para ella.",
@@ -29304,6 +29941,7 @@
  {
   "id": "v39-642",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "aprovechar",
    "definition": "Usar algo de la mejor manera posible.",
@@ -29350,6 +29988,7 @@
  {
   "id": "v39-643",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "intentar",
    "definition": "Hacer el esfuerzo de conseguir algo.",
@@ -29396,6 +30035,7 @@
  {
   "id": "v39-644",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "aconsejar",
    "definition": "Decirle a alguien lo que conviene hacer.",
@@ -29442,6 +30082,7 @@
  {
   "id": "v39-645",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "quejarse",
    "definition": "Expresar que algo no gusta o molesta.",
@@ -29488,6 +30129,7 @@
  {
   "id": "v39-646",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "darse cuenta",
    "definition": "Notar o comprender algo de repente.",
@@ -29534,6 +30176,7 @@
  {
   "id": "v39-647",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "extrañar",
    "definition": "Sentir la falta de alguien o algo.",
@@ -29580,6 +30223,7 @@
  {
   "id": "v39-648",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "soportar",
    "definition": "Aguantar algo difícil o molesto.",
@@ -29626,6 +30270,7 @@
  {
   "id": "v39-649",
   "difficulty": 3,
+  "pos": "verb",
   "es": {
    "word": "desarrollar",
    "definition": "Hacer crecer o avanzar algo poco a poco.",
@@ -29672,6 +30317,7 @@
  {
   "id": "v39-650",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "cumpleaños",
    "definition": "Día en que se celebra que alguien nació.",
@@ -29718,6 +30364,7 @@
  {
   "id": "v39-651",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "sobremesa",
    "definition": "Charla que sigue a la comida, todavía en la mesa.",
@@ -29764,6 +30411,7 @@
  {
   "id": "v39-652",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "ahorro",
    "definition": "Dinero que se guarda para usar más adelante.",
@@ -29810,6 +30458,7 @@
  {
   "id": "v39-653",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "desempleo",
    "definition": "Situación de no tener trabajo.",
@@ -29856,6 +30505,7 @@
  {
   "id": "v39-654",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "vivienda",
    "definition": "Lugar donde vive una persona.",
@@ -29902,6 +30552,7 @@
  {
   "id": "v39-655",
   "difficulty": 3,
+  "pos": "noun",
   "es": {
    "word": "trámite",
    "definition": "Paso que hay que hacer en una oficina para resolver algo.",
@@ -29948,6 +30599,7 @@
  {
   "id": "v39-656",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "imprescindible",
    "definition": "Tan necesario que no se puede dejar de lado.",
@@ -29994,6 +30646,7 @@
  {
   "id": "v39-657",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "agradable",
    "definition": "Que da gusto o resulta placentero.",
@@ -30040,6 +30693,7 @@
  {
   "id": "v39-658",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "desordenado",
    "definition": "Que no tiene las cosas en su lugar.",
@@ -30086,6 +30740,7 @@
  {
   "id": "v39-659",
   "difficulty": 3,
+  "pos": "adj",
   "es": {
    "word": "despistado",
    "definition": "Que no presta atención a lo que pasa a su alrededor.",
@@ -30132,6 +30787,7 @@
  {
   "id": "v39-660",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "cerrar",
    "definition": "Hacer que algo deje de estar abierto.",
@@ -30178,6 +30834,7 @@
  {
   "id": "v39-661",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "vender",
    "definition": "Dar algo a cambio de dinero.",
@@ -30224,6 +30881,7 @@
  {
   "id": "v39-662",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "perder",
    "definition": "Dejar de tener algo o no encontrarlo.",
@@ -30270,6 +30928,7 @@
  {
   "id": "v39-663",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "bajar",
    "definition": "Ir o llevar algo hacia un lugar más bajo.",
@@ -30316,6 +30975,7 @@
  {
   "id": "v39-664",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "salir",
    "definition": "Ir de adentro hacia afuera.",
@@ -30362,6 +31022,7 @@
  {
   "id": "v39-665",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "olvidar",
    "definition": "Dejar de tener algo en la memoria.",
@@ -30408,6 +31069,7 @@
  {
   "id": "v39-666",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "llorar",
    "definition": "Echar lágrimas por tristeza o emoción.",
@@ -30454,6 +31116,7 @@
  {
   "id": "v39-667",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "trabajar",
    "definition": "Hacer una actividad, en general a cambio de un sueldo.",
@@ -30500,6 +31163,7 @@
  {
   "id": "v39-668",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "caminar",
    "definition": "Ir de un lugar a otro a pie.",
@@ -30546,6 +31210,7 @@
  {
   "id": "v39-669",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "enseñar",
    "definition": "Ayudar a alguien a aprender algo.",
@@ -30592,6 +31257,7 @@
  {
   "id": "v39-670",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "nacer",
    "definition": "Empezar a vivir, salir al mundo.",
@@ -30638,6 +31304,7 @@
  {
   "id": "v39-671",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "tirar",
    "definition": "Deshacerse de algo que ya no sirve.",
@@ -30684,6 +31351,7 @@
  {
   "id": "v39-672",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "lento",
    "definition": "Que se mueve o actúa con poca velocidad.",
@@ -30730,6 +31398,7 @@
  {
   "id": "v39-673",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "caro",
    "definition": "Que cuesta mucha plata.",
@@ -30776,6 +31445,7 @@
  {
   "id": "v39-674",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "vacío",
    "definition": "Que no tiene nada adentro.",
@@ -30822,6 +31492,7 @@
  {
   "id": "v39-675",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "viejo",
    "definition": "Que tiene muchos años.",
@@ -30868,6 +31539,7 @@
  {
   "id": "v39-676",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "feliz",
    "definition": "Que siente alegría y satisfacción.",
@@ -30914,6 +31586,7 @@
  {
   "id": "v39-677",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "frío",
    "definition": "Que tiene baja temperatura.",
@@ -30960,6 +31633,7 @@
  {
   "id": "v39-678",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "limpiar",
    "definition": "Sacar la suciedad de algo.",
@@ -31006,6 +31680,7 @@
  {
   "id": "v39-679",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "sucio",
    "definition": "Que tiene manchas o polvo.",
@@ -31052,6 +31727,7 @@
  {
   "id": "v39-680",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "bajo",
    "definition": "De poca altura.",
@@ -31098,6 +31774,7 @@
  {
   "id": "v39-681",
   "difficulty": 1,
+  "pos": "adv",
   "es": {
    "word": "lejos",
    "definition": "A mucha distancia.",
@@ -31144,6 +31821,7 @@
  {
   "id": "v39-682",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "día",
    "definition": "Tiempo en que hay luz del sol.",
@@ -31190,6 +31868,7 @@
  {
   "id": "v39-683",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "verano",
    "definition": "Estación más calurosa del año.",
@@ -31236,6 +31915,7 @@
  {
   "id": "v39-684",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "fin",
    "definition": "Momento en que algo termina.",
@@ -31282,6 +31962,7 @@
  {
   "id": "v39-685",
   "difficulty": 1,
+  "pos": "adv",
   "es": {
    "word": "mucho",
    "definition": "En gran cantidad.",
@@ -31328,6 +32009,7 @@
  {
   "id": "v39-686",
   "difficulty": 1,
+  "pos": "adv",
   "es": {
    "word": "siempre",
    "definition": "En todo momento, cada vez.",
@@ -31374,6 +32056,7 @@
  {
   "id": "v39-687",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "vivo",
    "definition": "Que tiene vida.",
@@ -31420,6 +32103,7 @@
  {
   "id": "v39-688",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "cocinar",
    "definition": "Preparar la comida con calor.",
@@ -31466,6 +32150,7 @@
  {
   "id": "v39-689",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "guardar",
    "definition": "Poner algo en un lugar para conservarlo.",
@@ -31512,6 +32197,7 @@
  {
   "id": "v39-690",
   "difficulty": 1,
+  "pos": "verb",
   "es": {
    "word": "llevar",
    "definition": "Mover algo de un lugar a otro con uno.",
@@ -31558,6 +32244,7 @@
  {
   "id": "v39-691",
   "difficulty": 1,
+  "pos": "adj",
   "es": {
    "word": "pequeño",
    "definition": "De poco tamaño.",
@@ -31604,6 +32291,7 @@
  {
   "id": "v39-692",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "ciudad",
    "definition": "Lugar grande donde vive mucha gente.",
@@ -31650,6 +32338,7 @@
  {
   "id": "v39-693",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "amanecer",
    "definition": "Momento en que sale el sol.",
@@ -31696,6 +32385,7 @@
  {
   "id": "v39-694",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "tristeza",
    "definition": "Sentimiento de dolor o falta de alegría.",
@@ -31742,6 +32432,7 @@
  {
   "id": "v39-695",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "enfermedad",
    "definition": "Alteración de la salud.",
@@ -31788,6 +32479,7 @@
  {
   "id": "v39-696",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "ruido",
    "definition": "Sonido molesto o fuerte.",
@@ -31834,6 +32526,7 @@
  {
   "id": "v39-697",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "ganas",
    "definition": "Deseo de hacer algo.",
@@ -31880,6 +32573,7 @@
  {
   "id": "v39-698",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "guerra",
    "definition": "Lucha armada entre países o grupos.",
@@ -31926,6 +32620,7 @@
  {
   "id": "v39-699",
   "difficulty": 1,
+  "pos": "noun",
   "es": {
    "word": "mentira",
    "definition": "Algo que se dice sabiendo que no es cierto.",

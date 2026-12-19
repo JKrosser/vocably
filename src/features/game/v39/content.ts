@@ -4,9 +4,14 @@ import rawVocabulary from '../content/vocabulary-v39.json' with { type: 'json' }
 import type { LanguageId, RegionalVariantId, VocabularyGameMode } from '../../languages/types.ts'
 
 export type V39LanguageKey = 'es' | 'en' | 'de' | 'it' | 'pt' | 'fr'
+/** Clase de palabra: sirve para que las opciones equivocadas sean del mismo tipo que la correcta. */
+export type V39PartOfSpeech = 'noun' | 'verb' | 'adj' | 'adv'
 export type V39Lexeme = Readonly<{
   id: string
   difficulty: 1 | 2 | 3 | 4 | 5
+  pos: V39PartOfSpeech
+  /** Solo en el vocabulario básico: el tema de «Temas» del que sale (frutas, ropa…). */
+  topic?: string
 } & Record<V39LanguageKey, Readonly<{ word: string; definition: string; example: string; synonym: string; antonym: string }>>>
 
 export const vocabularyV39 = rawVocabulary as readonly V39Lexeme[]
@@ -61,7 +66,7 @@ export function basicLexemes(base: LanguageId = getBaseLanguage() ?? 'es-AR'): r
     const key = entries.es.word.toLocaleLowerCase()  // con artículo: «la banana» y «el banana» no se confunden
     if (seen.has(key)) continue
     seen.add(key)
-    list.push({ id: BASIC_PREFIX + word.id, difficulty: word.level as 1 | 2 | 3, ...entries } as V39Lexeme)
+    list.push({ id: BASIC_PREFIX + word.id, difficulty: word.level as 1 | 2 | 3, pos: 'noun', topic: topic.id, ...entries } as V39Lexeme)
   }
   basicCache.set(base, list)
   return list

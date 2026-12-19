@@ -81,3 +81,30 @@ test('memory feedback lists the pairs on the board, not an unrelated definition'
   for (const pair of question.pairs) assert.ok(question.explanation.includes(pair.word))
   assert.match(question.prompt, /traduzione/)
 })
+
+test('«Significado»: las opciones equivocadas son de la misma clase de palabra y hay una sola correcta', async () => {
+  const { buildV39Question } = await import('../../src/features/game/v39/questions.ts')
+  const { vocabularyV39, basicLexemes } = await import('../../src/features/game/v39/content.ts')
+  const byDefinition = new Map(vocabularyV39.map((item) => [item.es.definition, item]))
+  const norm = (value) => value.trim().normalize('NFC').toLocaleLowerCase()
+  for (const item of vocabularyV39.filter((word) => word.pos !== 'adv')) {
+    for (let seed = 0; seed < 3; seed++) {
+      let state = seed + 1
+      const random = () => (state = (state * 16807) % 2147483647) / 2147483647
+      const question = buildV39Question(item, 'meaning', 'es-AR', random)
+      assert.equal(question.options.length, 4)
+      assert.equal(question.options.filter((option) => option.text === item.es.definition).length, 1, item.es.word)
+      for (const option of question.options) {
+        const other = byDefinition.get(option.text)
+        assert.ok(other, option.text)
+        assert.equal(other.pos, item.pos, item.es.word + ' → ' + other.es.word)
+        if (other.id !== item.id) assert.notEqual(norm(other.es.word), norm(item.es.synonym), 'el sinónimo también sería correcto')
+      }
+    }
+  }
+  // Vocabulario básico: las otras opciones salen del mismo tema (fruta con fruta).
+  const apple = basicLexemes('es-AR').find((word) => word.es.word === 'la manzana')
+  const fruits = new Set(basicLexemes('es-AR').filter((word) => word.topic === apple.topic).map((word) => word.de.definition))
+  const meaning = buildV39Question(apple, 'meaning', 'de')
+  assert.ok(meaning.options.every((option) => fruits.has(option.text)), 'otras frutas')
+})
