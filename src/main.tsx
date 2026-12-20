@@ -5,21 +5,28 @@ import App from './App.tsx'
 import { startUiTranslation } from './i18n/dom.ts'
 import { startUiSounds } from './lib/sound.ts'
 import { installNativeSpeech } from './lib/nativeSpeech.ts'
+import { readMiniLink } from './features/mini/miniLink.ts'
+import { MiniWindow } from './features/mini/MiniWindow.tsx'
 
 installNativeSpeech()
 
 startUiTranslation()
 startUiSounds()
 
+// El widget de Android abre …/#mini=traducir en una ventanita: ahí va solo el dictado, sin la app entera.
+const mini = readMiniLink(location.hash)
+
 // App instalable (pantalla completa desde el ícono). Solo en la web publicada: no dentro de Claude, del APK ni en desarrollo.
 const inFrame = (() => { try { return window.self !== window.top } catch { return true } })()
+// La ventanita del widget comparte el almacenamiento con la app del APK: tampoco registra el service worker.
+const inMiniWindow = mini !== null || 'VocablyMini' in window
 const inApk = Boolean((window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.())
-if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol === 'https:' && !inFrame && !inApk) {
+if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol === 'https:' && !inFrame && !inApk && !inMiniWindow) {
   window.addEventListener('load', () => { void navigator.serviceWorker.register('./sw.js').catch(() => undefined) })
 }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {mini ? <MiniWindow request={mini} /> : <App />}
   </StrictMode>,
 )

@@ -1,0 +1,27 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readMiniLink, silenceWatcher } from '../src/features/mini/miniLink.ts'
+
+test('lee los links de la ventanita del widget', () => {
+  assert.deepEqual(readMiniLink('#mini=traducir'), { kind: 'traducir', tone: 'chat' })
+  assert.deepEqual(readMiniLink('#mini=traducir&a=de&tono=formal'), { kind: 'traducir', tone: 'formal', language: 'de' })
+  assert.deepEqual(readMiniLink('#mini=traducir&a=pt&texto=%C2%BFVamos%3F'), { kind: 'traducir', tone: 'chat', language: 'pt-BR', text: '¿Vamos?' })
+  assert.deepEqual(readMiniLink('#mini=corregir&de=it'), { kind: 'corregir', tone: 'chat', language: 'it' })
+})
+test('ignora lo que no entiende y rechaza lo que no es de la ventanita', () => {
+  assert.deepEqual(readMiniLink('#mini=traducir&a=xx&tono=raro&otro=1'), { kind: 'traducir', tone: 'chat' })
+  for (const hash of ['', '#mini=', '#mini=otra', '#traducir=hola', '#mini=traducir&texto=%E0%A4%A']) assert.equal(readMiniLink(hash), null, hash)
+})
+test('corta el dictado después de hablar y quedarse callado', () => {
+  const stop = silenceWatcher()
+  assert.equal(stop(0, 0), false)
+  assert.equal(stop(0.5, 500), false)
+  assert.equal(stop(0.02, 1500), false)
+  assert.equal(stop(0.02, 2200), true)
+})
+test('si nunca se escucha nada, corta a los 12 segundos', () => {
+  const stop = silenceWatcher()
+  assert.equal(stop(0, 0), false)
+  assert.equal(stop(0.01, 11000), false)
+  assert.equal(stop(0.01, 12000), true)
+})

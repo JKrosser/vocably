@@ -9,4 +9,23 @@
     <string name="widget_description">La palabra del día en español y 5 idiomas. Cada parlante la pronuncia.</string>
     <string name="process_translate">Traducir con Vocably</string>
     <string name="process_correct">Corregir con Vocably</string>
+    <string name="widget_word_label">Vocably: palabra del día</string>
+    <string name="tw_label">Vocably: traductor y corrector</string>
+    <string name="tw_description">Dictá y traducí con cuatro tonos, o corregí lo que decís, sin abrir la app.</string>
+    <string name="tw_translate">Traducir</string>
+    <string name="tw_correct">Corregir</string>
+    <string name="tw_speak">Escuchar la traducción</string>
+    <string name="tw_mic_translate">Dictar para traducir</string>
+    <string name="tw_mic_correct">Dictar para corregir</string>
+    <string name="tw_last_correction">Última corrección</string>
+    <string name="tw_copy">Copiar corregido</string>
+    <string name="tw_write">Escribir</string>
+    <string name="tw_empty_source">Tocá el micrófono y hablá</string>
+    <string name="tw_empty_result">Tu traducción aparece acá</string>
+    <string name="tw_empty_correction">Tocá el micrófono y decí una frase en el idioma que estudiás</string>
+    <string name="tw_nothing_to_copy">Todavía no hay nada corregido</string>
+    <string name="tw_copied">Texto corregido copiado</string>
+    <string name="dictation_title">Dictado de Vocably</string>
+    <string name="dictation_opening">Abriendo el micrófono…</string>
+    <string name="dictation_offline">No hay conexión a internet. El dictado la necesita para traducir y corregir.</string>
 </resources>

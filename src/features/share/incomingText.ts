@@ -16,6 +16,12 @@ export function readIncoming(hash: string): Incoming | null {
   return { kind: match[1] as IncomingKind, text: text.slice(0, MAX) }
 }
 
+/** «#traducir=» o «#corregir=» sin texto: abrir esa pantalla vacía (el botón «Escribir» del widget). */
+export function readEmptyIncoming(hash: string): IncomingKind | null {
+  const match = /^#(traducir|corregir)=\s*$/.exec(hash)
+  return match ? match[1] as IncomingKind : null
+}
+
 let pending: Incoming | null = null
 
 /** Guarda el texto para que lo tome el traductor o el corrector al abrirse. */
