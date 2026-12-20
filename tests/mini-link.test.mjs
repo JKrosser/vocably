@@ -8,6 +8,10 @@ test('lee los links de la ventanita del widget', () => {
   assert.deepEqual(readMiniLink('#mini=traducir&a=pt&texto=%C2%BFVamos%3F'), { kind: 'traducir', tone: 'chat', language: 'pt-BR', text: '¿Vamos?' })
   assert.deepEqual(readMiniLink('#mini=corregir&de=it'), { kind: 'corregir', tone: 'chat', language: 'it' })
 })
+test('sin pantalla solo si hay un texto para traducir', () => {
+  assert.deepEqual(readMiniLink('#mini=traducir&a=de&texto=Hola&fondo=1'), { kind: 'traducir', tone: 'chat', language: 'de', text: 'Hola', background: true })
+  assert.deepEqual(readMiniLink('#mini=traducir&a=de&fondo=1'), { kind: 'traducir', tone: 'chat', language: 'de' })
+})
 test('ignora lo que no entiende y rechaza lo que no es de la ventanita', () => {
   assert.deepEqual(readMiniLink('#mini=traducir&a=xx&tono=raro&otro=1'), { kind: 'traducir', tone: 'chat' })
   for (const hash of ['', '#mini=', '#mini=otra', '#traducir=hola', '#mini=traducir&texto=%E0%A4%A']) assert.equal(readMiniLink(hash), null, hash)

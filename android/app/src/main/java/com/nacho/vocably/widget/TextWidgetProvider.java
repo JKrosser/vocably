@@ -36,6 +36,8 @@ public class TextWidgetProvider extends AppWidgetProvider {
     static final String ACTION_LANG = "com.nacho.vocably.textwidget.LANG";
     static final String ACTION_SPEAK = "com.nacho.vocably.textwidget.SPEAK";
     static final String ACTION_COPY = "com.nacho.vocably.textwidget.COPY";
+    static final String ACTION_LANG_FETCH = "com.nacho.vocably.textwidget.LANG_FETCH";
+    static final String ACTION_CX_LANG = "com.nacho.vocably.textwidget.CX_LANG";
     static final String EXTRA_VALUE = "value";
 
     private static final int[] TONE_VIEWS = {R.id.tw_tone0, R.id.tw_tone1, R.id.tw_tone2, R.id.tw_tone3};
@@ -104,6 +106,26 @@ public class TextWidgetProvider extends AppWidgetProvider {
             refreshAll(context);
             return;
         }
+        if (ACTION_LANG_FETCH.equals(action)) {
+            // La frase todavía no está traducida a ese idioma: se traduce en segundo plano y el widget muestra que carga.
+            int index = intent.getIntExtra(EXTRA_VALUE, -1);
+            String source = prefs.getString(TextWidgetStore.KEY_SOURCE, "");
+            if (index < 0 || index >= TextWidgetStore.LANGS.length || source.isEmpty()) return;
+            if (!TextWidgetStore.loadingLang(prefs).isEmpty()) return; // ya hay una en camino
+            String lang = TextWidgetStore.LANGS[index];
+            TextWidgetStore.setLoading(context, lang);
+            refreshAll(context);
+            WidgetTranslator.translate(context, lang, TextWidgetStore.TONES[tone(prefs)], source, goAsync());
+            return;
+        }
+        if (ACTION_CX_LANG.equals(action)) {
+            int index = intent.getIntExtra(EXTRA_VALUE, -1);
+            if (index >= 0 && index < TextWidgetStore.LANGS.length) {
+                prefs.edit().putString(TextWidgetStore.KEY_CX_PICK, TextWidgetStore.LANGS[index]).apply();
+            }
+            refreshAll(context);
+            return;
+        }
         if (ACTION_LANG.equals(action)) {
             int index = intent.getIntExtra(EXTRA_VALUE, 1);
             if (index >= 0 && index < TextWidgetStore.LANGS.length) {
@@ -169,9 +191,8 @@ public class TextWidgetProvider extends AppWidgetProvider {
         v.setTextColor(R.id.tw_tab_cx, page == 1 ? ACCENT : SOFT);
         v.setOnClickPendingIntent(R.id.tw_tab_tr, broadcast(context, ACTION_PAGE, 0));
         v.setOnClickPendingIntent(R.id.tw_tab_cx, broadcast(context, ACTION_PAGE, 1));
-        v.setViewVisibility(R.id.tw_lang, page == 0 ? View.VISIBLE : View.GONE);
-        v.setViewVisibility(R.id.tw_cx_meta, page == 1 ? View.VISIBLE : View.GONE);
-        bindHeader(context, v, prefs);
+        if (page == 0) bindTranslatorLang(context, v, prefs);
+        else bindCorrectorLang(context, v, prefs);
 
         // Quieto, la página va en tw_static. Recién tocada una pestaña, va en el contenedor que anima hacia ese
         // lado: «Corregir» está a la derecha y entra desde la derecha; «Traducir», desde la izquierda.
@@ -198,10 +219,11 @@ public class TextWidgetProvider extends AppWidgetProvider {
         return page == 1 ? correctorPage(context, prefs) : translatorPage(context, prefs);
     }
 
-    /** Chip de idioma (página Traducir) y resumen de la corrección (página Corregir). */
-    private static void bindHeader(Context context, RemoteViews v, SharedPreferences prefs) {
+    /** Chip de idioma en la página Traducir: a qué idioma se traduce. */
+    private static void bindTranslatorLang(Context context, RemoteViews v, SharedPreferences prefs) {
         int tone = tone(prefs);
-        String lang = currentLang(prefs);
+        String loading = TextWidgetStore.loadingLang(prefs);
+        String lang = loading.isEmpty() ? currentLang(prefs) : loading;
         String source = prefs.getString(TextWidgetStore.KEY_SOURCE, "");
         String sourceLang = prefs.getString(TextWidgetStore.KEY_SOURCE_LANG, "es");
         int langIndex = TextWidgetStore.langIndex(lang);
@@ -209,20 +231,32 @@ public class TextWidgetProvider extends AppWidgetProvider {
         String next = nextLang(lang.isEmpty() ? "es" : lang, sourceLang);
         v.setContentDescription(R.id.tw_lang, (langIndex >= 0 ? "Traducir al " + LANG_NAMES[langIndex].toLowerCase() : "Traducir al idioma que estudiás") + ". Tocá para cambiar de idioma");
         // Si la frase ya está traducida al idioma que sigue (o todavía no hay frase), cambia al instante;
-        // si no, la ventanita la traduce y vuelve.
+        // si no, se traduce en segundo plano y el widget muestra que está cargando.
         boolean nextReady = source.isEmpty() || TextWidgetStore.translation(prefs, next, TextWidgetStore.TONES[tone]) != null;
-        v.setOnClickPendingIntent(R.id.tw_lang, nextReady
-                ? broadcast(context, ACTION_LANG, TextWidgetStore.langIndex(next))
-                : dictation(context, 30, "traducir", next, TextWidgetStore.TONES[tone], source));
+        v.setOnClickPendingIntent(R.id.tw_lang, broadcast(context, nextReady ? ACTION_LANG : ACTION_LANG_FETCH, TextWidgetStore.langIndex(next)));
+    }
 
-        if (prefs.getString(TextWidgetStore.KEY_CX_CORRECTED, "").isEmpty()) {
-            v.setTextViewText(R.id.tw_cx_meta, "");
-        } else {
-            int changes = prefs.getInt(TextWidgetStore.KEY_CX_CHANGES, 0);
-            int cxLang = TextWidgetStore.langIndex(prefs.getString(TextWidgetStore.KEY_CX_LANG, ""));
-            String count = changes == 0 ? "Sin errores" : changes == 1 ? "1 corrección" : changes + " correcciones";
-            v.setTextViewText(R.id.tw_cx_meta, cxLang >= 0 ? count + " · " + LANG_NAMES[cxLang] : count);
-        }
+    /** Idioma en el que se dicta y corrige: el elegido en el chip, o el de la última corrección. "" = el que estudiás. */
+    private static String correctorLang(SharedPreferences prefs) {
+        String pick = prefs.getString(TextWidgetStore.KEY_CX_PICK, "");
+        return java.util.Arrays.asList(TextWidgetStore.REVIEW_LANGS).contains(pick) ? pick : "";
+    }
+
+    static String nextReviewLang(String current) {
+        int at = java.util.Arrays.asList(TextWidgetStore.REVIEW_LANGS).indexOf(current);
+        return TextWidgetStore.REVIEW_LANGS[(at + 1) % TextWidgetStore.REVIEW_LANGS.length];
+    }
+
+    /** Chip de idioma en la página Corregir: en qué idioma vas a hablar. */
+    private static void bindCorrectorLang(Context context, RemoteViews v, SharedPreferences prefs) {
+        String pick = correctorLang(prefs);
+        // Sin elegir todavía, se muestra el de la última corrección (el que estudiás en la app).
+        String shown = pick.isEmpty() ? prefs.getString(TextWidgetStore.KEY_CX_LANG, "") : pick;
+        int index = TextWidgetStore.langIndex(shown);
+        v.setTextViewText(R.id.tw_lang, (index >= 0 ? shown.toUpperCase() : "Idioma") + " ›");
+        v.setContentDescription(R.id.tw_lang, (index >= 0 ? "Corregir en " + LANG_NAMES[index].toLowerCase() : "Corregir en el idioma que estudiás") + ". Tocá para cambiar de idioma");
+        String next = index >= 0 ? nextReviewLang(shown) : TextWidgetStore.REVIEW_LANGS[0];
+        v.setOnClickPendingIntent(R.id.tw_lang, broadcast(context, ACTION_CX_LANG, TextWidgetStore.langIndex(next)));
     }
 
     private static RemoteViews translatorPage(Context context, SharedPreferences prefs) {
@@ -230,10 +264,14 @@ public class TextWidgetProvider extends AppWidgetProvider {
         String lang = currentLang(prefs);
         String source = prefs.getString(TextWidgetStore.KEY_SOURCE, "");
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_text_tr);
+        boolean loading = !TextWidgetStore.loadingLang(prefs).isEmpty();
         String result = source.isEmpty() || lang.isEmpty() ? null : TextWidgetStore.translation(prefs, lang, TextWidgetStore.TONES[tone]);
         v.setTextViewText(R.id.tw_tr_source, source.isEmpty() ? context.getString(R.string.tw_empty_source) : "«" + source + "»");
-        v.setTextViewText(R.id.tw_tr_result, result != null ? result : context.getString(R.string.tw_empty_result));
-        v.setTextColor(R.id.tw_tr_result, result != null ? INK : SOFT);
+        // Mientras se traduce a otro idioma queda la traducción anterior, atenuada, con el indicador de carga al lado.
+        v.setTextViewText(R.id.tw_tr_result, result != null ? result : context.getString(loading ? R.string.tw_loading : R.string.tw_empty_result));
+        v.setTextColor(R.id.tw_tr_result, result != null && !loading ? INK : SOFT);
+        v.setViewVisibility(R.id.tw_tr_loading, loading ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.tw_tr_speak, loading ? View.GONE : View.VISIBLE);
         for (int k = 0; k < TONE_VIEWS.length; k++) {
             boolean on = k == tone;
             v.setInt(TONE_VIEWS[k], "setBackgroundResource", on ? R.drawable.widget_text_chip_on : R.drawable.widget_text_chip);
@@ -256,10 +294,14 @@ public class TextWidgetProvider extends AppWidgetProvider {
         } else {
             v.setTextViewText(R.id.tw_cx_text, WordDiff.render(original, corrected));
             v.setTextColor(R.id.tw_cx_text, INK);
+            int changes = prefs.getInt(TextWidgetStore.KEY_CX_CHANGES, 0);
+            int cxLang = TextWidgetStore.langIndex(prefs.getString(TextWidgetStore.KEY_CX_LANG, ""));
+            String count = changes == 0 ? "Sin errores" : changes == 1 ? "1 corrección" : changes + " correcciones";
+            v.setTextViewText(R.id.tw_cx_label, cxLang >= 0 ? count + " · " + LANG_NAMES[cxLang] : count);
         }
         v.setOnClickPendingIntent(R.id.tw_cx_copy, broadcast(context, ACTION_COPY, 0));
         v.setOnClickPendingIntent(R.id.tw_cx_write, openApp(context, 41, "corregir", ""));
-        v.setOnClickPendingIntent(R.id.tw_cx_mic, dictation(context, 32, "corregir", "", "", null));
+        v.setOnClickPendingIntent(R.id.tw_cx_mic, dictation(context, 32, "corregir", correctorLang(prefs), "", null));
         v.setOnClickPendingIntent(R.id.tw_cx_body, openApp(context, 42, "corregir", original));
         return v;
     }

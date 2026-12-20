@@ -23,8 +23,8 @@ const placeholders: Partial<Record<LanguageId, string>> = {
   it: 'Per esempio: io parla italiano perche vivo in calabria da un anno e mi piace molto le persone…',
   de: 'Zum Beispiel: ich wohne seid zwei jahren in Berlin weil ich arbeite dort. Gestern habe ich nach Hamburg gefahren…',
 }
-// La revisión con Claude es a pedido: gasta una consulta por texto. Queda automática solo si la persona la activa.
-const readAuto = () => { try { return localStorage.getItem(AUTO_KEY) === 'on' } catch { return false } }
+// La revisión con Claude viene activada: el corrector de reglas todavía es básico. Se apaga solo si la persona lo elige.
+const readAuto = () => { try { return localStorage.getItem(AUTO_KEY) !== 'off' } catch { return true } }
 
 /** Arma el texto final aplicando solo los cambios aceptados. */
 function compose(text: string, items: readonly Item[], accepted: ReadonlySet<number>): string {
@@ -180,7 +180,7 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
 
   const claudeLine = !deepSupported ? null
     : claudeReady === null ? 'Conectando con Claude…'
-      : claudeReady ? (autoClaude ? 'Claude revisa además casos, orden, tiempos y naturalidad.' : 'Revisar siempre con Claude (gasta una consulta por texto).')
+      : claudeReady ? (autoClaude ? 'Claude revisa además casos, orden, tiempos y naturalidad.' : 'Revisar siempre con Claude (apagado: solo se usan las reglas).')
         : 'Fuera de Claude solo se usan las reglas automáticas.'
 
   return <div className="content-view corrector-view">

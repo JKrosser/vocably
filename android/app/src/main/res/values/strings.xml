@@ -28,4 +28,6 @@
     <string name="dictation_title">Dictado de Vocably</string>
     <string name="dictation_opening">Abriendo el micrófono…</string>
     <string name="dictation_offline">No hay conexión a internet. El dictado la necesita para traducir y corregir.</string>
+    <string name="tw_loading">Traduciendo…</string>
+    <string name="tw_translate_failed">No se pudo traducir. Revisá la conexión y probá de nuevo.</string>
 </resources>

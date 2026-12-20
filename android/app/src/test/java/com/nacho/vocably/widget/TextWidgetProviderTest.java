@@ -186,7 +186,9 @@ public class TextWidgetProviderTest {
         assertTrue(TextWidgetStore.save(context, CORRECTION));
         View root = armar();
         assertEquals(1, pagina(root));
-        assertEquals("2 correcciones · Alemán", texto(root, R.id.tw_cx_meta));
+        assertEquals("2 correcciones · Alemán", texto(root, R.id.tw_cx_label));
+        // Sin elegir idioma todavía, el chip muestra el de la última corrección.
+        assertEquals("DE ›", texto(root, R.id.tw_lang));
         CharSequence shown = ((TextView) root.findViewById(R.id.tw_cx_text)).getText();
         assertEquals("Ich habe bin gestern nach Hause gegangt. gegangen.", shown.toString());
         Spanned spans = (Spanned) shown;
@@ -196,6 +198,47 @@ public class TextWidgetProviderTest {
 
         tocar(TextWidgetProvider.ACTION_PAGE, 0);
         assertEquals(0, pagina(armar()));
+    }
+
+    @Test
+    public void elChipDelCorrectorVaPasandoPorLosIdiomas() {
+        TextWidgetStore.prefs(context).edit().putInt(TextWidgetStore.KEY_PAGE, 1).commit();
+        assertEquals("Idioma ›", texto(armar(), R.id.tw_lang));
+        tocar(TextWidgetProvider.ACTION_CX_LANG, TextWidgetStore.langIndex("it"));
+        assertEquals("IT ›", texto(armar(), R.id.tw_lang));
+        assertEquals("en", TextWidgetProvider.nextReviewLang("it"));
+        assertEquals("it", TextWidgetProvider.nextReviewLang("fr"));
+        tocar(TextWidgetProvider.ACTION_CX_LANG, TextWidgetStore.langIndex("de"));
+        assertEquals("DE ›", texto(armar(), R.id.tw_lang));
+        // En la página Traducir el chip sigue siendo el del traductor.
+        tocar(TextWidgetProvider.ACTION_PAGE, 0);
+        assertEquals("EN ›", texto(armar(), R.id.tw_lang));
+    }
+
+    @Test
+    public void mientrasTraduceAOtroIdiomaElWidgetMuestraQueCarga() {
+        TextWidgetStore.save(context, TRANSLATION);
+        View root = armar();
+        assertEquals(View.GONE, root.findViewById(R.id.tw_tr_loading).getVisibility());
+        assertEquals(View.VISIBLE, root.findViewById(R.id.tw_tr_speak).getVisibility());
+
+        TextWidgetStore.setLoading(context, "de");
+        root = armar();
+        assertEquals(View.VISIBLE, root.findViewById(R.id.tw_tr_loading).getVisibility());
+        assertEquals(View.GONE, root.findViewById(R.id.tw_tr_speak).getVisibility());
+        assertEquals("DE ›", texto(root, R.id.tw_lang));
+        assertEquals("Want to grab a drink?", texto(root, R.id.tw_tr_result));
+
+        // Llega la traducción: deja de cargar y muestra el idioma nuevo.
+        TextWidgetStore.save(context, TRANSLATION.replace("\"lang\":\"en\"", "\"lang\":\"de\"").replace("Want to grab a drink?", "Lust auf einen Drink?"));
+        root = armar();
+        assertEquals(View.GONE, root.findViewById(R.id.tw_tr_loading).getVisibility());
+        assertEquals("Lust auf einen Drink?", texto(root, R.id.tw_tr_result));
+
+        // Una carga que quedó colgada no deja el widget trabado.
+        TextWidgetStore.prefs(context).edit().putString(TextWidgetStore.KEY_LOADING_LANG, "it")
+                .putLong(TextWidgetStore.KEY_LOADING_AT, System.currentTimeMillis() - 2 * TextWidgetStore.LOADING_MAX_MS).commit();
+        assertEquals(View.GONE, armar().findViewById(R.id.tw_tr_loading).getVisibility());
     }
 
     @Test

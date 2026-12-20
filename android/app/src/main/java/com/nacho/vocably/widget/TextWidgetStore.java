@@ -24,6 +24,16 @@ public final class TextWidgetStore {
     static final String KEY_CX_ORIGINAL = "cx_original";
     static final String KEY_CX_CORRECTED = "cx_corrected";
     static final String KEY_CX_CHANGES = "cx_changes";
+    /** Idioma elegido en el chip del corrector ("" = el que estudiás). */
+    static final String KEY_CX_PICK = "cx_pick";
+    /** Idioma al que se está traduciendo en segundo plano, y desde cuándo. */
+    static final String KEY_LOADING_LANG = "loading_lang";
+    static final String KEY_LOADING_AT = "loading_at";
+    /** Pasado este tiempo se da por perdida una traducción en segundo plano. */
+    static final long LOADING_MAX_MS = 40000;
+
+    /** Idiomas que el corrector sabe revisar, en el orden del chip. */
+    static final String[] REVIEW_LANGS = {"it", "en", "de", "pt", "fr"};
 
     /** Tonos, en el orden de los chips. */
     public static final String[] TONES = {"slang", "chat", "neutral", "formal"};
@@ -37,6 +47,21 @@ public final class TextWidgetStore {
     static int langIndex(String tag) {
         for (int i = 0; i < LANGS.length; i++) if (LANGS[i].equals(tag)) return i;
         return -1;
+    }
+
+    /** Idioma al que se está traduciendo ahora mismo en segundo plano, o "". */
+    static String loadingLang(SharedPreferences prefs) {
+        String lang = prefs.getString(KEY_LOADING_LANG, "");
+        long since = System.currentTimeMillis() - prefs.getLong(KEY_LOADING_AT, 0);
+        return !lang.isEmpty() && since >= 0 && since < LOADING_MAX_MS ? lang : "";
+    }
+
+    static void setLoading(Context context, String lang) {
+        prefs(context).edit().putString(KEY_LOADING_LANG, lang).putLong(KEY_LOADING_AT, System.currentTimeMillis()).apply();
+    }
+
+    static void clearLoading(Context context) {
+        prefs(context).edit().remove(KEY_LOADING_LANG).remove(KEY_LOADING_AT).apply();
     }
 
     static JSONObject translations(SharedPreferences prefs) {
@@ -83,6 +108,8 @@ public final class TextWidgetStore {
                         .putString(KEY_SOURCE_LANG, result.optString("sourceLang", "es"))
                         .putString(KEY_LANG, lang)
                         .putString(KEY_TRANSLATIONS, all.toString())
+                        .remove(KEY_LOADING_LANG)
+                        .remove(KEY_LOADING_AT)
                         .putInt(KEY_PAGE, 0);
             } else if ("corregir".equals(kind)) {
                 String original = result.getString("original").trim();

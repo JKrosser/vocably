@@ -44,7 +44,7 @@ public class DictationActivity extends Activity {
     private String url;
 
     /** Arma el link de la página mini (lo lee src/features/mini/miniLink.ts). */
-    static String miniUrl(String kind, String lang, String tone, String text) {
+    public static String miniUrl(String kind, String lang, String tone, String text) {
         StringBuilder link = new StringBuilder(MainActivity.FALLBACK_URL).append("#mini=")
                 .append("corregir".equals(kind) ? "corregir" : "traducir");
         if (lang != null && !lang.isEmpty()) link.append("corregir".equals(kind) ? "&de=" : "&a=").append(Uri.encode(lang));
