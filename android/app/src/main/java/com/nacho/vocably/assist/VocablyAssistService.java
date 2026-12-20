@@ -1,7 +1,11 @@
 package com.nacho.vocably.assist;
 
 import android.accessibilityservice.AccessibilityService;
+import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
+import android.provider.Settings;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.os.Build;
@@ -48,6 +52,59 @@ public class VocablyAssistService extends AccessibilityService {
     private AccessibilityNodeInfo target;
     private String targetText;
     private int targetStart, targetEnd;
+
+    /** Si el botón flotante está activado en Ajustes → Accesibilidad. */
+    public static boolean isEnabled(Context context) {
+        return enabledIn(Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES),
+                new ComponentName(context, VocablyAssistService.class));
+    }
+
+    /** Si el servicio figura en la lista de servicios de accesibilidad activados (separados por «:»). */
+    static boolean enabledIn(String services, ComponentName service) {
+        if (services == null) return false;
+        for (String item : services.split(":")) {
+            if (service.equals(ComponentName.unflattenFromString(item))) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Abre el ajuste donde se activa el botón: si el celu lo permite, directo en la pantalla de «Vocably: botón
+     * flotante»; si no, en la lista de Accesibilidad con ese renglón resaltado.
+     */
+    public static void openSettings(Context context) {
+        String service = new ComponentName(context, VocablyAssistService.class).flattenToString();
+        Intent direct = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
+                .putExtra(Intent.EXTRA_COMPONENT_NAME, service)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            context.startActivity(direct);
+            return;
+        } catch (RuntimeException e) {
+            // Ese atajo no existe en este celu.
+        }
+        Bundle highlight = new Bundle();
+        highlight.putString(":settings:fragment_args_key", service);
+        Intent list = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                .putExtra(":settings:fragment_args_key", service)
+                .putExtra(":settings:show_fragment_args", highlight)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            context.startActivity(list);
+        } catch (RuntimeException e) {
+            // Sin pantalla de accesibilidad: no hay nada que abrir.
+        }
+    }
+
+    /** Abre la ficha de Vocably en Ajustes: ahí está «Permitir ajustes restringidos» (tres puntitos). */
+    public static void openAppSettings(Context context) {
+        try {
+            context.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.getPackageName(), null))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (RuntimeException e) {
+            // Sin esa pantalla.
+        }
+    }
 
     /** Vale la pena ofrecer el botón: hay algo escrito, con letras, y entra en la ventanita. */
     public static boolean worthShowing(CharSequence text) {

@@ -7,6 +7,7 @@ import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
 import com.getcapacitor.BridgeActivity;
+import com.nacho.vocably.assist.VocablyAssistService;
 import com.nacho.vocably.widget.TextWidgetProvider;
 import com.nacho.vocably.widget.TextWidgetStore;
 
@@ -62,6 +63,22 @@ public class MainActivity extends BridgeActivity {
             runOnUiThread(() -> {
                 if (TextWidgetStore.save(getApplicationContext(), json)) TextWidgetProvider.refreshAll(getApplicationContext());
             });
+        }
+
+        /** Botón flotante (src/features/assist/): si está activado, y accesos directos a los ajustes para activarlo. */
+        @JavascriptInterface
+        public boolean assistEnabled() {
+            return VocablyAssistService.isEnabled(getApplicationContext());
+        }
+
+        @JavascriptInterface
+        public void openAssistSettings() {
+            runOnUiThread(() -> VocablyAssistService.openSettings(MainActivity.this));
+        }
+
+        @JavascriptInterface
+        public void openAppSettings() {
+            runOnUiThread(() -> VocablyAssistService.openAppSettings(MainActivity.this));
         }
     }
 }

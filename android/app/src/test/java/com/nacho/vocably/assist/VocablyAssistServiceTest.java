@@ -37,4 +37,14 @@ public class VocablyAssistServiceTest {
     public void sinElBotonActivoNoReemplaza() {
         assertFalse(VocablyAssistService.replace("texto"));
     }
+
+    @Test
+    public void reconoceSiEstaActivadoEnAccesibilidad() {
+        android.content.ComponentName service = new android.content.ComponentName("com.nacho.vocably", "com.nacho.vocably.assist.VocablyAssistService");
+        assertTrue(VocablyAssistService.enabledIn("com.otra/.Servicio:com.nacho.vocably/.assist.VocablyAssistService", service));
+        assertTrue(VocablyAssistService.enabledIn("com.nacho.vocably/com.nacho.vocably.assist.VocablyAssistService", service));
+        assertFalse(VocablyAssistService.enabledIn("com.otra/.Servicio", service));
+        assertFalse(VocablyAssistService.enabledIn(null, service));
+        assertFalse(VocablyAssistService.enabledIn("", service));
+    }
 }
