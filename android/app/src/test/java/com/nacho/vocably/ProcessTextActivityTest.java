@@ -90,11 +90,10 @@ public class ProcessTextActivityTest {
     }
 
     @Test
-    public void elChipDeIdiomaDaLaVueltaPorLaLista() {
-        String[] all = {"it", "en", "de"};
-        assertEquals("en", ProcessTextActivity.nextLanguage("it", all));
-        assertEquals("it", ProcessTextActivity.nextLanguage("de", all));
-        assertEquals("it", ProcessTextActivity.nextLanguage("", all));
+    public void cadaPedidoNuevoRecargaLaPagina() {
+        String url = "https://jkrosser.github.io/vocably/#mini=traducir&a=en&texto=Hola&fondo=1";
+        assertEquals("https://jkrosser.github.io/vocably/?n=3#mini=traducir&a=en&texto=Hola&fondo=1", ProcessTextActivity.fresh(url, 3));
+        assertEquals("https://x.test/", ProcessTextActivity.fresh("https://x.test/", 1));
     }
 
     @Test

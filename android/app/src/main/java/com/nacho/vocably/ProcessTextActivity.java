@@ -10,7 +10,11 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.method.ScrollingMovementMethod;
+import android.graphics.Typeface;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -69,6 +73,10 @@ public class ProcessTextActivity extends Activity {
     private int picked = -1;
     /** Idioma del resultado que se ve (código corto: it, en…). */
     private String shownLang;
+    /** Resultados ya recibidos en esta ventanita, por tarea e idioma («traducir:en»), para no volver a pedirlos. */
+    private final java.util.Map<String, String> results = new java.util.HashMap<>();
+    private final java.util.Map<String, String> toneResults = new java.util.HashMap<>();
+    private int loads;
     private final Runnable failTimeout = this::fail;
     private final Runnable tonesTimeout = this::noTones;
 
@@ -200,7 +208,7 @@ public class ProcessTextActivity extends Activity {
         findViewById(R.id.pt_chip_main).setOnClickListener(view -> pick(-1));
         findViewById(R.id.pt_tab_correct).setOnClickListener(view -> changeKind("corregir"));
         findViewById(R.id.pt_tab_translate).setOnClickListener(view -> changeKind("traducir"));
-        findViewById(R.id.pt_lang).setOnClickListener(view -> changeLanguage());
+        findViewById(R.id.pt_lang).setOnClickListener(view -> toggleLanguages());
         for (int i = 0; i < TONE_CHIPS.length; i++) {
             final int tone = i;
             findViewById(TONE_CHIPS[i]).setOnClickListener(view -> pick(tone));
@@ -260,6 +268,7 @@ public class ProcessTextActivity extends Activity {
         main.removeCallbacks(tonesTimeout);
         boolean correct = "corregir".equals(kind);
         shownLang = outcome.lang;
+        if (!shownLang.isEmpty()) results.put(kind + ":" + shownLang, json);
         header();
         // Debajo de las pestañas: qué encontró el corrector.
         TextView note = findViewById(R.id.pt_title);
@@ -297,6 +306,7 @@ public class ProcessTextActivity extends Activity {
         String[] found = readToneVariants(json, corrected);
         if (found == null) return;
         tones = found;
+        if (shownLang != null && !shownLang.isEmpty()) toneResults.put(kind + ":" + shownLang, json);
         main.removeCallbacks(failTimeout);
         main.removeCallbacks(tonesTimeout);
         findViewById(R.id.pt_tones_loading).setVisibility(View.GONE);
@@ -364,26 +374,46 @@ public class ProcessTextActivity extends Activity {
         tab.setTextColor(on ? 0xFFB8F36B : 0xFFA2A7B1);
     }
 
-    /** El idioma que sigue en la lista (la del traductor o la del corrector), dando la vuelta. */
-    static String nextLanguage(String current, String[] all) {
-        int at = java.util.Arrays.asList(all).indexOf(current);
-        return all[(at + 1) % all.length];
+    /** Toque en el chip de idioma: abre (o cierra) la fila con todos los idiomas para elegir uno directo. */
+    private void toggleLanguages() {
+        LinearLayout row = findViewById(R.id.pt_langs);
+        boolean correct = "corregir".equals(kind);
+        if (row.getVisibility() == View.VISIBLE || (!correct && !"traducir".equals(kind))) {
+            row.setVisibility(View.GONE);
+            return;
+        }
+        row.removeAllViews();
+        for (String lang : correct ? TextWidgetStore.REVIEW_LANGS : TextWidgetStore.LANGS) {
+            boolean on = lang.equals(shownLang);
+            TextView chip = new TextView(this);
+            chip.setText(lang.toUpperCase());
+            chip.setGravity(Gravity.CENTER);
+            chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            chip.setTypeface(chip.getTypeface(), Typeface.BOLD);
+            chip.setBackgroundResource(on ? R.drawable.widget_text_chip_on : R.drawable.widget_text_chip);
+            chip.setTextColor(on ? 0xFF14170F : 0xFFC9CCD2);
+            chip.setOnClickListener(view -> changeLanguage(lang));
+            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1);
+            if (row.getChildCount() > 0) size.leftMargin = Math.round(4 * getResources().getDisplayMetrics().density);
+            row.addView(chip, size);
+        }
+        row.setVisibility(View.VISIBLE);
     }
 
-    /** Toque en el chip de idioma: pasa al siguiente, lo recuerda y vuelve a pedir el resultado. */
-    private void changeLanguage() {
-        if (!done) return;
+    /** Se eligió un idioma de la fila: lo recuerda y muestra el resultado en ese idioma. */
+    private void changeLanguage(String lang) {
+        findViewById(R.id.pt_langs).setVisibility(View.GONE);
         boolean correct = "corregir".equals(kind);
-        if (!correct && !"traducir".equals(kind)) return;
-        String next = nextLanguage(shownLang == null ? "" : shownLang, correct ? TextWidgetStore.REVIEW_LANGS : TextWidgetStore.LANGS);
-        if (correct) TextWidgetStore.setReviewLanguage(this, next);
-        else TextWidgetStore.setTargetLanguage(this, next);
-        rerun(kind, next);
+        if (lang.equals(shownLang) || (!correct && !"traducir".equals(kind))) return;
+        if (correct) TextWidgetStore.setReviewLanguage(this, lang);
+        else TextWidgetStore.setTargetLanguage(this, lang);
+        rerun(kind, lang);
     }
 
     /** Toque en una pestaña: hace lo otro (corregir o traducir) con el idioma elegido la última vez. */
     private void changeKind(String wanted) {
-        if (!done || wanted.equals(kind)) return;
+        if (wanted.equals(kind) || findViewById(R.id.pt_card).getVisibility() != View.VISIBLE) return;
+        findViewById(R.id.pt_langs).setVisibility(View.GONE);
         rerun(wanted, "corregir".equals(wanted) ? TextWidgetStore.reviewLanguage(this) : TextWidgetStore.targetLanguage(this));
     }
 
@@ -400,13 +430,21 @@ public class ProcessTextActivity extends Activity {
         main.removeCallbacks(tonesTimeout);
         boolean correct = "corregir".equals(kind);
         header();
+        // Lo que ya se pidió en esta ventanita se muestra al instante.
+        String known = lang.isEmpty() ? null : results.get(kind + ":" + lang);
+        if (known != null) {
+            web.loadUrl("about:blank");
+            finished(known);
+            String knownTones = toneResults.get(kind + ":" + lang);
+            if (knownTones != null) gotTones(knownTones);
+            else noTones();
+            return;
+        }
         findViewById(R.id.pt_title).setVisibility(View.GONE);
         ((TextView) findViewById(R.id.pt_text)).setText(correct ? R.string.pt_correcting : R.string.pt_translating);
         findViewById(R.id.pt_chips).setVisibility(View.GONE);
         findViewById(R.id.pt_actions).setVisibility(View.GONE);
-        // Con solo cambiar el #, la página no se recarga: se vuelve a cargar entera.
-        web.loadUrl("about:blank");
-        web.loadUrl(forcedUrl(kind, lang, TextWidgetStore.tone(this), text));
+        web.loadUrl(fresh(forcedUrl(kind, lang, TextWidgetStore.tone(this), text), ++loads));
         main.postDelayed(failTimeout, MAX_MS);
     }
 
@@ -414,6 +452,15 @@ public class ProcessTextActivity extends Activity {
     static String forcedUrl(String kind, String lang, String tone, String text) {
         boolean correct = "corregir".equals(kind);
         return DictationActivity.miniUrl(kind, lang, correct ? "" : tone, text) + "&fondo=1" + (correct ? "&tonos=1" : "");
+    }
+
+    /**
+     * El mismo link con un número antes del #. Si solo cambia lo que va después del #, el WebView no vuelve a
+     * cargar la página y el pedido nuevo no arranca nunca (quedaba «pensando» hasta el límite de tiempo).
+     */
+    static String fresh(String url, int count) {
+        int hash = url.indexOf('#');
+        return hash < 0 ? url : url.substring(0, hash) + "?n=" + count + url.substring(hash);
     }
 
     private void reveal() {
