@@ -129,7 +129,7 @@ public class WordWidgetProvider extends AppWidgetProvider {
         return WidgetWords.WORDS[(int) index];
     }
 
-    private static RemoteViews render(Context context) {
+    static RemoteViews render(Context context) {
         String[] word = currentWord(context);
         SharedPreferences prefs = prefs(context);
         int lit = prefs.getInt(KEY_LANG, 0) % LANG_CODES.length;

@@ -7,9 +7,9 @@
     android:background="@drawable/widget_bg_vocably"
     android:orientation="horizontal"
     android:paddingStart="18dp"
-    android:paddingTop="14dp"
+    android:paddingTop="10dp"
     android:paddingEnd="12dp"
-    android:paddingBottom="14dp">
+    android:paddingBottom="10dp">
 
     <!-- Izquierda: la palabra en español, «Otra» y la paleta -->
     <LinearLayout
@@ -51,7 +51,8 @@
                 android:src="@drawable/widget_ic_speaker" />
         </LinearLayout>
 
-        <View
+        <!-- Espacio flexible (RemoteViews no admite <View>: tiene que ser FrameLayout) -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
@@ -65,7 +66,7 @@
             <TextView
                 android:id="@+id/widget_next"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
+                android:layout_height="40dp"
                 android:layout_weight="1"
                 android:gravity="center"
                 android:text="@string/widget_next"
@@ -74,10 +75,10 @@
 
             <ImageView
                 android:id="@+id/widget_palette"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="8dp"
-                android:padding="11dp"
+                android:padding="10dp"
                 android:src="@drawable/widget_ic_palette" />
         </LinearLayout>
     </LinearLayout>
@@ -100,10 +101,10 @@
 
             <TextView
                 android:id="@+id/widget_tag0"
-                android:layout_width="44dp"
-                android:layout_height="30dp"
+                android:layout_width="40dp"
+                android:layout_height="24dp"
                 android:gravity="center"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -114,13 +115,13 @@
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <ImageView
                 android:id="@+id/widget_ear0"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="5dp"
                 android:src="@drawable/widget_ic_speaker" />
         </LinearLayout>
 
@@ -134,10 +135,10 @@
 
             <TextView
                 android:id="@+id/widget_tag1"
-                android:layout_width="44dp"
-                android:layout_height="30dp"
+                android:layout_width="40dp"
+                android:layout_height="24dp"
                 android:gravity="center"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -148,13 +149,13 @@
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <ImageView
                 android:id="@+id/widget_ear1"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="5dp"
                 android:src="@drawable/widget_ic_speaker" />
         </LinearLayout>
 
@@ -168,10 +169,10 @@
 
             <TextView
                 android:id="@+id/widget_tag2"
-                android:layout_width="44dp"
-                android:layout_height="30dp"
+                android:layout_width="40dp"
+                android:layout_height="24dp"
                 android:gravity="center"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -182,13 +183,13 @@
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <ImageView
                 android:id="@+id/widget_ear2"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="5dp"
                 android:src="@drawable/widget_ic_speaker" />
         </LinearLayout>
 
@@ -202,10 +203,10 @@
 
             <TextView
                 android:id="@+id/widget_tag3"
-                android:layout_width="44dp"
-                android:layout_height="30dp"
+                android:layout_width="40dp"
+                android:layout_height="24dp"
                 android:gravity="center"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -216,13 +217,13 @@
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <ImageView
                 android:id="@+id/widget_ear3"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="5dp"
                 android:src="@drawable/widget_ic_speaker" />
         </LinearLayout>
 
@@ -236,10 +237,10 @@
 
             <TextView
                 android:id="@+id/widget_tag4"
-                android:layout_width="44dp"
-                android:layout_height="30dp"
+                android:layout_width="40dp"
+                android:layout_height="24dp"
                 android:gravity="center"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -250,13 +251,13 @@
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <ImageView
                 android:id="@+id/widget_ear4"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="5dp"
                 android:src="@drawable/widget_ic_speaker" />
         </LinearLayout>
 
