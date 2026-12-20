@@ -31,3 +31,6 @@ _backups
 # Cloudflare Workers (worker/)
 .wrangler
 .dev.vars
+
+# Graphify (grafo del código, se regenera solo)
+graphify-out/
