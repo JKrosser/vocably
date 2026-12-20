@@ -5,6 +5,7 @@ import { getLearningCourse } from '../learning/content/catalog.ts'
 import { IS_PUBLIC_DEMO } from '../languages/services/claudeAssist.ts'
 import { DemoIntro } from './DemoIntro'
 import { hasArticles } from '../languages/articles.ts'
+import { AssistCard } from '../assist/AssistCard.tsx'
 import './home.css'
 type Props = { workspaces: LanguageWorkspace[]; activeLanguageId: LanguageId; onSelectLanguage: (id: LanguageId) => void; onConfigureLanguage: (id: LanguageId) => void }
 type FullProps = Props & { onNavigate: (view: ViewId) => void; onResumeLearning: (languageId: LanguageWorkspace['id']) => void }
@@ -45,6 +46,7 @@ export function Dashboard({ workspaces, activeLanguageId, onConfigureLanguage, o
         </button>
       </div>
     </section>
+    <AssistCard />
     <section className="home-learn" aria-labelledby="home-learn-title">
       <div className="home-learn-head">
         <div><h2 id="home-learn-title">Seguir con <span>{name}</span></h2><p>Nivel {active.studyLevel}{completed > 0 && <> · <span>{completed === 1 ? '1 lección completada' : `${completed} lecciones completadas`}</span></>}</p></div>

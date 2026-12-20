@@ -90,6 +90,20 @@ public class ProcessTextActivityTest {
     }
 
     @Test
+    public void cadaPedidoNuevoRecargaLaPagina() {
+        String url = "https://jkrosser.github.io/vocably/#mini=traducir&a=en&texto=Hola&fondo=1";
+        assertEquals("https://jkrosser.github.io/vocably/?n=3#mini=traducir&a=en&texto=Hola&fondo=1", ProcessTextActivity.fresh(url, 3));
+        assertEquals("https://x.test/", ProcessTextActivity.fresh("https://x.test/", 1));
+    }
+
+    @Test
+    public void conIdiomaElegidoNoSeDetectaNada() {
+        String base = "https://jkrosser.github.io/vocably/#mini=";
+        assertEquals(base + "traducir&a=en&tono=formal&texto=Hola&fondo=1", ProcessTextActivity.forcedUrl("traducir", "en", "formal", "Hola"));
+        assertEquals(base + "corregir&de=de&texto=Ich%20bin&fondo=1&tonos=1", ProcessTextActivity.forcedUrl("corregir", "de", "formal", "Ich bin"));
+    }
+
+    @Test
     public void alElegirTextoMuestraElCartelitoSinAbrirLaApp() {
         ProcessTextActivity activity = Robolectric.buildActivity(ProcessTextActivity.class, selection("CorrectText", "Ich bin gegangt", false)).create().get();
         assertEquals(View.VISIBLE, activity.findViewById(R.id.pt_pill).getVisibility());
