@@ -13,7 +13,10 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.TypedValue;
+import android.content.SharedPreferences;
 import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
@@ -47,6 +50,16 @@ public class VocablyAssistService extends AccessibilityService {
     private boolean shown;
     /** App donde se escondió el botón con un toque largo; vuelve al cambiar de app o vaciar el campo. */
     private String hiddenIn;
+
+    /** Dónde va el botón: distancia al borde derecho y cuánto más arriba que el campo. Se guarda al arrastrarlo. */
+    private static final String PREFS = "vocably_assist";
+    private static final String KEY_GAP_RIGHT = "gap_right";
+    private static final String KEY_ABOVE_FIELD = "above_field";
+    private int gapRight, aboveField, fieldTop;
+    private float downX, downY;
+    private int startX, startY;
+    private boolean dragging, held;
+    private final Runnable holdToHide = this::hideHere;
 
     /** El campo y el tramo de texto que se mandó a la ventanita, para reemplazarlo después. */
     private AccessibilityNodeInfo target;
@@ -165,13 +178,10 @@ public class VocablyAssistService extends AccessibilityService {
         button.setGravity(Gravity.CENTER);
         button.setBackgroundResource(R.drawable.assist_button);
         button.setContentDescription(getString(R.string.assist_button));
-        button.setOnClickListener(view -> open());
-        button.setOnLongClickListener(view -> {
-            AccessibilityNodeInfo node = focusedField();
-            hiddenIn = node != null && node.getPackageName() != null ? node.getPackageName().toString() : "";
-            hide();
-            return true;
-        });
+        button.setOnTouchListener(this::touch);
+        SharedPreferences saved = getSharedPreferences(PREFS, MODE_PRIVATE);
+        gapRight = saved.getInt(KEY_GAP_RIGHT, dp(10));
+        aboveField = saved.getInt(KEY_ABOVE_FIELD, dp(44 + 8));
         place = new WindowManager.LayoutParams(size, size, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                 // No toma el foco: el teclado y el cursor de la otra app quedan como estaban.
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
@@ -193,10 +203,79 @@ public class VocablyAssistService extends AccessibilityService {
     @Override
     public boolean onUnbind(Intent intent) {
         main.removeCallbacks(refresh);
+        main.removeCallbacks(holdToHide);
         hide();
         target = null;
         if (instance == this) instance = null;
         return super.onUnbind(intent);
+    }
+
+    /**
+     * Un toque abre la ventanita; arrastrar mueve el botón (y se acuerda de dónde quedó); dejarlo apretado sin
+     * moverlo lo esconde en esa app.
+     */
+    private boolean touch(View view, MotionEvent event) {
+        int slop = ViewConfiguration.get(this).getScaledTouchSlop();
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                downX = event.getRawX();
+                downY = event.getRawY();
+                startX = place.x;
+                startY = place.y;
+                dragging = false;
+                held = false;
+                main.postDelayed(holdToHide, ViewConfiguration.getLongPressTimeout());
+                return true;
+            case MotionEvent.ACTION_MOVE:
+                if (held) return true;
+                float dx = event.getRawX() - downX, dy = event.getRawY() - downY;
+                if (!dragging && Math.hypot(dx, dy) < slop) return true;
+                dragging = true;
+                main.removeCallbacks(holdToHide);
+                int[] spot = clamp(startX + Math.round(dx), startY + Math.round(dy), dp(44),
+                        getResources().getDisplayMetrics().widthPixels, getResources().getDisplayMetrics().heightPixels, dp(32));
+                place.x = spot[0];
+                place.y = spot[1];
+                try {
+                    if (shown) windows.updateViewLayout(button, place);
+                } catch (RuntimeException e) {
+                    // La ventana ya no está.
+                }
+                return true;
+            case MotionEvent.ACTION_UP:
+                main.removeCallbacks(holdToHide);
+                if (held) return true;
+                if (dragging) {
+                    dragging = false;
+                    // Se guarda respecto del campo y del borde derecho: así queda igual cuando sube el teclado.
+                    gapRight = getResources().getDisplayMetrics().widthPixels - dp(44) - place.x;
+                    aboveField = fieldTop - place.y;
+                    getSharedPreferences(PREFS, MODE_PRIVATE).edit().putInt(KEY_GAP_RIGHT, gapRight).putInt(KEY_ABOVE_FIELD, aboveField).apply();
+                } else {
+                    view.performClick();
+                    open();
+                }
+                return true;
+            case MotionEvent.ACTION_CANCEL:
+                main.removeCallbacks(holdToHide);
+                dragging = false;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /** Dejar el dedo quieto sobre el botón lo esconde en esa app. */
+    private void hideHere() {
+        held = true;
+        AccessibilityNodeInfo node = focusedField();
+        hiddenIn = node != null && node.getPackageName() != null ? node.getPackageName().toString() : "";
+        hide();
+    }
+
+    /** Mantiene el botón entero dentro de la pantalla y debajo de la barra de estado. */
+    static int[] clamp(int x, int y, int size, int screenWidth, int screenHeight, int top) {
+        return new int[] {Math.max(0, Math.min(x, screenWidth - size)), Math.max(top, Math.min(y, screenHeight - size))};
     }
 
     /** El campo de texto con el cursor, si es uno donde tiene sentido ofrecer el botón. */
@@ -214,6 +293,8 @@ public class VocablyAssistService extends AccessibilityService {
     }
 
     private void refresh() {
+        // Mientras se arrastra, el botón va donde va el dedo.
+        if (dragging) return;
         AccessibilityNodeInfo node = focusedField();
         if (node == null) {
             hiddenIn = null;
@@ -228,9 +309,12 @@ public class VocablyAssistService extends AccessibilityService {
         Rect field = new Rect();
         node.getBoundsInScreen(field);
         int size = dp(44);
-        // Como en el boceto: pegado a la derecha, justo arriba del campo.
-        place.x = getResources().getDisplayMetrics().widthPixels - size - dp(10);
-        place.y = Math.max(dp(32), field.top - size - dp(8));
+        // Por defecto, como en el boceto: a la derecha, justo arriba del campo. Si lo moviste, donde lo dejaste.
+        fieldTop = field.top;
+        int[] spot = clamp(getResources().getDisplayMetrics().widthPixels - size - gapRight, field.top - aboveField, size,
+                getResources().getDisplayMetrics().widthPixels, getResources().getDisplayMetrics().heightPixels, dp(32));
+        place.x = spot[0];
+        place.y = spot[1];
         try {
             if (shown) windows.updateViewLayout(button, place);
             else windows.addView(button, place);

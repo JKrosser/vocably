@@ -47,4 +47,11 @@ public class VocablyAssistServiceTest {
         assertFalse(VocablyAssistService.enabledIn(null, service));
         assertFalse(VocablyAssistService.enabledIn("", service));
     }
+
+    @Test
+    public void alArrastrarloElBotonNoSeSaleDeLaPantalla() {
+        org.junit.Assert.assertArrayEquals(new int[] {500, 900}, VocablyAssistService.clamp(500, 900, 100, 1080, 2400, 80));
+        org.junit.Assert.assertArrayEquals(new int[] {980, 2300}, VocablyAssistService.clamp(5000, 5000, 100, 1080, 2400, 80));
+        org.junit.Assert.assertArrayEquals(new int[] {0, 80}, VocablyAssistService.clamp(-40, -40, 100, 1080, 2400, 80));
+    }
 }
