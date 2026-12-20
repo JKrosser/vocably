@@ -74,9 +74,17 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Las páginas (widget_text_tr / widget_text_cx) se agregan desde el código. Hay dos contenedores porque
-         la animación de un ViewFlipper tiene una sola dirección: uno entra desde la derecha (hacia «Corregir»)
-         y el otro desde la izquierda (hacia «Traducir»), siguiendo la línea de las pestañas. -->
+    <!-- Las páginas (widget_text_tr / widget_text_cx) se agregan desde el código.
+         Quieto, la página a la vista vive en tw_static. Al tocar una pestaña, el cambio se muestra en uno de los
+         dos ViewFlipper, porque la animación de cada uno tiene una sola dirección: uno entra desde la derecha
+         (hacia «Corregir») y el otro desde la izquierda (hacia «Traducir»), siguiendo la línea de las pestañas. -->
+    <FrameLayout
+        android:id="@+id/tw_static"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1" />
+
     <ViewFlipper
         android:id="@+id/tw_flip_right"
         android:layout_width="match_parent"
@@ -84,7 +92,9 @@
         android:layout_marginTop="6dp"
         android:layout_weight="1"
         android:inAnimation="@anim/widget_in_right"
-        android:outAnimation="@anim/widget_out_left" />
+        android:outAnimation="@anim/widget_out_left"
+        android:animateFirstView="false"
+        android:visibility="gone" />
 
     <ViewFlipper
         android:id="@+id/tw_flip_left"
@@ -94,5 +104,6 @@
         android:layout_weight="1"
         android:inAnimation="@anim/widget_in_left"
         android:outAnimation="@anim/widget_out_right"
+        android:animateFirstView="false"
         android:visibility="gone" />
 </LinearLayout>

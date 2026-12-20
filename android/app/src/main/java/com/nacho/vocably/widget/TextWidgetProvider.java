@@ -173,20 +173,23 @@ public class TextWidgetProvider extends AppWidgetProvider {
         v.setViewVisibility(R.id.tw_cx_meta, page == 1 ? View.VISIBLE : View.GONE);
         bindHeader(context, v, prefs);
 
-        // Página: «Corregir» está a la derecha, así que entra desde la derecha; «Traducir», desde la izquierda.
-        int used = page == 1 ? R.id.tw_flip_right : R.id.tw_flip_left;
-        int idle = page == 1 ? R.id.tw_flip_left : R.id.tw_flip_right;
-        v.removeAllViews(idle);
-        v.setViewVisibility(idle, View.GONE);
-        v.removeAllViews(used);
-        v.setViewVisibility(used, View.VISIBLE);
-        if (from >= 0 && from != page) {
-            // La página anterior sale y la nueva entra: el contenedor anima el cambio.
-            v.addView(used, page(context, prefs, from));
-            v.addView(used, page(context, prefs, page));
-            v.setDisplayedChild(used, 1);
+        // Quieto, la página va en tw_static. Recién tocada una pestaña, va en el contenedor que anima hacia ese
+        // lado: «Corregir» está a la derecha y entra desde la derecha; «Traducir», desde la izquierda.
+        boolean moving = from >= 0 && from != page;
+        int mover = page == 1 ? R.id.tw_flip_right : R.id.tw_flip_left;
+        for (int id : new int[] {R.id.tw_static, R.id.tw_flip_right, R.id.tw_flip_left}) {
+            boolean used = moving ? id == mover : id == R.id.tw_static;
+            v.removeAllViews(id);
+            v.setViewVisibility(id, used ? View.VISIBLE : View.GONE);
+        }
+        if (moving) {
+            v.addView(mover, page(context, prefs, from));
+            v.addView(mover, page(context, prefs, page));
+            // Primero la página que sale, sin animar; después la que entra, y ahí el contenedor desliza las dos.
+            v.setDisplayedChild(mover, 0);
+            v.setDisplayedChild(mover, 1);
         } else {
-            v.addView(used, page(context, prefs, page));
+            v.addView(R.id.tw_static, page(context, prefs, page));
         }
         return v;
     }

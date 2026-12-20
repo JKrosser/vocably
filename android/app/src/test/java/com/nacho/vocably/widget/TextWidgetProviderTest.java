@@ -3,6 +3,8 @@ package com.nacho.vocably.widget;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -10,11 +12,11 @@ import android.content.Intent;
 import android.text.Spanned;
 import android.text.style.StrikethroughSpan;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.ViewFlipper;
 
-import org.robolectric.shadows.ShadowLooper;
 
 import androidx.test.core.app.ApplicationProvider;
 
@@ -61,12 +63,28 @@ public class TextWidgetProviderTest {
         new TextWidgetProvider().onReceive(context, new Intent(action).putExtra(TextWidgetProvider.EXTRA_VALUE, value));
     }
 
+    /** El único contenedor a la vista: tw_static cuando está quieto, o el ViewFlipper que anima el cambio. */
+    private static ViewGroup contenedor(View root) {
+        ViewGroup found = null;
+        for (int id : new int[] {R.id.tw_static, R.id.tw_flip_right, R.id.tw_flip_left}) {
+            ViewGroup group = root.findViewById(id);
+            if (group.getVisibility() != View.VISIBLE) {
+                assertEquals(0, group.getChildCount());
+                continue;
+            }
+            assertNull(found);
+            found = group;
+        }
+        assertNotNull(found);
+        return found;
+    }
+
     /** Página a la vista: 0 Traducir, 1 Corregir. */
     private static int pagina(View root) {
-        ViewFlipper right = root.findViewById(R.id.tw_flip_right), left = root.findViewById(R.id.tw_flip_left);
-        ViewFlipper used = right.getVisibility() == View.VISIBLE ? right : left;
-        assertEquals(View.GONE, (used == right ? left : right).getVisibility());
-        return used.getCurrentView().getId() == R.id.tw_page_cx ? 1 : 0;
+        ViewGroup group = contenedor(root);
+        View shown = group instanceof ViewFlipper ? ((ViewFlipper) group).getCurrentView() : group.getChildAt(0);
+        assertNotNull(shown);
+        return shown.getId() == R.id.tw_page_cx ? 1 : 0;
     }
 
     @Test
@@ -86,39 +104,47 @@ public class TextWidgetProviderTest {
         TextWidgetStore.prefs(context).edit().putInt(TextWidgetStore.KEY_PAGE, 1).commit();
         View root = TextWidgetProvider.render(context, 0).apply(context, new FrameLayout(context));
         ViewFlipper right = root.findViewById(R.id.tw_flip_right);
-        assertEquals(View.VISIBLE, right.getVisibility());
+        assertSame(right, contenedor(root));
         assertEquals(2, right.getChildCount());
         assertEquals(R.id.tw_page_tr, right.getChildAt(0).getId());
         assertEquals(R.id.tw_page_cx, right.getCurrentView().getId());
-        assertEquals(0, ((ViewFlipper) root.findViewById(R.id.tw_flip_left)).getChildCount());
 
         // De vuelta a «Traducir» (a la izquierda): el otro contenedor.
         TextWidgetStore.prefs(context).edit().putInt(TextWidgetStore.KEY_PAGE, 0).commit();
         root = TextWidgetProvider.render(context, 1).apply(context, new FrameLayout(context));
         ViewFlipper left = root.findViewById(R.id.tw_flip_left);
-        assertEquals(View.VISIBLE, left.getVisibility());
+        assertSame(left, contenedor(root));
         assertEquals(R.id.tw_page_cx, left.getChildAt(0).getId());
         assertEquals(R.id.tw_page_tr, left.getCurrentView().getId());
 
-        // Quieto, cada contenedor tiene una sola página: cambiar el tono no repite el deslizamiento.
+        // Quieto no hay ViewFlipper a la vista: cambiar el tono no repite el deslizamiento.
         root = armar();
-        assertEquals(1, ((ViewFlipper) root.findViewById(R.id.tw_flip_left)).getChildCount());
+        assertSame(root.findViewById(R.id.tw_static), contenedor(root));
     }
 
     @Test
     public void elMismoWidgetSeActualizaSinRomperse() {
+        // El inicio de Android reutiliza la vista del widget en cada actualización (reapply).
         TextWidgetStore.save(context, TRANSLATION);
-        FrameLayout host = new FrameLayout(context);
-        View root = TextWidgetProvider.render(context).apply(context, host);
-        tocar(TextWidgetProvider.ACTION_PAGE, 1);
-        TextWidgetProvider.render(context, 0).reapply(context, root);
-        assertEquals(1, pagina(root));
-        ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS);
-        TextWidgetProvider.render(context).reapply(context, root);
-        assertEquals(1, pagina(root));
-        tocar(TextWidgetProvider.ACTION_TONE, 2);
-        TextWidgetProvider.render(context).reapply(context, root);
-        assertEquals(1, pagina(root));
+        View root = TextWidgetProvider.render(context).apply(context, new FrameLayout(context));
+        for (int vuelta = 0; vuelta < 3; vuelta++) {
+            tocar(TextWidgetProvider.ACTION_PAGE, 1);
+            TextWidgetProvider.render(context, 0).reapply(context, root);
+            assertSame(root.findViewById(R.id.tw_flip_right), contenedor(root));
+            assertEquals(1, pagina(root));
+            TextWidgetProvider.render(context).reapply(context, root);
+            assertSame(root.findViewById(R.id.tw_static), contenedor(root));
+            assertEquals(1, pagina(root));
+
+            tocar(TextWidgetProvider.ACTION_PAGE, 0);
+            TextWidgetProvider.render(context, 1).reapply(context, root);
+            assertSame(root.findViewById(R.id.tw_flip_left), contenedor(root));
+            assertEquals(0, pagina(root));
+            tocar(TextWidgetProvider.ACTION_TONE, vuelta);
+            TextWidgetProvider.render(context).reapply(context, root);
+            assertEquals(0, pagina(root));
+            assertEquals(1, ((ViewGroup) root.findViewById(R.id.tw_static)).getChildCount());
+        }
     }
 
     @Test
