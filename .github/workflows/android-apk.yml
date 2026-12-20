@@ -74,7 +74,7 @@ jobs:
         with:
           tag_name: android-v${{ github.run_number }}
           name: Vocably Android v${{ github.run_number }}
-          body: APK firmado de Vocably. La parte web se actualiza sola; este APK solo hace falta cuando cambia algo nativo.
+          body: "APK firmado de Vocably. La parte web se actualiza sola; este APK solo hace falta cuando cambia algo nativo."
           files: ${{ runner.temp }}/vocably.apk
           make_latest: true
 
@@ -85,7 +85,7 @@ jobs:
           tag_name: android-preview
           target_commitish: ${{ github.event.pull_request.head.sha }}
           name: Vocably Android (vista previa de PR)
-          body: Vista previa sin mergear del PR ${{ github.event.pull_request.number }}. Firmado: ${{ env.SIGNED }}.
+          body: "Vista previa sin mergear del PR ${{ github.event.pull_request.number }}. Firmado: ${{ env.SIGNED }}."
           files: ${{ runner.temp }}/vocably.apk
           prerelease: true
           overwrite_files: true
