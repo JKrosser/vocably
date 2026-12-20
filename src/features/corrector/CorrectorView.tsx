@@ -11,6 +11,7 @@ import { useDictation } from '../dictation/useDictation.ts'
 import { joinSpeech } from '../dictation/speech.ts'
 import { DictationControls } from '../dictation/DictationControls.tsx'
 import './corrector.css'
+import { takeIncoming } from '../share/incomingText.ts'
 
 type Props = { workspace: LanguageWorkspace; workspaces?: LanguageWorkspace[] }
 type Item = CorrectionChange & { id: number; kind: 'change' | 'suggestion'; original: string; applicable: boolean }
@@ -59,7 +60,8 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   const capabilities = engine.getCapabilities(current.variantId)
   const deepSupported = current.id === 'it' || current.id === 'de' || current.id === 'pt-BR' || current.id === 'en' || current.id === 'fr'
 
-  const [text, setText] = useState('')
+  const [incoming] = useState(() => takeIncoming('corregir'))
+  const [text, setText] = useState(incoming ?? '')
   const [rules, setRules] = useState<RuleReview | null>(null)
   const [accepted, setAccepted] = useState<ReadonlySet<number>>(new Set())
   const [selected, setSelected] = useState<number | null>(null)
@@ -129,6 +131,15 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
     // Con texto dictado, Claude revisa siempre: separa lo que el micrófono entendió mal de los errores reales.
     if (deepSupported && claudeReady && (autoClaude || fromDictation)) void runDeep(source)
   }
+  // Texto que llegó de otra app: se corrige solo al abrir.
+  const autoRan = useRef(false)
+  useEffect(() => {
+    if (!incoming || autoRan.current) return
+    autoRan.current = true
+    void submit()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
 
   async function copy(value: string) { try { await navigator.clipboard.writeText(value); setCopied(value) } catch { setCopied(null) } }
   function toggleItem(item: Item) {

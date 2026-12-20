@@ -1,0 +1,72 @@
+package com.nacho.vocably.widget;
+
+/**
+ * Las 60 palabras del widget (las mismas que el widget de Claude), elegidas del Top 1000 de Vocably.
+ * Orden de columnas: es, en, de, it, pt, fr.
+ */
+final class WidgetWords {
+    private WidgetWords() {}
+
+    static final String[][] WORDS = {
+        {"quizás", "maybe", "vielleicht", "forse", "talvez", "peut-être"},
+        {"siempre", "always", "immer", "sempre", "sempre", "toujours"},
+        {"creer", "believe", "glauben", "credere", "acreditar", "croire"},
+        {"mismo", "same", "gleich", "stesso", "mesmo", "même"},
+        {"olvidar", "forget", "vergessen", "dimenticare", "esquecer", "oublier"},
+        {"listo", "ready", "bereit", "pronto", "pronto", "prêt"},
+        {"el teléfono", "phone", "das Telefon", "il telefono", "o telefone", "le téléphone"},
+        {"el médico", "doctor", "der Arzt", "il medico", "o médico", "le médecin"},
+        {"la razón", "reason", "der Grund", "la ragione", "a razão", "la raison"},
+        {"el perro", "dog", "der Hund", "il cane", "o cachorro", "le chien"},
+        {"la verdad", "truth", "die Wahrheit", "la verità", "a verdade", "la vérité"},
+        {"el país", "country", "das Land", "il paese", "o país", "le pays"},
+        {"decidir", "decide", "entscheiden", "decidere", "decidir", "décider"},
+        {"colgar", "hang", "hängen", "appendere", "pendurar", "accrocher"},
+        {"gritar", "scream", "schreien", "urlare", "gritar", "crier"},
+        {"serio", "serious", "ernst", "serio", "sério", "sérieux"},
+        {"cansado", "tired", "müde", "stanco", "cansado", "fatigué"},
+        {"crecer", "grow", "wachsen", "crescere", "crescer", "grandir"},
+        {"contar", "count", "zählen", "contare", "contar", "compter"},
+        {"la culpa", "fault", "die Schuld", "la colpa", "a culpa", "la faute"},
+        {"maravilloso", "wonderful", "wunderbar", "meraviglioso", "maravilhoso", "merveilleux"},
+        {"perdonar", "forgive", "vergeben", "perdonare", "perdoar", "pardonner"},
+        {"estudiar", "study", "studieren", "studiare", "estudar", "étudier"},
+        {"profundo", "deep", "tief", "profondo", "profundo", "profond"},
+        {"el árbol", "tree", "der Baum", "l'albero", "a árvore", "l'arbre"},
+        {"desperdiciar", "waste", "verschwenden", "sprecare", "desperdiçar", "gaspiller"},
+        {"la lista", "list", "die Liste", "la lista", "a lista", "la liste"},
+        {"el pez", "fish", "der Fisch", "il pesce", "o peixe", "le poisson"},
+        {"el zapato", "shoe", "der Schuh", "la scarpa", "o sapato", "la chaussure"},
+        {"la nota", "note", "die Notiz", "la nota", "a nota", "la note"},
+        {"el viento", "wind", "der Wind", "il vento", "o vento", "le vent"},
+        {"desaparecer", "disappear", "verschwinden", "scomparire", "desaparecer", "disparaître"},
+        {"sugerir", "suggest", "vorschlagen", "suggerire", "sugerir", "suggérer"},
+        {"completo", "complete", "vollständig", "completo", "completo", "complet"},
+        {"la magia", "magic", "die Magie", "la magia", "a magia", "la magie"},
+        {"el resultado", "result", "das Ergebnis", "il risultato", "o resultado", "le résultat"},
+        {"allá", "over there", "dort drüben", "là", "lá", "là-bas"},
+        {"jamás", "never ever", "niemals", "mai", "jamais", "jamais"},
+        {"averiguar", "find out", "herausfinden", "scoprire", "descobrir", "découvrir"},
+        {"sorprender", "surprise", "überraschen", "sorprendere", "surpreender", "surprendre"},
+        {"agradable", "pleasant", "angenehm", "piacevole", "agradável", "agréable"},
+        {"la carne", "meat", "das Fleisch", "la carne", "a carne", "la viande"},
+        {"el éxito", "success", "der Erfolg", "il successo", "o sucesso", "le succès"},
+        {"depender", "depend", "abhängen", "dipendere", "depender", "dépendre"},
+        {"famoso", "famous", "berühmt", "famoso", "famoso", "célèbre"},
+        {"pagar", "pay", "zahlen", "pagare", "pagar", "payer"},
+        {"eterno", "eternal", "ewig", "eterno", "eterno", "éternel"},
+        {"algún día", "sometime", "irgendwann", "prima o poi", "algum dia", "un jour"},
+        {"la pared", "wall", "die Wand", "la parete", "a parede", "le mur"},
+        {"secreto", "secret", "geheim", "segreto", "secreto", "secret"},
+        {"escapar", "escape", "entkommen", "sfuggire", "escapar", "échapper"},
+        {"solamente", "only", "nur", "soltanto", "somente", "seulement"},
+        {"la tarea", "task", "die Aufgabe", "il compito", "a tarefa", "la tâche"},
+        {"la oferta", "offer", "das Angebot", "l'offerta", "a oferta", "l'offre"},
+        {"sobre todo", "above all", "vor allem", "soprattutto", "sobretudo", "surtout"},
+        {"apagar", "turn off", "ausschalten", "spegnere", "desligar", "éteindre"},
+        {"poderoso", "powerful", "mächtig", "potente", "poderoso", "puissant"},
+        {"simpático", "nice", "nett", "simpatico", "simpático", "sympa"},
+        {"el barrio", "neighborhood", "das Viertel", "il quartiere", "o bairro", "le quartier"},
+        {"la velada", "evening", "der Abend", "la serata", "a noite", "la soirée"}
+    };
+}

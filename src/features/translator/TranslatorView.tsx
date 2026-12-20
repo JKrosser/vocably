@@ -13,6 +13,7 @@ import { useDictation } from '../dictation/useDictation.ts'
 import { DictationControls } from '../dictation/DictationControls.tsx'
 import { dictationLanguageName, joinSpeech } from '../dictation/speech.ts'
 import './translator.css'
+import { takeIncoming } from '../share/incomingText.ts'
 
 type Props = { workspaces: LanguageWorkspace[]; activeLanguageId: LanguageWorkspace['id'] }
 type HistoryItem = { text: string; translation: string; from: LanguageId; to: LanguageId; at: number }
@@ -35,7 +36,8 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
   // Idioma "de estudio" por defecto: el del espacio activo si no es español; si no, italiano.
   const studyLanguage: LanguageId = activeLanguageId !== 'es-AR' ? activeLanguageId : ids.includes('it') ? 'it' : ids.find((id) => id !== 'es-AR') ?? 'it'
 
-  const [text, setText] = useState('')
+  const [incoming] = useState(() => takeIncoming('traducir'))
+  const [text, setText] = useState(incoming ?? '')
   const [sourceChoice, setSourceChoice] = useState<LanguageId | 'auto'>('auto')
   const [targetChoice, setTargetChoice] = useState<LanguageId | null>(null)
   const [result, setResult] = useState<TranslationResult | null>(null)
@@ -89,6 +91,15 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
       if (abortRef.current === controller) setBusy(false)
     }
   }
+
+  // Texto que llegó de otra app: se traduce solo al abrir.
+  const autoRan = useRef(false)
+  useEffect(() => {
+    if (!incoming || autoRan.current) return
+    autoRan.current = true
+    void submit()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   async function copy(value: string) {
     try { await navigator.clipboard.writeText(value); setCopied(value) } catch { setCopied(null) }

@@ -11,6 +11,7 @@ import { getBaseLanguage } from '../onboarding/baseLanguage.ts'
 import { useDictation } from '../dictation/useDictation.ts'
 import { DictationControls } from '../dictation/DictationControls.tsx'
 import { dictationLanguageName, joinSpeech } from '../dictation/speech.ts'
+import { takeIncoming } from '../share/incomingText.ts'
 
 type Props = { workspaces: LanguageWorkspace[] }
 
@@ -25,7 +26,8 @@ const readTab = (): LanguageId => { try { const value = localStorage.getItem(TAB
 
 export function MultiTranslator({ workspaces }: Props) {
   const available = useMemo(() => order.filter((id) => workspaces.some((item) => item.id === id)), [workspaces])
-  const [text, setText] = useState('')
+  const [incoming] = useState(() => takeIncoming('traducir'))
+  const [text, setText] = useState(incoming ?? '')
   const [sourceChoice, setSourceChoice] = useState<LanguageId | 'auto'>('auto')
   const [tab, setTab] = useState<LanguageId>(readTab)
   const [translations, setTranslations] = useState<MultiTranslation | null>(null)
@@ -117,6 +119,15 @@ export function MultiTranslator({ workspaces }: Props) {
     reset(); setHeardNote(false); lastSource.current = source
     if (await translateInto(activeTab, source, force)) setThread((previous) => [...previous, source].slice(-CONTEXT_LIMIT))
   }
+
+  // Texto que llegó de otra app: se traduce solo al abrir.
+  const autoRan = useRef(false)
+  useEffect(() => {
+    if (!incoming || autoRan.current) return
+    autoRan.current = true
+    void submit(false, incoming)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   async function copy(value: string) { try { await navigator.clipboard.writeText(value); setCopied(value) } catch { setCopied(null) } }
   async function paste() { try { const value = await navigator.clipboard.readText(); if (value) { setText(value); reset() } } catch { /* el navegador no deja leer el portapapeles */ } }
