@@ -7,4 +7,6 @@
     <string name="widget_title">Palabra del día</string>
     <string name="widget_next">Otra</string>
     <string name="widget_description">La palabra del día en español y 5 idiomas. Cada parlante la pronuncia.</string>
+    <string name="process_translate">Traducir con Vocably</string>
+    <string name="process_correct">Corregir con Vocably</string>
 </resources>

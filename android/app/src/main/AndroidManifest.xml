@@ -25,6 +25,36 @@
 
         </activity>
 
+        <!-- Menú de texto seleccionado en cualquier app: «Traducir con Vocably» y «Corregir con Vocably» -->
+        <activity
+            android:name=".ProcessTextActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity-alias
+            android:name=".TranslateText"
+            android:exported="true"
+            android:label="@string/process_translate"
+            android:targetActivity=".ProcessTextActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".CorrectText"
+            android:exported="true"
+            android:label="@string/process_correct"
+            android:targetActivity=".ProcessTextActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- Widget «Palabra del día»: pronuncia con la voz de Android, sin abrir nada -->
         <receiver
             android:name=".widget.WordWidgetProvider"

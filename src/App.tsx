@@ -6,6 +6,7 @@ import { TopBar } from './components/TopBar'
 import { Splash } from './components/Splash'
 import { SayFromLink } from './features/speak/SayFromLink'
 import { readSayLink } from './features/speak/sayLink'
+import { holdIncoming, readIncoming } from './features/share/incomingText.ts'
 import { prefersReducedMotion } from './lib/motion'
 import { confirmLeave } from './app/confirm.ts'
 import { Dashboard } from './features/dashboard/Dashboard'
@@ -28,7 +29,7 @@ import './styles/nested-radius.css'
 import './styles/motion.css'
 function App() {
   // Al abrir la app el logo hace su animación completa; con movimiento reducido se entra directo.
-  const [splash, setSplash] = useState(() => !prefersReducedMotion() && !readSayLink(location.hash))
+  const [splash, setSplash] = useState(() => !prefersReducedMotion() && !readSayLink(location.hash) && !readIncoming(location.hash))
   const closeSplash = useCallback(() => setSplash(false), [])
   const [data, setData] = useState<AppData>(() => loadAppData())
   const [saveStatus, setSaveStatus] = useState<'saving' | 'saved' | 'error'>('saved')
@@ -36,6 +37,22 @@ function App() {
   const [settingsLanguageId, setSettingsLanguageId] = useState<LanguageId | null>(null)
   const [baseLanguage, setBase] = useState<LanguageId | null>(() => getBaseLanguage())
   const [pickingBase, setPickingBase] = useState(() => getBaseLanguage() === null)
+  // Texto elegido en otra app («Traducir/Corregir con Vocably» en Android): abre esa pantalla con el texto cargado.
+  const [incomingKey, setIncomingKey] = useState(0)
+  useEffect(() => {
+    const check = () => {
+      const incoming = readIncoming(location.hash)
+      if (!incoming) return
+      holdIncoming(incoming)
+      history.replaceState(null, '', location.pathname + location.search)
+      setSplash(false)
+      setActiveView(incoming.kind === 'traducir' ? 'translator' : 'corrector')
+      setIncomingKey((key) => key + 1)
+    }
+    check()
+    window.addEventListener('hashchange', check)
+    return () => window.removeEventListener('hashchange', check)
+  }, [])
   useEffect(() => {
     const open = () => setPickingBase(true)
     window.addEventListener(BASE_LANGUAGE_OPEN, open)
@@ -89,6 +106,6 @@ function App() {
   function addResource(resource: LibraryResource) { updateWorkspace(resource.languageId, (workspace) => ({ ...workspace, resources: [...workspace.resources, resource] })) }
   const copy = viewCopy[activeView]; const currentNav = navigation.find((item) => item.id === activeView)
   return <div className="app-shell">{splash && <Splash onDone={closeSplash} />}{pickingBase && <BaseLanguagePicker initial={baseLanguage} canClose={baseLanguage !== null} onConfirm={confirmBaseLanguage} onClose={() => setPickingBase(false)} />}<a className="vb-skip" href="#contenido">Saltar al contenido</a><div className="vb-app"><TopBar activeView={activeView} activeLanguageId={data.activeLanguageId} workspaces={data.workspaces} saveStatus={saveStatus} onNavigate={navigate} onSelectLanguage={(id) => selectLanguage(id, false)} /><main className="main-area" id="contenido" tabIndex={-1}><div className="page-content">{activeView !== 'dashboard' && <div className="page-heading"><div><div className="eyebrow">{`${currentNav?.label.toUpperCase()} · ${displayLanguageName(activeWorkspace).toUpperCase()}`}</div><h1>{copy.title}</h1><p>{copy.subtitle}</p></div><button className="language-switch" onClick={() => setSettingsLanguageId(activeWorkspace.id)} aria-label={`Configurar ${displayLanguageName(activeWorkspace)} y su variante`}><span aria-hidden="true">⚙</span> Configurar idioma</button></div>}{activeView === 'dashboard' && <Dashboard workspaces={data.workspaces} activeLanguageId={data.activeLanguageId} onSelectLanguage={selectLanguage} onConfigureLanguage={setSettingsLanguageId} onNavigate={navigate} onResumeLearning={(languageId) => { updateData((current) => ({ ...current, activeLanguageId: languageId })); setActiveView('learning') }} />}{activeView === 'adventure' && <AdventureV39View workspace={activeWorkspace} workspaces={data.workspaces} saveStatus={saveStatus} onSelectLanguage={selectLanguage} onSelectVariant={selectVariant} onUpdateVocabulary={updateVocabularyProgress} onNavigate={navigate} />}{activeView === 'learning' && <LearningView workspace={activeWorkspace} workspaces={data.workspaces} saveStatus={saveStatus} onAddModule={addModule} onSelectLanguage={selectLanguage} onSelectVariant={selectVariant} onSelectLevel={selectStudyLevel} onSaveSession={saveLearningSession} onDeleteSession={deleteLearningSession} onNavigate={navigate} />}{activeView === 'words' && <WordFeedView key={activeWorkspace.id} workspace={activeWorkspace} workspaces={data.workspaces} onUpdateVocabulary={updateVocabularyProgress} />}
-{activeView === 'tense-lab' && <TenseLabView workspace={activeWorkspace} />}{activeView === 'article-lab' && <ArticleLabView key={activeWorkspace.id} workspace={activeWorkspace} />}{activeView === 'translator' && <TranslatorView key={data.activeLanguageId} workspaces={data.workspaces} activeLanguageId={data.activeLanguageId} />}{activeView === 'corrector' && <CorrectorView key={activeWorkspace.id} workspace={activeWorkspace} workspaces={data.workspaces} />}{activeView === 'library' && <LibraryView workspace={activeWorkspace} onAddResource={addResource} />}</div></main><footer className="app-footer"><span>Vocably · Sistema lingüístico en desarrollo.</span></footer></div>{settingsWorkspace && <LanguageSettings workspace={settingsWorkspace} onClose={() => setSettingsLanguageId(null)} onSelectVariant={selectVariant} />}<SayFromLink /></div>
+{activeView === 'tense-lab' && <TenseLabView workspace={activeWorkspace} />}{activeView === 'article-lab' && <ArticleLabView key={activeWorkspace.id} workspace={activeWorkspace} />}{activeView === 'translator' && <TranslatorView key={data.activeLanguageId + ':' + incomingKey} workspaces={data.workspaces} activeLanguageId={data.activeLanguageId} />}{activeView === 'corrector' && <CorrectorView key={activeWorkspace.id + ':' + incomingKey} workspace={activeWorkspace} workspaces={data.workspaces} />}{activeView === 'library' && <LibraryView workspace={activeWorkspace} onAddResource={addResource} />}</div></main><footer className="app-footer"><span>Vocably · Sistema lingüístico en desarrollo.</span></footer></div>{settingsWorkspace && <LanguageSettings workspace={settingsWorkspace} onClose={() => setSettingsLanguageId(null)} onSelectVariant={selectVariant} />}<SayFromLink /></div>
 }
 export default App
