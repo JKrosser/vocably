@@ -34,3 +34,14 @@ export function takeIncoming(kind: IncomingKind): string | null {
   pending = null
   return text
 }
+
+// Lo que se abre desde el widget o desde «Corregir con Vocably» se revisa con Claude sin tener que pedirlo:
+// quien llega desde afuera de la app espera la corrección completa, no solo la de reglas.
+let reviewWithClaude = false
+export function requestClaudeReview() { reviewWithClaude = true }
+/** El corrector lo toma una sola vez al abrirse. */
+export function takeClaudeReview(): boolean {
+  const wanted = reviewWithClaude
+  reviewWithClaude = false
+  return wanted
+}

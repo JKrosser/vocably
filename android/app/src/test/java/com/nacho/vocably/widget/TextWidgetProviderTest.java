@@ -3,6 +3,8 @@ package com.nacho.vocably.widget;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -10,9 +12,11 @@ import android.content.Intent;
 import android.text.Spanned;
 import android.text.style.StrikethroughSpan;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.ViewFlipper;
+
 
 import androidx.test.core.app.ApplicationProvider;
 
@@ -59,12 +63,88 @@ public class TextWidgetProviderTest {
         new TextWidgetProvider().onReceive(context, new Intent(action).putExtra(TextWidgetProvider.EXTRA_VALUE, value));
     }
 
+    /** El único contenedor a la vista: tw_static cuando está quieto, o el ViewFlipper que anima el cambio. */
+    private static ViewGroup contenedor(View root) {
+        ViewGroup found = null;
+        for (int id : new int[] {R.id.tw_static, R.id.tw_flip_right, R.id.tw_flip_left}) {
+            ViewGroup group = root.findViewById(id);
+            if (group.getVisibility() != View.VISIBLE) {
+                assertEquals(0, group.getChildCount());
+                continue;
+            }
+            assertNull(found);
+            found = group;
+        }
+        assertNotNull(found);
+        return found;
+    }
+
+    /** Página a la vista: 0 Traducir, 1 Corregir. */
+    private static int pagina(View root) {
+        ViewGroup group = contenedor(root);
+        View shown = group instanceof ViewFlipper ? ((ViewFlipper) group).getCurrentView() : group.getChildAt(0);
+        assertNotNull(shown);
+        return shown.getId() == R.id.tw_page_cx ? 1 : 0;
+    }
+
     @Test
     public void vacioSeArmaYInvitaADictar() {
         View root = armar();
+        assertEquals(0, pagina(root));
         assertEquals(context.getString(R.string.tw_empty_result), texto(root, R.id.tw_tr_result));
+        tocar(TextWidgetProvider.ACTION_PAGE, 1);
+        root = armar();
+        assertEquals(1, pagina(root));
         assertEquals(context.getString(R.string.tw_empty_correction), texto(root, R.id.tw_cx_text));
-        assertEquals(0, ((ViewFlipper) root.findViewById(R.id.tw_flipper)).getDisplayedChild());
+    }
+
+    @Test
+    public void alCambiarDePestaniaLaPaginaNuevaEntraDesdeSuLado() {
+        // Hacia «Corregir» (a la derecha): sale Traducir, entra Corregir, en el contenedor que entra desde la derecha.
+        TextWidgetStore.prefs(context).edit().putInt(TextWidgetStore.KEY_PAGE, 1).commit();
+        View root = TextWidgetProvider.render(context, 0).apply(context, new FrameLayout(context));
+        ViewFlipper right = root.findViewById(R.id.tw_flip_right);
+        assertSame(right, contenedor(root));
+        assertEquals(2, right.getChildCount());
+        assertEquals(R.id.tw_page_tr, right.getChildAt(0).getId());
+        assertEquals(R.id.tw_page_cx, right.getCurrentView().getId());
+
+        // De vuelta a «Traducir» (a la izquierda): el otro contenedor.
+        TextWidgetStore.prefs(context).edit().putInt(TextWidgetStore.KEY_PAGE, 0).commit();
+        root = TextWidgetProvider.render(context, 1).apply(context, new FrameLayout(context));
+        ViewFlipper left = root.findViewById(R.id.tw_flip_left);
+        assertSame(left, contenedor(root));
+        assertEquals(R.id.tw_page_cx, left.getChildAt(0).getId());
+        assertEquals(R.id.tw_page_tr, left.getCurrentView().getId());
+
+        // Quieto no hay ViewFlipper a la vista: cambiar el tono no repite el deslizamiento.
+        root = armar();
+        assertSame(root.findViewById(R.id.tw_static), contenedor(root));
+    }
+
+    @Test
+    public void elMismoWidgetSeActualizaSinRomperse() {
+        // El inicio de Android reutiliza la vista del widget en cada actualización (reapply).
+        TextWidgetStore.save(context, TRANSLATION);
+        View root = TextWidgetProvider.render(context).apply(context, new FrameLayout(context));
+        for (int vuelta = 0; vuelta < 3; vuelta++) {
+            tocar(TextWidgetProvider.ACTION_PAGE, 1);
+            TextWidgetProvider.render(context, 0).reapply(context, root);
+            assertSame(root.findViewById(R.id.tw_flip_right), contenedor(root));
+            assertEquals(1, pagina(root));
+            TextWidgetProvider.render(context).reapply(context, root);
+            assertSame(root.findViewById(R.id.tw_static), contenedor(root));
+            assertEquals(1, pagina(root));
+
+            tocar(TextWidgetProvider.ACTION_PAGE, 0);
+            TextWidgetProvider.render(context, 1).reapply(context, root);
+            assertSame(root.findViewById(R.id.tw_flip_left), contenedor(root));
+            assertEquals(0, pagina(root));
+            tocar(TextWidgetProvider.ACTION_TONE, vuelta);
+            TextWidgetProvider.render(context).reapply(context, root);
+            assertEquals(0, pagina(root));
+            assertEquals(1, ((ViewGroup) root.findViewById(R.id.tw_static)).getChildCount());
+        }
     }
 
     @Test
@@ -105,7 +185,7 @@ public class TextWidgetProviderTest {
     public void muestraLaCorreccionTachadaYPasaALaPaginaDelCorrector() {
         assertTrue(TextWidgetStore.save(context, CORRECTION));
         View root = armar();
-        assertEquals(1, ((ViewFlipper) root.findViewById(R.id.tw_flipper)).getDisplayedChild());
+        assertEquals(1, pagina(root));
         assertEquals("2 correcciones · Alemán", texto(root, R.id.tw_cx_meta));
         CharSequence shown = ((TextView) root.findViewById(R.id.tw_cx_text)).getText();
         assertEquals("Ich habe bin gestern nach Hause gegangt. gegangen.", shown.toString());
@@ -115,7 +195,7 @@ public class TextWidgetProviderTest {
         assertEquals("habe", shown.subSequence(spans.getSpanStart(struck[0]), spans.getSpanEnd(struck[0])).toString());
 
         tocar(TextWidgetProvider.ACTION_PAGE, 0);
-        assertEquals(0, ((ViewFlipper) armar().findViewById(R.id.tw_flipper)).getDisplayedChild());
+        assertEquals(0, pagina(armar()));
     }
 
     @Test

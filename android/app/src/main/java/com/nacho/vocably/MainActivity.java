@@ -3,9 +3,12 @@ package com.nacho.vocably;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
 import com.getcapacitor.BridgeActivity;
+import com.nacho.vocably.widget.TextWidgetProvider;
+import com.nacho.vocably.widget.TextWidgetStore;
 
 public class MainActivity extends BridgeActivity {
 
@@ -19,6 +22,8 @@ public class MainActivity extends BridgeActivity {
         // Voz de Android para los parlantes de la app (el WebView no trae speechSynthesis).
         registerPlugin(VocablySpeechPlugin.class);
         super.onCreate(savedInstanceState);
+        // El widget «Traductor y corrector» muestra lo último traducido o corregido, también si se hizo en la app.
+        if (getBridge() != null) getBridge().getWebView().addJavascriptInterface(new WidgetBridge(), "VocablyMini");
         openIncoming(getIntent());
     }
 
@@ -47,5 +52,16 @@ public class MainActivity extends BridgeActivity {
         final String url = base + "#" + kind + "=" + Uri.encode(text);
         final WebView webView = getBridge().getWebView();
         webView.post(() -> webView.loadUrl(url));
+    }
+
+    /** Lo que la web le puede pasar al widget desde la app (src/features/mini/miniLink.ts). */
+    private final class WidgetBridge {
+        @JavascriptInterface
+        public void save(String json) {
+            if (json == null || json.length() > 20000) return;
+            runOnUiThread(() -> {
+                if (TextWidgetStore.save(getApplicationContext(), json)) TextWidgetProvider.refreshAll(getApplicationContext());
+            });
+        }
     }
 }

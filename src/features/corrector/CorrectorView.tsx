@@ -11,7 +11,8 @@ import { useDictation } from '../dictation/useDictation.ts'
 import { joinSpeech } from '../dictation/speech.ts'
 import { DictationControls } from '../dictation/DictationControls.tsx'
 import './corrector.css'
-import { takeIncoming } from '../share/incomingText.ts'
+import { takeClaudeReview, takeIncoming } from '../share/incomingText.ts'
+import { miniTag, sendToWidget } from '../mini/miniLink.ts'
 
 type Props = { workspace: LanguageWorkspace; workspaces?: LanguageWorkspace[] }
 type Item = CorrectionChange & { id: number; kind: 'change' | 'suggestion'; original: string; applicable: boolean }
@@ -61,6 +62,8 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   const deepSupported = current.id === 'it' || current.id === 'de' || current.id === 'pt-BR' || current.id === 'en' || current.id === 'fr'
 
   const [incoming] = useState(() => takeIncoming('corregir'))
+  /** Se abrió desde el widget o desde «Corregir con Vocably»: Claude revisa siempre, sin tener que pedirlo. */
+  const [fromOutside] = useState(() => takeClaudeReview())
   const [text, setText] = useState(incoming ?? '')
   const [rules, setRules] = useState<RuleReview | null>(null)
   const [accepted, setAccepted] = useState<ReadonlySet<number>>(new Set())
@@ -98,7 +101,12 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
   async function runDeep(source: string) {
     if (!deepSupported) return
     setDeepBusy(true)
-    try { setDeep(await deepReview(source, current.id as 'it' | 'de' | 'pt-BR' | 'en' | 'fr', { dictated: fromDictation })) } finally { setDeepBusy(false) }
+    try {
+      const review = await deepReview(source, current.id as 'it' | 'de' | 'pt-BR' | 'en' | 'fr', { dictated: fromDictation })
+      setDeep(review)
+      // En el APK, el widget «Traductor y corrector» muestra la última corrección, también la hecha en la app.
+      if (review.status === 'ready') sendToWidget({ kind: 'corregir', lang: miniTag[current.id], original: source.trim(), corrected: review.corrected, changes: review.changes.filter((change) => change.kind !== 'heard').length })
+    } finally { setDeepBusy(false) }
   }
 
   async function submit() {
@@ -129,7 +137,9 @@ export function CorrectorView({ workspace, workspaces = [] }: Props) {
       setBusy(false)
     }
     // Con texto dictado, Claude revisa siempre: separa lo que el micrófono entendió mal de los errores reales.
-    if (deepSupported && claudeReady && (autoClaude || fromDictation)) void runDeep(source)
+    // Al abrir con un texto de otra app todavía no se sabe si hay Claude: se pregunta acá en vez de saltearlo.
+    const wantsClaude = autoClaude || fromDictation || fromOutside
+    if (deepSupported && wantsClaude && (claudeReady ?? Boolean(await getSampler()))) void runDeep(source)
   }
   // Texto que llegó de otra app: se corrige solo al abrir.
   const autoRan = useRef(false)

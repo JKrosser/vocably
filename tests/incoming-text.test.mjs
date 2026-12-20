@@ -22,3 +22,10 @@ test('sin texto abre la pantalla vacía (el «Escribir» del widget)', () => {
   assert.equal(readEmptyIncoming('#corregir=hola'), null)
   assert.equal(readEmptyIncoming('#otra='), null)
 })
+test('lo que llega de afuera pide la revisión con Claude una sola vez', async () => {
+  const { requestClaudeReview, takeClaudeReview } = await import('../src/features/share/incomingText.ts')
+  assert.equal(takeClaudeReview(), false)
+  requestClaudeReview()
+  assert.equal(takeClaudeReview(), true)
+  assert.equal(takeClaudeReview(), false)
+})
