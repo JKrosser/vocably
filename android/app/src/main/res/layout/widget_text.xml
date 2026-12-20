@@ -74,187 +74,25 @@
             android:visibility="gone" />
     </LinearLayout>
 
+    <!-- Las páginas (widget_text_tr / widget_text_cx) se agregan desde el código. Hay dos contenedores porque
+         la animación de un ViewFlipper tiene una sola dirección: uno entra desde la derecha (hacia «Corregir»)
+         y el otro desde la izquierda (hacia «Traducir»), siguiendo la línea de las pestañas. -->
     <ViewFlipper
-        android:id="@+id/tw_flipper"
+        android:id="@+id/tw_flip_right"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="6dp"
         android:layout_weight="1"
-        android:inAnimation="@anim/widget_slide_in"
-        android:outAnimation="@anim/widget_slide_out">
+        android:inAnimation="@anim/widget_in_right"
+        android:outAnimation="@anim/widget_out_left" />
 
-        <!-- Traductor -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:id="@+id/tw_tr_body"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tw_tr_source"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:textColor="#A2A7B1"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/tw_tr_result"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:ellipsize="end"
-                        android:maxLines="2"
-                        android:textColor="#F3F4F6"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <ImageView
-                    android:id="@+id/tw_tr_speak"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_marginLeft="10dp"
-                    android:background="@drawable/widget_text_round"
-                    android:contentDescription="@string/tw_speak"
-                    android:padding="11dp"
-                    android:src="@drawable/widget_ic_speaker"
-                    android:tint="#B8F36B" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="6dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/tw_tone0"
-                    style="@style/TextWidgetChip"
-                    android:text="Slang" />
-
-                <TextView
-                    android:id="@+id/tw_tone1"
-                    style="@style/TextWidgetChip"
-                    android:text="Chat" />
-
-                <TextView
-                    android:id="@+id/tw_tone2"
-                    style="@style/TextWidgetChip"
-                    android:text="Neutral" />
-
-                <TextView
-                    android:id="@+id/tw_tone3"
-                    style="@style/TextWidgetChip"
-                    android:text="Formal" />
-
-                <ImageView
-                    android:id="@+id/tw_tr_mic"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_marginLeft="4dp"
-                    android:background="@drawable/widget_text_round_on"
-                    android:contentDescription="@string/tw_mic_translate"
-                    android:padding="11dp"
-                    android:src="@drawable/widget_ic_mic"
-                    android:tint="#151912" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Corrector -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:id="@+id/tw_cx_body"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tw_cx_label"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:maxLines="1"
-                    android:text="@string/tw_last_correction"
-                    android:textColor="#A2A7B1"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/tw_cx_text"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:textColor="#F3F4F6"
-                    android:textSize="16sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="6dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/tw_cx_copy"
-                    android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/widget_text_outline"
-                    android:gravity="center"
-                    android:maxLines="1"
-                    android:text="@string/tw_copy"
-                    android:textColor="#B8F36B"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tw_cx_write"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_marginLeft="8dp"
-                    android:background="@drawable/widget_text_chip"
-                    android:gravity="center"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
-                    android:text="@string/tw_write"
-                    android:textColor="#F3F4F6"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:id="@+id/tw_cx_mic"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_marginLeft="8dp"
-                    android:background="@drawable/widget_text_round_on"
-                    android:contentDescription="@string/tw_mic_correct"
-                    android:padding="11dp"
-                    android:src="@drawable/widget_ic_mic"
-                    android:tint="#151912" />
-            </LinearLayout>
-        </LinearLayout>
-    </ViewFlipper>
+    <ViewFlipper
+        android:id="@+id/tw_flip_left"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1"
+        android:inAnimation="@anim/widget_in_left"
+        android:outAnimation="@anim/widget_out_right"
+        android:visibility="gone" />
 </LinearLayout>

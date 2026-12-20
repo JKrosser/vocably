@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cómo se ve el widget en la lista de widgets del inicio. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_text_bg"
+    android:paddingLeft="13dp"
+    android:paddingTop="11dp"
+    android:paddingRight="13dp"
+    android:paddingBottom="11dp">
+
+    <include layout="@layout/widget_text_tr" />
+</FrameLayout>
