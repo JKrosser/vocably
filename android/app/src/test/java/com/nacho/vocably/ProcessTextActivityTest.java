@@ -72,6 +72,24 @@ public class ProcessTextActivityTest {
     }
 
     @Test
+    public void elBotonFlotanteDejaQueLaPaginaDecida() {
+        assertEquals("https://jkrosser.github.io/vocably/#mini=auto&a=de&tono=formal&texto=Io%20ho%20andato&fondo=1",
+                ProcessTextActivity.autoUrl("de", "formal", " Io ho andato "));
+        assertEquals("https://jkrosser.github.io/vocably/#mini=auto&texto=Hola&fondo=1", ProcessTextActivity.autoUrl("", "", "Hola"));
+        assertEquals("corregir", ProcessTextActivity.kindOf(FIXED));
+        assertNull(ProcessTextActivity.kindOf("{\"kind\":\"otra\"}"));
+        assertNull(ProcessTextActivity.kindOf("no es json"));
+    }
+
+    @Test
+    public void desdeElBotonFlotanteMuestraElCartelito() {
+        Intent intent = new Intent().putExtra(ProcessTextActivity.EXTRA_ASSIST_TEXT, "Si, io ho andato al cinema");
+        ProcessTextActivity activity = Robolectric.buildActivity(ProcessTextActivity.class, intent).create().get();
+        assertEquals(View.VISIBLE, activity.findViewById(R.id.pt_pill).getVisibility());
+        assertFalse(activity.isFinishing());
+    }
+
+    @Test
     public void alElegirTextoMuestraElCartelitoSinAbrirLaApp() {
         ProcessTextActivity activity = Robolectric.buildActivity(ProcessTextActivity.class, selection("CorrectText", "Ich bin gegangt", false)).create().get();
         assertEquals(View.VISIBLE, activity.findViewById(R.id.pt_pill).getVisibility());

@@ -8,11 +8,14 @@
 //   #mini=traducir&a=it&texto=Hola&fondo=1   lo mismo, pero sin pantalla: el widget muestra que está cargando
 //   #mini=corregir&de=de                dicta en alemán y corrige
 //   #mini=corregir&texto=…&fondo=1&detectar=1   texto elegido en otra app: se mira en qué idioma está
+//   #mini=auto&a=it&de=it&texto=…&fondo=1          botón flotante: corrige lo que está en otro idioma y traduce lo que está en el tuyo
 //   #mini=corregir&texto=…&fondo=1&tonos=1      además de corregir, devuelve el texto corregido en los cuatro tonos
 import type { LanguageId } from '../languages/types.ts'
 
 export type MiniKind = 'traducir' | 'corregir'
 export type MiniTone = 'slang' | 'chat' | 'neutral' | 'formal'
+/** Pedido del botón flotante: todavía no se sabe si toca traducir o corregir. */
+export type AutoRequest = { kind: 'auto'; text: string; tone: MiniTone; target?: LanguageId; review?: LanguageId; background?: true }
 export type MiniRequest = { kind: MiniKind; language?: LanguageId; tone: MiniTone; text?: string; background?: true; detect?: true; tones?: true }
 
 /** Código corto que usa el widget para cada idioma. */
@@ -21,17 +24,44 @@ const fromTag = Object.fromEntries(Object.entries(miniTag).map(([id, tag]) => [t
 const tones: readonly MiniTone[] = ['slang', 'chat', 'neutral', 'formal']
 const MAX = 2000
 
+function readParams(query: string | undefined): Map<string, string> | null {
+  const params = new Map<string, string>()
+  for (const part of (query ?? '').split('&')) {
+    const cut = part.indexOf('=')
+    if (cut < 1) continue
+    try { params.set(part.slice(0, cut), decodeURIComponent(part.slice(cut + 1))) } catch { return null }
+  }
+  return params
+}
+
+/** Lee el pedido del botón flotante (#mini=auto…); null si no lo es o no trae texto. */
+export function readAutoLink(hash: string): AutoRequest | null {
+  const match = /^#mini=auto(?:&(.*))?$/s.exec(hash)
+  const params = match ? readParams(match[1]) : null
+  const text = params?.get('texto')?.trim().slice(0, MAX)
+  if (!params || !text) return null
+  const target = fromTag[params.get('a') ?? ''], review = fromTag[params.get('de') ?? '']
+  const tone = tones.find((item) => item === params.get('tono')) ?? 'chat'
+  return { kind: 'auto', text, tone, ...(target ? { target } : {}), ...(review ? { review } : {}), ...(params.get('fondo') === '1' ? { background: true as const } : {}) }
+}
+
+/**
+ * Decide qué hace el botón flotante con un texto: si está en un idioma que el corrector revisa (y no es el tuyo)
+ * lo corrige y pide los tonos; si está en el tuyo, o no se sabe, lo traduce.
+ */
+export function resolveAuto(request: AutoRequest, detected: LanguageId | undefined, base: LanguageId, reviewable: readonly LanguageId[]): MiniRequest {
+  const common = { tone: request.tone, text: request.text, ...(request.background ? { background: true as const } : {}), detect: true as const }
+  if (detected && detected !== base && reviewable.includes(detected)) return { kind: 'corregir', ...common, language: detected, tones: true }
+  return { kind: 'traducir', ...common, ...(request.target ? { language: request.target } : {}) }
+}
+
 /** Lee el hash; null si no es un link de la ventanita. */
 export function readMiniLink(hash: string): MiniRequest | null {
   const match = /^#mini=(traducir|corregir)(?:&(.*))?$/s.exec(hash)
   if (!match) return null
   const kind = match[1] as MiniKind
-  const params = new Map<string, string>()
-  for (const part of (match[2] ?? '').split('&')) {
-    const cut = part.indexOf('=')
-    if (cut < 1) continue
-    try { params.set(part.slice(0, cut), decodeURIComponent(part.slice(cut + 1))) } catch { return null }
-  }
+  const params = readParams(match[2])
+  if (!params) return null
   const language = fromTag[params.get(kind === 'traducir' ? 'a' : 'de') ?? '']
   const tone = tones.find((item) => item === params.get('tono')) ?? 'chat'
   const text = params.get('texto')?.trim().slice(0, MAX)

@@ -9,7 +9,7 @@ import { toneVariants } from '../languages/services/toneVariants.ts'
 import { useDictation } from '../dictation/useDictation.ts'
 import { describeDictationError } from '../dictation/speech.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
-import { closeMini, failToWidget, fourTones, miniTag, sendToWidget, sendTones, silenceWatcher, translationPair, type MiniRequest, type MiniTone } from './miniLink.ts'
+import { closeMini, failToWidget, fourTones, miniTag, sendToWidget, sendTones, silenceWatcher, resolveAuto, translationPair, type AutoRequest, type MiniRequest, type MiniTone } from './miniLink.ts'
 import './mini.css'
 
 const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR', fr: 'fr-FR' }
@@ -24,6 +24,12 @@ const CLOSE_AFTER_MS = 2400
 type Phase = 'starting' | 'working' | 'done' | 'failed'
 
 const fourRegisters = (translations: MultiTranslation, id: LanguageId) => fourTones(translations[id])
+
+/** Pedido del botón flotante: mira en qué idioma está el texto y lo pasa a traducir o a corregir. */
+export function AutoMiniWindow({ request }: { request: AutoRequest }) {
+  const resolved = useMemo(() => resolveAuto(request, detectLanguage(request.text, everyLanguage), getBaseLanguage() ?? 'es-AR', reviewable), [request])
+  return <MiniWindow request={resolved} />
+}
 
 /**
  * Ventanita del widget de Android: escucha, traduce o corrige, le pasa el resultado al widget y se cierra.

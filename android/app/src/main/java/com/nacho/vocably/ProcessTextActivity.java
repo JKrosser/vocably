@@ -20,6 +20,7 @@ import android.webkit.WebViewClient;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.nacho.vocably.assist.VocablyAssistService;
 import com.nacho.vocably.widget.TextWidgetProvider;
 import com.nacho.vocably.widget.TextWidgetStore;
 import com.nacho.vocably.widget.WordDiff;
@@ -43,6 +44,8 @@ public class ProcessTextActivity extends Activity {
 
     static final String EXTRA_KIND = "com.nacho.vocably.INCOMING_KIND";
     static final String EXTRA_TEXT = "com.nacho.vocably.INCOMING_TEXT";
+    /** Texto que manda el botón flotante (VocablyAssistService): se decide solo si toca corregir o traducir. */
+    public static final String EXTRA_ASSIST_TEXT = "com.nacho.vocably.ASSIST_TEXT";
 
     /** La página mini corta el texto en este largo: uno más largo no se puede reemplazar sin perder el final. */
     static final int MAX_CHARS = 2000;
@@ -55,6 +58,8 @@ public class ProcessTextActivity extends Activity {
     private String kind;
     private String text;
     private boolean editable;
+    /** Lo abrió el botón flotante: el texto se reemplaza a través del servicio. */
+    private boolean fromAssist;
     private boolean done;
     /** Texto corregido (solo al corregir). */
     private String corrected;
@@ -107,6 +112,24 @@ public class ProcessTextActivity extends Activity {
         }
     }
 
+    /** Link de la página mini para el botón flotante: la web mira el idioma y decide (readAutoLink, en miniLink.ts). */
+    static String autoUrl(String target, String tone, String text) {
+        StringBuilder link = new StringBuilder(MainActivity.FALLBACK_URL).append("#mini=auto");
+        if (target != null && !target.isEmpty()) link.append("&a=").append(Uri.encode(target));
+        if (tone != null && !tone.isEmpty()) link.append("&tono=").append(Uri.encode(tone));
+        return link.append("&texto=").append(Uri.encode(text.trim())).append("&fondo=1").toString();
+    }
+
+    /** Qué terminó haciendo la página con un pedido automático: "traducir", "corregir" o null. */
+    static String kindOf(String json) {
+        try {
+            String found = new JSONObject(json).optString("kind", "");
+            return "traducir".equals(found) || "corregir".equals(found) ? found : null;
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+
     /** Los cuatro tonos en el orden de los chips; el que falte toma el de «chat». null si no hay con qué. */
     static String[] readTones(JSONObject registers) {
         String fallback = registers.optString("chat", "").trim();
@@ -145,6 +168,10 @@ public class ProcessTextActivity extends Activity {
         Intent intent = getIntent();
         CharSequence incoming = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT);
         boolean fromMenu = incoming != null;
+        if (incoming == null) {
+            incoming = intent.getStringExtra(EXTRA_ASSIST_TEXT);
+            fromAssist = incoming != null;
+        }
         if (incoming == null) incoming = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
         if (incoming == null || incoming.toString().trim().isEmpty()) {
             finish();
@@ -152,9 +179,9 @@ public class ProcessTextActivity extends Activity {
         }
         text = incoming.toString();
         String component = intent.getComponent() != null ? intent.getComponent().getClassName() : "";
-        kind = component.endsWith("CorrectText") ? "corregir" : "traducir";
+        kind = fromAssist ? "auto" : component.endsWith("CorrectText") ? "corregir" : "traducir";
         // Desde «Compartir» no hay a quién devolverle el texto.
-        editable = fromMenu && !intent.getBooleanExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false);
+        editable = fromAssist || (fromMenu && !intent.getBooleanExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false));
 
         if (text.trim().length() > MAX_CHARS) {
             // Demasiado largo para la ventanita: va a la app, que lo maneja entero.
@@ -164,7 +191,7 @@ public class ProcessTextActivity extends Activity {
 
         setContentView(R.layout.activity_process_text);
         findViewById(R.id.pt_scrim).setOnClickListener(view -> finish());
-        ((TextView) findViewById(R.id.pt_working)).setText("corregir".equals(kind) ? R.string.pt_correcting : R.string.pt_translating);
+        ((TextView) findViewById(R.id.pt_working)).setText(fromAssist ? R.string.pt_working : "corregir".equals(kind) ? R.string.pt_correcting : R.string.pt_translating);
         findViewById(R.id.pt_open).setOnClickListener(view -> openInVocably());
         findViewById(R.id.pt_copy).setOnClickListener(view -> copy());
         findViewById(R.id.pt_replace).setOnClickListener(view -> replace());
@@ -202,7 +229,9 @@ public class ProcessTextActivity extends Activity {
             });
             boolean correct = "corregir".equals(kind);
             String lang = correct ? TextWidgetStore.reviewLanguage(this) : TextWidgetStore.targetLanguage(this);
-            web.loadUrl(DictationActivity.miniUrl(kind, lang, correct ? "" : TextWidgetStore.tone(this), text) + "&fondo=1&detectar=1" + (correct ? "&tonos=1" : ""));
+            web.loadUrl(fromAssist
+                    ? autoUrl(TextWidgetStore.targetLanguage(this), TextWidgetStore.tone(this), text)
+                    : DictationActivity.miniUrl(kind, lang, correct ? "" : TextWidgetStore.tone(this), text) + "&fondo=1&detectar=1" + (correct ? "&tonos=1" : ""));
         } catch (RuntimeException e) {
             // Sin WebView disponible (se está actualizando, por ejemplo).
             fail();
@@ -213,11 +242,14 @@ public class ProcessTextActivity extends Activity {
         if (done || isFinishing()) return;
         // El widget también muestra la última traducción o corrección.
         if (TextWidgetStore.save(getApplicationContext(), json)) TextWidgetProvider.refreshAll(getApplicationContext());
-        Outcome outcome = read(json, kind, text);
+        // El botón flotante deja que la página decida: acá se entera de si corrigió o tradujo.
+        String actual = "auto".equals(kind) ? kindOf(json) : kind;
+        Outcome outcome = actual == null ? Outcome.failed() : read(json, actual, text);
         if (!outcome.ok) {
             fail();
             return;
         }
+        kind = actual;
         done = true;
         main.removeCallbacks(failTimeout);
         main.removeCallbacks(tonesTimeout);
@@ -308,7 +340,15 @@ public class ProcessTextActivity extends Activity {
     private void replace() {
         String fresh = chosen();
         if (fresh == null) return;
-        setResult(RESULT_OK, new Intent().putExtra(Intent.EXTRA_PROCESS_TEXT, keepEdges(text, fresh)));
+        String whole = keepEdges(text, fresh);
+        if (!fromAssist) {
+            setResult(RESULT_OK, new Intent().putExtra(Intent.EXTRA_PROCESS_TEXT, whole));
+        } else if (!VocablyAssistService.replace(whole)) {
+            // El campo cambió o la app no deja escribirle: queda copiado.
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("Vocably", fresh));
+            Toast.makeText(this, R.string.pt_replace_failed, Toast.LENGTH_LONG).show();
+        }
         finish();
     }
 
@@ -325,7 +365,8 @@ public class ProcessTextActivity extends Activity {
     private void openInVocably() {
         Intent open = new Intent(this, MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        open.putExtra(EXTRA_KIND, kind);
+        // Sin saber todavía qué era, va al traductor, que detecta el idioma.
+        open.putExtra(EXTRA_KIND, "auto".equals(kind) ? "traducir" : kind);
         open.putExtra(EXTRA_TEXT, text);
         startActivity(open);
         finish();

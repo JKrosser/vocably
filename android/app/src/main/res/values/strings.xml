@@ -46,4 +46,12 @@
     <string name="pt_open">Abrir en Vocably</string>
     <string name="pt_failed_title">No se pudo</string>
     <string name="pt_failed">Revisá la conexión y probá de nuevo, o abrilo en Vocably.</string>
+    <string name="pt_working">Un momento…</string>
+    <string name="pt_replace_failed">No se pudo reemplazar: quedó copiado para que lo pegues</string>
+    <string name="assist_label">Vocably: botón flotante</string>
+    <string name="assist_button">Corregir o traducir con Vocably</string>
+    <string name="assist_summary">Botón para corregir o traducir lo que escribís en cualquier app</string>
+    <string name="assist_description">Muestra un botón verde arriba del campo donde escribís. Al tocarlo, Vocably corrige o traduce ese texto y lo puede reemplazar. Solo mira el campo donde está el cursor, y solo envía el texto cuando tocás el botón. Con un toque largo el botón se esconde.</string>
+    <string name="assist_shortcut">Botón flotante</string>
+    <string name="assist_shortcut_long">Activar el botón flotante</string>
 </resources>

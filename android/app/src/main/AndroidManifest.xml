@@ -22,6 +22,9 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
 
         </activity>
 
@@ -31,6 +34,7 @@
             android:excludeFromRecents="true"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density"
             android:exported="false"
+            android:taskAffinity="com.nacho.vocably.assist"
             android:theme="@style/DictationWindow"
             android:windowSoftInputMode="stateUnchanged" />
         <!-- stateUnchanged: no esconde el teclado de la app de abajo. Hay apps que, al cerrarse el teclado, sueltan
@@ -69,6 +73,20 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity-alias>
+
+        <!-- Botón flotante sobre el campo donde escribís, en cualquier app. Se activa a mano en Ajustes → Accesibilidad. -->
+        <service
+            android:name=".assist.VocablyAssistService"
+            android:exported="true"
+            android:label="@string/assist_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/assist_service" />
+        </service>
 
         <!-- Widget «Palabra del día»: pronuncia con la voz de Android, sin abrir nada -->
         <receiver

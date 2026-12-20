@@ -1,0 +1,40 @@
+package com.nacho.vocably.assist;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+
+/** Botón flotante: cuándo aparece y cómo arma el texto que deja en el campo. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34)
+public class VocablyAssistServiceTest {
+
+    @Test
+    public void apareceSoloSiHayAlgoEscritoConLetras() {
+        assertTrue(VocablyAssistService.worthShowing("Ciao a tutti"));
+        assertFalse(VocablyAssistService.worthShowing(null));
+        assertFalse(VocablyAssistService.worthShowing("  ok "));
+        assertFalse(VocablyAssistService.worthShowing("12345 !!"));
+        StringBuilder longText = new StringBuilder();
+        while (longText.length() <= 2000) longText.append("parola ");
+        assertFalse(VocablyAssistService.worthShowing(longText));
+    }
+
+    @Test
+    public void reemplazaTodoElCampoOSoloLoSeleccionado() {
+        assertEquals("Sì, sono andato", VocablyAssistService.compose("Si, io ho andato", 0, 16, "Sì, sono andato"));
+        assertEquals("Hola. Sono andato. Chau", VocablyAssistService.compose("Hola. Io ho andato. Chau", 6, 18, "Sono andato"));
+        // Índices fuera de rango no rompen nada.
+        assertEquals("nuevo", VocablyAssistService.compose("viejo", -3, 99, "nuevo"));
+    }
+
+    @Test
+    public void sinElBotonActivoNoReemplaza() {
+        assertFalse(VocablyAssistService.replace("texto"));
+    }
+}
