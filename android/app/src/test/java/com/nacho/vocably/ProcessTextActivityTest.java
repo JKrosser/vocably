@@ -90,6 +90,21 @@ public class ProcessTextActivityTest {
     }
 
     @Test
+    public void elChipDeIdiomaDaLaVueltaPorLaLista() {
+        String[] all = {"it", "en", "de"};
+        assertEquals("en", ProcessTextActivity.nextLanguage("it", all));
+        assertEquals("it", ProcessTextActivity.nextLanguage("de", all));
+        assertEquals("it", ProcessTextActivity.nextLanguage("", all));
+    }
+
+    @Test
+    public void conIdiomaElegidoNoSeDetectaNada() {
+        String base = "https://jkrosser.github.io/vocably/#mini=";
+        assertEquals(base + "traducir&a=en&tono=formal&texto=Hola&fondo=1", ProcessTextActivity.forcedUrl("traducir", "en", "formal", "Hola"));
+        assertEquals(base + "corregir&de=de&texto=Ich%20bin&fondo=1&tonos=1", ProcessTextActivity.forcedUrl("corregir", "de", "formal", "Ich bin"));
+    }
+
+    @Test
     public void alElegirTextoMuestraElCartelitoSinAbrirLaApp() {
         ProcessTextActivity activity = Robolectric.buildActivity(ProcessTextActivity.class, selection("CorrectText", "Ich bin gegangt", false)).create().get();
         assertEquals(View.VISIBLE, activity.findViewById(R.id.pt_pill).getVisibility());

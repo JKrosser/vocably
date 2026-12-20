@@ -33,7 +33,7 @@ public final class TextWidgetStore {
     static final long LOADING_MAX_MS = 40000;
 
     /** Idiomas que el corrector sabe revisar, en el orden del chip. */
-    static final String[] REVIEW_LANGS = {"it", "en", "de", "pt", "fr"};
+    public static final String[] REVIEW_LANGS = {"it", "en", "de", "pt", "fr"};
 
     /** Tonos, en el orden de los chips. */
     public static final String[] TONES = {"slang", "chat", "neutral", "formal"};
@@ -77,6 +77,14 @@ public final class TextWidgetStore {
     /** Idioma elegido en el chip del corrector ("" = el que estudiás). */
     public static String reviewLanguage(Context context) {
         return prefs(context).getString(KEY_CX_PICK, "");
+    }
+
+    public static void setTargetLanguage(Context context, String lang) {
+        prefs(context).edit().putString(KEY_LANG, lang).apply();
+    }
+
+    public static void setReviewLanguage(Context context, String lang) {
+        prefs(context).edit().putString(KEY_CX_PICK, lang).apply();
     }
 
     static JSONObject translations(SharedPreferences prefs) {
