@@ -25,13 +25,13 @@
 
         </activity>
 
-        <!-- Menú de texto seleccionado en cualquier app: «Traducir con Vocably» y «Corregir con Vocably» -->
+        <!-- Menú de texto seleccionado en cualquier app: «Traducir con Vocably» y «Corregir con Vocably». Trabaja encima de esa app y le devuelve el texto corregido. -->
         <activity
             android:name=".ProcessTextActivity"
             android:excludeFromRecents="true"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density"
             android:exported="false"
-            android:noHistory="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+            android:theme="@style/DictationWindow" />
         <activity-alias
             android:name=".TranslateText"
             android:exported="true"

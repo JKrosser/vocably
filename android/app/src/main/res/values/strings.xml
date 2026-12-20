@@ -30,4 +30,19 @@
     <string name="dictation_offline">No hay conexión a internet. El dictado la necesita para traducir y corregir.</string>
     <string name="tw_loading">Traduciendo…</string>
     <string name="tw_translate_failed">No se pudo traducir. Revisá la conexión y probá de nuevo.</string>
+    <string name="pt_correcting">Corrigiendo…</string>
+    <string name="pt_translating">Traduciendo…</string>
+    <string name="pt_correction">Corrección</string>
+    <string name="pt_translation">Traducción</string>
+    <string name="pt_no_errors">Sin errores</string>
+    <plurals name="pt_replaced">
+        <item quantity="one">Corregido: %d cambio</item>
+        <item quantity="other">Corregido: %d cambios</item>
+    </plurals>
+    <string name="pt_copy">Copiar</string>
+    <string name="pt_copied">Copiado</string>
+    <string name="pt_replace">Reemplazar</string>
+    <string name="pt_open">Abrir en Vocably</string>
+    <string name="pt_failed_title">No se pudo</string>
+    <string name="pt_failed">Revisá la conexión y probá de nuevo, o abrilo en Vocably.</string>
 </resources>

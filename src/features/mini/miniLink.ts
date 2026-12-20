@@ -7,11 +7,12 @@
 //   #mini=traducir&a=it&texto=Hola      traduce ese texto, sin dictar (cuando el widget cambia de idioma)
 //   #mini=traducir&a=it&texto=Hola&fondo=1   lo mismo, pero sin pantalla: el widget muestra que está cargando
 //   #mini=corregir&de=de                dicta en alemán y corrige
+//   #mini=corregir&texto=…&fondo=1&detectar=1   texto elegido en otra app: se mira en qué idioma está
 import type { LanguageId } from '../languages/types.ts'
 
 export type MiniKind = 'traducir' | 'corregir'
 export type MiniTone = 'slang' | 'chat' | 'neutral' | 'formal'
-export type MiniRequest = { kind: MiniKind; language?: LanguageId; tone: MiniTone; text?: string; background?: true }
+export type MiniRequest = { kind: MiniKind; language?: LanguageId; tone: MiniTone; text?: string; background?: true; detect?: true }
 
 /** Código corto que usa el widget para cada idioma. */
 export const miniTag: Record<LanguageId, string> = { 'es-AR': 'es', it: 'it', en: 'en', de: 'de', 'pt-BR': 'pt', fr: 'fr' }
@@ -35,7 +36,17 @@ export function readMiniLink(hash: string): MiniRequest | null {
   const text = params.get('texto')?.trim().slice(0, MAX)
   // Sin pantalla solo tiene sentido con un texto: no hay a quién escuchar.
   const background = params.get('fondo') === '1' && Boolean(text)
-  return { kind, tone, ...(language ? { language } : {}), ...(text ? { text } : {}), ...(background ? { background: true as const } : {}) }
+  // El texto viene de otra app y puede estar en cualquier idioma.
+  const detect = params.get('detectar') === '1' && Boolean(text)
+  return { kind, tone, ...(language ? { language } : {}), ...(text ? { text } : {}), ...(background ? { background: true as const } : {}), ...(detect ? { detect: true as const } : {}) }
+}
+
+/**
+ * De qué idioma a cuál se traduce un texto elegido en otra app: si está en otro idioma se pasa al tuyo
+ * (lo querés entender); si está en el tuyo, o no se sabe, al idioma elegido.
+ */
+export function translationPair(detected: LanguageId | undefined, base: LanguageId, chosen: LanguageId): { source: LanguageId; target: LanguageId } {
+  return detected && detected !== base ? { source: detected, target: base } : { source: base, target: chosen }
 }
 
 /** Lo que la ventanita le devuelve al widget. */

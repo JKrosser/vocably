@@ -12,7 +12,7 @@ import android.text.style.StyleSpan;
  * Compara el texto original con el corregido, palabra por palabra, y arma un solo texto
  * con lo que sobraba tachado en rojo y lo nuevo en verde.
  */
-final class WordDiff {
+public final class WordDiff {
     private WordDiff() {}
 
     static final int REMOVED = Color.parseColor("#FF8A8A");
@@ -21,7 +21,7 @@ final class WordDiff {
     /** Cuántas palabras, como mucho, se comparan (un widget muestra dos o tres renglones). */
     private static final int MAX_WORDS = 120;
 
-    static CharSequence render(String original, String corrected) {
+    public static CharSequence render(String original, String corrected) {
         String[] a = words(original), b = words(corrected);
         SpannableStringBuilder out = new SpannableStringBuilder();
         if (a.length > MAX_WORDS || b.length > MAX_WORDS) return out.append(corrected.trim());

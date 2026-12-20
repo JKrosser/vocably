@@ -64,6 +64,21 @@ public final class TextWidgetStore {
         prefs(context).edit().remove(KEY_LOADING_LANG).remove(KEY_LOADING_AT).apply();
     }
 
+    /** Tono elegido en los chips del widget. */
+    public static String tone(Context context) {
+        return TONES[Math.max(0, prefs(context).getInt(KEY_TONE, 1)) % TONES.length];
+    }
+
+    /** Idioma elegido en el chip del traductor ("" = el que estudiás). */
+    public static String targetLanguage(Context context) {
+        return prefs(context).getString(KEY_LANG, "");
+    }
+
+    /** Idioma elegido en el chip del corrector ("" = el que estudiás). */
+    public static String reviewLanguage(Context context) {
+        return prefs(context).getString(KEY_CX_PICK, "");
+    }
+
     static JSONObject translations(SharedPreferences prefs) {
         try {
             return new JSONObject(prefs.getString(KEY_TRANSLATIONS, "{}"));
