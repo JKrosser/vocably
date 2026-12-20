@@ -55,6 +55,7 @@ jobs:
         env:
           VOCABLY_KEYSTORE_PASSWORD: ${{ secrets.VOCABLY_KEYSTORE_PASSWORD }}
         run: |
+          chmod +x gradlew
           if [ "$SIGNED" = "true" ]; then
             ./gradlew assembleRelease --no-daemon
             cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/vocably.apk"
