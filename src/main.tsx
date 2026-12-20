@@ -4,6 +4,9 @@ import './index.css'
 import App from './App.tsx'
 import { startUiTranslation } from './i18n/dom.ts'
 import { startUiSounds } from './lib/sound.ts'
+import { installNativeSpeech } from './lib/nativeSpeech.ts'
+
+installNativeSpeech()
 
 startUiTranslation()
 startUiSounds()

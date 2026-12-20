@@ -4,4 +4,7 @@
     <string name="title_activity_main">Vocably</string>
     <string name="package_name">com.nacho.vocably</string>
     <string name="custom_url_scheme">com.nacho.vocably</string>
+    <string name="widget_title">Palabra del día</string>
+    <string name="widget_next">Otra ›</string>
+    <string name="widget_description">La palabra del día en español y otro idioma. El parlante la pronuncia.</string>
 </resources>

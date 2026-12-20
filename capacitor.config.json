@@ -2,6 +2,10 @@
   "appId": "com.nacho.vocably",
   "appName": "Vocably",
   "webDir": "dist",
+  "server": {
+    "url": "https://jkrosser.github.io/vocably/",
+    "errorPath": "offline.html"
+  },
   "android": { "backgroundColor": "#101214" },
   "plugins": { "SystemBars": { "insetsHandling": "css", "style": "DARK" } }
 }

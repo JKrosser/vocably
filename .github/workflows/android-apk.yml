@@ -1,9 +1,23 @@
 name: APK de Android
 
-# Se compila solo a pedido: en GitHub, pestaña Actions → «APK de Android» → «Run workflow».
-# No corre en cada subida de código.
+# Compila la app Android firmada siempre con la misma llave (secretos de GitHub),
+# así cada APK nuevo se instala encima del anterior sin perder datos.
+# La parte web NO necesita APK nuevo: la app carga https://jkrosser.github.io/vocably/ y se actualiza sola.
+# Solo hace falta APK nuevo cuando cambia algo nativo (widget, plugins, permisos).
+#
+# - En main: publica el APK como release «android-vN» (Obtainium la detecta sola).
+# - En un PR: publica una pre-release «android-preview» para probar antes de mergear.
+# - A mano: pestaña Actions → «APK de Android» → «Run workflow».
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'capacitor.config.json', '.github/workflows/android-apk.yml']
+  pull_request:
+    paths: ['android/**', 'capacitor.config.json', '.github/workflows/android-apk.yml']
+
+permissions:
+  contents: write
 
 jobs:
   apk:
@@ -22,10 +36,56 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx cap sync android
+
+      - name: Preparar la llave de firma
+        env:
+          KEYSTORE_B64: ${{ secrets.VOCABLY_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::warning::Falta el secreto VOCABLY_KEYSTORE_B64: sale un APK de prueba (debug) que NO se puede instalar encima de versiones anteriores."
+            echo "SIGNED=false" >> "$GITHUB_ENV"
+          else
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/vocably.jks"
+            echo "VOCABLY_KEYSTORE_FILE=$RUNNER_TEMP/vocably.jks" >> "$GITHUB_ENV"
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          fi
+
       - name: Compilar APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        env:
+          VOCABLY_KEYSTORE_PASSWORD: ${{ secrets.VOCABLY_KEYSTORE_PASSWORD }}
+        run: |
+          if [ "$SIGNED" = "true" ]; then
+            ./gradlew assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/vocably.apk"
+          else
+            ./gradlew assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/vocably.apk"
+          fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: vocably-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ runner.temp }}/vocably.apk
+
+      - name: Publicar release (main)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && env.SIGNED == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v${{ github.run_number }}
+          name: Vocably Android v${{ github.run_number }}
+          body: APK firmado de Vocably. La parte web se actualiza sola; este APK solo hace falta cuando cambia algo nativo.
+          files: ${{ runner.temp }}/vocably.apk
+          make_latest: true
+
+      - name: Publicar vista previa (PR)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-preview
+          target_commitish: ${{ github.event.pull_request.head.sha }}
+          name: Vocably Android (vista previa de PR)
+          body: Vista previa sin mergear del PR ${{ github.event.pull_request.number }}. Firmado: ${{ env.SIGNED }}.
+          files: ${{ runner.temp }}/vocably.apk
+          prerelease: true
+          overwrite_files: true
