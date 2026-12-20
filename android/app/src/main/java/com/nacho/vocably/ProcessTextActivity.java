@@ -476,7 +476,7 @@ public class ProcessTextActivity extends Activity {
         if (!fromAssist) {
             setResult(RESULT_OK, new Intent().putExtra(Intent.EXTRA_PROCESS_TEXT, whole));
         } else if (!VocablyAssistService.replace(whole)) {
-            // El campo cambió o la app no deja escribirle: queda copiado.
+            // El botón flotante ya no está activo: queda copiado. (Si está, el servicio reemplaza y avisa si no pudo.)
             ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
             if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("Vocably", fresh));
             Toast.makeText(this, R.string.pt_replace_failed, Toast.LENGTH_LONG).show();

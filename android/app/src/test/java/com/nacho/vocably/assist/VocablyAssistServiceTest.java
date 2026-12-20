@@ -34,6 +34,19 @@ public class VocablyAssistServiceTest {
     }
 
     @Test
+    public void encuentraElTramoAunqueElCampoHayaCambiado() {
+        // Campo igual que al tocar el botón: el mismo lugar.
+        org.junit.Assert.assertArrayEquals(new int[] {6, 18}, VocablyAssistService.rangeIn("Hola. Io ho andato. Chau", "Hola. Io ho andato. Chau", 6, 18));
+        // Se escribió algo adelante: el tramo se corrió.
+        org.junit.Assert.assertArrayEquals(new int[] {10, 22}, VocablyAssistService.rangeIn("Ey! Hola. Io ho andato. Chau", "Hola. Io ho andato. Chau", 6, 18));
+        // Dos veces el mismo tramo: gana el más cercano a donde estaba.
+        org.junit.Assert.assertArrayEquals(new int[] {5, 9}, VocablyAssistService.rangeIn("ciao ciao!", "ciao ciao", 5, 9));
+        // El tramo ya no está: no se toca nada.
+        org.junit.Assert.assertNull(VocablyAssistService.rangeIn("otra cosa", "Hola. Io ho andato. Chau", 6, 18));
+        org.junit.Assert.assertNull(VocablyAssistService.rangeIn(null, "hola", 0, 4));
+    }
+
+    @Test
     public void sinElBotonActivoNoReemplaza() {
         assertFalse(VocablyAssistService.replace("texto"));
     }
