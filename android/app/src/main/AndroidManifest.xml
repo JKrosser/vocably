@@ -31,7 +31,10 @@
             android:excludeFromRecents="true"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density"
             android:exported="false"
-            android:theme="@style/DictationWindow" />
+            android:theme="@style/DictationWindow"
+            android:windowSoftInputMode="stateUnchanged" />
+        <!-- stateUnchanged: no esconde el teclado de la app de abajo. Hay apps que, al cerrarse el teclado, sueltan
+             el campo de texto y pierden la selección; ahí «Reemplazar» terminaba pegando al lado. -->
         <activity-alias
             android:name=".TranslateText"
             android:exported="true"

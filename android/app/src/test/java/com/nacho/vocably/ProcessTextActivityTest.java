@@ -1,6 +1,9 @@
 package com.nacho.vocably;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
@@ -30,40 +33,42 @@ public class ProcessTextActivityTest {
     }
 
     @Test
-    public void corregirUnTextoEditableLoReemplazaYConservaLosEspacios() {
-        ProcessTextActivity.Outcome outcome = ProcessTextActivity.decide(FIXED, "corregir", " Ich bin gegangt\n", true, "chat");
-        assertEquals(ProcessTextActivity.Outcome.REPLACE, outcome.action);
-        assertEquals(" Ich bin gegangen\n", outcome.text);
-        assertEquals(1, outcome.changes);
-    }
-
-    @Test
-    public void corregirUnTextoQueNoSeEditaSoloLoMuestra() {
-        ProcessTextActivity.Outcome outcome = ProcessTextActivity.decide(FIXED, "corregir", "Ich bin gegangt", false, "chat");
-        assertEquals(ProcessTextActivity.Outcome.SHOW, outcome.action);
+    public void leeLaCorreccionDeEsteTexto() {
+        ProcessTextActivity.Outcome outcome = ProcessTextActivity.read(FIXED, "corregir", " Ich bin gegangt\n");
+        assertTrue(outcome.ok);
         assertEquals("Ich bin gegangen", outcome.text);
+        assertEquals(1, outcome.changes);
+        assertEquals("de", outcome.lang);
     }
 
     @Test
-    public void sinErroresNoTocaElTexto() {
-        String same = "{\"kind\":\"corregir\",\"lang\":\"it\",\"original\":\"Ciao a tutti\",\"corrected\":\"Ciao a tutti\",\"changes\":0}";
-        assertEquals(ProcessTextActivity.Outcome.NOTHING_TO_FIX, ProcessTextActivity.decide(same, "corregir", "Ciao a tutti", true, "chat").action);
+    public void alReemplazarConservaLosEspaciosDeLosCostados() {
+        assertEquals(" Ich bin gegangen\n", ProcessTextActivity.keepEdges(" Ich bin gegangt\n", "Ich bin gegangen"));
+        assertEquals("Ciao", ProcessTextActivity.keepEdges("Hola", "Ciao"));
     }
 
     @Test
-    public void noReemplazaConLaCorreccionDeOtroTextoNiConBasura() {
-        assertEquals(ProcessTextActivity.Outcome.FAILED, ProcessTextActivity.decide(FIXED, "corregir", "Otra frase", true, "chat").action);
-        assertEquals(ProcessTextActivity.Outcome.FAILED, ProcessTextActivity.decide("no es json", "corregir", "Ich bin gegangt", true, "chat").action);
-        assertEquals(ProcessTextActivity.Outcome.FAILED, ProcessTextActivity.decide(FIXED, "traducir", "Ich bin gegangt", true, "chat").action);
+    public void noUsaLaCorreccionDeOtroTextoNiBasura() {
+        assertFalse(ProcessTextActivity.read(FIXED, "corregir", "Otra frase").ok);
+        assertFalse(ProcessTextActivity.read("no es json", "corregir", "Ich bin gegangt").ok);
+        assertFalse(ProcessTextActivity.read(FIXED, "traducir", "Ich bin gegangt").ok);
     }
 
     @Test
-    public void traducirNuncaReemplazaSinPreguntar() {
+    public void traducirTraeLosCuatroTonosYCompletaLosQueFaltan() {
         String json = "{\"kind\":\"traducir\",\"source\":\"Hola\",\"sourceLang\":\"es\",\"lang\":\"it\",\"registers\":{\"chat\":\"Ciao\",\"formal\":\"Salve\"}}";
-        ProcessTextActivity.Outcome formal = ProcessTextActivity.decide(json, "traducir", "Hola", true, "formal");
-        assertEquals(ProcessTextActivity.Outcome.SHOW, formal.action);
-        assertEquals("Salve", formal.text);
-        assertEquals("Ciao", ProcessTextActivity.decide(json, "traducir", "Hola", true, "slang").text);
+        ProcessTextActivity.Outcome outcome = ProcessTextActivity.read(json, "traducir", "Hola");
+        assertTrue(outcome.ok);
+        assertArrayEquals(new String[] {"Ciao", "Ciao", "Ciao", "Salve"}, outcome.tones);
+    }
+
+    @Test
+    public void lasVariantesDeTonoTienenQueSerDelTextoCorregido() {
+        String json = "{\"source\":\"Ich bin gegangen\",\"lang\":\"de\",\"registers\":{\"slang\":\"Bin weg\",\"chat\":\"Ich bin los\",\"neutral\":\"Ich bin gegangen\",\"formal\":\"Ich habe mich verabschiedet\"}}";
+        assertArrayEquals(new String[] {"Bin weg", "Ich bin los", "Ich bin gegangen", "Ich habe mich verabschiedet"},
+                ProcessTextActivity.readToneVariants(json, "Ich bin gegangen"));
+        assertNull(ProcessTextActivity.readToneVariants(json, "Otro texto"));
+        assertNull(ProcessTextActivity.readToneVariants("{}", "Ich bin gegangen"));
     }
 
     @Test

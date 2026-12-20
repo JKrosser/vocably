@@ -5,10 +5,11 @@ import { getBaseLanguage, studyLanguageFor } from '../onboarding/baseLanguage.ts
 import { registers, translateMulti, type MultiTranslation } from '../languages/services/multiTranslation.ts'
 import { phraseKey, recallTranslation, rememberTranslation } from '../languages/services/memory.ts'
 import { deepReview } from '../languages/services/italianReview.ts'
+import { toneVariants } from '../languages/services/toneVariants.ts'
 import { useDictation } from '../dictation/useDictation.ts'
 import { describeDictationError } from '../dictation/speech.ts'
 import { detectLanguage } from '../languages/services/languageDetect.ts'
-import { closeMini, failToWidget, fourTones, miniTag, sendToWidget, silenceWatcher, translationPair, type MiniRequest, type MiniTone } from './miniLink.ts'
+import { closeMini, failToWidget, fourTones, miniTag, sendToWidget, sendTones, silenceWatcher, translationPair, type MiniRequest, type MiniTone } from './miniLink.ts'
 import './mini.css'
 
 const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR', fr: 'fr-FR' }
@@ -83,8 +84,13 @@ export function MiniWindow({ request }: { request: MiniRequest }) {
     if (review.status !== 'ready') { fail(review.message); return }
     const changes = review.changes.filter((change) => change.kind !== 'heard').length
     sendToWidget({ kind: 'corregir', lang: miniTag[reviewed], original: text, corrected: review.corrected, changes })
+    if (request.tones) {
+      // La corrección ya se ve; los tonos llegan después. Si no salen, la ventanita sigue con la corrección sola.
+      const variants = await toneVariants(review.corrected, reviewed)
+      if (variants) sendTones(review.corrected, miniTag[reviewed], variants)
+    }
     finish(review.corrected)
-  }, [isTranslate, base, language, request.tone, request.detect, finish, fail])
+  }, [isTranslate, base, language, request.tone, request.detect, request.tones, finish, fail])
 
   const dictation = useDictation(voice[spoken], (text) => { void run(text, true) })
 

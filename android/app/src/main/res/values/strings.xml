@@ -35,10 +35,11 @@
     <string name="pt_correction">Corrección</string>
     <string name="pt_translation">Traducción</string>
     <string name="pt_no_errors">Sin errores</string>
-    <plurals name="pt_replaced">
-        <item quantity="one">Corregido: %d cambio</item>
-        <item quantity="other">Corregido: %d cambios</item>
-    </plurals>
+    <string name="pt_corrected">Corregido</string>
+    <string name="pt_tone_slang">Slang</string>
+    <string name="pt_tone_chat">Chat</string>
+    <string name="pt_tone_neutral">Neutral</string>
+    <string name="pt_tone_formal">Formal</string>
     <string name="pt_copy">Copiar</string>
     <string name="pt_copied">Copiado</string>
     <string name="pt_replace">Reemplazar</string>

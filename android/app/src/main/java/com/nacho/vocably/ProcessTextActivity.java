@@ -29,14 +29,15 @@ import org.json.JSONObject;
 
 /**
  * «Traducir con Vocably» y «Corregir con Vocably» en el menú que aparece al seleccionar texto en cualquier app
- * (y en «Compartir»). Trabaja encima de la app donde estás, sin abrir Vocably:
+ * (y en «Compartir»). Trabaja encima de la app donde estás, sin abrir Vocably: primero un cartelito y después
+ * una ventanita con el resultado para elegir qué usar.
  *
- *  - Corregir un texto que se puede editar: lo reemplaza por la versión corregida. Solo se ve un cartelito.
- *  - Corregir un texto que no se puede editar, o traducir: muestra el resultado en una ventanita con «Copiar»
- *    (y «Reemplazar» al traducir un texto que se puede editar).
+ *  - Corregir: muestra la corrección marcada y, apenas llegan, el mismo texto en los cuatro tonos.
+ *  - Traducir: muestra la traducción en los cuatro tonos.
+ *  - «Reemplazar» (si el texto se puede editar) le devuelve a la otra app la versión elegida; «Copiar» la copia.
  *
- * Usa la misma página mini que el widget (…/#mini=…&texto=…&fondo=1&detectar=1), en un WebView que no se ve, así el
- * resultado sale igual que en la app. «Abrir en Vocably» lleva el texto a la app, como antes.
+ * Usa la misma página mini que el widget (…/#mini=…&texto=…&fondo=1&detectar=1), en un WebView que no se ve,
+ * así el resultado sale igual que en la app. «Abrir en Vocably» lleva el texto a la app.
  */
 public class ProcessTextActivity extends Activity {
 
@@ -47,6 +48,7 @@ public class ProcessTextActivity extends Activity {
     static final int MAX_CHARS = 2000;
     private static final long MAX_MS = 30000;
     private static final String HOST = Uri.parse(MainActivity.FALLBACK_URL).getHost();
+    private static final int[] TONE_CHIPS = {R.id.pt_chip_slang, R.id.pt_chip_chat, R.id.pt_chip_neutral, R.id.pt_chip_formal};
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private WebView web;
@@ -54,54 +56,78 @@ public class ProcessTextActivity extends Activity {
     private String text;
     private boolean editable;
     private boolean done;
-    private String result;
+    /** Texto corregido (solo al corregir). */
+    private String corrected;
+    /** El texto en los cuatro tonos, en el orden de TextWidgetStore.TONES; null si todavía no llegaron. */
+    private String[] tones;
+    /** -1: la corrección; 0 a 3: un tono. */
+    private int picked = -1;
+    private final Runnable failTimeout = this::fail;
+    private final Runnable tonesTimeout = this::noTones;
 
-    /** Qué se hace con lo que devolvió la página mini. */
+    /** Lo que devolvió la página mini, ya revisado. */
     static final class Outcome {
-        static final int REPLACE = 0, SHOW = 1, NOTHING_TO_FIX = 2, FAILED = 3;
-        final int action;
-        /** Texto para reemplazar o copiar. */
+        final boolean ok;
+        /** Al corregir, el texto corregido. */
         final String text;
         final int changes;
         final String lang;
+        /** Al traducir, los cuatro tonos. */
+        final String[] tones;
 
-        Outcome(int action, String text, int changes, String lang) {
-            this.action = action;
+        Outcome(boolean ok, String text, int changes, String lang, String[] tones) {
+            this.ok = ok;
             this.text = text;
             this.changes = changes;
             this.lang = lang;
+            this.tones = tones;
+        }
+
+        static Outcome failed() {
+            return new Outcome(false, "", 0, "", null);
         }
     }
 
-    /**
-     * Lee el resultado (MiniResult, en src/features/mini/miniLink.ts) y decide. Solo se reemplaza sin preguntar
-     * al corregir un texto editable; el resultado conserva los espacios que tenía la selección a los costados.
-     */
-    static Outcome decide(String json, String kind, String selected, boolean editable, String tone) {
+    /** Lee el resultado (MiniResult, en src/features/mini/miniLink.ts). Tiene que ser el de este texto y no el de otro. */
+    static Outcome read(String json, String kind, String selected) {
         try {
             JSONObject found = new JSONObject(json);
-            if (!kind.equals(found.getString("kind"))) return new Outcome(Outcome.FAILED, "", 0, "");
+            if (!kind.equals(found.getString("kind"))) return Outcome.failed();
             String lang = found.optString("lang", "");
             if ("corregir".equals(kind)) {
-                String corrected = found.getString("corrected").trim();
-                // Tiene que ser la corrección de este texto y no de otro.
-                if (corrected.isEmpty() || !found.getString("original").trim().equals(selected.trim())) {
-                    return new Outcome(Outcome.FAILED, "", 0, lang);
-                }
-                int changes = Math.max(0, found.optInt("changes", 0));
-                if (corrected.equals(selected.trim())) return new Outcome(editable ? Outcome.NOTHING_TO_FIX : Outcome.SHOW, corrected, 0, lang);
-                return editable
-                        ? new Outcome(Outcome.REPLACE, keepEdges(selected, corrected), changes, lang)
-                        : new Outcome(Outcome.SHOW, corrected, changes, lang);
+                String fixed = found.getString("corrected").trim();
+                if (fixed.isEmpty() || !found.getString("original").trim().equals(selected.trim())) return Outcome.failed();
+                return new Outcome(true, fixed, Math.max(0, found.optInt("changes", 0)), lang, null);
             }
-            if (!found.getString("source").trim().equals(selected.trim())) return new Outcome(Outcome.FAILED, "", 0, lang);
-            JSONObject registers = found.getJSONObject("registers");
-            String translated = registers.optString(tone, "").trim();
-            if (translated.isEmpty()) translated = registers.optString("chat", "").trim();
-            if (translated.isEmpty()) return new Outcome(Outcome.FAILED, "", 0, lang);
-            return new Outcome(Outcome.SHOW, translated, 0, lang);
+            if (!found.getString("source").trim().equals(selected.trim())) return Outcome.failed();
+            String[] all = readTones(found.getJSONObject("registers"));
+            return all == null ? Outcome.failed() : new Outcome(true, "", 0, lang, all);
         } catch (JSONException e) {
-            return new Outcome(Outcome.FAILED, "", 0, "");
+            return Outcome.failed();
+        }
+    }
+
+    /** Los cuatro tonos en el orden de los chips; el que falte toma el de «chat». null si no hay con qué. */
+    static String[] readTones(JSONObject registers) {
+        String fallback = registers.optString("chat", "").trim();
+        String[] all = new String[TextWidgetStore.TONES.length];
+        for (int i = 0; i < all.length; i++) {
+            String found = registers.optString(TextWidgetStore.TONES[i], "").trim();
+            if (found.isEmpty()) found = fallback;
+            if (found.isEmpty()) return null;
+            all[i] = found;
+        }
+        return all;
+    }
+
+    /** Variantes de tono del texto corregido (lo que manda sendTones, en miniLink.ts). null si son de otro texto. */
+    static String[] readToneVariants(String json, String correctedText) {
+        try {
+            JSONObject found = new JSONObject(json);
+            if (!found.getString("source").trim().equals(correctedText.trim())) return null;
+            return readTones(found.getJSONObject("registers"));
+        } catch (JSONException e) {
+            return null;
         }
     }
 
@@ -141,11 +167,16 @@ public class ProcessTextActivity extends Activity {
         ((TextView) findViewById(R.id.pt_working)).setText("corregir".equals(kind) ? R.string.pt_correcting : R.string.pt_translating);
         findViewById(R.id.pt_open).setOnClickListener(view -> openInVocably());
         findViewById(R.id.pt_copy).setOnClickListener(view -> copy());
-        findViewById(R.id.pt_replace).setOnClickListener(view -> replaceWith(keepEdges(text, result)));
+        findViewById(R.id.pt_replace).setOnClickListener(view -> replace());
+        findViewById(R.id.pt_chip_main).setOnClickListener(view -> pick(-1));
+        for (int i = 0; i < TONE_CHIPS.length; i++) {
+            final int tone = i;
+            findViewById(TONE_CHIPS[i]).setOnClickListener(view -> pick(tone));
+        }
         ((TextView) findViewById(R.id.pt_text)).setMovementMethod(new ScrollingMovementMethod());
 
         start();
-        main.postDelayed(() -> fail(), MAX_MS);
+        main.postDelayed(failTimeout, MAX_MS);
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -171,7 +202,7 @@ public class ProcessTextActivity extends Activity {
             });
             boolean correct = "corregir".equals(kind);
             String lang = correct ? TextWidgetStore.reviewLanguage(this) : TextWidgetStore.targetLanguage(this);
-            web.loadUrl(DictationActivity.miniUrl(kind, lang, correct ? "" : TextWidgetStore.tone(this), text) + "&fondo=1&detectar=1");
+            web.loadUrl(DictationActivity.miniUrl(kind, lang, correct ? "" : TextWidgetStore.tone(this), text) + "&fondo=1&detectar=1" + (correct ? "&tonos=1" : ""));
         } catch (RuntimeException e) {
             // Sin WebView disponible (se está actualizando, por ejemplo).
             fail();
@@ -182,50 +213,89 @@ public class ProcessTextActivity extends Activity {
         if (done || isFinishing()) return;
         // El widget también muestra la última traducción o corrección.
         if (TextWidgetStore.save(getApplicationContext(), json)) TextWidgetProvider.refreshAll(getApplicationContext());
-        Outcome outcome = decide(json, kind, text, editable, TextWidgetStore.tone(this));
-        if (outcome.action == Outcome.FAILED) {
+        Outcome outcome = read(json, kind, text);
+        if (!outcome.ok) {
             fail();
             return;
         }
         done = true;
-        main.removeCallbacksAndMessages(null);
-        if (outcome.action == Outcome.REPLACE) {
-            Toast.makeText(this, getResources().getQuantityString(R.plurals.pt_replaced, outcome.changes, outcome.changes), Toast.LENGTH_SHORT).show();
-            replaceWith(outcome.text);
-        } else if (outcome.action == Outcome.NOTHING_TO_FIX) {
-            Toast.makeText(this, R.string.pt_no_errors, Toast.LENGTH_SHORT).show();
-            finish();
-        } else {
-            show(outcome);
-        }
-    }
-
-    private void show(Outcome outcome) {
-        result = outcome.text;
+        main.removeCallbacks(failTimeout);
+        main.removeCallbacks(tonesTimeout);
         boolean correct = "corregir".equals(kind);
         String lang = outcome.lang.isEmpty() ? "" : " · " + outcome.lang.toUpperCase();
-        String title;
-        if (!correct) title = getString(R.string.pt_translation) + lang;
-        else if (outcome.changes == 0 && result.equals(text.trim())) title = getString(R.string.pt_no_errors);
-        else title = getString(R.string.pt_correction) + lang;
-        ((TextView) findViewById(R.id.pt_title)).setText(title);
-        ((TextView) findViewById(R.id.pt_text)).setText(correct ? WordDiff.render(text.trim(), result) : result);
-        // Al traducir un texto editable se pregunta antes de pisarlo: capaz solo querías entenderlo.
-        boolean canReplace = !correct && editable;
-        findViewById(R.id.pt_replace).setVisibility(canReplace ? View.VISIBLE : View.GONE);
-        findViewById(R.id.pt_copy).setBackgroundResource(canReplace ? R.drawable.widget_text_outline : R.drawable.widget_text_chip_on);
-        ((TextView) findViewById(R.id.pt_copy)).setTextColor(canReplace ? 0xFFDDEFC0 : 0xFF14170F);
+        int title = !correct ? R.string.pt_translation : outcome.text.equals(text.trim()) ? R.string.pt_no_errors : R.string.pt_correction;
+        ((TextView) findViewById(R.id.pt_title)).setText(getString(title) + lang);
+        findViewById(R.id.pt_replace).setVisibility(editable ? View.VISIBLE : View.GONE);
+        // Un solo botón verde: «Reemplazar» si se puede, si no «Copiar».
+        TextView copy = findViewById(R.id.pt_copy);
+        copy.setBackgroundResource(editable ? R.drawable.widget_text_outline : R.drawable.widget_text_chip_on);
+        copy.setTextColor(editable ? 0xFFDDEFC0 : 0xFF14170F);
+        if (correct) {
+            corrected = outcome.text;
+            // Los tonos llegan después de la corrección; si no llegan, queda la corrección sola.
+            findViewById(R.id.pt_tones_loading).setVisibility(View.VISIBLE);
+            main.postDelayed(tonesTimeout, MAX_MS);
+            pick(-1);
+        } else {
+            tones = outcome.tones;
+            findViewById(R.id.pt_chip_main).setVisibility(View.GONE);
+            pick(java.util.Arrays.asList(TextWidgetStore.TONES).indexOf(TextWidgetStore.tone(this)));
+        }
         reveal();
+    }
+
+    /** Llegaron las variantes de tono del texto corregido. */
+    private void gotTones(String json) {
+        if (!done || corrected == null || tones != null || isFinishing()) return;
+        String[] found = readToneVariants(json, corrected);
+        if (found == null) return;
+        tones = found;
+        main.removeCallbacks(failTimeout);
+        main.removeCallbacks(tonesTimeout);
+        findViewById(R.id.pt_tones_loading).setVisibility(View.GONE);
+        pick(picked);
+    }
+
+    /** La página terminó (o tardó demasiado) sin variantes de tono: se sacan esos chips. */
+    private void noTones() {
+        if (!done || corrected == null || tones != null || isFinishing()) return;
+        main.removeCallbacks(failTimeout);
+        main.removeCallbacks(tonesTimeout);
+        findViewById(R.id.pt_chips).setVisibility(View.GONE);
+    }
+
+    /** Elige qué versión se ve y se usa: la corrección (-1) o un tono. */
+    private void pick(int choice) {
+        picked = tones == null || choice < 0 || choice >= tones.length ? (corrected != null ? -1 : 0) : choice;
+        TextView body = findViewById(R.id.pt_text);
+        body.setText(picked < 0 ? WordDiff.render(text.trim(), corrected) : tones[picked]);
+        body.scrollTo(0, 0);
+        paint(findViewById(R.id.pt_chip_main), picked < 0, true);
+        for (int i = 0; i < TONE_CHIPS.length; i++) paint(findViewById(TONE_CHIPS[i]), picked == i, tones != null);
+    }
+
+    private static void paint(TextView chip, boolean on, boolean ready) {
+        chip.setBackgroundResource(on ? R.drawable.widget_text_chip_on : R.drawable.widget_text_chip);
+        chip.setTextColor(on ? 0xFF14170F : 0xFFC9CCD2);
+        chip.setEnabled(ready);
+        chip.setAlpha(ready ? 1f : 0.4f);
+    }
+
+    /** El texto elegido, o null si todavía no hay nada. */
+    private String chosen() {
+        if (picked >= 0 && tones != null) return tones[picked];
+        return corrected;
     }
 
     private void fail() {
         if (done || isFinishing()) return;
         done = true;
-        main.removeCallbacksAndMessages(null);
+        main.removeCallbacks(failTimeout);
+        main.removeCallbacks(tonesTimeout);
         ((TextView) findViewById(R.id.pt_title)).setText(R.string.pt_failed_title);
         ((TextView) findViewById(R.id.pt_text)).setText(R.string.pt_failed);
-        findViewById(R.id.pt_copy).setVisibility(View.GONE);
-        findViewById(R.id.pt_replace).setVisibility(View.GONE);
+        findViewById(R.id.pt_chips).setVisibility(View.GONE);
+        findViewById(R.id.pt_actions).setVisibility(View.GONE);
         reveal();
     }
 
@@ -235,15 +305,18 @@ public class ProcessTextActivity extends Activity {
         findViewById(R.id.pt_scrim).setBackgroundColor(0x9E050608);
     }
 
-    private void replaceWith(String fresh) {
-        setResult(RESULT_OK, new Intent().putExtra(Intent.EXTRA_PROCESS_TEXT, fresh));
+    private void replace() {
+        String fresh = chosen();
+        if (fresh == null) return;
+        setResult(RESULT_OK, new Intent().putExtra(Intent.EXTRA_PROCESS_TEXT, keepEdges(text, fresh)));
         finish();
     }
 
     private void copy() {
-        if (result == null) return;
+        String fresh = chosen();
+        if (fresh == null) return;
         ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("Vocably", result));
+        if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("Vocably", fresh));
         Toast.makeText(this, R.string.pt_copied, Toast.LENGTH_SHORT).show();
         finish();
     }
@@ -276,7 +349,7 @@ public class ProcessTextActivity extends Activity {
         super.onDestroy();
     }
 
-    /** Lo que la página mini le puede pedir. Cuando trabaja sin pantalla pide cerrarse apenas termina: acá no hace falta. */
+    /** Lo que la página mini le puede pedir. */
     private final class Bridge {
         @JavascriptInterface
         public void save(String json) {
@@ -285,7 +358,16 @@ public class ProcessTextActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void close() {}
+        public void tones(String json) {
+            if (json == null || json.length() > 20000) return;
+            main.post(() -> gotTones(json));
+        }
+
+        /** La página avisa que terminó: si no mandó tonos, ya no van a llegar. */
+        @JavascriptInterface
+        public void close() {
+            main.post(ProcessTextActivity.this::noTones);
+        }
 
         @JavascriptInterface
         public void fail(String message) {

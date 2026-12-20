@@ -44,3 +44,7 @@ test('texto en otro idioma se traduce al tuyo; en el tuyo o sin detectar, al ele
   assert.deepEqual(translationPair('es-AR', 'es-AR', 'de'), { source: 'es-AR', target: 'de' })
   assert.deepEqual(translationPair(undefined, 'es-AR', 'it'), { source: 'es-AR', target: 'it' })
 })
+test('variantes de tono: solo al corregir un texto', () => {
+  assert.deepEqual(readMiniLink('#mini=corregir&texto=Ciao&fondo=1&tonos=1'), { kind: 'corregir', tone: 'chat', text: 'Ciao', background: true, tones: true })
+  assert.deepEqual(readMiniLink('#mini=traducir&texto=Hola&tonos=1'), { kind: 'traducir', tone: 'chat', text: 'Hola' })
+})
