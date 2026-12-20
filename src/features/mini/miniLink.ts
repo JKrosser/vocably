@@ -7,11 +7,16 @@
 //   #mini=traducir&a=it&texto=Hola      traduce ese texto, sin dictar (cuando el widget cambia de idioma)
 //   #mini=traducir&a=it&texto=Hola&fondo=1   lo mismo, pero sin pantalla: el widget muestra que está cargando
 //   #mini=corregir&de=de                dicta en alemán y corrige
+//   #mini=corregir&texto=…&fondo=1&detectar=1   texto elegido en otra app: se mira en qué idioma está
+//   #mini=auto&a=it&de=it&texto=…&fondo=1          botón flotante: corrige lo que está en otro idioma y traduce lo que está en el tuyo
+//   #mini=corregir&texto=…&fondo=1&tonos=1      además de corregir, devuelve el texto corregido en los cuatro tonos
 import type { LanguageId } from '../languages/types.ts'
 
 export type MiniKind = 'traducir' | 'corregir'
 export type MiniTone = 'slang' | 'chat' | 'neutral' | 'formal'
-export type MiniRequest = { kind: MiniKind; language?: LanguageId; tone: MiniTone; text?: string; background?: true }
+/** Pedido del botón flotante: todavía no se sabe si toca traducir o corregir. */
+export type AutoRequest = { kind: 'auto'; text: string; tone: MiniTone; target?: LanguageId; review?: LanguageId; background?: true }
+export type MiniRequest = { kind: MiniKind; language?: LanguageId; tone: MiniTone; text?: string; background?: true; detect?: true; tones?: true }
 
 /** Código corto que usa el widget para cada idioma. */
 export const miniTag: Record<LanguageId, string> = { 'es-AR': 'es', it: 'it', en: 'en', de: 'de', 'pt-BR': 'pt', fr: 'fr' }
@@ -19,23 +24,62 @@ const fromTag = Object.fromEntries(Object.entries(miniTag).map(([id, tag]) => [t
 const tones: readonly MiniTone[] = ['slang', 'chat', 'neutral', 'formal']
 const MAX = 2000
 
+function readParams(query: string | undefined): Map<string, string> | null {
+  const params = new Map<string, string>()
+  for (const part of (query ?? '').split('&')) {
+    const cut = part.indexOf('=')
+    if (cut < 1) continue
+    try { params.set(part.slice(0, cut), decodeURIComponent(part.slice(cut + 1))) } catch { return null }
+  }
+  return params
+}
+
+/** Lee el pedido del botón flotante (#mini=auto…); null si no lo es o no trae texto. */
+export function readAutoLink(hash: string): AutoRequest | null {
+  const match = /^#mini=auto(?:&(.*))?$/s.exec(hash)
+  const params = match ? readParams(match[1]) : null
+  const text = params?.get('texto')?.trim().slice(0, MAX)
+  if (!params || !text) return null
+  const target = fromTag[params.get('a') ?? ''], review = fromTag[params.get('de') ?? '']
+  const tone = tones.find((item) => item === params.get('tono')) ?? 'chat'
+  return { kind: 'auto', text, tone, ...(target ? { target } : {}), ...(review ? { review } : {}), ...(params.get('fondo') === '1' ? { background: true as const } : {}) }
+}
+
+/**
+ * Decide qué hace el botón flotante con un texto: si está en un idioma que el corrector revisa (y no es el tuyo)
+ * lo corrige y pide los tonos; si está en el tuyo, o no se sabe, lo traduce.
+ */
+export function resolveAuto(request: AutoRequest, detected: LanguageId | undefined, base: LanguageId, reviewable: readonly LanguageId[]): MiniRequest {
+  const common = { tone: request.tone, text: request.text, ...(request.background ? { background: true as const } : {}), detect: true as const }
+  if (detected && detected !== base && reviewable.includes(detected)) return { kind: 'corregir', ...common, language: detected, tones: true }
+  return { kind: 'traducir', ...common, ...(request.target ? { language: request.target } : {}) }
+}
+
 /** Lee el hash; null si no es un link de la ventanita. */
 export function readMiniLink(hash: string): MiniRequest | null {
   const match = /^#mini=(traducir|corregir)(?:&(.*))?$/s.exec(hash)
   if (!match) return null
   const kind = match[1] as MiniKind
-  const params = new Map<string, string>()
-  for (const part of (match[2] ?? '').split('&')) {
-    const cut = part.indexOf('=')
-    if (cut < 1) continue
-    try { params.set(part.slice(0, cut), decodeURIComponent(part.slice(cut + 1))) } catch { return null }
-  }
+  const params = readParams(match[2])
+  if (!params) return null
   const language = fromTag[params.get(kind === 'traducir' ? 'a' : 'de') ?? '']
   const tone = tones.find((item) => item === params.get('tono')) ?? 'chat'
   const text = params.get('texto')?.trim().slice(0, MAX)
   // Sin pantalla solo tiene sentido con un texto: no hay a quién escuchar.
   const background = params.get('fondo') === '1' && Boolean(text)
-  return { kind, tone, ...(language ? { language } : {}), ...(text ? { text } : {}), ...(background ? { background: true as const } : {}) }
+  // El texto viene de otra app y puede estar en cualquier idioma.
+  const detect = params.get('detectar') === '1' && Boolean(text)
+  // Además de corregir, se quieren las variantes de tono del texto corregido.
+  const withTones = kind === 'corregir' && params.get('tonos') === '1' && Boolean(text)
+  return { kind, tone, ...(language ? { language } : {}), ...(text ? { text } : {}), ...(background ? { background: true as const } : {}), ...(detect ? { detect: true as const } : {}), ...(withTones ? { tones: true as const } : {}) }
+}
+
+/**
+ * De qué idioma a cuál se traduce un texto elegido en otra app: si está en otro idioma se pasa al tuyo
+ * (lo querés entender); si está en el tuyo, o no se sabe, al idioma elegido.
+ */
+export function translationPair(detected: LanguageId | undefined, base: LanguageId, chosen: LanguageId): { source: LanguageId; target: LanguageId } {
+  return detected && detected !== base ? { source: detected, target: base } : { source: base, target: chosen }
 }
 
 /** Lo que la ventanita le devuelve al widget. */
@@ -51,7 +95,7 @@ export function fourTones(found: Partial<Record<MiniTone, { text?: string } | un
 }
 
 /** Puente con la app nativa: la ventanita (DictationActivity) y, en el APK, también la app (MainActivity). Fuera del APK no existe. */
-type MiniBridge = { save?: (json: string) => void; close?: () => void; fail?: (message: string) => void }
+type MiniBridge = { save?: (json: string) => void; close?: () => void; fail?: (message: string) => void; tones?: (json: string) => void }
 const bridge = (): MiniBridge | undefined => (globalThis as { VocablyMini?: MiniBridge }).VocablyMini
 
 /** Le pasa el resultado al widget. Devuelve false si no hay widget del otro lado. */
@@ -59,6 +103,11 @@ export function sendToWidget(result: MiniResult): boolean {
   const native = bridge()
   if (!native?.save) return false
   try { native.save(JSON.stringify(result)); return true } catch { return false }
+}
+
+/** Variantes de tono de un texto ya corregido, para quien las pidió (la ventanita de «Corregir con Vocably»). */
+export function sendTones(source: string, lang: string, registers: Record<MiniTone, string>): void {
+  try { bridge()?.tones?.(JSON.stringify({ source, lang, registers })) } catch { /* sin ventanita */ }
 }
 
 /** Avisa al widget que no se pudo (solo cuando trabaja sin pantalla, para que deje de mostrar que carga). */

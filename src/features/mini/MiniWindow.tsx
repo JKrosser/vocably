@@ -5,15 +5,18 @@ import { getBaseLanguage, studyLanguageFor } from '../onboarding/baseLanguage.ts
 import { registers, translateMulti, type MultiTranslation } from '../languages/services/multiTranslation.ts'
 import { phraseKey, recallTranslation, rememberTranslation } from '../languages/services/memory.ts'
 import { deepReview } from '../languages/services/italianReview.ts'
+import { toneVariants } from '../languages/services/toneVariants.ts'
 import { useDictation } from '../dictation/useDictation.ts'
 import { describeDictationError } from '../dictation/speech.ts'
-import { closeMini, failToWidget, fourTones, miniTag, sendToWidget, silenceWatcher, type MiniRequest, type MiniTone } from './miniLink.ts'
+import { detectLanguage } from '../languages/services/languageDetect.ts'
+import { closeMini, failToWidget, fourTones, miniTag, sendToWidget, sendTones, silenceWatcher, resolveAuto, translationPair, type AutoRequest, type MiniRequest, type MiniTone } from './miniLink.ts'
 import './mini.css'
 
 const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR', fr: 'fr-FR' }
 const names: Record<LanguageId, string> = { 'es-AR': 'español', it: 'italiano', en: 'inglés', de: 'alemán', 'pt-BR': 'portugués', fr: 'francés' }
 const toneNames: Record<MiniTone, string> = { slang: 'Slang', chat: 'Chat', neutral: 'Neutral', formal: 'Formal' }
 const reviewable = ['it', 'de', 'pt-BR', 'fr', 'en'] as const
+const everyLanguage = Object.keys(miniTag) as LanguageId[]
 type Reviewable = (typeof reviewable)[number]
 /** Cuánto queda a la vista el resultado antes de que la ventanita se cierre sola. */
 const CLOSE_AFTER_MS = 2400
@@ -21,6 +24,12 @@ const CLOSE_AFTER_MS = 2400
 type Phase = 'starting' | 'working' | 'done' | 'failed'
 
 const fourRegisters = (translations: MultiTranslation, id: LanguageId) => fourTones(translations[id])
+
+/** Pedido del botón flotante: mira en qué idioma está el texto y lo pasa a traducir o a corregir. */
+export function AutoMiniWindow({ request }: { request: AutoRequest }) {
+  const resolved = useMemo(() => resolveAuto(request, detectLanguage(request.text, everyLanguage), getBaseLanguage() ?? 'es-AR', reviewable), [request])
+  return <MiniWindow request={resolved} />
+}
 
 /**
  * Ventanita del widget de Android: escucha, traduce o corrige, le pasa el resultado al widget y se cierra.
@@ -55,30 +64,39 @@ export function MiniWindow({ request }: { request: MiniRequest }) {
 
   const run = useCallback(async (text: string, dictated: boolean) => {
     setHeard(text); setOutput(''); setPhase('working')
+    // Un texto elegido en otra app puede estar en cualquier idioma: se mira cuál es.
+    const detected = request.detect && !dictated ? detectLanguage(text, everyLanguage) : undefined
     if (isTranslate) {
+      const { source, target } = request.detect ? translationPair(detected, base, language) : { source: base, target: language }
       // La memoria de este dispositivo contesta al instante; no se espera a la del artifact (acá no hay).
-      const remembered = await Promise.race([recallTranslation(text, base), new Promise<undefined>((resolve) => setTimeout(() => resolve(undefined), 300))])
+      const remembered = await Promise.race([recallTranslation(text, source), new Promise<undefined>((resolve) => setTimeout(() => resolve(undefined), 300))])
       const known: MultiTranslation = { ...(remembered?.translations ?? {}) }
-      let all = fourRegisters(known, language)
-      if (!all || registers.some((register) => !known[language]?.[register]?.text)) {
-        const result = await translateMulti({ text, source: base, targets: [language] }, { onPartial: (partial) => setOutput(partial[language]?.[request.tone]?.text ?? '') })
+      let all = fourRegisters(known, target)
+      if (!all || registers.some((register) => !known[target]?.[register]?.text)) {
+        const result = await translateMulti({ text, source, targets: [target] }, { onPartial: (partial) => setOutput(partial[target]?.[request.tone]?.text ?? '') })
         if (result.status !== 'ready') { fail(result.message); return }
         const merged: MultiTranslation = { ...known, ...result.translations }
-        all = fourRegisters(merged, language)
+        all = fourRegisters(merged, target)
         if (!all) { fail('La respuesta de Claude no se pudo interpretar. Probá de nuevo.'); return }
         // Queda en la memoria del traductor, igual que si se hubiera traducido en la app.
-        void rememberTranslation({ key: phraseKey(text, base), source: text, sourceLanguageId: base, at: Date.now(), translations: merged }).catch(() => undefined)
+        void rememberTranslation({ key: phraseKey(text, source), source: text, sourceLanguageId: source, at: Date.now(), translations: merged }).catch(() => undefined)
       }
-      sendToWidget({ kind: 'traducir', source: text, sourceLang: miniTag[base], lang: miniTag[language], registers: all })
+      sendToWidget({ kind: 'traducir', source: text, sourceLang: miniTag[source], lang: miniTag[target], registers: all })
       finish(all[request.tone])
       return
     }
-    const review = await deepReview(text, language as Reviewable, { dictated })
+    const reviewed = reviewable.find((id) => id === detected) ?? (language as Reviewable)
+    const review = await deepReview(text, reviewed, { dictated })
     if (review.status !== 'ready') { fail(review.message); return }
     const changes = review.changes.filter((change) => change.kind !== 'heard').length
-    sendToWidget({ kind: 'corregir', lang: miniTag[language], original: text, corrected: review.corrected, changes })
+    sendToWidget({ kind: 'corregir', lang: miniTag[reviewed], original: text, corrected: review.corrected, changes })
+    if (request.tones) {
+      // La corrección ya se ve; los tonos llegan después. Si no salen, la ventanita sigue con la corrección sola.
+      const variants = await toneVariants(review.corrected, reviewed)
+      if (variants) sendTones(review.corrected, miniTag[reviewed], variants)
+    }
     finish(review.corrected)
-  }, [isTranslate, base, language, request.tone, finish, fail])
+  }, [isTranslate, base, language, request.tone, request.detect, request.tones, finish, fail])
 
   const dictation = useDictation(voice[spoken], (text) => { void run(text, true) })
 

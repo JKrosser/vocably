@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mantener apretado el ícono de Vocably: acceso a los ajustes donde se activa el botón flotante -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="assist"
+        android:shortcutLongLabel="@string/assist_shortcut_long"
+        android:shortcutShortLabel="@string/assist_shortcut">
+        <intent android:action="android.settings.ACCESSIBILITY_SETTINGS" />
+    </shortcut>
+</shortcuts>
