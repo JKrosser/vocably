@@ -7,6 +7,11 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
 import android.net.Uri;
 import android.widget.RemoteViews;
 
@@ -26,14 +31,43 @@ public class WordWidgetProvider extends AppWidgetProvider {
     static final String ACTION_NEXT = "com.nacho.vocably.widget.NEXT";
     static final String ACTION_LANG = "com.nacho.vocably.widget.LANG";
     static final String ACTION_SPEAK = "com.nacho.vocably.widget.SPEAK";
+    static final String ACTION_THEME = "com.nacho.vocably.widget.THEME";
     static final String EXTRA_COLUMN = "column";
 
     private static final String PREFS = "vocably_widget";
     private static final String KEY_SKIP = "skip";
     private static final String KEY_LANG = "lang";
+    private static final String KEY_THEME = "theme";
 
     /** Etiquetas de los idiomas de traducción (columnas 1 a 5 de WidgetWords). */
     private static final String[] LANG_CODES = {"EN", "DE", "IT", "PT", "FR"};
+    private static final String[] LANG_NAMES = {"Inglés", "Alemán", "Italiano", "Portugués", "Francés"};
+
+    private static final int[] ROWS = {R.id.widget_row0, R.id.widget_row1, R.id.widget_row2, R.id.widget_row3, R.id.widget_row4};
+    private static final int[] TAGS = {R.id.widget_tag0, R.id.widget_tag1, R.id.widget_tag2, R.id.widget_tag3, R.id.widget_tag4};
+    private static final int[] WORDS = {R.id.widget_tr0, R.id.widget_tr1, R.id.widget_tr2, R.id.widget_tr3, R.id.widget_tr4};
+    private static final int[] EARS = {R.id.widget_ear0, R.id.widget_ear1, R.id.widget_ear2, R.id.widget_ear3, R.id.widget_ear4};
+
+    /** Colores que va pasando la paleta. El primero (Vocably) es el de siempre. */
+    private static final class Theme {
+        final String name; final int bg, chipLit, chip, pill, ring, ink, soft, onAccent;
+        Theme(String name, int bg, int chipLit, int chip, int pill, int ring, String ink, String soft, String onAccent) {
+            this.name = name; this.bg = bg; this.chipLit = chipLit; this.chip = chip; this.pill = pill; this.ring = ring;
+            this.ink = Color.parseColor(ink); this.soft = Color.parseColor(soft); this.onAccent = Color.parseColor(onAccent);
+        }
+    }
+    private static final Theme[] THEMES = {
+        new Theme("Vocably", R.drawable.widget_bg_vocably, R.drawable.widget_chip_lit_vocably, R.drawable.widget_chip_vocably,
+                R.drawable.widget_pill_vocably, R.drawable.widget_ring_vocably, "#F2F3F5", "#9AA0A8", "#101114"),
+        new Theme("Rosa", R.drawable.widget_bg_rosa, R.drawable.widget_chip_lit_rosa, R.drawable.widget_chip_rosa,
+                R.drawable.widget_pill_rosa, R.drawable.widget_ring_rosa, "#FFECF4", "#CFB4C0", "#3E162B"),
+        new Theme("Azul", R.drawable.widget_bg_azul, R.drawable.widget_chip_lit_azul, R.drawable.widget_chip_azul,
+                R.drawable.widget_pill_azul, R.drawable.widget_ring_azul, "#EAF2FF", "#B4C5DE", "#0E1F3A"),
+        new Theme("Verde", R.drawable.widget_bg_verde, R.drawable.widget_chip_lit_verde, R.drawable.widget_chip_verde,
+                R.drawable.widget_pill_verde, R.drawable.widget_ring_verde, "#E8F6E6", "#B2CDB3", "#15301A"),
+        new Theme("Arena", R.drawable.widget_bg_arena, R.drawable.widget_chip_lit_arena, R.drawable.widget_chip_arena,
+                R.drawable.widget_pill_arena, R.drawable.widget_ring_arena, "#FFF4D6", "#D6C69C", "#3A2C0C"),
+    };
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
@@ -51,12 +85,15 @@ public class WordWidgetProvider extends AppWidgetProvider {
             WidgetSpeaker.speak(context, word[column], column, goAsync());
             return;
         }
-        if (ACTION_NEXT.equals(action) || ACTION_LANG.equals(action)) {
+        if (ACTION_NEXT.equals(action) || ACTION_LANG.equals(action) || ACTION_THEME.equals(action)) {
             SharedPreferences prefs = prefs(context);
             if (ACTION_NEXT.equals(action)) {
                 prefs.edit().putInt(KEY_SKIP, (prefs.getInt(KEY_SKIP, 0) + 1) % WidgetWords.WORDS.length).apply();
+            } else if (ACTION_LANG.equals(action)) {
+                int k = intent.getIntExtra(EXTRA_COLUMN, 1) - 1;
+                prefs.edit().putInt(KEY_LANG, Math.max(0, k) % LANG_CODES.length).apply();
             } else {
-                prefs.edit().putInt(KEY_LANG, (prefs.getInt(KEY_LANG, 0) + 1) % LANG_CODES.length).apply();
+                prefs.edit().putInt(KEY_THEME, (prefs.getInt(KEY_THEME, 0) + 1) % THEMES.length).apply();
             }
             refreshAll(context);
             return;
@@ -94,23 +131,46 @@ public class WordWidgetProvider extends AppWidgetProvider {
 
     private static RemoteViews render(Context context) {
         String[] word = currentWord(context);
-        int lang = prefs(context).getInt(KEY_LANG, 0) % LANG_CODES.length;
-        int column = lang + 1;
+        SharedPreferences prefs = prefs(context);
+        int lit = prefs.getInt(KEY_LANG, 0) % LANG_CODES.length;
+        Theme t = THEMES[prefs.getInt(KEY_THEME, 0) % THEMES.length];
 
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_word);
-        views.setTextViewText(R.id.widget_word, word[0]);
-        views.setTextViewText(R.id.widget_lang, LANG_CODES[lang]);
-        views.setTextViewText(R.id.widget_translation, word[column]);
-        views.setContentDescription(R.id.widget_speak_es, "Escuchar " + word[0]);
-        views.setContentDescription(R.id.widget_speak_tr, "Escuchar " + word[column]);
-        views.setContentDescription(R.id.widget_lang, "Idioma " + LANG_CODES[lang] + ", cambiar");
+        RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget_word);
+        v.setInt(R.id.widget_root, "setBackgroundResource", t.bg);
+        v.setTextColor(R.id.widget_title, t.soft);
+        v.setTextViewText(R.id.widget_word, word[0]);
+        v.setTextColor(R.id.widget_word, t.ink);
+        v.setInt(R.id.widget_ear_es, "setColorFilter", t.ink);
+        v.setContentDescription(R.id.widget_ear_es, "Escuchar " + word[0]);
 
-        views.setOnClickPendingIntent(R.id.widget_root, openApp(context));
-        views.setOnClickPendingIntent(R.id.widget_speak_es, broadcast(context, ACTION_SPEAK, 0, 10));
-        views.setOnClickPendingIntent(R.id.widget_speak_tr, broadcast(context, ACTION_SPEAK, column, 11));
-        views.setOnClickPendingIntent(R.id.widget_lang, broadcast(context, ACTION_LANG, 0, 12));
-        views.setOnClickPendingIntent(R.id.widget_next, broadcast(context, ACTION_NEXT, 0, 13));
-        return views;
+        v.setInt(R.id.widget_next, "setBackgroundResource", t.pill);
+        v.setTextColor(R.id.widget_next, t.onAccent);
+        v.setInt(R.id.widget_palette, "setBackgroundResource", t.ring);
+        v.setInt(R.id.widget_palette, "setColorFilter", t.ink);
+        v.setContentDescription(R.id.widget_palette, "Colores: " + t.name + ", cambiar");
+
+        for (int k = 0; k < LANG_CODES.length; k++) {
+            boolean on = k == lit;
+            String text = word[k + 1];
+            v.setTextViewText(TAGS[k], LANG_CODES[k]);
+            v.setInt(TAGS[k], "setBackgroundResource", on ? t.chipLit : t.chip);
+            v.setTextColor(TAGS[k], on ? t.onAccent : t.ink);
+            SpannableString shown = new SpannableString(text);
+            if (on) shown.setSpan(new StyleSpan(Typeface.BOLD), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            v.setTextViewText(WORDS[k], shown);
+            v.setTextColor(WORDS[k], on ? t.ink : t.soft);
+            v.setInt(EARS[k], "setColorFilter", on ? t.ink : t.soft);
+            v.setContentDescription(EARS[k], "Escuchar " + text);
+            v.setContentDescription(ROWS[k], LANG_NAMES[k] + ": " + text + (on ? ", resaltado" : ""));
+            v.setOnClickPendingIntent(ROWS[k], broadcast(context, ACTION_LANG, k + 1, 20 + k));
+            v.setOnClickPendingIntent(EARS[k], broadcast(context, ACTION_SPEAK, k + 1, 30 + k));
+        }
+
+        v.setOnClickPendingIntent(R.id.widget_root, openApp(context));
+        v.setOnClickPendingIntent(R.id.widget_ear_es, broadcast(context, ACTION_SPEAK, 0, 10));
+        v.setOnClickPendingIntent(R.id.widget_next, broadcast(context, ACTION_NEXT, 0, 13));
+        v.setOnClickPendingIntent(R.id.widget_palette, broadcast(context, ACTION_THEME, 0, 14));
+        return v;
     }
 
     private static PendingIntent openApp(Context context) {
