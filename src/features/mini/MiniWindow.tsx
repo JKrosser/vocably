@@ -7,7 +7,7 @@ import { phraseKey, recallTranslation, rememberTranslation } from '../languages/
 import { deepReview } from '../languages/services/italianReview.ts'
 import { useDictation } from '../dictation/useDictation.ts'
 import { describeDictationError } from '../dictation/speech.ts'
-import { closeMini, miniTag, sendToWidget, silenceWatcher, type MiniRequest, type MiniTone } from './miniLink.ts'
+import { closeMini, fourTones, miniTag, sendToWidget, silenceWatcher, type MiniRequest, type MiniTone } from './miniLink.ts'
 import './mini.css'
 
 const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR', fr: 'fr-FR' }
@@ -20,13 +20,7 @@ const CLOSE_AFTER_MS = 2400
 
 type Phase = 'starting' | 'working' | 'done' | 'failed'
 
-/** Las cuatro versiones de un idioma; si falta alguna se usa la más parecida que haya. */
-function fourRegisters(translations: MultiTranslation, id: LanguageId): Record<MiniTone, string> | null {
-  const found = translations[id]
-  const any = registers.map((register) => found?.[register]?.text?.trim()).find(Boolean)
-  if (!any) return null
-  return Object.fromEntries(registers.map((register) => [register, found?.[register]?.text?.trim() || any])) as Record<MiniTone, string>
-}
+const fourRegisters = (translations: MultiTranslation, id: LanguageId) => fourTones(translations[id])
 
 /**
  * Ventanita del widget de Android: escucha, traduce o corrige, le pasa el resultado al widget y se cierra.

@@ -6,7 +6,7 @@ import { TopBar } from './components/TopBar'
 import { Splash } from './components/Splash'
 import { SayFromLink } from './features/speak/SayFromLink'
 import { readSayLink } from './features/speak/sayLink'
-import { holdIncoming, readEmptyIncoming, readIncoming } from './features/share/incomingText.ts'
+import { holdIncoming, readEmptyIncoming, readIncoming, requestClaudeReview } from './features/share/incomingText.ts'
 import { prefersReducedMotion } from './lib/motion'
 import { confirmLeave } from './app/confirm.ts'
 import { Dashboard } from './features/dashboard/Dashboard'
@@ -46,12 +46,15 @@ function App() {
       if (empty) {
         history.replaceState(null, '', location.pathname + location.search)
         setSplash(false)
+        if (empty === 'corregir') requestClaudeReview()
         setActiveView(empty === 'traducir' ? 'translator' : 'corrector')
+        setIncomingKey((key) => key + 1)
         return
       }
       const incoming = readIncoming(location.hash)
       if (!incoming) return
       holdIncoming(incoming)
+      if (incoming.kind === 'corregir') requestClaudeReview()
       history.replaceState(null, '', location.pathname + location.search)
       setSplash(false)
       setActiveView(incoming.kind === 'traducir' ? 'translator' : 'corrector')

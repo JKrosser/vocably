@@ -25,3 +25,9 @@ test('si nunca se escucha nada, corta a los 12 segundos', () => {
   assert.equal(stop(0.01, 11000), false)
   assert.equal(stop(0.01, 12000), true)
 })
+test('los cuatro tonos para el widget: completa los que faltan y avisa si no hay ninguno', async () => {
+  const { fourTones } = await import('../src/features/mini/miniLink.ts')
+  assert.deepEqual(fourTones({ chat: { text: ' Hi ' }, formal: { text: 'Good morning' } }), { slang: 'Hi', chat: 'Hi', neutral: 'Hi', formal: 'Good morning' })
+  assert.equal(fourTones({ chat: { text: ' ' } }), null)
+  assert.equal(fourTones(undefined), null)
+})

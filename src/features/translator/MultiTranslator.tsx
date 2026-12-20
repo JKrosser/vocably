@@ -12,6 +12,7 @@ import { useDictation } from '../dictation/useDictation.ts'
 import { DictationControls } from '../dictation/DictationControls.tsx'
 import { dictationLanguageName, joinSpeech } from '../dictation/speech.ts'
 import { takeIncoming } from '../share/incomingText.ts'
+import { fourTones, miniTag, sendToWidget } from '../mini/miniLink.ts'
 
 type Props = { workspaces: LanguageWorkspace[] }
 
@@ -101,6 +102,9 @@ export function MultiTranslator({ workspaces }: Props) {
       const merged: MultiTranslation = { ...known, ...result.translations }
       setTranslations(merged); setOrigin('claude'); setClaudeReady(true)
       if (isComplete(merged, [id])) {
+        // En el APK, el widget «Traductor y corrector» muestra la última traducción, también la hecha en la app.
+        const tones = fourTones(merged[id])
+        if (tones) sendToWidget({ kind: 'traducir', source, sourceLang: miniTag[sourceId], lang: miniTag[id], registers: tones })
         const entry: MemoryEntry = { key: phraseKey(source, sourceId), source, sourceLanguageId: sourceId, at: Date.now(), translations: merged }
         const where = await rememberTranslation(entry)
         if (!controller.signal.aborted) { setSaved(where); setRecent(recentMemory()); setCount(memorySize()) }

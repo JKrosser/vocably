@@ -40,7 +40,14 @@ export type MiniResult =
   | { kind: 'traducir'; source: string; sourceLang: string; lang: string; registers: Record<MiniTone, string> }
   | { kind: 'corregir'; lang: string; original: string; corrected: string; changes: number }
 
-/** Puente con la ventanita nativa (DictationActivity). Fuera del APK no existe. */
+/** Las cuatro versiones de un idioma para el widget; si falta alguna se usa la más parecida que haya. null si no hay ninguna. */
+export function fourTones(found: Partial<Record<MiniTone, { text?: string } | undefined>> | undefined): Record<MiniTone, string> | null {
+  const any = tones.map((tone) => found?.[tone]?.text?.trim()).find(Boolean)
+  if (!any) return null
+  return Object.fromEntries(tones.map((tone) => [tone, found?.[tone]?.text?.trim() || any])) as Record<MiniTone, string>
+}
+
+/** Puente con la app nativa: la ventanita (DictationActivity) y, en el APK, también la app (MainActivity). Fuera del APK no existe. */
 type MiniBridge = { save?: (json: string) => void; close?: () => void }
 const bridge = (): MiniBridge | undefined => (globalThis as { VocablyMini?: MiniBridge }).VocablyMini
 
