@@ -61,17 +61,6 @@
             android:textColor="#F3F4F6"
             android:textSize="13sp"
             android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tw_cx_meta"
-            android:layout_width="wrap_content"
-            android:layout_height="34dp"
-            android:gravity="center_vertical|right"
-            android:maxLines="1"
-            android:paddingRight="4dp"
-            android:textColor="#A2A7B1"
-            android:textSize="12sp"
-            android:visibility="gone" />
     </LinearLayout>
 
     <!-- Las páginas (widget_text_tr / widget_text_cx) se agregan desde el código.

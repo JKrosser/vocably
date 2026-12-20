@@ -42,6 +42,16 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Mientras se traduce a otro idioma: reemplaza al texto, sin abrir nada -->
+        <ProgressBar
+            android:id="@+id/tw_tr_loading"
+            style="@android:style/Widget.ProgressBar.Small"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginLeft="10dp"
+            android:indeterminateTint="#B8F36B"
+            android:visibility="gone" />
+
         <ImageView
             android:id="@+id/tw_tr_speak"
             android:layout_width="44dp"

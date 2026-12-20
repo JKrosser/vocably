@@ -42,6 +42,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
+            <!-- También en «Compartir»: hay apps (WhatsApp, por ejemplo) que no muestran el menú de texto seleccionado -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity-alias>
         <activity-alias
             android:name=".CorrectText"
@@ -50,6 +56,12 @@
             android:targetActivity=".ProcessTextActivity">
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- También en «Compartir»: hay apps (WhatsApp, por ejemplo) que no muestran el menú de texto seleccionado -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>

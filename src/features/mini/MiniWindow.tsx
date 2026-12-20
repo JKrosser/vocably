@@ -7,7 +7,7 @@ import { phraseKey, recallTranslation, rememberTranslation } from '../languages/
 import { deepReview } from '../languages/services/italianReview.ts'
 import { useDictation } from '../dictation/useDictation.ts'
 import { describeDictationError } from '../dictation/speech.ts'
-import { closeMini, fourTones, miniTag, sendToWidget, silenceWatcher, type MiniRequest, type MiniTone } from './miniLink.ts'
+import { closeMini, failToWidget, fourTones, miniTag, sendToWidget, silenceWatcher, type MiniRequest, type MiniTone } from './miniLink.ts'
 import './mini.css'
 
 const voice: Record<LanguageId, string> = { 'es-AR': 'es-AR', it: 'it-IT', en: 'en-GB', de: 'de-DE', 'pt-BR': 'pt-BR', fr: 'fr-FR' }
@@ -45,9 +45,13 @@ export function MiniWindow({ request }: { request: MiniRequest }) {
 
   const finish = useCallback((text: string) => {
     setOutput(text); setPhase('done')
-    closeTimer.current = window.setTimeout(closeMini, CLOSE_AFTER_MS)
-  }, [])
-  const fail = useCallback((text: string) => { setMessage(text); setPhase('failed') }, [])
+    // Sin pantalla no hay nada que mostrar: se termina apenas el widget tiene el resultado.
+    closeTimer.current = window.setTimeout(closeMini, request.background ? 0 : CLOSE_AFTER_MS)
+  }, [request.background])
+  const fail = useCallback((text: string) => {
+    setMessage(text); setPhase('failed')
+    if (request.background) failToWidget(text)
+  }, [request.background])
 
   const run = useCallback(async (text: string, dictated: boolean) => {
     setHeard(text); setOutput(''); setPhase('working')

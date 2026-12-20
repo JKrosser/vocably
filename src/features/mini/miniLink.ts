@@ -5,12 +5,13 @@
 //   #mini=traducir                      dicta y traduce al idioma que estudiás
 //   #mini=traducir&a=de&tono=formal     dicta y traduce al alemán; muestra el registro formal
 //   #mini=traducir&a=it&texto=Hola      traduce ese texto, sin dictar (cuando el widget cambia de idioma)
+//   #mini=traducir&a=it&texto=Hola&fondo=1   lo mismo, pero sin pantalla: el widget muestra que está cargando
 //   #mini=corregir&de=de                dicta en alemán y corrige
 import type { LanguageId } from '../languages/types.ts'
 
 export type MiniKind = 'traducir' | 'corregir'
 export type MiniTone = 'slang' | 'chat' | 'neutral' | 'formal'
-export type MiniRequest = { kind: MiniKind; language?: LanguageId; tone: MiniTone; text?: string }
+export type MiniRequest = { kind: MiniKind; language?: LanguageId; tone: MiniTone; text?: string; background?: true }
 
 /** Código corto que usa el widget para cada idioma. */
 export const miniTag: Record<LanguageId, string> = { 'es-AR': 'es', it: 'it', en: 'en', de: 'de', 'pt-BR': 'pt', fr: 'fr' }
@@ -32,7 +33,9 @@ export function readMiniLink(hash: string): MiniRequest | null {
   const language = fromTag[params.get(kind === 'traducir' ? 'a' : 'de') ?? '']
   const tone = tones.find((item) => item === params.get('tono')) ?? 'chat'
   const text = params.get('texto')?.trim().slice(0, MAX)
-  return { kind, tone, ...(language ? { language } : {}), ...(text ? { text } : {}) }
+  // Sin pantalla solo tiene sentido con un texto: no hay a quién escuchar.
+  const background = params.get('fondo') === '1' && Boolean(text)
+  return { kind, tone, ...(language ? { language } : {}), ...(text ? { text } : {}), ...(background ? { background: true as const } : {}) }
 }
 
 /** Lo que la ventanita le devuelve al widget. */
@@ -48,7 +51,7 @@ export function fourTones(found: Partial<Record<MiniTone, { text?: string } | un
 }
 
 /** Puente con la app nativa: la ventanita (DictationActivity) y, en el APK, también la app (MainActivity). Fuera del APK no existe. */
-type MiniBridge = { save?: (json: string) => void; close?: () => void }
+type MiniBridge = { save?: (json: string) => void; close?: () => void; fail?: (message: string) => void }
 const bridge = (): MiniBridge | undefined => (globalThis as { VocablyMini?: MiniBridge }).VocablyMini
 
 /** Le pasa el resultado al widget. Devuelve false si no hay widget del otro lado. */
@@ -56,6 +59,11 @@ export function sendToWidget(result: MiniResult): boolean {
   const native = bridge()
   if (!native?.save) return false
   try { native.save(JSON.stringify(result)); return true } catch { return false }
+}
+
+/** Avisa al widget que no se pudo (solo cuando trabaja sin pantalla, para que deje de mostrar que carga). */
+export function failToWidget(message: string): void {
+  try { bridge()?.fail?.(message) } catch { /* sin widget */ }
 }
 
 /** Cierra la ventanita. Fuera del APK vuelve a la app. */
