@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { holdIncoming, readIncoming, takeIncoming } from '../src/features/share/incomingText.ts'
+import { holdIncoming, readEmptyIncoming, readIncoming, takeIncoming } from '../src/features/share/incomingText.ts'
 
 test('lee el texto que llega de otra app', () => {
   assert.deepEqual(readIncoming('#traducir=' + encodeURIComponent('Wie geht es dir?')), { kind: 'traducir', text: 'Wie geht es dir?' })
@@ -14,4 +14,11 @@ test('el texto se toma una sola vez y solo donde corresponde', () => {
   assert.equal(takeIncoming('corregir'), null)
   assert.equal(takeIncoming('traducir'), 'hola')
   assert.equal(takeIncoming('traducir'), null)
+})
+
+test('sin texto abre la pantalla vacía (el «Escribir» del widget)', () => {
+  assert.equal(readEmptyIncoming('#corregir='), 'corregir')
+  assert.equal(readEmptyIncoming('#traducir='), 'traducir')
+  assert.equal(readEmptyIncoming('#corregir=hola'), null)
+  assert.equal(readEmptyIncoming('#otra='), null)
 })

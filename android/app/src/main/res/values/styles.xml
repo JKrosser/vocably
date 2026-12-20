@@ -23,4 +23,26 @@
         <item name="android:background">@drawable/splash</item>
         <item name="windowSplashScreenBackground">#101214</item>
     </style>
+
+    <!-- Chip de tono del widget «Traductor y corrector» -->
+    <style name="TextWidgetChip">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginRight">4dp</item>
+        <item name="android:background">@drawable/widget_text_chip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">#C9CCD2</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Ventanita de dictado: transparente, encima de la pantalla de inicio -->
+    <style name="DictationWindow" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ventanita de dictado: una tarjeta chica sobre la pantalla de inicio. Tocar afuera la cierra. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dictation_scrim"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#9E050608">
+
+    <FrameLayout
+        android:id="@+id/dictation_card"
+        android:layout_width="match_parent"
+        android:layout_height="230dp"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="120dp"
+        android:background="@drawable/dictation_card"
+        android:clickable="true"
+        android:padding="1dp">
+
+        <TextView
+            android:id="@+id/dictation_message"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="20dp"
+            android:text="@string/dictation_opening"
+            android:textColor="#F3F4F6"
+            android:textSize="16sp" />
+
+        <WebView
+            android:id="@+id/dictation_web"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible" />
+    </FrameLayout>
+</FrameLayout>

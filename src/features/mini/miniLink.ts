@@ -1,0 +1,74 @@
+// Ventanita del widget de Android: el widget «Traductor y corrector» abre una ventana chica encima del inicio
+// que carga …/vocably/#mini=traducir (o #mini=corregir). Ahí se dicta, se traduce o corrige y se le devuelve
+// el resultado al widget, sin abrir la app entera.
+//
+//   #mini=traducir                      dicta y traduce al idioma que estudiás
+//   #mini=traducir&a=de&tono=formal     dicta y traduce al alemán; muestra el registro formal
+//   #mini=traducir&a=it&texto=Hola      traduce ese texto, sin dictar (cuando el widget cambia de idioma)
+//   #mini=corregir&de=de                dicta en alemán y corrige
+import type { LanguageId } from '../languages/types.ts'
+
+export type MiniKind = 'traducir' | 'corregir'
+export type MiniTone = 'slang' | 'chat' | 'neutral' | 'formal'
+export type MiniRequest = { kind: MiniKind; language?: LanguageId; tone: MiniTone; text?: string }
+
+/** Código corto que usa el widget para cada idioma. */
+export const miniTag: Record<LanguageId, string> = { 'es-AR': 'es', it: 'it', en: 'en', de: 'de', 'pt-BR': 'pt', fr: 'fr' }
+const fromTag = Object.fromEntries(Object.entries(miniTag).map(([id, tag]) => [tag, id])) as Record<string, LanguageId>
+const tones: readonly MiniTone[] = ['slang', 'chat', 'neutral', 'formal']
+const MAX = 2000
+
+/** Lee el hash; null si no es un link de la ventanita. */
+export function readMiniLink(hash: string): MiniRequest | null {
+  const match = /^#mini=(traducir|corregir)(?:&(.*))?$/s.exec(hash)
+  if (!match) return null
+  const kind = match[1] as MiniKind
+  const params = new Map<string, string>()
+  for (const part of (match[2] ?? '').split('&')) {
+    const cut = part.indexOf('=')
+    if (cut < 1) continue
+    try { params.set(part.slice(0, cut), decodeURIComponent(part.slice(cut + 1))) } catch { return null }
+  }
+  const language = fromTag[params.get(kind === 'traducir' ? 'a' : 'de') ?? '']
+  const tone = tones.find((item) => item === params.get('tono')) ?? 'chat'
+  const text = params.get('texto')?.trim().slice(0, MAX)
+  return { kind, tone, ...(language ? { language } : {}), ...(text ? { text } : {}) }
+}
+
+/** Lo que la ventanita le devuelve al widget. */
+export type MiniResult =
+  | { kind: 'traducir'; source: string; sourceLang: string; lang: string; registers: Record<MiniTone, string> }
+  | { kind: 'corregir'; lang: string; original: string; corrected: string; changes: number }
+
+/** Puente con la ventanita nativa (DictationActivity). Fuera del APK no existe. */
+type MiniBridge = { save?: (json: string) => void; close?: () => void }
+const bridge = (): MiniBridge | undefined => (globalThis as { VocablyMini?: MiniBridge }).VocablyMini
+
+/** Le pasa el resultado al widget. Devuelve false si no hay widget del otro lado. */
+export function sendToWidget(result: MiniResult): boolean {
+  const native = bridge()
+  if (!native?.save) return false
+  try { native.save(JSON.stringify(result)); return true } catch { return false }
+}
+
+/** Cierra la ventanita. Fuera del APK vuelve a la app. */
+export function closeMini(): void {
+  const native = bridge()
+  if (native?.close) { try { native.close(); return } catch { /* sigue con la web */ } }
+  try { history.replaceState(null, '', location.pathname + location.search); location.reload() } catch { /* sin navegador */ }
+}
+
+/**
+ * Corte por silencio del dictado: devuelve true cuando hay que dejar de grabar.
+ * Se corta cuando la persona ya habló y pasaron `quietMs` de silencio, o si nunca se escuchó nada en `emptyMs`.
+ */
+export function silenceWatcher(options: { loud?: number; quietMs?: number; emptyMs?: number } = {}) {
+  const loud = options.loud ?? 0.12, quietMs = options.quietMs ?? 1600, emptyMs = options.emptyMs ?? 12000
+  let startedAt: number | null = null, lastLoud: number | null = null
+  return (level: number, now: number): boolean => {
+    startedAt ??= now
+    if (level >= loud) { lastLoud = now; return false }
+    if (lastLoud !== null) return now - lastLoud >= quietMs && now - startedAt >= 1200
+    return now - startedAt >= emptyMs
+  }
+}

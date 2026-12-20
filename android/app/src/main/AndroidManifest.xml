@@ -58,7 +58,8 @@
         <!-- Widget «Palabra del día»: pronuncia con la voz de Android, sin abrir nada -->
         <receiver
             android:name=".widget.WordWidgetProvider"
-            android:exported="false">
+            android:exported="false"
+            android:label="@string/widget_word_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -66,6 +67,30 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_word_info" />
         </receiver>
+
+        <!-- Widget «Traductor y corrector»: dos páginas, chips de tono, parlante y dictado -->
+        <receiver
+            android:name=".widget.TextWidgetProvider"
+            android:exported="false"
+            android:label="@string/tw_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_text_info" />
+        </receiver>
+
+        <!-- Ventanita de dictado del widget: se abre encima del inicio, en su propia tarea, sin traer la app -->
+        <activity
+            android:name=".DictationActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/dictation_title"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.nacho.vocably.dictation"
+            android:theme="@style/DictationWindow" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

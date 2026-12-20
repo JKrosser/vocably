@@ -6,7 +6,7 @@ import { TopBar } from './components/TopBar'
 import { Splash } from './components/Splash'
 import { SayFromLink } from './features/speak/SayFromLink'
 import { readSayLink } from './features/speak/sayLink'
-import { holdIncoming, readIncoming } from './features/share/incomingText.ts'
+import { holdIncoming, readEmptyIncoming, readIncoming } from './features/share/incomingText.ts'
 import { prefersReducedMotion } from './lib/motion'
 import { confirmLeave } from './app/confirm.ts'
 import { Dashboard } from './features/dashboard/Dashboard'
@@ -29,7 +29,7 @@ import './styles/nested-radius.css'
 import './styles/motion.css'
 function App() {
   // Al abrir la app el logo hace su animación completa; con movimiento reducido se entra directo.
-  const [splash, setSplash] = useState(() => !prefersReducedMotion() && !readSayLink(location.hash) && !readIncoming(location.hash))
+  const [splash, setSplash] = useState(() => !prefersReducedMotion() && !readSayLink(location.hash) && !readIncoming(location.hash) && !readEmptyIncoming(location.hash))
   const closeSplash = useCallback(() => setSplash(false), [])
   const [data, setData] = useState<AppData>(() => loadAppData())
   const [saveStatus, setSaveStatus] = useState<'saving' | 'saved' | 'error'>('saved')
@@ -41,6 +41,14 @@ function App() {
   const [incomingKey, setIncomingKey] = useState(0)
   useEffect(() => {
     const check = () => {
+      // Sin texto (el «Escribir» del widget): abre la pantalla vacía, lista para escribir.
+      const empty = readEmptyIncoming(location.hash)
+      if (empty) {
+        history.replaceState(null, '', location.pathname + location.search)
+        setSplash(false)
+        setActiveView(empty === 'traducir' ? 'translator' : 'corrector')
+        return
+      }
       const incoming = readIncoming(location.hash)
       if (!incoming) return
       holdIncoming(incoming)
