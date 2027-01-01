@@ -69,7 +69,7 @@ public class AppLanguageTest {
     public void cadaIdiomaTraduceTodosLosTextos() throws IllegalAccessException {
         // Textos que son iguales en español y en otro idioma.
         java.util.List<String> same = java.util.Arrays.asList("app_name", "title_activity_main", "package_name", "custom_url_scheme",
-                "pt_lang", "pt_tone_slang", "pt_tone_chat", "pt_tone_neutral", "pt_tone_formal", "pt_copy", "pt_copied", "tw_lang_empty");
+                "pt_lang", "pt_tone_slang", "pt_tone_chat", "pt_tone_neutral", "pt_tone_formal", "pt_copy", "pt_copied", "pt_working", "tw_lang_empty");
         for (String lang : new String[] {"en", "de", "it", "pt", "fr"}) {
             AppLanguage.set(context, "es");
             Context spanish = AppLanguage.wrap(context);
