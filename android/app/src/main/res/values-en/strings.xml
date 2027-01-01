@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_title">Word of the day</string>
+    <string name="widget_next">Next</string>
+    <string name="widget_description">The word of the day in your language and 5 more. Each speaker says it out loud.</string>
+    <string name="process_translate">Translate with Vocably</string>
+    <string name="process_correct">Correct with Vocably</string>
+    <string name="widget_word_label">Vocably: word of the day</string>
+    <string name="tw_label">Vocably: translator and corrector</string>
+    <string name="tw_description">Dictate and translate in four tones, or correct what you say, without opening the app.</string>
+    <string name="tw_translate">Translate</string>
+    <string name="tw_correct">Correct</string>
+    <string name="tw_speak">Listen to the translation</string>
+    <string name="tw_mic_translate">Dictate to translate</string>
+    <string name="tw_mic_correct">Dictate to correct</string>
+    <string name="tw_last_correction">Last correction</string>
+    <string name="tw_copy">Copy corrected</string>
+    <string name="tw_write">Write</string>
+    <string name="tw_empty_source">Tap the microphone and speak</string>
+    <string name="tw_empty_result">Your translation appears here</string>
+    <string name="tw_empty_correction">Tap the microphone and say a sentence in the language you’re learning</string>
+    <string name="tw_nothing_to_copy">Nothing corrected yet</string>
+    <string name="tw_copied">Corrected text copied</string>
+    <string name="dictation_title">Vocably dictation</string>
+    <string name="dictation_opening">Opening the microphone…</string>
+    <string name="dictation_offline">No internet connection. Dictation needs it to translate and correct.</string>
+    <string name="tw_loading">Translating…</string>
+    <string name="tw_translate_failed">Couldn’t translate. Check your connection and try again.</string>
+    <string name="pt_correcting">Correcting…</string>
+    <string name="pt_translating">Translating…</string>
+    <string name="pt_correction">Correction</string>
+    <string name="pt_translation">Translation</string>
+    <string name="pt_no_errors">No mistakes</string>
+    <string name="pt_corrected">Corrected</string>
+    <string name="pt_tone_slang">Slang</string>
+    <string name="pt_tone_chat">Chat</string>
+    <string name="pt_tone_neutral">Neutral</string>
+    <string name="pt_tone_formal">Formal</string>
+    <string name="pt_copy">Copy</string>
+    <string name="pt_copied">Copied</string>
+    <string name="pt_replace">Replace</string>
+    <string name="pt_open">Open in Vocably</string>
+    <string name="pt_failed_title">It didn’t work</string>
+    <string name="pt_failed">Check your connection and try again, or open it in Vocably.</string>
+    <string name="pt_working">One moment…</string>
+    <string name="pt_replace_failed">Couldn’t replace it: it’s copied so you can paste it</string>
+    <string name="assist_label">Vocably: floating button</string>
+    <string name="assist_button">Correct or translate with Vocably</string>
+    <string name="assist_summary">A button to correct or translate what you write in any app</string>
+    <string name="assist_description">Shows a green button above the field where you’re writing. When you tap it, Vocably corrects or translates that text and can replace it. It only looks at the field where the cursor is, and only sends the text when you tap the button. Drag it wherever it’s out of the way; hold it without moving it and it hides.</string>
+    <string name="assist_shortcut">Floating button</string>
+    <string name="assist_shortcut_long">Turn on the floating button</string>
+    <string name="pt_lang_change">Choose language</string>
+    <string name="tw_to_lang">Translate into %1$s. Tap to change language</string>
+    <string name="tw_to_studied">Translate into the language you’re learning. Tap to change language</string>
+    <string name="tw_review_lang">Correct in %1$s. Tap to change language</string>
+    <string name="tw_review_studied">Correct in the language you’re learning. Tap to change language</string>
+    <string name="tw_lang_empty">Language</string>
+    <string name="widget_listen">Listen to %1$s</string>
+    <string name="widget_colors">Colors: %1$s, change</string>
+    <string name="widget_highlighted">%1$s, highlighted</string>
+    <string name="voice_none">No Android voice available</string>
+    <string name="voice_missing">The %1$s voice is missing: download it in Settings &gt; Language &gt; Speech</string>
+    <string-array name="lang_names">
+        <item>Spanish</item>
+        <item>English</item>
+        <item>German</item>
+        <item>Italian</item>
+        <item>Portuguese</item>
+        <item>French</item>
+    </string-array>
+    <string-array name="theme_names">
+        <item>Vocably</item>
+        <item>Pink</item>
+        <item>Blue</item>
+        <item>Green</item>
+        <item>Sand</item>
+    </string-array>
+    <plurals name="pt_changes">
+        <item quantity="one">%d change</item>
+        <item quantity="other">%d changes</item>
+    </plurals>
+    <plurals name="tw_corrections">
+        <item quantity="one">%d correction</item>
+        <item quantity="other">%d corrections</item>
+    </plurals>
+</resources>

@@ -10,6 +10,7 @@ import com.getcapacitor.BridgeActivity;
 import com.nacho.vocably.assist.VocablyAssistService;
 import com.nacho.vocably.widget.TextWidgetProvider;
 import com.nacho.vocably.widget.TextWidgetStore;
+import com.nacho.vocably.widget.WordWidgetProvider;
 
 public class MainActivity extends BridgeActivity {
 
@@ -62,6 +63,16 @@ public class MainActivity extends BridgeActivity {
             if (json == null || json.length() > 20000) return;
             runOnUiThread(() -> {
                 if (TextWidgetStore.save(getApplicationContext(), json)) TextWidgetProvider.refreshAll(getApplicationContext());
+            });
+        }
+
+        /** Idioma base elegido en la app: la ventanita, el botón flotante y los widgets pasan a ese idioma. */
+        @JavascriptInterface
+        public void setLanguage(String tag) {
+            if (!AppLanguage.set(getApplicationContext(), tag)) return;
+            runOnUiThread(() -> {
+                TextWidgetProvider.refreshAll(getApplicationContext());
+                WordWidgetProvider.refreshAll(getApplicationContext());
             });
         }
 

@@ -1,4 +1,5 @@
 import type { LanguageId, RegionalVariantId } from '../types.ts'
+import { explanationLanguage } from '../../onboarding/baseLanguage.ts'
 import { languageProfiles } from '../catalog.ts'
 import { vocabularyV39, languageKey } from '../../game/v39/content.ts'
 import { describeSampleError, getSampler, parseJsonObject } from './claudeAssist.ts'
@@ -56,7 +57,7 @@ export async function translateWithItalian(request: TranslationRequestInput, opt
     '{"translation": "texto traducido", "alternatives": [{"text": "otra forma de decirlo", "note": "cuándo conviene (más formal, más coloquial…)"}], "glossary": [{"source": "palabra o expresión del original", "target": "su traducción"}], "notes": ["nota breve"]}',
     '"alternatives": hasta 2 versiones distintas que valgan la pena (otro registro u otra expresión natural); si el texto es una sola palabra, sinónimos o acepciones. Lista vacía si no aportan nada.',
     '"glossary": hasta 6 palabras o expresiones clave del original, útiles para aprender, con su traducción en este contexto (formas base; en alemán, sustantivos con artículo).',
-    '"notes": hasta 3 notas breves en español rioplatense sobre decisiones importantes (registro, expresiones idiomáticas, falsos amigos, gramática). Lista vacía si no hace falta.',
+    `"notes": hasta 3 notas breves en ${explanationLanguage()} sobre decisiones importantes (registro, expresiones idiomáticas, falsos amigos, gramática). Lista vacía si no hace falta.`,
     'Texto:', '<<<', request.text, '>>>',
   ].join('\n')
   try {

@@ -2,7 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import { startUiTranslation } from './i18n/dom.ts'
+import { sendLanguage } from './features/assist/assistBridge.ts'
+import { UI_LANGUAGE_CHANGED, startUiTranslation } from './i18n/dom.ts'
 import { startUiSounds } from './lib/sound.ts'
 import { installNativeSpeech } from './lib/nativeSpeech.ts'
 import { readAutoLink, readMiniLink } from './features/mini/miniLink.ts'
@@ -12,6 +13,8 @@ installNativeSpeech()
 
 startUiTranslation()
 startUiSounds()
+sendLanguage()
+window.addEventListener(UI_LANGUAGE_CHANGED, () => sendLanguage())
 
 // El widget de Android abre …/#mini=traducir en una ventanita: ahí va solo el dictado, sin la app entera.
 const mini = readMiniLink(location.hash)

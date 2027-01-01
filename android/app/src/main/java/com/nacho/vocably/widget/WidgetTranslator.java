@@ -14,6 +14,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import com.nacho.vocably.AppLanguage;
 import com.nacho.vocably.DictationActivity;
 import com.nacho.vocably.MainActivity;
 import com.nacho.vocably.R;
@@ -42,7 +43,7 @@ final class WidgetTranslator {
                 if (done[0]) return;
                 done[0] = true;
                 main.removeCallbacksAndMessages(null);
-                if (!ok) Toast.makeText(app, R.string.tw_translate_failed, Toast.LENGTH_LONG).show();
+                if (!ok) Toast.makeText(app, AppLanguage.wrap(app).getText(R.string.tw_translate_failed), Toast.LENGTH_LONG).show();
                 TextWidgetStore.clearLoading(app);
                 TextWidgetProvider.refreshAll(app);
                 if (holder[0] != null) {

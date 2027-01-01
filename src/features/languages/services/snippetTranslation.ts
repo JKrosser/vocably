@@ -1,4 +1,5 @@
 import type { LanguageId } from '../types.ts'
+import { explanationLanguage } from '../../onboarding/baseLanguage.ts'
 import { languageProfiles } from '../catalog.ts'
 import { describeSampleError, getSampler, parseJsonObject } from './claudeAssist.ts'
 
@@ -15,7 +16,7 @@ export async function translateSnippet(input: Readonly<{ text: string; context?:
     `Traducí ${single ? 'la palabra' : 'el texto'} «${input.text}» del ${languageName(input.from)} al ${languageName(input.to)}.`,
     input.context && single ? `Aparece en esta oración: «${input.context}». Traducila con el sentido que tiene ahí.` : '',
     'Respondé SOLO con un objeto JSON, sin texto alrededor:',
-    `{"translation": "traducción", "note": "${single ? 'categoría y forma base si es una forma conjugada o declinada (por ejemplo: «adjetivo, de groß»), en español rioplatense, muy breve' : 'vacío o una aclaración muy breve en español rioplatense'}"}`,
+    `{"translation": "traducción", "note": "${single ? 'categoría y forma base si es una forma conjugada o declinada (por ejemplo: «adjetivo, de groß»), ' + `en ${explanationLanguage()}, muy breve` : `vacío o una aclaración muy breve en ${explanationLanguage()}`}"}`,
   ].filter(Boolean).join('\n')
   try {
     const answer = await sampler(prompt, { modelTier: 'quick' })

@@ -1,3 +1,4 @@
+import { explanationLanguage } from '../../onboarding/baseLanguage.ts'
 import { describeSampleError, getSampler, parseJsonObject } from './claudeAssist.ts'
 
 /** 'heard': no es un error de la persona sino, posiblemente, algo que el dictado entendió mal. */
@@ -22,9 +23,12 @@ export async function deepReview(text: string, languageId: keyof typeof reviewLa
   const language = reviewLanguages[languageId]
   const sampler = await getSampler()
   if (!sampler) return { status: 'unavailable', message: 'La revisión a fondo usa a Claude y funciona cuando abrís Vocably dentro de Claude.' }
+  const reader = explanationLanguage()
+  const inSpanish = reader === 'español rioplatense'
+  const focus = inSpanish ? language.focus : language.focus.replace('falsos amigos con el español', `falsos amigos con el ${reader}`)
   const prompt = [
-    `Sos un profesor de ${language.name} para hispanohablantes rioplatenses. Revisá el texto en ${language.name} de abajo.`,
-    `Corregí todo lo que esté mal: ${language.focus}.`,
+    `Sos un profesor de ${language.name} para ${inSpanish ? 'hispanohablantes rioplatenses' : `hablantes de ${reader}`}. Revisá el texto en ${language.name} de abajo.`,
+    `Corregí todo lo que esté mal: ${focus}.`,
     'No cambies el sentido ni el registro, y no reescribas lo que ya está bien.',
     ...(options.dictated ? [
       'El texto fue dictado por voz y lo transcribió el reconocimiento automático del celular, así que puede tener palabras mal entendidas.',
@@ -32,7 +36,7 @@ export async function deepReview(text: string, languageId: keyof typeof reviewLa
       'Si una palabra parece un error de transcripción (suena parecido a otra que tiene sentido acá y no es un error típico de alguien que aprende), NO la cuentes como error: marcala con "kind": "heard" y en la explicación decí qué palabra probablemente dijo. Los errores reales de la persona llevan "kind": "grammar".',
     ] : []),
     'Respondé SOLO con un objeto JSON, sin texto alrededor:',
-    `{"corrected": "texto completo corregido", "changes": [{"original": "fragmento original", "replacement": "fragmento corregido", "explanation": "por qué, en español rioplatense, una o dos oraciones"${options.dictated ? ', "kind": "grammar o heard"' : ''}}], "comment": "una oración de devolución general"}`,
+    `{"corrected": "texto completo corregido", "changes": [{"original": "fragmento original", "replacement": "fragmento corregido", "explanation": "por qué, en ${reader}, una o dos oraciones"${options.dictated ? ', "kind": "grammar o heard"' : ''}}], "comment": "una oración de devolución general, en ${reader}"}`,
     'Si no hay nada que corregir, devolvé el texto igual y "changes" vacío.',
     'Texto:', '<<<', text, '>>>',
   ].join('\n')
