@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Vocably</string>
-    <string name="title_activity_main">Vocably</string>
-    <string name="package_name">com.nacho.vocably</string>
-    <string name="custom_url_scheme">com.nacho.vocably</string>
+    <string name="app_name" translatable="false">Vocably</string>
+    <string name="title_activity_main" translatable="false">Vocably</string>
+    <string name="package_name" translatable="false">com.nacho.vocably</string>
+    <string name="custom_url_scheme" translatable="false">com.nacho.vocably</string>
     <string name="widget_title">Palabra del día</string>
     <string name="widget_next">Otra</string>
-    <string name="widget_description">La palabra del día en español y 5 idiomas. Cada parlante la pronuncia.</string>
+    <string name="widget_description">La palabra del día en tu idioma y en otros 5. Cada parlante la pronuncia.</string>
     <string name="process_translate">Traducir con Vocably</string>
     <string name="process_correct">Corregir con Vocably</string>
     <string name="widget_word_label">Vocably: palabra del día</string>
@@ -54,10 +54,40 @@
     <string name="assist_description">Muestra un botón verde arriba del campo donde escribís. Al tocarlo, Vocably corrige o traduce ese texto y lo puede reemplazar. Solo mira el campo donde está el cursor, y solo envía el texto cuando tocás el botón. Lo podés arrastrar a donde no moleste; si lo dejás apretado sin moverlo, se esconde.</string>
     <string name="assist_shortcut">Botón flotante</string>
     <string name="assist_shortcut_long">Activar el botón flotante</string>
-    <string name="pt_lang">%1$s ›</string>
+    <string name="pt_lang" translatable="false">%1$s ›</string>
     <string name="pt_lang_change">Elegir idioma</string>
     <plurals name="pt_changes">
         <item quantity="one">%d cambio</item>
         <item quantity="other">%d cambios</item>
+    </plurals>
+    <!-- Los idiomas van en el orden es, en, de, it, pt, fr (TextWidgetStore.LANGS) -->
+    <string name="tw_to_lang">Traducir al %1$s. Tocá para cambiar de idioma</string>
+    <string name="tw_to_studied">Traducir al idioma que estudiás. Tocá para cambiar de idioma</string>
+    <string name="tw_review_lang">Corregir en %1$s. Tocá para cambiar de idioma</string>
+    <string name="tw_review_studied">Corregir en el idioma que estudiás. Tocá para cambiar de idioma</string>
+    <string name="tw_lang_empty">Idioma</string>
+    <string name="widget_listen">Escuchar %1$s</string>
+    <string name="widget_colors">Colores: %1$s, cambiar</string>
+    <string name="widget_highlighted">%1$s, resaltado</string>
+    <string name="voice_none">No hay voz de Android disponible</string>
+    <string name="voice_missing">Falta la voz en %1$s: bajala en Ajustes &gt; Idioma &gt; Voz</string>
+    <string-array name="lang_names">
+        <item>español</item>
+        <item>inglés</item>
+        <item>alemán</item>
+        <item>italiano</item>
+        <item>portugués</item>
+        <item>francés</item>
+    </string-array>
+    <string-array name="theme_names">
+        <item>Vocably</item>
+        <item>Rosa</item>
+        <item>Azul</item>
+        <item>Verde</item>
+        <item>Arena</item>
+    </string-array>
+    <plurals name="tw_corrections">
+        <item quantity="one">%d corrección</item>
+        <item quantity="other">%d correcciones</item>
     </plurals>
 </resources>

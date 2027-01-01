@@ -159,7 +159,7 @@ export function articleReason(languageId: ArticleLanguage, article: string, noun
       return ''
     }
     case 'pt-BR': {
-      if ((article === 'a' || article === 'as') && /(ção|são|dade|gem|agem)s?$/u.test(word)) return 'As terminadas em -ção, -são, -dade e -gem são femininas: a viagem, a cidade.'
+      if ((article === 'a' || article === 'as') && /(ção|são|dade|gem|agem)s?$/u.test(word)) return 'Las terminadas en -ção, -são, -dade y -gem son femeninas: a viagem, a cidade.'
       if (article === 'o' && /ma$/u.test(word)) return 'Muchas terminadas en -ma del griego son masculinas: o problema, o tema.'
       if (article === 'a' && word.endsWith('a')) return 'Termina en -a: casi siempre femenina.'
       if (article === 'o' && word.endsWith('o')) return 'Termina en -o: casi siempre masculina.'

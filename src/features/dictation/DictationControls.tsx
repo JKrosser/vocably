@@ -20,7 +20,7 @@ export function DictationControls({ dictation, languageName, locale, heardNote }
   const idle = !listening && !transcribing
   return <>
     {idle && dictation.available && <button type="button" className="cx-mic" onClick={dictation.start}>
-      <span className="cx-mic-icon" aria-hidden="true">🎤</span> Dictar en {languageName}
+      <span className="cx-mic-icon" aria-hidden="true">🎤</span> {`Dictar en ${languageName}`}
     </button>}
     {listening && <div className="cx-listening" role="status">
       <div className="cx-listening-head"><span className="cx-rec" aria-hidden="true" /> {engine === 'whisper' ? `Grabando en ${languageName}` : `Escuchando en ${languageName}…`}

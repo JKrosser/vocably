@@ -53,6 +53,13 @@ public class DictationActivity extends Activity {
         return link.toString();
     }
 
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(base);
+        // Los textos de la ventanita van en el idioma base de la app, no en el del celu.
+        applyOverrideConfiguration(AppLanguage.override(base));
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {

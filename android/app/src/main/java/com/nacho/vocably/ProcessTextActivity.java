@@ -173,6 +173,13 @@ public class ProcessTextActivity extends Activity {
     }
 
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(base);
+        // Los textos de la ventanita van en el idioma base de la app, no en el del celu.
+        applyOverrideConfiguration(AppLanguage.override(base));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Intent intent = getIntent();

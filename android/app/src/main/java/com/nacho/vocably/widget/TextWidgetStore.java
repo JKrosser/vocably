@@ -44,7 +44,7 @@ public final class TextWidgetStore {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    static int langIndex(String tag) {
+    public static int langIndex(String tag) {
         for (int i = 0; i < LANGS.length; i++) if (LANGS[i].equals(tag)) return i;
         return -1;
     }

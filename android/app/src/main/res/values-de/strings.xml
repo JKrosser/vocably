@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_title">Wort des Tages</string>
+    <string name="widget_next">Weiter</string>
+    <string name="widget_description">Das Wort des Tages in deiner Sprache und 5 weiteren. Jeder Lautsprecher spricht es aus.</string>
+    <string name="process_translate">Mit Vocably übersetzen</string>
+    <string name="process_correct">Mit Vocably prüfen</string>
+    <string name="widget_word_label">Vocably: Wort des Tages</string>
+    <string name="tw_label">Vocably: Übersetzer und Korrektur</string>
+    <string name="tw_description">Diktiere und übersetze in vier Tonlagen oder lass prüfen, was du sagst, ohne die App zu öffnen.</string>
+    <string name="tw_translate">Übersetzen</string>
+    <string name="tw_correct">Prüfen</string>
+    <string name="tw_speak">Übersetzung anhören</string>
+    <string name="tw_mic_translate">Zum Übersetzen diktieren</string>
+    <string name="tw_mic_correct">Zum Prüfen diktieren</string>
+    <string name="tw_last_correction">Letzte Korrektur</string>
+    <string name="tw_copy">Text kopieren</string>
+    <string name="tw_write">Schreiben</string>
+    <string name="tw_empty_source">Tippe auf das Mikrofon und sprich</string>
+    <string name="tw_empty_result">Deine Übersetzung erscheint hier</string>
+    <string name="tw_empty_correction">Tippe auf das Mikrofon und sag einen Satz in der Sprache, die du lernst</string>
+    <string name="tw_nothing_to_copy">Noch nichts korrigiert</string>
+    <string name="tw_copied">Korrigierter Text kopiert</string>
+    <string name="dictation_title">Vocably-Diktat</string>
+    <string name="dictation_opening">Mikrofon wird geöffnet…</string>
+    <string name="dictation_offline">Keine Internetverbindung. Das Diktat braucht sie zum Übersetzen und Prüfen.</string>
+    <string name="tw_loading">Wird übersetzt…</string>
+    <string name="tw_translate_failed">Übersetzung fehlgeschlagen. Prüfe die Verbindung und versuch es noch einmal.</string>
+    <string name="pt_correcting">Wird geprüft…</string>
+    <string name="pt_translating">Wird übersetzt…</string>
+    <string name="pt_correction">Korrektur</string>
+    <string name="pt_translation">Übersetzung</string>
+    <string name="pt_no_errors">Keine Fehler</string>
+    <string name="pt_corrected">Korrigiert</string>
+    <string name="pt_tone_slang">Slang</string>
+    <string name="pt_tone_chat">Chat</string>
+    <string name="pt_tone_neutral">Neutral</string>
+    <string name="pt_tone_formal">Formell</string>
+    <string name="pt_copy">Kopieren</string>
+    <string name="pt_copied">Kopiert</string>
+    <string name="pt_replace">Ersetzen</string>
+    <string name="pt_open">In Vocably öffnen</string>
+    <string name="pt_failed_title">Hat nicht geklappt</string>
+    <string name="pt_failed">Prüfe die Verbindung und versuch es noch einmal, oder öffne es in Vocably.</string>
+    <string name="pt_working">Einen Moment…</string>
+    <string name="pt_replace_failed">Ersetzen nicht möglich: Der Text ist kopiert, du kannst ihn einfügen</string>
+    <string name="assist_label">Vocably: schwebender Button</string>
+    <string name="assist_button">Mit Vocably prüfen oder übersetzen</string>
+    <string name="assist_summary">Ein Button, um in jeder App zu prüfen oder zu übersetzen, was du schreibst</string>
+    <string name="assist_description">Zeigt einen grünen Button über dem Feld, in dem du schreibst. Wenn du darauf tippst, prüft oder übersetzt Vocably den Text und kann ihn ersetzen. Es schaut nur auf das Feld mit dem Cursor und sendet den Text nur, wenn du auf den Button tippst. Du kannst ihn dorthin ziehen, wo er nicht stört; hältst du ihn gedrückt, ohne ihn zu bewegen, verschwindet er.</string>
+    <string name="assist_shortcut">Schwebe-Button</string>
+    <string name="assist_shortcut_long">Schwebenden Button einschalten</string>
+    <string name="pt_lang_change">Sprache wählen</string>
+    <string name="tw_to_lang">Übersetzen: %1$s. Tippe, um die Sprache zu wechseln</string>
+    <string name="tw_to_studied">In die Sprache übersetzen, die du lernst. Tippe, um die Sprache zu wechseln</string>
+    <string name="tw_review_lang">Prüfen: %1$s. Tippe, um die Sprache zu wechseln</string>
+    <string name="tw_review_studied">In der Sprache prüfen, die du lernst. Tippe, um die Sprache zu wechseln</string>
+    <string name="tw_lang_empty">Sprache</string>
+    <string name="widget_listen">%1$s anhören</string>
+    <string name="widget_colors">Farben: %1$s, ändern</string>
+    <string name="widget_highlighted">%1$s, hervorgehoben</string>
+    <string name="voice_none">Keine Android-Stimme verfügbar</string>
+    <string name="voice_missing">Stimme fehlt (%1$s): Lade sie unter Einstellungen &gt; Sprache &gt; Sprachausgabe</string>
+    <string-array name="lang_names">
+        <item>Spanisch</item>
+        <item>Englisch</item>
+        <item>Deutsch</item>
+        <item>Italienisch</item>
+        <item>Portugiesisch</item>
+        <item>Französisch</item>
+    </string-array>
+    <string-array name="theme_names">
+        <item>Vocably</item>
+        <item>Rosa</item>
+        <item>Blau</item>
+        <item>Grün</item>
+        <item>Sand</item>
+    </string-array>
+    <plurals name="pt_changes">
+        <item quantity="one">%d Änderung</item>
+        <item quantity="other">%d Änderungen</item>
+    </plurals>
+    <plurals name="tw_corrections">
+        <item quantity="one">%d Korrektur</item>
+        <item quantity="other">%d Korrekturen</item>
+    </plurals>
+</resources>

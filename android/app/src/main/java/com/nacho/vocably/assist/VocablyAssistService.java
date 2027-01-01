@@ -30,6 +30,7 @@ import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.nacho.vocably.AppLanguage;
 import com.nacho.vocably.ProcessTextActivity;
 import com.nacho.vocably.R;
 
@@ -206,7 +207,7 @@ public class VocablyAssistService extends AccessibilityService {
         try {
             ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
             clipboard.setPrimaryClip(ClipData.newPlainText("Vocably", fresh));
-            Toast.makeText(this, R.string.pt_replace_failed, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, AppLanguage.wrap(this).getText(R.string.pt_replace_failed), Toast.LENGTH_LONG).show();
         } catch (RuntimeException e) {
             // Sin portapapeles: no queda nada más por hacer.
         }
@@ -314,7 +315,6 @@ public class VocablyAssistService extends AccessibilityService {
         button.setTypeface(button.getTypeface(), android.graphics.Typeface.BOLD);
         button.setGravity(Gravity.CENTER);
         button.setBackgroundResource(R.drawable.assist_button);
-        button.setContentDescription(getString(R.string.assist_button));
         button.setOnTouchListener(this::touch);
         SharedPreferences saved = getSharedPreferences(PREFS, MODE_PRIVATE);
         gapRight = saved.getInt(KEY_GAP_RIGHT, dp(10));
@@ -455,7 +455,11 @@ public class VocablyAssistService extends AccessibilityService {
         place.y = spot[1];
         try {
             if (shown) windows.updateViewLayout(button, place);
-            else windows.addView(button, place);
+            else {
+                // Se pone cada vez que aparece: el idioma base puede haber cambiado en la app.
+                button.setContentDescription(AppLanguage.wrap(this).getText(R.string.assist_button));
+                windows.addView(button, place);
+            }
             shown = true;
         } catch (RuntimeException e) {
             shown = false;

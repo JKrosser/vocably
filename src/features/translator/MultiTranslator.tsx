@@ -179,7 +179,7 @@ export function MultiTranslator({ workspaces }: Props) {
         <div className="tr-input-tools">
           {text ? <button type="button" onClick={() => { setText(''); reset(); setHeardNote(false) }}>✕ Borrar</button> : <button type="button" onClick={() => void paste()}>⎘ Pegar</button>}
           {thread.length > 0 && <button type="button" onClick={() => { setThread([]); setText(''); reset() }} title="Olvida las frases anteriores">↺ Nueva conversación</button>}
-          <small>{thread.length > 0 ? `Contexto: ${thread.length} ${thread.length === 1 ? 'frase' : 'frases'}` : `${text.length} caracteres`}</small>
+          <small>{thread.length > 0 ? `Contexto: ${thread.length} ${thread.length === 1 ? 'frase' : 'frases'}` : `${`${text.length} caracteres`}`}</small>
         </div>
       </div>
       <button type="button" className="tr-submit" onClick={() => void submit()} disabled={!text.trim() || busy || dictation.listening || dictation.transcribing}>{slow ? 'Traduciendo…' : 'Traducir'} <span aria-hidden="true">→</span></button>

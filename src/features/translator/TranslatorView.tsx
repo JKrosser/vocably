@@ -158,7 +158,7 @@ function SingleTranslator({ workspaces, activeLanguageId }: Props) {
         <div className="tr-input-tools">
           {text ? <button type="button" onClick={() => { setText(''); reset(); setHeardNote(false) }} aria-label="Borrar el texto">✕ Borrar</button> : <button type="button" onClick={() => void paste()}>⎘ Pegar</button>}
           {text && <button type="button" onClick={() => speak(text, sourceId)} aria-label="Escuchar el original">♫</button>}
-          <small>{text.length} caracteres</small>
+          <small>{`${text.length} caracteres`}</small>
         </div>
       </div>
 

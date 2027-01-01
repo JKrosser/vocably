@@ -137,9 +137,9 @@ export function WordFeedView({ workspace, workspaces, onUpdateVocabulary }: Prop
             </div>
             <div className="word-details" lang={workspace.variantId}>
               <p className="word-definition">{entry.definition}</p>
-              {isOpen && <p className="word-example-translation" lang={target?.variantId}><small>Significado en {target ? displayLanguageName(target).toLocaleLowerCase('es') : ''}:</small> {translation.definition}</p>}
+              {isOpen && <p className="word-example-translation" lang={target?.variantId}><small>{`Significado en ${target ? displayLanguageName(target).toLocaleLowerCase('es') : ''}:`}</small> {translation.definition}</p>}
               <p className="word-example">«{entry.example}»<button type="button" onClick={() => speak(entry.example)} aria-label="Escuchar el ejemplo">♫</button></p>
-              {isOpen && <p className="word-example-translation" lang={target?.variantId}><small>En {target ? displayLanguageName(target).toLocaleLowerCase('es') : ''}:</small> {translation.example}</p>}
+              {isOpen && <p className="word-example-translation" lang={target?.variantId}><small>{`En ${target ? displayLanguageName(target).toLocaleLowerCase('es') : ''}:`}</small> {translation.example}</p>}
               <div className="word-relations">
                 {entry.synonym && <span><small>Sinónimo</small>{entry.synonym}</span>}
                 {entry.antonym && <span><small>Antónimo</small>{entry.antonym}</span>}

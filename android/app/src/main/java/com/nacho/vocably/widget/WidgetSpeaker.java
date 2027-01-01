@@ -10,6 +10,9 @@ import android.widget.Toast;
 
 import java.util.Locale;
 
+import com.nacho.vocably.AppLanguage;
+import com.nacho.vocably.R;
+
 /**
  * Pronuncia una palabra con la voz de Android, directo desde el widget.
  * Usa goAsync() para que Android no corte el proceso mientras habla, y suelta todo al terminar
@@ -32,7 +35,6 @@ final class WidgetSpeaker {
     private static final Locale[] FALLBACKS = {
         new Locale("es"), Locale.ENGLISH, Locale.GERMAN, Locale.ITALIAN, new Locale("pt"), Locale.FRENCH,
     };
-    private static final String[] NAMES = {"español", "inglés", "alemán", "italiano", "portugués", "francés"};
 
     private static TextToSpeech current;
 
@@ -63,7 +65,7 @@ final class WidgetSpeaker {
         holder[0] = new TextToSpeech(app, status -> {
             if (status != TextToSpeech.SUCCESS) {
                 main.post(() -> {
-                    Toast.makeText(app, "No hay voz de Android disponible", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(app, AppLanguage.wrap(app).getText(R.string.voice_none), Toast.LENGTH_SHORT).show();
                     finish.run();
                 });
                 return;
@@ -71,8 +73,9 @@ final class WidgetSpeaker {
             TextToSpeech tts = holder[0];
             if (!setLanguage(tts, column)) {
                 main.post(() -> {
-                    Toast.makeText(app, "Falta la voz en " + NAMES[column]
-                            + ": bajala en Ajustes > Idioma > Voz", Toast.LENGTH_LONG).show();
+                    Context texts = AppLanguage.wrap(app);
+                    String name = texts.getResources().getStringArray(R.array.lang_names)[column];
+                    Toast.makeText(app, texts.getString(R.string.voice_missing, name), Toast.LENGTH_LONG).show();
                     finish.run();
                 });
                 return;

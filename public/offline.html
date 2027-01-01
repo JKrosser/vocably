@@ -14,9 +14,26 @@
 </head>
 <body>
   <main>
-    <h1>Sin conexión</h1>
-    <p>La app carga Vocably desde internet para estar siempre al día.<br>Conectate y probá de nuevo.</p>
-    <button onclick="location.href='https://jkrosser.github.io/vocably/'">Reintentar</button>
+    <h1 id="titulo">Sin conexión</h1>
+    <p id="texto">La app carga Vocably desde internet para estar siempre al día.<br>Conectate y probá de nuevo.</p>
+    <button id="boton" onclick="location.href='https://jkrosser.github.io/vocably/'">Reintentar</button>
   </main>
+  <script>
+    // Esta página vive dentro del APK y no ve el idioma base guardado en la web: usa el del celu.
+    var textos = {
+      en: ['No connection', 'The app loads Vocably from the internet so it’s always up to date.<br>Connect and try again.', 'Try again'],
+      de: ['Keine Verbindung', 'Die App lädt Vocably aus dem Internet, damit sie immer aktuell ist.<br>Stell eine Verbindung her und versuch es noch einmal.', 'Noch einmal versuchen'],
+      it: ['Nessuna connessione', 'L’app carica Vocably da internet per essere sempre aggiornata.<br>Connettiti e riprova.', 'Riprova'],
+      pt: ['Sem conexão', 'O app carrega o Vocably da internet para estar sempre atualizado.<br>Conecte-se e tente de novo.', 'Tentar de novo'],
+      fr: ['Pas de connexion', 'L’appli charge Vocably depuis internet pour être toujours à jour.<br>Connecte-toi et réessaie.', 'Réessayer']
+    }
+    var idioma = (navigator.language || 'es').slice(0, 2), textosDelIdioma = textos[idioma]
+    if (textosDelIdioma) {
+      document.documentElement.lang = idioma
+      document.getElementById('titulo').textContent = textosDelIdioma[0]
+      document.getElementById('texto').innerHTML = textosDelIdioma[1]
+      document.getElementById('boton').textContent = textosDelIdioma[2]
+    }
+  </script>
 </body>
 </html>

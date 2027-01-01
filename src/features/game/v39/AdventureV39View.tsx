@@ -334,7 +334,7 @@ export function AdventureV39View({ workspace, workspaces, saveStatus, onSelectLa
         </button>
       })}</div>
       {workspace.id === 'en' && <label className="v39-variant-picker">{ui.selectVariant}<select value={workspace.variantId} onChange={(event) => onSelectVariant('en', event.target.value as RegionalVariantId)}><option value="en-US">English (United States) · en-US</option><option value="en-GB">English (United Kingdom) · en-GB</option></select></label>}
-      <p className="v39-engine-note">Motor {workspace.variantId}: análisis {engineCapabilities.analysis ? 'disponible' : 'pendiente'} · validación {engineCapabilities.validation ? 'disponible' : 'pendiente'} · {ui.source}</p>
+      <p className="v39-engine-note">{`Motor ${workspace.variantId}: análisis ${engineCapabilities.analysis ? 'disponible' : 'pendiente'} · validación ${engineCapabilities.validation ? 'disponible' : 'pendiente'}`} · {ui.source}</p>
     </section>
 
     {screen === 'map' && <>

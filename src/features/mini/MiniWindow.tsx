@@ -143,7 +143,7 @@ export function MiniWindow({ request }: { request: MiniRequest }) {
       </div>
     </> : dictation.listening ? <>
       <div className="mini-bars" aria-hidden="true">{bars.map((height, index) => <span key={index} style={{ transform: `scaleY(${Math.max(0.18, height * Math.min(1, 0.25 + dictation.level * 1.5))})` }} />)}</div>
-      <p className="mini-status">Escuchando en {names[spoken]}…</p>
+      <p className="mini-status">{`Escuchando en ${names[spoken]}…`}</p>
       <div className="mini-actions">
         <button type="button" className="mini-button is-primary" onClick={dictation.stop}>Listo</button>
         <button type="button" className="mini-button" onClick={closeMini}>Cancelar</button>

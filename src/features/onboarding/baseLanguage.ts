@@ -19,6 +19,11 @@ export function setBaseLanguage(id: LanguageId): void {
   try { globalThis.dispatchEvent?.(new Event('vocably:ui-language')) } catch { /* fuera del navegador */ }
 }
 
+/** Nombre, en español, del idioma en que Claude le explica las cosas a la persona: se usa dentro de los pedidos. */
+export function explanationLanguage(base: LanguageId = getBaseLanguage() ?? 'es-AR'): string {
+  return ({ 'es-AR': 'español rioplatense', en: 'inglés', de: 'alemán', it: 'italiano', 'pt-BR': 'portugués de Brasil', fr: 'francés' } satisfies Record<LanguageId, string>)[base]
+}
+
 /** Idioma en el que se muestran las traducciones de un espacio: el base, salvo que sea el mismo que se estudia. */
 export function translationTargetFor(studied: LanguageId, base: LanguageId): LanguageId {
   if (studied !== base) return base
